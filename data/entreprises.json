@@ -715,9 +715,13 @@
     "ville": "Mondorf-les-Bains",
     "adresse": "24 Route de Luxembourg",
     "code_postal": "L-5634",
-    "description": "Restaurant à Mondorf-les-Bains.",
-    "source": "OpenStreetMap",
-    "osm": "way/288097922"
+    "description": "Algarve est une auberge-brasserie-restaurant de cuisine portugaise, située route de Luxembourg à Mondorf-les-Bains. La brasserie est ouverte de 8h à minuit ; le restaurant sert de 12h à 14h et de 18h à 21h. Les informations et les réservations se font par téléphone au 23 66 73 81.",
+    "source": "Saisie manuelle",
+    "osm": "way/288097922",
+    "telephone": "+352 23 66 73 81",
+    "email": "cafealgarve@pt.lu",
+    "site": "https://www.algarve.lu/fr/",
+    "horaires": "Brasserie : 8h à 0h. Restaurant : 12h à 14h et 18h à 21h."
   },
   {
     "nom": "Ali Baba Kebab Grill",
