@@ -177,6 +177,7 @@ def page(titre, description, chemin, corps, extra_head="", noindex=False, classe
 {robots}
 <link rel="icon" href="{url('/favicon.ico')}" sizes="any">
 <link rel="icon" href="{url('/favicon.svg')}" type="image/svg+xml">
+<link rel="icon" href="{url('/favicon-192.png')}" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="{url('/apple-touch-icon.png')}">
 <link rel="stylesheet" href="{url('/style.css')}">
 {extra_head}
