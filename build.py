@@ -26,6 +26,7 @@ SITE_NAME = CFG["nom_site"]
 SITE_URL = CFG["url_site"].rstrip("/")          # ex. https://annuaireprolux.eu
 BASE_PATH = CFG["base_path"].rstrip("/")        # "" avec domaine perso, "/annuaireprolux" sinon
 FORM_ACTION = CFG["formulaire_action"]
+FORM_ACTION_ANNONCES = CFG.get("formulaire_annonces_action", CFG["formulaire_action"])
 
 
 def esc(s):
@@ -387,16 +388,33 @@ def pagination(ch, n, total):
     return f'<nav class="pager" aria-label="Pagination">{prev}{"".join(out)}{suiv}</nav>'
 
 
-def annonces_html(items):
-    """Encart « Annonces » (colonne de droite) : fiches Premium (sponsorisées) de la page, 4 au maximum."""
-    prem = [e for e in items if e["premium"]][:4]
-    if prem:
+def charger_annonces():
+    """Annonces payantes (data/annonces.json) : {titre, ligne1, ligne2, url, fin: AAAA-MM-JJ}. Une annonce expirée n'est plus affichée."""
+    chemin = os.path.join(ROOT, "data", "annonces.json")
+    if not os.path.isfile(chemin):
+        return []
+    with open(chemin, encoding="utf-8") as f:
+        toutes = json.load(f)
+    aujourdhui = date.today().isoformat()
+    for a in toutes:
+        for k in ("titre", "url", "fin"):
+            if not a.get(k):
+                raise SystemExit(f"Annonce sans « {k} » : {a}")
+    return [a for a in toutes if a["fin"] >= aujourdhui]
+
+
+ANNONCES = charger_annonces()
+
+
+def annonces_html(items=None):
+    """Colonne « Annonces » (à droite) : uniquement des annonces payantes, signalées et en rel="sponsored"."""
+    if ANNONCES:
         blocs = ""
-        for e in prem:
-            site = re.sub(r"^https?://(www\.)?", "", e.get("site", "")).rstrip("/")
-            blocs += (f'<div class="annonce"><a class="t" href="{url("/entreprise/" + e["slug"] + "/")}">{esc(e["nom"])}</a>'
-                      + (f'<p>{esc(e["description"])}</p>' if e.get("description") else "")
-                      + (f'<span class="u">{esc(site)}</span>' if site else "") + "</div>")
+        for a in ANNONCES:
+            site = re.sub(r"^https?://(www\.)?", "", a["url"]).rstrip("/")
+            lignes = "".join(f"<p>{esc(a[k])}</p>" for k in ("ligne1", "ligne2") if a.get(k))
+            blocs += (f'<div class="annonce"><a class="t" href="{esc(a["url"])}" rel="sponsored noopener" target="_blank">{esc(a["titre"])}</a>'
+                      f'{lignes}<span class="u">{esc(site)}</span></div>')
     else:
         blocs = '<p class="libre">Cet emplacement est disponible pour votre entreprise.</p>'
     return (f'<aside class="annonces" aria-label="Annonces sponsorisées"><h2>Annonces</h2><p class="spons">Contenus sponsorisés</p>{blocs}'
@@ -654,8 +672,17 @@ def build():
     contact = CFG["legal"]["contact"]
 
     def cta(nom):
-        sujet = quote(f"Demande de devis - {nom}")
-        return f'<a class="btn" href="mailto:{esc(contact)}?subject={sujet}">Demander un devis</a>'
+        sujet = quote(f"Commande - {nom}")
+        return f'<a class="btn" href="mailto:{esc(contact)}?subject={sujet}">Commander</a>'
+
+    durees = CFG["annonce"]["durees"]
+    def _lib(m):
+        return "1 mois" if m == 1 else f"{m} mois" + (" (2 mois offerts)" if m == 12 else "")
+    lignes_prix = "\n".join(
+        f'<li><strong>{_lib(d["mois"])} :</strong> {d["prix"]} € <span class="meta">({d["crypto"]} € en BTC ou USDC)</span></li>' for d in durees)
+    options_duree = "".join(
+        f'<option value="{_lib(d["mois"])}" data-prix="{d["prix"]}" data-crypto="{d["crypto"]}">{_lib(d["mois"])} : {d["prix"]} € ({d["crypto"]} € en BTC ou USDC)</option>'
+        for d in durees)
 
     offres = "".join(
         f'<li class="card"><h3>{esc(o["nom"])}</h3>'
@@ -682,15 +709,56 @@ def build():
 <h2>Nos offres</h2>
 <ul class="list">{offres}</ul>
 
+<h2>Annonce dans la colonne des listes</h2>
+<p>Votre annonce s'affiche dans la colonne « Annonces » de toutes les pages de listes : groupes, métiers et communes. Elle contient un titre, deux lignes de texte et un lien vers votre site. Elle est signalée comme annonce, et son lien est balisé <code>rel="sponsored"</code>.</p>
+<ul class="check">
+{lignes_prix}
+</ul>
+<p class="small">Prix nets, TVA non applicable. Nous ne communiquons aucun chiffre de visites : une annonce achète de la visibilité, pas un nombre de clics garanti. Nous refusons les annonces trompeuses, illégales ou sans rapport avec l'activité de l'entreprise.</p>
+
+<h3 id="reserver">Réserver une annonce</h3>
+<form action="{esc(FORM_ACTION_ANNONCES)}" method="POST" class="form" id="form-annonce">
+  <input type="hidden" name="_subject" value="Réservation d'annonce">
+  <label>Nom ou société <input name="nom" required></label>
+  <label>E-mail <input name="email" type="email" required></label>
+  <label>Titre de l'annonce <input name="titre" maxlength="60" required></label>
+  <label>Texte, ligne 1 (facultatif) <input name="ligne1" maxlength="90"></label>
+  <label>Texte, ligne 2 (facultatif) <input name="ligne2" maxlength="90"></label>
+  <label>Adresse du site (lien de l'annonce) <input name="url" type="url" placeholder="https://" required></label>
+  <label>Durée <select name="duree" id="duree" required>{options_duree}</select></label>
+  <label>Moyen de paiement <select name="paiement" id="paiement" required>
+    <option value="Wero">Wero</option>
+    <option value="Bitcoin (BTC)">Bitcoin (BTC), 20 % de remise</option>
+    <option value="USDC">USDC, 20 % de remise</option>
+    <option value="Virement (IBAN sur demande)">Virement bancaire (IBAN sur demande)</option>
+  </select></label>
+  <p class="small" id="recap" aria-live="polite"></p>
+  <button type="submit">Réserver mon annonce</button>
+  <p class="small">Après votre réservation, nous vous écrivons avec les informations de paiement. L'annonce est publiée à réception du paiement. Pour une cryptomonnaie, le montant est calculé à l'équivalent en euros le jour de notre réponse, et respecter le réseau indiqué est indispensable : un envoi sur un mauvais réseau est perdu.</p>
+</form>
+<script>
+(function(){{var d=document.getElementById('duree'),p=document.getElementById('paiement'),r=document.getElementById('recap');
+if(!d||!p||!r)return;
+function maj(){{var o=d.options[d.selectedIndex];if(!o||!o.dataset.prix){{r.textContent='';return;}}
+var c=p.value.indexOf('Bitcoin')===0||p.value==='USDC';
+r.textContent='Total : '+(c?o.dataset.crypto:o.dataset.prix)+' €'+(c?' (équivalent en '+p.value.split(' ')[0]+')':'')+', prix nets.';}}
+d.addEventListener('change',maj);p.addEventListener('change',maj);maj();}})();
+</script>
+
 <h2>Transparence sur les liens</h2>
 <p>Les liens des fiches Premium et des articles sponsorisés sont balisés <code>rel="sponsored"</code>, conformément aux consignes de Google, et les contenus concernés sont signalés comme tels. Nous ne vendons pas de liens cachés et nous ne garantissons aucun classement dans les moteurs de recherche : ce que vous achetez, c'est de la visibilité et de l'audience.</p>
 
 <h2>Comment ça marche</h2>
 <ol>
   <li>Vous nous écrivez en indiquant l'offre qui vous intéresse.</li>
-  <li>Nous convenons du contenu et du tarif.</li>
-  <li>Nous publions la fiche ou l'article, puis nous vous envoyons le lien de la page en ligne.</li>
+  <li>Nous confirmons le contenu et le prix, puis nous vous envoyons les coordonnées de paiement.</li>
+  <li>Après réception du paiement, nous publions la fiche ou l'article et nous vous envoyons le lien de la page en ligne.</li>
 </ol>
+
+<h2>Moyens de paiement</h2>
+<p>Les prix sont en euros, nets : TVA non applicable. Vous pouvez payer par <strong>Wero</strong>, par <strong>virement bancaire</strong> (l'IBAN est fourni sur demande), ou en cryptomonnaie, <strong>Bitcoin (BTC)</strong> ou <strong>USDC</strong>, avec <strong>20 % de remise</strong>.</p>
+<p>Pour une cryptomonnaie, le montant est calculé à l'équivalent en euros le jour où nous confirmons votre commande, et nous vous l'indiquons avant le paiement. Respectez le réseau indiqué dans notre message : un envoi sur un mauvais réseau est perdu. Pour Wero, écrivez-nous : nous vous envoyons la demande de paiement.</p>
+<p>Le paiement d'une fiche Premium est unique et vaut pour toute la durée de vie de l'annuaire.</p>
 
 <h2>Questions fréquentes</h2>
 <details><summary>Les liens sont-ils « dofollow » ?</summary><p>Non. Les liens payants portent l'attribut <code>rel="sponsored"</code>. C'est ce que demande Google pour les liens sponsorisés.</p></details>
@@ -699,7 +767,8 @@ def build():
 <details><summary>Je suis une agence ou un indépendant, puis-je commander pour mes clients ?</summary><p>Oui, le pack agences et indépendants est prévu pour cela. Écrivez-nous avec le nombre de clients ou de projets concernés.</p></details>
 <details><summary>Quel logo dois-je envoyer ?</summary><p>Le logo que vous avez, en PNG, SVG, WebP ou JPG, de préférence avec un fond transparent et d'au moins 300 pixels de large. Nous l'adaptons à la fiche, quelles que soient ses proportions. Il est affiché sans déformation.</p></details>
 <details><summary>Puis-je choisir le texte du lien vers mon site ?</summary><p>Oui, avec la fiche Premium. Votre description (100 à 115 mots) contient un lien dont vous choisissez l'intitulé : court, descriptif, en rapport avec votre activité. L'adresse complète de votre site reste affichée dans vos informations. Nous pouvons refuser un intitulé trompeur ou composé uniquement de mots-clés.</p></details>
-<details><summary>Quels sont les tarifs ?</summary><p>Les tarifs dépendent de l'offre et du volume. Demandez un devis par e-mail : <a href="mailto:{esc(contact)}">{esc(contact)}</a>.</p></details>
+<details><summary>Quels sont les tarifs ?</summary><p>Ils sont indiqués sur chaque offre ci-dessus. Pour un volume plus important ou un besoin particulier, écrivez-nous : <a href="mailto:{esc(contact)}">{esc(contact)}</a>.</p></details>
+<details><summary>Comment puis-je payer ?</summary><p>Par Wero, virement bancaire (IBAN fourni sur demande), Bitcoin ou USDC, avec 20 % de remise pour les deux cryptomonnaies. Nous vous envoyons les informations de paiement par e-mail après confirmation de la commande, et la page est publiée à réception du paiement.</p></details>
 
 <p style="margin-top:28px">{cta("Fiche Premium ou article sponsorisé")}</p>
 """

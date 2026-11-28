@@ -40,3 +40,7 @@ Site : https://annuaireproluxembourg.eu (GitHub Pages, branche main, dossier /do
 - Les grandes enseignes (Cactus, Lidl, Delhaize, banques, assurances, laboratoires en réseau…) n'ont qu'UNE fiche, rattachée à « Luxembourg », avec uniquement le contact général (e-mail ou téléphone présent dans au moins 2 succursales) et la page d'accueil du site. Pas d'adresse ni d'horaires de succursale. L'annuaire sert d'abord les petites entreprises locales.
 - Règle codée dans `tools/enseignes.py` (liste `ENSEIGNES`, `SIEGE_UNIQUE` = banques et assurances, `PORTAILS` = domaines à ignorer), appliquée à chaque import par `tools/import_osm.py`. Pour regrouper une nouvelle enseigne : l'ajouter à `ENSEIGNES`, puis `python3 -I tools/enseignes.py`.
 - Ne touche jamais aux fiches Premium ni aux fiches saisies à la main (source autre qu'OpenStreetMap).
+
+## Annonces latérales (colonne « Annonces » des listes)
+- La colonne ne contient que des annonces payantes, lues dans `data/annonces.json` : `titre`, `ligne1`, `ligne2` (facultatives), `url`, `fin` (AAAA-MM-JJ). Lien en rel="sponsored noopener". Une annonce dont la date de fin est passée disparaît au build suivant ; vide = encart « Cet emplacement est disponible ».
+- Formule unique « toutes les pages » ; prix dans `data/config.json` (clé `annonce`) : 30 / 85 / 160 / 300 € pour 1 / 3 / 6 / 12 mois, −20 % en BTC ou USDC. Réservation par formulaire sur /visibilite/, paiement manuel (Wero, BTC, USDC, IBAN sur demande) : ne jamais publier d'IBAN, d'adresse crypto ni de numéro de téléphone privé sur le site.
