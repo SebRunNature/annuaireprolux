@@ -42,6 +42,6 @@ Tous les secteurs sont concernés, dès lors que des clients vous cherchent en l
 
 ## Comment se passe le premier contact ?
 
-Tout peut se faire à distance. Une bonne agence commence par comprendre votre activité, vos clients et vos objectifs avant de proposer quoi que ce soit. Si vous voulez en discuter, vous pouvez écrire à Agence R-P Visibility à rpvisibility@proton.me.
+Tout peut se faire à distance. Une bonne agence commence par comprendre votre activité, vos clients et vos objectifs avant de proposer quoi que ce soit. Agence R-P Visibility, qui édite cet annuaire, propose ce travail de référencement en plus de ses services de relations publiques. Si vous voulez en discuter, vous pouvez lui écrire à rpvisibility@proton.me.
 
 Pour une première étape simple, vous pouvez aussi [ajouter votre entreprise gratuitement](/ajouter/) dans l'annuaire, ou voir comment fonctionne la [mise en avant d'une fiche](/visibilite/), qui est une offre payante.
