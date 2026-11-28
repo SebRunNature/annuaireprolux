@@ -758,7 +758,7 @@ def build():
     cartes = ""
     for a in ARTICLES:
         ch = f"/blog/{a['slug']}/"
-        rel = "sponsored noopener" if a["sponsorise"] else "noopener"
+        rel = "sponsored noopener" if a["sponsorise"] else ("nofollow noopener" if a.get("liens_externes", "").lower() == "nofollow" else "noopener")
         if a["sponsorise"]:
             bandeau = '<p class="small"><span class="badge">Article sponsorisé</span> Cet article est un contenu sponsorisé : les liens sortants sont balisés rel="sponsored".</p>'
         else:

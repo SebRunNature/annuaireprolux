@@ -6,6 +6,7 @@ resume: Résumé de 140 à 160 caractères, utilisé comme meta description et d
 image: nom-du-fichier.svg
 image_alt: Description de l'image, pour l'accessibilité
 sponsorise: oui
+# liens_externes: nofollow   (facultatif, article éditorial : liens externes en nofollow)
 ---
 Premier paragraphe. Un [lien vers le site du client](https://exemple.lu) s'écrit comme ceci.
 
