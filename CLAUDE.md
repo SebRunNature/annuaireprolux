@@ -26,6 +26,7 @@ Site : https://annuaireproluxembourg.eu (GitHub Pages, branche main, dossier /do
 ## Blog (articles invités / sponsorisés)
 - Un article = un fichier `data/articles/<slug>.md` (modèle : `data/articles/_modele.md`, les fichiers commençant par `_` sont ignorés). En-tête `clé: valeur`, puis `---`, puis le texte (mini-Markdown : `##`, `- `, `**gras**`, `[texte](url)`).
 - `sponsorise: oui` (défaut) : badge « Article sponsorisé » + tous les liens externes en rel="sponsored noopener". `sponsorise: non` : article éditorial, liens rel="noopener".
+- **Chaque article a une image** : champs `image:` et `image_alt:` dans l'en-tête, fichier dans `assets/blog/`. Format SVG 1200×630 (original, sans logo ni œuvre protégée, sans photo de personne) **plus** une version PNG du même nom (aperçu sur X, LinkedIn, Facebook). Le texte alternatif décrit l'image. Un article sans image n'est pas publié : à vérifier avant chaque commit d'article.
 - La page /blog/ est en noindex et hors sitemap tant qu'il n'y a aucun article ; elle devient indexable dès le premier article.
 
 ## Rédaction (voix de Sébastien)
