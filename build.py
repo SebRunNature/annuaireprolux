@@ -208,7 +208,7 @@ def page(titre, description, chemin, corps, extra_head="", noindex=False, classe
 <link rel="icon" href="{url('/favicon.svg')}" type="image/svg+xml">
 <link rel="icon" href="{url('/favicon-192.png')}" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="{url('/apple-touch-icon.png')}">
-<link rel="stylesheet" href="{url('/style.css')}">
+<link rel="stylesheet" href="{url('/style.css')}?v={ASSET_V}">
 {extra_head}
 </head>
 <body{(f' class="{classe_body}"' if classe_body else "")}>
@@ -438,6 +438,18 @@ def charger_annonces():
 ANNONCES = charger_annonces()
 
 
+def _version_assets():
+    import hashlib
+    h = hashlib.md5()
+    for f in ("style.css", "search.js"):
+        p = os.path.join(ROOT, "assets", f)
+        if os.path.isfile(p):
+            h.update(open(p, "rb").read())
+    return h.hexdigest()[:8]
+
+
+ASSET_V = _version_assets()
+
 ICONES_GROUPES = {
     "sante": '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
     "batiment": '<path d="M5 15a7 7 0 0 1 14 0"/><path d="M3 15h18v3H3z"/><path d="M12 8v7"/>',
@@ -595,7 +607,7 @@ def build():
   <h1>L'annuaire des professionnels au Luxembourg</h1>
   <p class="band"><span><strong>100 % gratuit</strong> pour inscrire votre entreprise</span><span>Audience : <strong>Luxembourg · France · Belgique</strong></span></p>
   <div class="searchbox">
-    <span class="fleche" aria-hidden="true"><span class="fl-txt">Un métier,<br>une ville…</span><svg viewBox="0 0 120 80" width="120" height="80" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M96 6C112 30 100 62 30 70"/><path d="M44 58L28 70l18 8"/></svg></span>
+    <span class="fleche" aria-hidden="true"><span class="fl-txt">Un métier,<br>une ville…</span><svg viewBox="0 0 150 110" width="150" height="110" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M92 6C128 18 144 48 124 76C108 98 68 100 22 88"/><path d="M44 72C36 78 28 84 20 88C30 92 38 98 44 106"/></svg></span>
     <svg class="loupe" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
     <input id="q" type="search" placeholder="Je cherche… un plombier, un restaurant, une ville" aria-label="Rechercher une entreprise, un métier ou une ville" autocomplete="off">
   </div>
@@ -619,7 +631,7 @@ def build():
   <p>Vous dirigez une entreprise au Luxembourg ? <a href="{url('/ajouter/')}">L'inscription est 100 % gratuite</a>. Pour gagner en visibilité auprès des clients du Luxembourg, de la France et de la Belgique, découvrez la <a href="{url('/visibilite/')}">fiche Premium et les articles sponsorisés</a>.</p>
 </section>
 <script>window.SITE_SEARCH = "{url('/search.json')}";</script>
-<script src="{url('/search.js')}" defer></script>
+<script src="{url('/search.js')}?v={ASSET_V}" defer></script>
 """
     ecrire("/", page(f"{SITE_NAME} – L'annuaire des professionnels au Luxembourg",
                      "Trouvez une entreprise au Luxembourg par métier ou par localité : coordonnées, site web et e-mail.",
