@@ -15053,24 +15053,6 @@
     "osm": "node/1356938067"
   },
   {
-    "nom": "Chez Zhang",
-    "groupe": "restauration",
-    "metier": "restaurant",
-    "telephone": "+352 26 33 17 10",
-    "horaires": "Lun-Dim 12:00-15:00 ; 18:00-23:00",
-    "source": "OpenStreetMap",
-    "osm": "node/1356938068"
-  },
-  {
-    "nom": "La Riviera",
-    "groupe": "restauration",
-    "metier": "restaurant",
-    "telephone": "+352 337414",
-    "site": "https://www.lariviera.lu/?section=accueil",
-    "source": "OpenStreetMap",
-    "osm": "node/1361984695"
-  },
-  {
     "nom": "café Op der millen",
     "groupe": "restauration",
     "metier": "cafe",

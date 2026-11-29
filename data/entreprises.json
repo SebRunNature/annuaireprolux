@@ -34934,5 +34934,32 @@
     "adresse": "56 Grand-Rue, Galerie Beaumont",
     "code_postal": "L-1660",
     "description": "Magasin de mode à Luxembourg."
+  },
+  {
+    "nom": "La Riviera",
+    "groupe": "restauration",
+    "metier": "restaurant",
+    "telephone": "+352 33 74 14",
+    "site": "https://www.lariviera.lu/",
+    "source": "OpenStreetMap",
+    "osm": "node/1361984695",
+    "ville": "Bereldange",
+    "adresse": "1A Route de Luxembourg",
+    "code_postal": "L-7240",
+    "description": "Restaurant à Bereldange.",
+    "horaires": "Mar-Dim 11:30-14:15, 18:00-23:00"
+  },
+  {
+    "nom": "Chez Zhang",
+    "groupe": "restauration",
+    "metier": "restaurant",
+    "telephone": "+352 26 33 17 10",
+    "horaires": "Lun-Dim 12:00-15:00 ; 18:00-23:00",
+    "source": "OpenStreetMap",
+    "osm": "node/1356938068",
+    "ville": "Bereldange",
+    "adresse": "2 Rue de Bridel",
+    "code_postal": "L-7217",
+    "description": "Restaurant à Bereldange."
   }
 ]
