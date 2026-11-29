@@ -34,7 +34,7 @@ Sur ce point, Google indique qu'aucune exigence supplémentaire ni optimisation 
 - des pages que les robots peuvent explorer, et des liens internes qui les rendent faciles à trouver ;
 - les informations importantes en texte, avec des images ou des vidéos en complément ;
 - des données structurées qui correspondent au texte visible de la page, et une fiche Google Business Profile tenue à jour ;
-- des textes clairs : une réponse directe dès les premières lignes, une idée par partie, des titres qui disent ce que contient la partie, des noms propres complets (entreprise, commune).
+- des textes clairs : une réponse directe dès les premières lignes, une idée par partie, des titres qui disent ce que contient la partie, des noms propres complets (entreprise, localité).
 
 Cela demande du travail et de la rigueur : audit technique, rédaction, mise à jour. En revanche, aucune méthode ne garantit un affichage. Google précise lui-même que l'exploration, l'indexation et la diffusion d'un contenu ne sont pas garanties, même si toutes les exigences sont respectées. Ces consignes évoluent, c'est pourquoi une agence doit les revérifier régulièrement à la source : [la page de Google sur les fonctions IA et votre site](https://developers.google.com/search/docs/appearance/ai-features).
 

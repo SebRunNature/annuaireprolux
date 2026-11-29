@@ -650,7 +650,7 @@
     "metier": "alimentation",
     "ville": "Luxembourg",
     "site": "https://www.aldi.lu/",
-    "description": "Commerce d'alimentation, enseigne présente dans plusieurs communes du Luxembourg.",
+    "description": "Commerce d'alimentation, enseigne présente dans plusieurs localités du Luxembourg.",
     "source": "OpenStreetMap",
     "enseigne": "e:aldi"
   },
@@ -2109,7 +2109,7 @@
     "metier": "alimentation",
     "ville": "Luxembourg",
     "site": "https://www.auchan.lu/",
-    "description": "Commerce d'alimentation, enseigne présente dans plusieurs communes du Luxembourg.",
+    "description": "Commerce d'alimentation, enseigne présente dans plusieurs localités du Luxembourg.",
     "source": "OpenStreetMap",
     "enseigne": "e:auchan"
   },
@@ -2288,7 +2288,7 @@
     "metier": "auto-ecole",
     "ville": "Luxembourg",
     "site": "https://www.autoecole-theis.lu/",
-    "description": "Entreprise, enseigne présente dans plusieurs communes du Luxembourg.",
+    "description": "Entreprise, enseigne présente dans plusieurs localités du Luxembourg.",
     "source": "OpenStreetMap",
     "enseigne": "e:auto ecole theis"
   },
@@ -2297,7 +2297,7 @@
     "groupe": "auto-transport",
     "metier": "garage",
     "ville": "Luxembourg",
-    "description": "Garage, enseigne présente dans plusieurs communes du Luxembourg.",
+    "description": "Garage, enseigne présente dans plusieurs localités du Luxembourg.",
     "source": "OpenStreetMap",
     "enseigne": "e:autocenter goedert"
   },
@@ -2384,7 +2384,7 @@
     "metier": "agence-immobiliere",
     "ville": "Luxembourg",
     "site": "https://www.b-immobilier.lu/",
-    "description": "Agence immobilière, enseigne présente dans plusieurs communes du Luxembourg.",
+    "description": "Agence immobilière, enseigne présente dans plusieurs localités du Luxembourg.",
     "source": "OpenStreetMap",
     "enseigne": "e:b immobilier"
   },
@@ -2687,7 +2687,7 @@
     "metier": "salle-sport",
     "ville": "Luxembourg",
     "site": "https://www.basic-fit.com/",
-    "description": "Salle de sport, enseigne présente dans plusieurs communes du Luxembourg.",
+    "description": "Salle de sport, enseigne présente dans plusieurs localités du Luxembourg.",
     "source": "OpenStreetMap",
     "enseigne": "e:basic fit"
   },
@@ -2735,7 +2735,7 @@
     "metier": "maison",
     "ville": "Luxembourg",
     "site": "https://www.batiself.lu/",
-    "description": "Magasin maison et décoration, enseigne présente dans plusieurs communes du Luxembourg.",
+    "description": "Magasin maison et décoration, enseigne présente dans plusieurs localités du Luxembourg.",
     "source": "OpenStreetMap",
     "enseigne": "e:batiself"
   },
@@ -2847,7 +2847,7 @@
     "metier": "banque",
     "ville": "Luxembourg",
     "site": "https://www.bcee.lu/",
-    "description": "Banque, enseigne présente dans plusieurs communes du Luxembourg.",
+    "description": "Banque, enseigne présente dans plusieurs localités du Luxembourg.",
     "source": "OpenStreetMap",
     "enseigne": "e:bcee"
   },
@@ -2856,7 +2856,7 @@
     "groupe": "droit-finance",
     "metier": "banque",
     "ville": "Luxembourg",
-    "description": "Banque, enseigne présente dans plusieurs communes du Luxembourg.",
+    "description": "Banque, enseigne présente dans plusieurs localités du Luxembourg.",
     "source": "OpenStreetMap",
     "site": "https://fr.banquebcp.lu/",
     "enseigne": "e:bcp"
@@ -3575,7 +3575,7 @@
     "ville": "Luxembourg",
     "telephone": "+352 42 42 20 00",
     "site": "https://www.bgl.lu/",
-    "description": "Banque, enseigne présente dans plusieurs communes du Luxembourg.",
+    "description": "Banque, enseigne présente dans plusieurs localités du Luxembourg.",
     "source": "OpenStreetMap",
     "enseigne": "e:bgl bnp paribas"
   },
@@ -3707,7 +3707,7 @@
     "groupe": "droit-finance",
     "metier": "banque",
     "ville": "Luxembourg",
-    "description": "Banque, enseigne présente dans plusieurs communes du Luxembourg.",
+    "description": "Banque, enseigne présente dans plusieurs localités du Luxembourg.",
     "source": "OpenStreetMap",
     "site": "http://www.bil.lu/",
     "enseigne": "e:bil"
@@ -3785,7 +3785,7 @@
     "ville": "Luxembourg",
     "telephone": "(+352) 27 321",
     "site": "https://www.bionext.lu/",
-    "description": "Laboratoire d'analyses, enseigne présente dans plusieurs communes du Luxembourg.",
+    "description": "Laboratoire d'analyses, enseigne présente dans plusieurs localités du Luxembourg.",
     "source": "OpenStreetMap",
     "enseigne": "e:bionext"
   },
@@ -4354,7 +4354,7 @@
     "metier": "alimentation",
     "ville": "Luxembourg",
     "site": "https://berto.lu/",
-    "description": "Commerce d'alimentation, enseigne présente dans plusieurs communes du Luxembourg.",
+    "description": "Commerce d'alimentation, enseigne présente dans plusieurs localités du Luxembourg.",
     "source": "OpenStreetMap",
     "enseigne": "e:boulangerie berto"
   },
@@ -4364,7 +4364,7 @@
     "metier": "alimentation",
     "ville": "Luxembourg",
     "site": "https://www.boulangeriebrisbois.lu/",
-    "description": "Commerce d'alimentation, enseigne présente dans plusieurs communes du Luxembourg.",
+    "description": "Commerce d'alimentation, enseigne présente dans plusieurs localités du Luxembourg.",
     "source": "OpenStreetMap",
     "enseigne": "e:boulangerie brisbois"
   },
@@ -4374,7 +4374,7 @@
     "metier": "alimentation",
     "ville": "Luxembourg",
     "site": "http://www.fischer.lu/",
-    "description": "Commerce d'alimentation, enseigne présente dans plusieurs communes du Luxembourg.",
+    "description": "Commerce d'alimentation, enseigne présente dans plusieurs localités du Luxembourg.",
     "source": "OpenStreetMap",
     "enseigne": "e:boulangerie fischer"
   },
@@ -4384,7 +4384,7 @@
     "metier": "alimentation",
     "ville": "Luxembourg",
     "site": "https://www.jjm.lu/",
-    "description": "Commerce d'alimentation, enseigne présente dans plusieurs communes du Luxembourg.",
+    "description": "Commerce d'alimentation, enseigne présente dans plusieurs localités du Luxembourg.",
     "source": "OpenStreetMap",
     "enseigne": "e:boulangerie jos jean marie"
   },
@@ -5342,7 +5342,7 @@
     "metier": "restaurant",
     "ville": "Luxembourg",
     "site": "https://burgerking.be/",
-    "description": "Restaurant, enseigne présente dans plusieurs communes du Luxembourg.",
+    "description": "Restaurant, enseigne présente dans plusieurs localités du Luxembourg.",
     "source": "OpenStreetMap",
     "enseigne": "e:burger king"
   },
@@ -7306,7 +7306,7 @@
     "metier": "concessionnaire",
     "ville": "Luxembourg",
     "site": "https://www.caravenue.com/",
-    "description": "Concessionnaire, enseigne présente dans plusieurs communes du Luxembourg.",
+    "description": "Concessionnaire, enseigne présente dans plusieurs localités du Luxembourg.",
     "source": "OpenStreetMap",
     "enseigne": "e:car avenue"
   },
@@ -7339,7 +7339,7 @@
     "groupe": "auto-transport",
     "metier": "garage",
     "ville": "Luxembourg",
-    "description": "Garage, enseigne présente dans plusieurs communes du Luxembourg.",
+    "description": "Garage, enseigne présente dans plusieurs localités du Luxembourg.",
     "source": "OpenStreetMap",
     "enseigne": "e:carglass"
   },
@@ -7375,7 +7375,7 @@
     "metier": "garage",
     "ville": "Luxembourg",
     "site": "https://www.carlife.lu/",
-    "description": "Garage, enseigne présente dans plusieurs communes du Luxembourg.",
+    "description": "Garage, enseigne présente dans plusieurs localités du Luxembourg.",
     "source": "OpenStreetMap",
     "enseigne": "e:carlife"
   },
@@ -9182,7 +9182,7 @@
     "groupe": "auto-transport",
     "metier": "concessionnaire",
     "ville": "Luxembourg",
-    "description": "Concessionnaire, enseigne présente dans plusieurs communes du Luxembourg.",
+    "description": "Concessionnaire, enseigne présente dans plusieurs localités du Luxembourg.",
     "source": "OpenStreetMap",
     "enseigne": "e:citroen"
   },
@@ -9376,7 +9376,7 @@
     "metier": "alimentation",
     "ville": "Luxembourg",
     "site": "https://cocottes.lu/",
-    "description": "Commerce d'alimentation, enseigne présente dans plusieurs communes du Luxembourg.",
+    "description": "Commerce d'alimentation, enseigne présente dans plusieurs localités du Luxembourg.",
     "source": "OpenStreetMap",
     "enseigne": "e:cocottes"
   },
@@ -9591,7 +9591,7 @@
     "metier": "alimentation",
     "ville": "Luxembourg",
     "site": "https://www.colruyt.lu/",
-    "description": "Commerce d'alimentation, enseigne présente dans plusieurs communes du Luxembourg.",
+    "description": "Commerce d'alimentation, enseigne présente dans plusieurs localités du Luxembourg.",
     "source": "OpenStreetMap",
     "enseigne": "e:colruyt"
   },
@@ -10614,7 +10614,7 @@
     "groupe": "auto-transport",
     "metier": "controle-technique",
     "ville": "Luxembourg",
-    "description": "Centre de contrôle technique, enseigne présente dans plusieurs communes du Luxembourg.",
+    "description": "Centre de contrôle technique, enseigne présente dans plusieurs localités du Luxembourg.",
     "source": "OpenStreetMap",
     "site": "https://www.dekra.lu/",
     "enseigne": "e:dekra"
@@ -10625,7 +10625,7 @@
     "metier": "alimentation",
     "ville": "Luxembourg",
     "site": "https://www.delhaize.lu/",
-    "description": "Commerce d'alimentation, enseigne présente dans plusieurs communes du Luxembourg.",
+    "description": "Commerce d'alimentation, enseigne présente dans plusieurs localités du Luxembourg.",
     "source": "OpenStreetMap",
     "enseigne": "e:delhaize"
   },
@@ -10770,7 +10770,7 @@
     "metier": "mode",
     "ville": "Luxembourg",
     "site": "https://www.devred.com/",
-    "description": "Magasin de mode, enseigne présente dans plusieurs communes du Luxembourg.",
+    "description": "Magasin de mode, enseigne présente dans plusieurs localités du Luxembourg.",
     "source": "OpenStreetMap",
     "enseigne": "e:devred 1902"
   },
@@ -10794,7 +10794,7 @@
     "groupe": "droit-finance",
     "metier": "banque",
     "ville": "Luxembourg",
-    "description": "Banque, enseigne présente dans plusieurs communes du Luxembourg.",
+    "description": "Banque, enseigne présente dans plusieurs localités du Luxembourg.",
     "source": "OpenStreetMap",
     "enseigne": "e:dexia"
   },
@@ -11707,7 +11707,7 @@
     "metier": "alimentation",
     "ville": "Luxembourg",
     "site": "https://www.e.leclerc/",
-    "description": "Commerce d'alimentation, enseigne présente dans plusieurs communes du Luxembourg.",
+    "description": "Commerce d'alimentation, enseigne présente dans plusieurs localités du Luxembourg.",
     "source": "OpenStreetMap",
     "enseigne": "e:e leclerc"
   },
@@ -13547,7 +13547,7 @@
     "metier": "assurance",
     "ville": "Luxembourg",
     "site": "https://www.foyer.lu/",
-    "description": "Assurance, enseigne présente dans plusieurs communes du Luxembourg.",
+    "description": "Assurance, enseigne présente dans plusieurs localités du Luxembourg.",
     "source": "OpenStreetMap",
     "enseigne": "e:foyer"
   },
@@ -13941,7 +13941,7 @@
     "metier": "concessionnaire",
     "ville": "Luxembourg",
     "site": "https://www.castermans.lu/",
-    "description": "Concessionnaire, enseigne présente dans plusieurs communes du Luxembourg.",
+    "description": "Concessionnaire, enseigne présente dans plusieurs localités du Luxembourg.",
     "source": "OpenStreetMap",
     "enseigne": "e:garage castermans"
   },
@@ -14084,7 +14084,7 @@
     "groupe": "auto-transport",
     "metier": "concessionnaire",
     "ville": "Luxembourg",
-    "description": "Concessionnaire, enseigne présente dans plusieurs communes du Luxembourg.",
+    "description": "Concessionnaire, enseigne présente dans plusieurs localités du Luxembourg.",
     "source": "OpenStreetMap",
     "enseigne": "e:garage roby cruciani"
   },
@@ -16777,7 +16777,7 @@
     "metier": "banque",
     "ville": "Luxembourg",
     "site": "https://www.ing.lu/",
-    "description": "Banque, enseigne présente dans plusieurs communes du Luxembourg.",
+    "description": "Banque, enseigne présente dans plusieurs localités du Luxembourg.",
     "source": "OpenStreetMap",
     "enseigne": "e:ing"
   },
@@ -16915,7 +16915,7 @@
     "metier": "garage",
     "ville": "Luxembourg",
     "site": "https://www.icp.lu/",
-    "description": "Garage, enseigne présente dans plusieurs communes du Luxembourg.",
+    "description": "Garage, enseigne présente dans plusieurs localités du Luxembourg.",
     "source": "OpenStreetMap",
     "enseigne": "e:inter central pneus"
   },
@@ -17453,7 +17453,7 @@
     "groupe": "commerces",
     "metier": "alimentation",
     "ville": "Luxembourg",
-    "description": "Commerce d'alimentation, enseigne présente dans plusieurs communes du Luxembourg.",
+    "description": "Commerce d'alimentation, enseigne présente dans plusieurs localités du Luxembourg.",
     "source": "OpenStreetMap",
     "enseigne": "e:k kiosk"
   },
@@ -17700,7 +17700,7 @@
     "ville": "Luxembourg",
     "telephone": "+352 488 288-1",
     "site": "https://www.ketterthill.lu/",
-    "description": "Laboratoire d'analyses, enseigne présente dans plusieurs communes du Luxembourg.",
+    "description": "Laboratoire d'analyses, enseigne présente dans plusieurs localités du Luxembourg.",
     "source": "OpenStreetMap",
     "enseigne": "e:ketterthill"
   },
@@ -17784,7 +17784,7 @@
     "metier": "loisirs",
     "ville": "Luxembourg",
     "site": "https://kinepolis.lu/",
-    "description": "Cinéma ou lieu de loisirs, enseigne présente dans plusieurs communes du Luxembourg.",
+    "description": "Cinéma ou lieu de loisirs, enseigne présente dans plusieurs localités du Luxembourg.",
     "source": "OpenStreetMap",
     "enseigne": "e:kinepolis"
   },
@@ -18495,7 +18495,7 @@
     "metier": "restaurant",
     "ville": "Luxembourg",
     "site": "https://losteria.net/",
-    "description": "Restaurant, enseigne présente dans plusieurs communes du Luxembourg.",
+    "description": "Restaurant, enseigne présente dans plusieurs localités du Luxembourg.",
     "source": "OpenStreetMap",
     "enseigne": "e:l osteria"
   },
@@ -19126,7 +19126,7 @@
     "ville": "Luxembourg",
     "telephone": "+352 780 290 - 1",
     "site": "https://www.labo.lu/",
-    "description": "Laboratoire d'analyses, enseigne présente dans plusieurs communes du Luxembourg.",
+    "description": "Laboratoire d'analyses, enseigne présente dans plusieurs localités du Luxembourg.",
     "source": "OpenStreetMap",
     "enseigne": "e:laboratoires reunis"
   },
@@ -19178,7 +19178,7 @@
     "metier": "assurance",
     "ville": "Luxembourg",
     "site": "https://www.lalux.lu/",
-    "description": "Assurance, enseigne présente dans plusieurs communes du Luxembourg.",
+    "description": "Assurance, enseigne présente dans plusieurs localités du Luxembourg.",
     "source": "OpenStreetMap",
     "enseigne": "e:lalux"
   },
@@ -20016,7 +20016,7 @@
     "metier": "alimentation",
     "ville": "Luxembourg",
     "site": "https://www.lidl.lu/",
-    "description": "Commerce d'alimentation, enseigne présente dans plusieurs communes du Luxembourg.",
+    "description": "Commerce d'alimentation, enseigne présente dans plusieurs localités du Luxembourg.",
     "source": "OpenStreetMap",
     "enseigne": "e:lidl"
   },
@@ -21038,7 +21038,7 @@
     "metier": "alimentation",
     "ville": "Luxembourg",
     "site": "https://www.maisonsteffen.lu/",
-    "description": "Commerce d'alimentation, enseigne présente dans plusieurs communes du Luxembourg.",
+    "description": "Commerce d'alimentation, enseigne présente dans plusieurs localités du Luxembourg.",
     "source": "OpenStreetMap",
     "enseigne": "e:maison steffen"
   },
@@ -21659,7 +21659,7 @@
     "metier": "restaurant",
     "ville": "Luxembourg",
     "site": "https://mcd.lu/",
-    "description": "Restaurant, enseigne présente dans plusieurs communes du Luxembourg.",
+    "description": "Restaurant, enseigne présente dans plusieurs localités du Luxembourg.",
     "source": "OpenStreetMap",
     "enseigne": "e:mcdonald s"
   },
@@ -21839,7 +21839,7 @@
     "metier": "concessionnaire",
     "ville": "Luxembourg",
     "site": "https://www.merbag.lu/",
-    "description": "Concessionnaire, enseigne présente dans plusieurs communes du Luxembourg.",
+    "description": "Concessionnaire, enseigne présente dans plusieurs localités du Luxembourg.",
     "source": "OpenStreetMap",
     "enseigne": "e:merbag"
   },
@@ -22640,7 +22640,7 @@
     "metier": "garage",
     "ville": "Luxembourg",
     "site": "https://www.mullerpneus.lu/",
-    "description": "Garage, enseigne présente dans plusieurs communes du Luxembourg.",
+    "description": "Garage, enseigne présente dans plusieurs localités du Luxembourg.",
     "source": "OpenStreetMap",
     "enseigne": "e:muller pneus"
   },
@@ -23016,7 +23016,7 @@
     "groupe": "commerces",
     "metier": "alimentation",
     "ville": "Luxembourg",
-    "description": "Commerce d'alimentation, enseigne présente dans plusieurs communes du Luxembourg.",
+    "description": "Commerce d'alimentation, enseigne présente dans plusieurs localités du Luxembourg.",
     "source": "OpenStreetMap",
     "site": "https://www.naturata.lu/",
     "enseigne": "e:naturata"
@@ -25738,7 +25738,7 @@
     "metier": "restaurant",
     "ville": "Luxembourg",
     "site": "https://pizzahut.lu/",
-    "description": "Restaurant, enseigne présente dans plusieurs communes du Luxembourg.",
+    "description": "Restaurant, enseigne présente dans plusieurs localités du Luxembourg.",
     "source": "OpenStreetMap",
     "enseigne": "e:pizza hut"
   },
@@ -26254,7 +26254,7 @@
     "metier": "alimentation",
     "ville": "Luxembourg",
     "site": "https://www.primavera.lu/",
-    "description": "Commerce d'alimentation, enseigne présente dans plusieurs communes du Luxembourg.",
+    "description": "Commerce d'alimentation, enseigne présente dans plusieurs localités du Luxembourg.",
     "source": "OpenStreetMap",
     "enseigne": "e:primavera"
   },
@@ -26412,7 +26412,7 @@
     "groupe": "commerces",
     "metier": "alimentation",
     "ville": "Luxembourg",
-    "description": "Commerce d'alimentation, enseigne présente dans plusieurs communes du Luxembourg.",
+    "description": "Commerce d'alimentation, enseigne présente dans plusieurs localités du Luxembourg.",
     "source": "OpenStreetMap",
     "site": "http://www.patisserie-hoffmann.lu/",
     "enseigne": "e:patisserie hoffmann"
@@ -26629,7 +26629,7 @@
     "metier": "banque",
     "ville": "Luxembourg",
     "site": "https://www.raiffeisen.lu/",
-    "description": "Banque, enseigne présente dans plusieurs communes du Luxembourg.",
+    "description": "Banque, enseigne présente dans plusieurs localités du Luxembourg.",
     "source": "OpenStreetMap",
     "enseigne": "e:raiffeisen"
   },
@@ -26754,7 +26754,7 @@
     "metier": "agence-immobiliere",
     "ville": "Luxembourg",
     "site": "https://www.remax.lu/",
-    "description": "Agence immobilière, enseigne présente dans plusieurs communes du Luxembourg.",
+    "description": "Agence immobilière, enseigne présente dans plusieurs localités du Luxembourg.",
     "source": "OpenStreetMap",
     "enseigne": "e:re max"
   },
@@ -29088,7 +29088,7 @@
     "metier": "alimentation",
     "ville": "Luxembourg",
     "site": "https://find.shell.com/",
-    "description": "Commerce d'alimentation, enseigne présente dans plusieurs communes du Luxembourg.",
+    "description": "Commerce d'alimentation, enseigne présente dans plusieurs localités du Luxembourg.",
     "source": "OpenStreetMap",
     "enseigne": "e:shell"
   },
@@ -29435,7 +29435,7 @@
     "metier": "controle-technique",
     "ville": "Luxembourg",
     "site": "https://www.snct.lu/",
-    "description": "Centre de contrôle technique, enseigne présente dans plusieurs communes du Luxembourg.",
+    "description": "Centre de contrôle technique, enseigne présente dans plusieurs localités du Luxembourg.",
     "source": "OpenStreetMap",
     "enseigne": "e:snct"
   },
@@ -30935,7 +30935,7 @@
     "groupe": "auto-transport",
     "metier": "concessionnaire",
     "ville": "Luxembourg",
-    "description": "Concessionnaire, enseigne présente dans plusieurs communes du Luxembourg.",
+    "description": "Concessionnaire, enseigne présente dans plusieurs localités du Luxembourg.",
     "source": "OpenStreetMap",
     "enseigne": "e:thommes"
   },
@@ -32454,7 +32454,7 @@
     "groupe": "auto-transport",
     "metier": "concessionnaire",
     "ville": "Luxembourg",
-    "description": "Concessionnaire, enseigne présente dans plusieurs communes du Luxembourg.",
+    "description": "Concessionnaire, enseigne présente dans plusieurs localités du Luxembourg.",
     "source": "OpenStreetMap",
     "enseigne": "e:winandy"
   },
@@ -33917,7 +33917,7 @@
     "metier": "creche",
     "ville": "Luxembourg",
     "site": "https://www.crechebarbara.lu/",
-    "description": "Crèche, enseigne présente dans plusieurs communes du Luxembourg.",
+    "description": "Crèche, enseigne présente dans plusieurs localités du Luxembourg.",
     "source": "OpenStreetMap",
     "enseigne": "e:creche barbara"
   },
@@ -33927,7 +33927,7 @@
     "metier": "creche",
     "ville": "Luxembourg",
     "site": "https://www.nascht.lu/",
-    "description": "Crèche, enseigne présente dans plusieurs communes du Luxembourg.",
+    "description": "Crèche, enseigne présente dans plusieurs localités du Luxembourg.",
     "source": "OpenStreetMap",
     "enseigne": "e:nascht"
   },

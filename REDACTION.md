@@ -1,6 +1,6 @@
 # Règles de rédaction : Annuaire Pro Luxembourg (voix de Sébastien)
 
-À lire avant d'écrire le moindre texte pour ce projet : descriptions de fiches, textes d'introduction des pages métier ou commune, articles du blog, textes de pages (visibilité, à propos), publications sur X, e-mails de démarchage.
+À lire avant d'écrire le moindre texte pour ce projet : descriptions de fiches, textes d'introduction des pages métier ou localité, articles du blog, textes de pages (visibilité, à propos), publications sur X, e-mails de démarchage.
 
 Source : règles de rédaction Run Nature (V7) et profil rédactionnel de Sébastien. Tout ce qui est propre à Run Nature (charte CSS `srn-*`, WordPress, Rank Math, trail, GPX, santé, newsletter) est **volontairement exclu** : ce projet est un site statique généré par `build.py`.
 
@@ -24,7 +24,7 @@ Le site est un annuaire professionnel : plus sobre que le blog de Run Nature.
 
 | Support | Registre | Adresse |
 |---|---|---|
-| Fiches, pages métier, pages commune, pages fixes (visibilité, ajouter, mentions) | Sobre, factuel, clair. Pas d'humour, pas de familiarités. | Vouvoiement |
+| Fiches, pages métier, pages localité, pages fixes (visibilité, ajouter, mentions) | Sobre, factuel, clair. Pas d'humour, pas de familiarités. | Vouvoiement |
 | Articles du blog (éditoriaux) | Voix de Sébastien complète, avec une pointe d'ironie si elle vient. | Vouvoiement par défaut |
 | Articles sponsorisés ou invités | Voix de l'auteur du texte, relue pour la clarté. Le ton de Sébastien n'est pas imposé à un tiers. | Selon l'auteur |
 | Publications sur X | Voix de Sébastien, plus libre. | À confirmer avec lui pour ce projet |
@@ -42,15 +42,15 @@ Le site est un annuaire professionnel : plus sobre que le blog de Run Nature.
 ## 5. Textes propres à l'annuaire
 
 ### 5.1 Description de fiche
-- 1 à 2 phrases, à partir des seules données connues : métier, commune, éventuellement adresse ou spécificité fournie par l'entreprise ou OSM.
+- 1 à 2 phrases, à partir des seules données connues : métier, localité, éventuellement adresse ou spécificité fournie par l'entreprise ou OSM.
 - Ne rien ajouter qu'on ne sait pas (années d'expérience, équipe, « service rapide », « devis gratuit »).
 - Modèle sobre : « Plombier à Differdange. » puis un fait réel si on en a un (horaires, zone desservie, spécialité).
 - Ne pas répéter la même phrase sur des centaines de fiches en y changeant juste la ville : pour Google, c'est du contenu en série. Mieux vaut une description courte et vraie qu'un texte généré à l'identique.
 
-### 5.2 Intro de page métier ou commune
+### 5.2 Intro de page métier ou localité
 - 80 à 150 mots, utiles à un visiteur qui cherche un professionnel : ce qu'il trouve sur la page, comment filtrer (site web, e-mail, téléphone), comment demander une correction ou ajouter son entreprise.
-- Contenu réel et propre à la page : nombre de fiches affiché par le site (compté, pas estimé), communes ou métiers voisins, rappel que les données viennent d'OpenStreetMap et d'inscriptions.
-- Pas de bourrage de mots-clés. Le métier et la commune apparaissent naturellement, une ou deux fois.
+- Contenu réel et propre à la page : nombre de fiches affiché par le site (compté, pas estimé), localités ou métiers voisins, rappel que les données viennent d'OpenStreetMap et d'inscriptions.
+- Pas de bourrage de mots-clés. Le métier et la localité apparaissent naturellement, une ou deux fois.
 
 ### 5.3 Pages de vente (visibilité, offres)
 - Dire exactement ce qu'on vend : fiche Premium avec bannière, article sponsorisé, pack. Prix « sur demande » tant qu'ils ne sont pas fixés.
@@ -59,7 +59,7 @@ Le site est un annuaire professionnel : plus sobre que le blog de Run Nature.
 
 ### 5.4 Articles du blog
 - Titre clair et informatif, 60 caractères environ. Meta description de 140 à 160 caractères.
-- Réponse directe dans les premières phrases. Première mention complète des noms propres (entreprise, lieu, avec la commune ou le pays).
+- Réponse directe dans les premières phrases. Première mention complète des noms propres (entreprise, lieu, avec la localité ou le pays).
 - Un point de vue, des faits vérifiables, des sources réelles en fin d'article quand des chiffres ou des études sont cités.
 - Au moins un lien interne vers une page existante du site (vérifié dans le sitemap), et 1 à 2 liens externes réels et utiles. Jamais de lien inventé.
 - Chaque article a une raison d'exister. Pas de production en volume pour couvrir chaque variante de mot-clé.
@@ -81,7 +81,7 @@ Le site est un annuaire professionnel : plus sobre que le blog de Run Nature.
 - Pas de « GEO » séparé. Selon la page de Google sur les fonctions IA dans la Recherche (mise à jour affichée : 10 décembre 2025), aucune optimisation spécifique n'est requise pour apparaître dans les AI Overviews ou le mode IA : les bonnes pratiques SEO classiques suffisent. Pas de fichier `llms.txt`, pas de balisage dédié aux IA.
 - Écrire pour des lecteurs : réponse directe dans les premières phrases, une idée par section, titres qui disent ce que la section contient. Ne pas découper un texte artificiellement pour « plaire aux IA ».
 - Contenu important toujours en texte (pas seulement dans une image). Images et vidéos en appui, avec un texte alternatif utile.
-- Noms propres complets à la première mention (entreprise, lieu, avec la commune ou le pays), faits vérifiables, sources réelles en fin d'article.
+- Noms propres complets à la première mention (entreprise, lieu, avec la localité ou le pays), faits vérifiables, sources réelles en fin d'article.
 - Données structurées (JSON-LD) seulement si elles correspondent au texte visible de la page.
 - Ne rien promettre : respecter les consignes ne garantit ni l'indexation ni l'affichage, ni une citation par une IA. Ne jamais l'écrire comme argument de vente (pas de « soyez cité par ChatGPT »).
 - Contrôle technique : robots.txt ouvert, pages importantes dans le sitemap et liées entre elles, suivi dans Search Console (les pages citées dans les fonctions IA apparaissent dans le rapport de performances « Web »).

@@ -199,7 +199,7 @@ def regrouper(fiches, afficher=print):
         for k in ("adresse", "code_postal", "horaires", "osm"):
             base.pop(k, None)
         libelle = LIBELLES.get(base["metier"], "Entreprise")
-        base["description"] = f"{libelle}, enseigne présente dans plusieurs communes du Luxembourg."
+        base["description"] = f"{libelle}, enseigne présente dans plusieurs localités du Luxembourg."
         base = {k: v for k, v in base.items() if v != ""}
         retires.update(id(m) for m in membres)
         regroupes.append(base)

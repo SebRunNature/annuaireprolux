@@ -4,7 +4,7 @@ Site : https://annuaireproluxembourg.eu (GitHub Pages, branche main, dossier /do
 
 ## Décisions validées
 - 12 groupes de catégories (data/categories.json), métiers à l'intérieur. Ne pas en ajouter sans accord.
-- Pages métier/commune créées seulement à partir de `seuil_pages` = 3 fiches. Groupes vides en noindex.
+- Pages métier/localité créées seulement à partir de `seuil_pages` = 3 fiches. Groupes vides en noindex.
 - Couleur d'accent #21724e. En-tête figé (sticky). Titre : « L'annuaire des professionnels au Luxembourg ».
 - Éditeur : Agence R-P Visibility, contact rpvisibility@proton.me.
 
@@ -15,7 +15,7 @@ Site : https://annuaireproluxembourg.eu (GitHub Pages, branche main, dossier /do
 
 ## Données
 - Import OSM : l'utilisateur exporte un JSON depuis overpass-turbo.eu (overpass-api.de est bloqué), puis `python3 -I tools/import_osm.py <export.json>`. Montrer le lot à l'utilisateur avant publication.
-- Fiches sans commune : data/osm_a_completer.json. Attribution OpenStreetMap (ODbL) à conserver dans les mentions légales (lien vers openstreetmap.org/copyright), accessibles depuis le pied de page de toutes les pages. Le pied de page affiche « Édité par Agence R-P Visibility » sans lien.
+- Fiches sans localité : data/osm_a_completer.json. Attribution OpenStreetMap (ODbL) à conserver dans les mentions légales (lien vers openstreetmap.org/copyright), accessibles depuis le pied de page de toutes les pages. Le pied de page affiche « Édité par Agence R-P Visibility » sans lien.
 - Bannières premium : assets/bannieres/, 1200×400 px, <200 Ko ; le build échoue si le fichier est absent.
 
 ## Git

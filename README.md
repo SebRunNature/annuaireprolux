@@ -18,7 +18,7 @@ Annuaire professionnel statique pour le Luxembourg, hébergé sur GitHub Pages.
 
 ## Règles
 
-- Une page métier ou commune n'est créée qu'à partir de `seuil_pages` fiches (3 par défaut, dans `data/config.json`) ; un groupe vide est en `noindex`.
+- Une page métier ou localité n'est créée qu'à partir de `seuil_pages` fiches (3 par défaut, dans `data/config.json`) ; un groupe vide est en `noindex`.
 - Les fiches Premium et articles sponsorisés utilisent `rel="sponsored"`, les fiches gratuites `rel="nofollow"`.
 - Les fiches du fichier de données sont des **exemples fictifs** à remplacer.
 
@@ -33,4 +33,4 @@ Une bannière 1200 × 400 px reste possible en option (`"banniere"` dans `assets
 
 ## Données OpenStreetMap
 
-Une partie des fiches (champ `"source": "OpenStreetMap"`) provient d'OpenStreetMap : © contributeurs OpenStreetMap, licence ODbL (https://www.openstreetmap.org/copyright). L'attribution est affichée dans le pied de page du site. Les entreprises sans commune sont dans `data/osm_a_completer.json`. Le script d'import est `tools/import_osm.py`.
+Une partie des fiches (champ `"source": "OpenStreetMap"`) provient d'OpenStreetMap : © contributeurs OpenStreetMap, licence ODbL (https://www.openstreetmap.org/copyright). L'attribution est affichée dans le pied de page du site. Les entreprises sans localité sont dans `data/osm_a_completer.json`. Le script d'import est `tools/import_osm.py`.

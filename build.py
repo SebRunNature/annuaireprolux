@@ -48,7 +48,7 @@ with open(os.path.join(ROOT, "data", "categories.json"), encoding="utf-8") as f:
 with open(os.path.join(ROOT, "data", "entreprises.json"), encoding="utf-8") as f:
     ENTREPRISES = json.load(f)
 
-SEUIL = int(CFG.get("seuil_pages", 3))  # nb min. de fiches pour créer une page métier / commune
+SEUIL = int(CFG.get("seuil_pages", 3))  # nb min. de fiches pour créer une page métier / localité
 
 for e in ENTREPRISES:
     g, m = e["groupe"], e["metier"]
@@ -61,7 +61,7 @@ for e in ENTREPRISES:
     e["premium"] = bool(e.get("premium"))
 
 _vus = {}
-for e in ENTREPRISES:  # slugs uniques : un même nom dans une même commune reçoit l'adresse en suffixe
+for e in ENTREPRISES:  # slugs uniques : un même nom dans une même localité reçoit l'adresse en suffixe
     if e["slug"] in _vus:
         e["slug"] = slugify(f"{e['nom']}-{e.get('adresse') or ''}-{e['ville']}")
         if e["slug"] in _vus:
@@ -247,7 +247,7 @@ def carte(e):
     return '<li class="card">' + "".join(lignes) + "</li>"
 
 
-# ---------------------------------------------------------------- textes d'introduction (métiers et communes)
+# ---------------------------------------------------------------- textes d'introduction (métiers et localités)
 def _pl(n, un, plus):
     return f"{n} {un if n < 2 else plus}"
 
@@ -305,14 +305,14 @@ def intro_metier(g, m):
     ajout = f'<a href="{url("/ajouter/")}">ajoutez votre entreprise gratuitement</a>'
     v = sum(ord(c) for c in f"{g}/{m}") % 3
     if v == 0:
-        t1 = f"Cette page réunit {_pl(n, 'fiche', 'fiches')} classées parmi les {lib}, réparties dans {_pl(nv, 'commune', 'communes')}."
-        t2 = f"Les communes les plus représentées sont {top_txt}." if nv > 1 else f"Toutes sont situées à {esc(VILLES[top[0]])}."
+        t1 = f"Cette page réunit {_pl(n, 'fiche', 'fiches')} classées parmi les {lib}, réparties dans {_pl(nv, 'localité', 'localités')}."
+        t2 = f"Les localités les plus représentées sont {top_txt}." if nv > 1 else f"Toutes sont situées à {esc(VILLES[top[0]])}."
     elif v == 1:
-        t1 = f"Vous cherchez parmi les {lib} au Luxembourg ? L'annuaire en compte {n} pour le moment, dans {_pl(nv, 'commune', 'communes')}."
+        t1 = f"Vous cherchez parmi les {lib} au Luxembourg ? L'annuaire en compte {n} pour le moment, dans {_pl(nv, 'localité', 'localités')}."
         t2 = f"Les plus nombreux se trouvent à {top_txt}." if nv > 1 else f"Ils sont tous à {esc(VILLES[top[0]])}."
     else:
-        t1 = f"{n} {lib} sont référencés ici, dans {_pl(nv, 'commune', 'communes')}."
-        t2 = f"Par nombre de fiches : {top_txt}." if nv > 1 else f"Commune concernée : {esc(VILLES[top[0]])}."
+        t1 = f"{n} {lib} sont référencés ici, dans {_pl(nv, 'localité', 'localités')}."
+        t2 = f"Par nombre de fiches : {top_txt}." if nv > 1 else f"Localité concernée : {esc(VILLES[top[0]])}."
     t3 = _phrase_contacts(fiches) + " " + _phrase_ordre(fiches) + " Chaque fiche ouvre une page détaillée, avec l'adresse, l'itinéraire et les horaires quand ils sont connus."
     if osm == n:
         t4 = "Les informations viennent d'OpenStreetMap et peuvent être incomplètes ou dépassées."
@@ -360,7 +360,7 @@ def intro_ville(vs):
     else:
         t4 = f"{osm} de ces fiches viennent d'OpenStreetMap, les autres d'inscriptions faites sur le site."
     t5 = (f'Vous exercez à {nom} et votre entreprise manque ? <a href="{url("/ajouter/")}">Ajoutez-la gratuitement</a>. '
-          f'Pour comparer avec d\'autres communes, consultez la <a href="{url("/communes/")}">liste des communes</a>.')
+          f'Pour comparer avec d\'autres localités, consultez la <a href="{url("/communes/")}">liste des localités</a>.')
     return f'<p class="intro">{t1} {t2} {t3} {t4}</p><p class="intro">{t5}</p>'
 
 
@@ -523,20 +523,20 @@ def build():
 </section>
 <section class="cols">
   <div><h2>Parcourir par catégorie</h2><ul class="tiles">{tuiles}</ul></div>
-  <div><h2>Parcourir par commune</h2><ul class="plain">{par_ville}</ul>
-  <p><a href="{url('/communes/')}">Toutes les communes →</a></p></div>
+  <div><h2>Parcourir par localité</h2><ul class="plain">{par_ville}</ul>
+  <p><a href="{url('/communes/')}">Toutes les localités →</a></p></div>
 </section>
 <section class="about">
   <h2>L'annuaire des entreprises et des professionnels au Luxembourg</h2>
   <p>{esc(SITE_NAME)} est un annuaire gratuit qui permet de trouver rapidement une entreprise, un artisan ou un prestataire de services au Luxembourg. Chaque fiche rassemble les informations utiles : adresse, numéro de téléphone, adresse e-mail et site web.</p>
-  <p>Utilisez la barre de recherche ou parcourez les catégories : <a href="{url('/categorie/sante/')}">santé et bien-être</a>, <a href="{url('/categorie/batiment/')}">bâtiment et artisans</a> (plombiers, électriciens, chauffagistes), <a href="{url('/categorie/restauration/')}">restauration et hôtellerie</a>, <a href="{url('/categorie/droit-finance/')}">droit, comptabilité et finance</a> (avocats, comptables, fiduciaires), <a href="{url('/categorie/immobilier/')}">immobilier</a>, <a href="{url('/categorie/informatique-web/')}">informatique et web</a>, <a href="{url('/categorie/auto-transport/')}">auto et transport</a> et bien d'autres. Vous pouvez aussi filtrer par commune, ou ne garder que les entreprises qui ont un site web, un e-mail ou un téléphone.</p>
+  <p>Utilisez la barre de recherche ou parcourez les catégories : <a href="{url('/categorie/sante/')}">santé et bien-être</a>, <a href="{url('/categorie/batiment/')}">bâtiment et artisans</a> (plombiers, électriciens, chauffagistes), <a href="{url('/categorie/restauration/')}">restauration et hôtellerie</a>, <a href="{url('/categorie/droit-finance/')}">droit, comptabilité et finance</a> (avocats, comptables, fiduciaires), <a href="{url('/categorie/immobilier/')}">immobilier</a>, <a href="{url('/categorie/informatique-web/')}">informatique et web</a>, <a href="{url('/categorie/auto-transport/')}">auto et transport</a> et bien d'autres. Vous pouvez aussi filtrer par localité, ou ne garder que les entreprises qui ont un site web, un e-mail ou un téléphone.</p>
   <p>Vous dirigez une entreprise au Luxembourg ? <a href="{url('/ajouter/')}">L'inscription est 100 % gratuite</a>. Pour gagner en visibilité auprès des clients du Luxembourg, de la France et de la Belgique, découvrez la <a href="{url('/visibilite/')}">fiche Premium et les articles sponsorisés</a>.</p>
 </section>
 <script>window.SITE_SEARCH = "{url('/search.json')}";</script>
 <script src="{url('/search.js')}" defer></script>
 """
     ecrire("/", page(f"{SITE_NAME} – L'annuaire des professionnels au Luxembourg",
-                     "Trouvez une entreprise au Luxembourg par métier ou par commune : coordonnées, site web et e-mail.",
+                     "Trouvez une entreprise au Luxembourg par métier ou par localité : coordonnées, site web et e-mail.",
                      "/", corps))
 
     # Groupes (12 catégories principales)
@@ -570,21 +570,21 @@ def build():
                      f'<a href="{url("/")}">Accueil</a> › <a href="{url("/categorie/" + g + "/")}">{esc(GROUPES[g]["nom"])}</a> › {esc(lib)}',
                      f"{esc(lib)} au Luxembourg", intro_metier(g, m))
 
-    # Communes (seulement à partir de SEUIL fiches)
+    # Localités (seulement à partir de SEUIL fiches)
     for v in PAGES_VILLE:
         ch = f"/ville/{v}/"
         urls.append(ch)
         ecrire_liste(ch, PAR_VILLE[v], f"Entreprises à {VILLES[v]}",
                      f"Annuaire des entreprises et professionnels à {VILLES[v]} (Luxembourg).",
-                     f'<a href="{url("/")}">Accueil</a> › <a href="{url("/communes/")}">Communes</a> › {esc(VILLES[v])}',
+                     f'<a href="{url("/")}">Accueil</a> › <a href="{url("/communes/")}">Localités</a> › {esc(VILLES[v])}',
                      f"Entreprises à {esc(VILLES[v])}", intro_ville(v))
 
-    # Liste de toutes les communes
+    # Liste de toutes les localités
     toutes = "".join(lien_ville(v) for v in sorted(PAR_VILLE, key=lambda v: VILLES[v]))
     urls.append("/communes/")
-    ecrire("/communes/", page(f"Toutes les communes – {SITE_NAME}",
-                              "Liste des communes du Luxembourg ayant des entreprises référencées.",
-                              "/communes/", f'<h1>Toutes les communes</h1><ul class="plain">{toutes}</ul>'))
+    ecrire("/communes/", page(f"Toutes les localités – {SITE_NAME}",
+                              "Liste des localités du Luxembourg ayant des entreprises référencées.",
+                              "/communes/", f'<h1>Toutes les localités</h1><ul class="plain">{toutes}</ul>'))
 
     # Fiches
     for e in ENTREPRISES:
@@ -701,7 +701,7 @@ def build():
 
 <h2>Ce que vous obtenez</h2>
 <ul class="check">
-  <li><strong>De la visibilité locale :</strong> votre entreprise apparaît en tête de sa catégorie et de sa commune.</li>
+  <li><strong>De la visibilité locale :</strong> votre entreprise apparaît en tête de sa catégorie et de sa localité.</li>
   <li><strong>Des visiteurs qualifiés :</strong> des internautes qui cherchent justement votre métier et peuvent cliquer vers votre site.</li>
   <li><strong>Une citation d'entreprise :</strong> vos coordonnées (nom, adresse, téléphone) publiées de façon cohérente sur un annuaire luxembourgeois.</li>
   <li><strong>Votre logo :</strong> avec la fiche Premium, votre logo s'affiche en tête de votre fiche et dans les listes, quelle que soit sa taille ou sa forme.</li>
@@ -713,7 +713,7 @@ def build():
 <ul class="list">{offres}</ul>
 
 <h2>Annonce dans la colonne des listes</h2>
-<p>Votre annonce s'affiche dans la colonne « Annonces » de toutes les pages de listes : groupes, métiers et communes. Elle contient un titre, deux lignes de texte et un lien vers votre site. Elle est signalée comme annonce, et son lien est balisé <code>rel="sponsored"</code>.</p>
+<p>Votre annonce s'affiche dans la colonne « Annonces » de toutes les pages de listes : groupes, métiers et localités. Elle contient un titre, deux lignes de texte et un lien vers votre site. Elle est signalée comme annonce, et son lien est balisé <code>rel="sponsored"</code>.</p>
 <ul class="check">
 {lignes_prix}
 </ul>
@@ -793,7 +793,7 @@ d.addEventListener('change',maj);p.addEventListener('change',maj);maj();}})();
 <h2>2. Hébergement</h2>
 <p>Le site est hébergé par GitHub Pages (GitHub, Inc., San Francisco, États-Unis). Le nom de domaine est enregistré chez EuroDNS.</p>
 <h2>3. Objet du site</h2>
-<p>{esc(SITE_NAME)} est un annuaire gratuit d'entreprises et de professionnels installés au Luxembourg. Il permet de les trouver par catégorie ou par commune et d'accéder à leurs coordonnées professionnelles.</p>
+<p>{esc(SITE_NAME)} est un annuaire gratuit d'entreprises et de professionnels installés au Luxembourg. Il permet de les trouver par catégorie ou par localité et d'accéder à leurs coordonnées professionnelles.</p>
 <p>L'inscription d'une entreprise est gratuite. Des options payantes (fiche Premium, article sponsorisé) existent : les liens correspondants portent l'attribut <code>rel="sponsored"</code> et la fiche ou l'article est signalé comme tel. Un contenu sponsorisé n'est pas une recommandation de l'éditeur.</p>
 <h2>4. Exactitude des informations</h2>
 <p>Les fiches reprennent des informations professionnelles publiques (nom, adresse, téléphone, e-mail, site web) fournies par les entreprises ou collectées dans des sources publiques. L'éditeur s'efforce de les tenir à jour mais ne garantit ni leur exactitude ni leur exhaustivité. Une information erronée peut être corrigée ou supprimée sur simple demande à {mail}.</p>
@@ -907,7 +907,7 @@ d.addEventListener('change',maj);p.addEventListener('change',maj);maj();}})();
     with open(os.path.join(OUT, "robots.txt"), "w") as f:
         f.write(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n")
 
-    print(f"OK : {len(ENTREPRISES)} fiches, {len(GROUPES)} groupes, {len(PAGES_METIER)} pages métier, {len(PAGES_VILLE)} pages commune, {len(urls)} URLs dans le sitemap, {sum(1 for e in ENTREPRISES if e['indexable'])} fiches indexables sur {len(ENTREPRISES)}.")
+    print(f"OK : {len(ENTREPRISES)} fiches, {len(GROUPES)} groupes, {len(PAGES_METIER)} pages métier, {len(PAGES_VILLE)} pages localité, {len(urls)} URLs dans le sitemap, {sum(1 for e in ENTREPRISES if e['indexable'])} fiches indexables sur {len(ENTREPRISES)}.")
 
 
 if __name__ == "__main__":
