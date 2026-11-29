@@ -561,6 +561,7 @@ def build():
             "n": e["nom"], "c": f"{e['groupe_nom']} · {e['metier_nom']}", "v": e["ville"],
             "w": bool(e.get("site")), "m": bool(e.get("email")), "t": bool(e.get("telephone")),
             "p": e["premium"], "u": url(f"/entreprise/{e['slug']}/"),
+            **({"k": e["mots_cles"]} if e.get("mots_cles") else {}),
         }
         for e in ENTREPRISES
     ]

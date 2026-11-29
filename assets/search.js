@@ -19,7 +19,7 @@
       if (fw.checked && !e.w) return false;
       if (fm.checked && !e.m) return false;
       if (ft.checked && !e.t) return false;
-      return !term || norm(e.n + " " + e.c + " " + e.v).indexOf(term) !== -1;
+      return !term || norm(e.n + " " + e.c + " " + e.v + " " + (e.k || "")).indexOf(term) !== -1;
     }).slice(0, 50);
     out.innerHTML = res.length ? res.map(function (e) {
       var li = document.createElement("li");
