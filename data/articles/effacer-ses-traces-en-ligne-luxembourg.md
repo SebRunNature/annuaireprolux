@@ -1,6 +1,7 @@
 titre: Effacer ses traces en ligne au Luxembourg : guide pratique
 date: 2026-11-28
 auteur: Annuaire Pro Luxembourg
+theme: Digital
 resume: Historique, cookies, navigation privée, VPN, droit à l'effacement : comment limiter vos traces en ligne au Luxembourg, pour indépendants et entreprises.
 image: effacer-ses-traces-en-ligne.svg
 image_alt: Fenêtre de navigateur stylisée avec une gomme qui efface des lignes, et le titre Effacer ses traces en ligne

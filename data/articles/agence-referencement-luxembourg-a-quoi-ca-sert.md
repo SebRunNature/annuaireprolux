@@ -1,6 +1,7 @@
 titre: Agence de référencement au Luxembourg : à quoi ça sert ?
 date: 2026-11-28
 auteur: Agence R-P Visibility
+theme: Digital
 resume: Ce que fait une agence de référencement : analyse du site, contenu, technique, IA. Et ce qu'elle ne peut pas promettre, comme une place sur Google.
 image: agence-referencement-luxembourg.svg
 image_alt: Barre de recherche et liste de résultats stylisées, avec le titre Référencement au Luxembourg

@@ -104,3 +104,14 @@ main .plain li, main .tiles li, main .card h3 { text-align: left; hyphens: none;
 .annonces .libre { margin: 0 0 8px; color: var(--gris); font-size: .9rem; }
 .annonces .plus { display: block; margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--bord); color: var(--gris); font-size: .8rem; }
 @media (max-width: 860px) { .mise-en-page { grid-template-columns: 1fr; } .annonces { position: static; } }
+
+/* Blog : thèmes et cartes */
+.themes { text-align: left; margin: 12px 0 18px; }
+.chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.chip.on:hover { text-decoration: none; }
+.chip.off { color: var(--gris); opacity: .55; }
+.carte-blog { display: flex; gap: 14px; align-items: flex-start; }
+.carte-blog .vign { flex: 0 0 240px; }
+.carte-blog .vign img { display: block; width: 240px; height: auto; border-radius: 6px; }
+.carte-blog .th { margin: 0 0 4px; font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; }
+@media (max-width: 640px) { .carte-blog { flex-direction: column; } .carte-blog .vign, .carte-blog .vign img { flex-basis: auto; width: 100%; } }

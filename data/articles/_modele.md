@@ -2,6 +2,7 @@ titre: Titre de l'article (60 caractères max. idéalement)
 date: 2026-11-27
 auteur: Prénom Nom
 auteur_url: https://exemple.lu
+theme: Digital   (un thème de data/themes.json ; défaut : Divers)
 resume: Résumé de 140 à 160 caractères, utilisé comme meta description et dans la liste du blog.
 image: nom-du-fichier.svg
 image_alt: Description de l'image, pour l'accessibilité
