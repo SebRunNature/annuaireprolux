@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Écusson de sécurité stylisé devant une porte d'entreprise : choisir un agent de sécurité">
+  <title>Choisir un agent de sécurité</title>
+  <rect width="1200" height="630" fill="#21724e"/>
+  <rect x="0" y="470" width="1200" height="160" fill="#14472f"/>
+  <!-- Façade et porte -->
+  <rect x="230" y="70" width="740" height="370" rx="24" fill="#FFFFFF"/>
+  <rect x="230" y="70" width="740" height="52" rx="24" fill="#DCE9E2"/>
+  <rect x="230" y="98" width="740" height="24" fill="#DCE9E2"/>
+  <rect x="270" y="160" width="130" height="90" rx="10" fill="#C9D6CF"/>
+  <rect x="800" y="160" width="130" height="90" rx="10" fill="#C9D6CF"/>
+  <rect x="270" y="290" width="130" height="90" rx="10" fill="#C9D6CF" fill-opacity="0.7"/>
+  <rect x="800" y="290" width="130" height="90" rx="10" fill="#C9D6CF" fill-opacity="0.7"/>
+  <rect x="520" y="150" width="160" height="290" rx="12" fill="#14472f"/>
+  <circle cx="654" cy="300" r="8" fill="#6FA58A"/>
+  <!-- Écusson -->
+  <path d="M600 190 L690 220 V300 C690 350 650 385 600 405 C550 385 510 350 510 300 V220 Z" fill="#21724e" stroke="#FFFFFF" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M560 300 L590 330 L645 262" fill="none" stroke="#FFFFFF" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Titre -->
+  <text x="600" y="555" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="60" font-weight="700" fill="#FFFFFF">Choisir un agent de sécurité</text>
+  <rect x="440" y="585" width="320" height="5" rx="2.5" fill="#FFFFFF" fill-opacity="0.7"/>
+</svg>
