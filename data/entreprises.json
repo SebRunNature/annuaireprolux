@@ -34961,5 +34961,18 @@
     "adresse": "2 Rue de Bridel",
     "code_postal": "L-7217",
     "description": "Restaurant à Bereldange."
+  },
+  {
+    "nom": "Les Douceurs de Sihem",
+    "groupe": "restauration",
+    "metier": "restaurant",
+    "ville": "Bereldange",
+    "adresse": "64 Rue du Dix Octobre",
+    "code_postal": "L-7243",
+    "telephone": "+352 56 12 89",
+    "email": "sihem@ldds.lu",
+    "site": "https://ldds.nuxa.lu/",
+    "description": "Restaurant, salon de petit-déjeuner et pâtisserie à Bereldange : formules du matin, pâtisseries orientales, quiches, pizzas et burgers maison, et plats sur commande comme le couscous ou le gigot d'agneau.",
+    "source": "Rédaction"
   }
 ]
