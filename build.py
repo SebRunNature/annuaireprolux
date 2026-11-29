@@ -7,6 +7,7 @@ Lit data/*.json et écrit le site statique dans docs/ (servi par GitHub Pages).
 """
 import html
 import json
+import subprocess
 import os
 import re
 import shutil
@@ -129,6 +130,17 @@ def md_html(texte, rel):
     return "\n".join(sortie)
 
 
+def _date_ajout_git(chemin):
+    """Horodatage du premier commit du fichier (0 si inconnu) : sert à départager deux articles de même date."""
+    try:
+        r = subprocess.run(["git", "log", "--diff-filter=A", "--format=%ct", "--", chemin],
+                           cwd=ROOT, capture_output=True, text=True, timeout=20)
+        v = [int(x) for x in r.stdout.split()]
+        return min(v) if v else 0
+    except Exception:
+        return 0
+
+
 def charger_articles():
     dossier = os.path.join(ROOT, "data", "articles")
     res = []
@@ -148,8 +160,11 @@ def charger_articles():
         meta["slug"] = meta.get("slug") or slugify(nom[:-3])
         meta["sponsorise"] = meta.get("sponsorise", "oui").lower() in ("oui", "true", "1")
         meta["corps"] = corps
+        meta["_ajout"] = _date_ajout_git(os.path.join(dossier, nom))
+        meta["_nom"] = nom
         res.append(meta)
-    return sorted(res, key=lambda a: a["date"], reverse=True)
+    # plus récent d'abord ; à date égale, le dernier ajouté au dépôt passe devant
+    return sorted(res, key=lambda a: (a["date"], a["_ajout"], a["_nom"]), reverse=True)
 
 
 _CFG_T = json.load(open(os.path.join(ROOT, "data", "themes.json"), encoding="utf-8"))
@@ -165,6 +180,8 @@ for _a in ARTICLES:
     _a["pays_slug"] = slugify(_a.get("pays", "Luxembourg"))
     if _a["pays_slug"] not in PAYS_PAR_SLUG:
         raise SystemExit(f"Article {_a['titre']} : pays « {_a.get('pays')} » inconnu (Luxembourg, Belgique ou France)")
+    _a["_ch"] = f"/blog/{_a['slug']}/"
+    _a["_auteur_txt"] = _a.get("auteur", "")
 
 
 def date_fr(iso):
@@ -506,6 +523,21 @@ def build():
             return f'<li><a href="{url("/ville/" + v + "/")}">{esc(VILLES[v])}</a>{nb}</li>'
         return f"<li>{esc(VILLES[v])}{nb}</li>"
 
+    def carte_blog(a, avec_pays=False):
+        th = THEME_PAR_SLUG[a["theme_slug"]]
+        pays = PAYS_PAR_SLUG[a["pays_slug"]]
+        vign = ""
+        if a.get("image"):
+            vign = f'<a class="vign" href="{url(a["_ch"])}" tabindex="-1" aria-hidden="true"><img src="{url("/blog-img/" + a["image"])}" alt="" width="240" height="126" loading="lazy"></a>'
+        etiq = (f'<a href="{url("/blog/" + pays["slug"] + "/")}">{esc(pays["nom"])}</a> · ' if avec_pays else "")
+        return (f'<li class="card carte-blog">{vign}<div><p class="th">{etiq}<a href="{url("/blog/" + pays["slug"] + "/" + th["slug"] + "/")}">{esc(th["nom"])}</a>'
+                + (' <span class="badge">Sponsorisé</span>' if a["sponsorise"] else "")
+                + f'</p><h3><a href="{url(a["_ch"])}">{esc(a["titre"])}</a></h3><p>{esc(a["resume"])}</p>'
+                + (f'<p class="meta">Par {esc(a["_auteur_txt"])}</p>' if a["_auteur_txt"] else "") + '</div></li>')
+
+    def liste_cartes(arts, avec_pays=False):
+        return ('<ul class="list">' + "".join(carte_blog(a, avec_pays) for a in arts) + "</ul>") if arts else "<p>Les premiers articles arrivent bientôt.</p>"
+
     # Accueil
     pop = [g for g in sorted(PAR_GROUPE, key=lambda g: -len(PAR_GROUPE[g]))][:6]
     raccourcis = " ".join(
@@ -517,6 +549,8 @@ def build():
     )
     top_villes = sorted(PAR_VILLE, key=lambda v: (-len(PAR_VILLE[v]), VILLES[v]))[:10]
     par_ville = "".join(lien_ville(v) for v in sorted(top_villes, key=lambda v: VILLES[v]))
+    bloc_articles = (f'<section class="home-blog"><h2>Derniers articles du blog</h2>{liste_cartes(ARTICLES[:3], True)}'
+                     f'<p><a href="{url("/blog/")}">Tous les articles du blog →</a></p></section>\n') if ARTICLES else ""
     corps = f"""
 <section class="hero">
   <h1>L'annuaire des professionnels au Luxembourg</h1>
@@ -538,7 +572,7 @@ def build():
   <div><h2>Parcourir par localité</h2><ul class="plain">{par_ville}</ul>
   <p><a href="{url('/communes/')}">Toutes les localités →</a></p></div>
 </section>
-<section class="about">
+{bloc_articles}<section class="about">
   <h2>L'annuaire des entreprises et des professionnels au Luxembourg</h2>
   <p>{esc(SITE_NAME)} est un annuaire gratuit qui permet de trouver rapidement une entreprise, un artisan ou un prestataire de services au Luxembourg. Chaque fiche rassemble les informations utiles : adresse, numéro de téléphone, adresse e-mail et site web.</p>
   <p>Utilisez la barre de recherche ou parcourez les catégories : <a href="{url('/categorie/sante/')}">santé et bien-être</a>, <a href="{url('/categorie/batiment/')}">bâtiment et artisans</a> (plombiers, électriciens, chauffagistes), <a href="{url('/categorie/restauration/')}">restauration et hôtellerie</a>, <a href="{url('/categorie/droit-finance/')}">droit, comptabilité et finance</a> (avocats, comptables, fiduciaires), <a href="{url('/categorie/immobilier/')}">immobilier</a>, <a href="{url('/categorie/informatique-web/')}">informatique et web</a>, <a href="{url('/categorie/auto-transport/')}">auto et transport</a> et bien d'autres. Vous pouvez aussi filtrer par localité, ou ne garder que les entreprises qui ont un site web, un e-mail ou un téléphone.</p>
@@ -883,21 +917,6 @@ d.addEventListener('change',maj);p.addEventListener('change',maj);maj();}})();
         urls.append(ch)
         a["_ch"] = ch
         a["_auteur_txt"] = a.get("auteur", "")
-    def carte_blog(a, avec_pays=False):
-        th = THEME_PAR_SLUG[a["theme_slug"]]
-        pays = PAYS_PAR_SLUG[a["pays_slug"]]
-        vign = ""
-        if a.get("image"):
-            vign = f'<a class="vign" href="{url(a["_ch"])}" tabindex="-1" aria-hidden="true"><img src="{url("/blog-img/" + a["image"])}" alt="" width="240" height="126" loading="lazy"></a>'
-        etiq = (f'<a href="{url("/blog/" + pays["slug"] + "/")}">{esc(pays["nom"])}</a> · ' if avec_pays else "")
-        return (f'<li class="card carte-blog">{vign}<div><p class="th">{etiq}<a href="{url("/blog/" + pays["slug"] + "/" + th["slug"] + "/")}">{esc(th["nom"])}</a>'
-                + (' <span class="badge">Sponsorisé</span>' if a["sponsorise"] else "")
-                + f'</p><h3><a href="{url(a["_ch"])}">{esc(a["titre"])}</a></h3><p>{esc(a["resume"])}</p>'
-                + (f'<p class="meta">Par {esc(a["_auteur_txt"])}</p>' if a["_auteur_txt"] else "") + '</div></li>')
-
-    def liste_cartes(arts, avec_pays=False):
-        return ('<ul class="list">' + "".join(carte_blog(a, avec_pays) for a in arts) + "</ul>") if arts else "<p>Les premiers articles arrivent bientôt.</p>"
-
     def nb_pays(ps):
         return sum(1 for a in ARTICLES if a["pays_slug"] == ps)
 
