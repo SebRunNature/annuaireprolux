@@ -36,6 +36,8 @@
 
   fetch(window.SITE_SEARCH).then(function (r) { return r.json(); }).then(function (d) {
     data = d;
+    var pre = new URLSearchParams(location.search).get("q");
+    if (pre) { q.value = pre; render(); }
     [q, fw, fm, ft].forEach(function (el) { el.addEventListener("input", render); el.addEventListener("change", render); });
   });
 })();

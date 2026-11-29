@@ -194,6 +194,12 @@ def date_fr(iso):
 # ---------------------------------------------------------------- gabarits
 def page(titre, description, chemin, corps, extra_head="", noindex=False, classe_body=""):
     canon = f"{SITE_URL}{chemin}"
+    recherche_entete = "" if chemin == "/" else (
+        f'<form class="hsearch" role="search" action="{url("/")}" method="get" autocomplete="off">'
+        f'<input type="search" name="q" placeholder="Rechercher une entreprise…" aria-label="Rechercher une entreprise, un métier ou une ville">'
+        f'<ul class="hs-list" hidden></ul></form>')
+    script_entete = "" if chemin == "/" else (
+        f'<script>window.SITE_SEARCH = "{url("/search.json")}";</script>\n<script src="{url("/recherche-entete.js")}?v={ASSET_V}" defer></script>\n')
     robots = '<meta name="robots" content="noindex,follow">' if noindex else ""
     return f"""<!DOCTYPE html>
 <html lang="fr">
@@ -215,7 +221,9 @@ def page(titre, description, chemin, corps, extra_head="", noindex=False, classe
 <header class="top">
   <div class="wrap">
     <a class="brand" href="{url('/')}">{esc(SITE_NAME)}</a>
+    {recherche_entete}
     <nav>
+      {'' if chemin == '/' else '<a href="' + url('/') + '">Accueil</a>'}
       <a href="{url('/ajouter/')}">Ajouter votre entreprise</a>
       <a href="{url('/blog/')}">Blog</a>
       <a href="{url('/visibilite/')}">Visibilité</a>
@@ -225,7 +233,7 @@ def page(titre, description, chemin, corps, extra_head="", noindex=False, classe
 <main class="wrap">
 {corps}
 </main>
-<footer class="foot">
+{script_entete}<footer class="foot">
   <div class="wrap">
     <a href="{url('/ajouter/')}">Ajouter une entreprise</a> ·
     <a href="{url('/visibilite/')}">Boostez votre visibilité</a> ·
@@ -441,7 +449,7 @@ ANNONCES = charger_annonces()
 def _version_assets():
     import hashlib
     h = hashlib.md5()
-    for f in ("style.css", "search.js"):
+    for f in ("style.css", "search.js", "recherche-entete.js"):
         p = os.path.join(ROOT, "assets", f)
         if os.path.isfile(p):
             h.update(open(p, "rb").read())
@@ -538,6 +546,7 @@ def build():
     # CSS + recherche
     shutil.copy(os.path.join(ROOT, "assets", "style.css"), os.path.join(OUT, "style.css"))
     shutil.copy(os.path.join(ROOT, "assets", "search.js"), os.path.join(OUT, "search.js"))
+    shutil.copy(os.path.join(ROOT, "assets", "recherche-entete.js"), os.path.join(OUT, "recherche-entete.js"))
     fav_src = os.path.join(ROOT, "assets", "favicon")
     if os.path.isdir(fav_src):
         for f in os.listdir(fav_src):
@@ -727,7 +736,12 @@ def build():
                 raise SystemExit(f"Bannière introuvable : assets/bannieres/{e['banniere']} ({e['nom']})")
             alt = e.get("banniere_alt") or f"{e['nom']} – {e['metier_nom']} à {e['ville']}"
             banniere = f'<img class="banniere" src="{url("/bannieres/" + e["banniere"])}" alt="{esc(alt)}" width="1200" height="400">'
+        if (e["groupe"], e["metier"]) in PAGES_METIER:
+            retour = f'<a class="btn-retour" href="{url("/categorie/" + e["groupe"] + "/" + e["metier"] + "/")}">← Retour à la liste : {esc(e["metier_nom"])}</a>'
+        else:
+            retour = f'<a class="btn-retour" href="{url("/categorie/" + e["groupe"] + "/")}">← Retour à la liste : {esc(e["groupe_nom"])}</a>'
         corps = f"""
+<p class="retour">{retour}</p>
 <p class="crumbs"><a href="{url('/')}">Accueil</a> › <a href="{url('/categorie/' + e['groupe'] + '/')}">{esc(e['groupe_nom'])}</a> › {ville_crumb}</p>
 <div class="entete">{logo_html(e, "logo-box")}<div>
 <h1>{esc(e['nom'])}{' <span class="badge">Premium</span>' if e['premium'] else ''}</h1>
