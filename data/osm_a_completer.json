@@ -2924,14 +2924,6 @@
     "osm": "node/1805574505"
   },
   {
-    "nom": "Jos & Jean-Marie",
-    "groupe": "commerces",
-    "metier": "alimentation",
-    "site": "https://www.jjm.lu/magasin/bettendorf/",
-    "source": "OpenStreetMap",
-    "osm": "node/1811359155"
-  },
-  {
     "nom": "Casa Nova",
     "groupe": "commerces",
     "metier": "maison",
@@ -5084,18 +5076,6 @@
     "osm": "node/3839785415"
   },
   {
-    "nom": "Jos & Jean-Marie",
-    "groupe": "commerces",
-    "metier": "alimentation",
-    "adresse": "61 Route de Diekirch",
-    "code_postal": "L-7220",
-    "telephone": "+352 26 33 15 16",
-    "site": "https://www.jjm.lu/",
-    "horaires": "Lun-Ven 06:00-17:30 ; Sam 07:00-12:30 ; Dim 07:00-11:30",
-    "source": "OpenStreetMap",
-    "osm": "node/3843484433"
-  },
-  {
     "nom": "Lago Store",
     "groupe": "commerces",
     "metier": "maison",
@@ -5148,16 +5128,6 @@
     "site": "https://bestemar.lu/",
     "source": "OpenStreetMap",
     "osm": "node/3971044429"
-  },
-  {
-    "nom": "Jos Jean-Marie Flick",
-    "groupe": "commerces",
-    "metier": "alimentation",
-    "telephone": "+352 31 01 59",
-    "site": "https://www.jjm.lu/magasin/strassen/",
-    "horaires": "Lun-Ven 06:30-18:00 ; Sam 06:30-12:30 ; Dim 07:30-12:00",
-    "source": "OpenStreetMap",
-    "osm": "node/3979700861"
   },
   {
     "nom": "Buttéck um Fëschmaart",
@@ -5371,14 +5341,6 @@
     "osm": "node/4439637204"
   },
   {
-    "nom": "Jos & Jean Marie",
-    "groupe": "commerces",
-    "metier": "alimentation",
-    "site": "https://www.jjm.lu/",
-    "source": "OpenStreetMap",
-    "osm": "node/4444459117"
-  },
-  {
     "nom": "CASA",
     "groupe": "commerces",
     "metier": "maison",
@@ -5571,16 +5533,6 @@
     "horaires": "Lun-Sam 08:30-12:30, 14:00-18:30 ; Dim,jours fériés 09:00-12:30",
     "source": "OpenStreetMap",
     "osm": "node/5237625622"
-  },
-  {
-    "nom": "Jos & Jean-Marie",
-    "groupe": "commerces",
-    "metier": "alimentation",
-    "telephone": "+352 81 90 82",
-    "site": "https://www.jjm.lu/magasin/ettelbruck-1/",
-    "horaires": "Lun-Ven 06:00-17:00 ; Sam 07:00-12:30 ; Dim 07:00-11:30",
-    "source": "OpenStreetMap",
-    "osm": "node/5237626021"
   },
   {
     "nom": "k kiosk",
@@ -6959,16 +6911,6 @@
     "osm": "node/8583986836"
   },
   {
-    "nom": "Jos & Jean-Marie",
-    "groupe": "commerces",
-    "metier": "alimentation",
-    "telephone": "+352 26 80 32 12",
-    "site": "https://www.jjm.lu/magasin/diekirch/",
-    "horaires": "Lun-Ven 06:30-17:30 ; Sam 06:30-17:00 ; Dim 07:00-11:30",
-    "source": "OpenStreetMap",
-    "osm": "node/8583986837"
-  },
-  {
     "nom": "GoldLux",
     "groupe": "commerces",
     "metier": "mode",
@@ -8091,16 +8033,6 @@
     "osm": "node/11921679884"
   },
   {
-    "nom": "Jos & Jean-Marie Frëschzenter",
-    "groupe": "commerces",
-    "metier": "alimentation",
-    "telephone": "+352 26 81 37 88",
-    "site": "https://www.jjm.lu/magasin/ettelbruck-freschzenter/",
-    "horaires": "Lun-Ven 06:30-18:00 ; Sam 07:30-16:00",
-    "source": "OpenStreetMap",
-    "osm": "node/11921679899"
-  },
-  {
     "nom": "Clorvis",
     "groupe": "commerces",
     "metier": "mode",
@@ -8625,16 +8557,6 @@
     "horaires": "Lun-Ven 08:00-20:00 ; Sam 08:00-19:00",
     "source": "OpenStreetMap",
     "osm": "node/13832139970"
-  },
-  {
-    "nom": "Jos & Jean-Marie",
-    "groupe": "commerces",
-    "metier": "alimentation",
-    "telephone": "+352 81 74 80",
-    "site": "https://www.jjm.lu/niederfeulen-pos-16.html",
-    "horaires": "Mar-Ven 07:00-12:00, 13:30-17:00 ; Sam 07:00-12:00 ; Dim 07:30-11:30",
-    "source": "OpenStreetMap",
-    "osm": "node/13839126154"
   },
   {
     "nom": "Pamir",
