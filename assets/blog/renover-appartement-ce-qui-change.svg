@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Immeuble stylisé avec une fenêtre éclairée et un rouleau de peinture : rénover un appartement">
+  <title>Rénover un appartement</title>
+  <rect width="1200" height="630" fill="#21724e"/>
+  <rect x="0" y="470" width="1200" height="160" fill="#14472f"/>
+  <!-- Immeuble -->
+  <rect x="420" y="50" width="360" height="400" rx="14" fill="#FFFFFF"/>
+  <rect x="455" y="85" width="80" height="62" rx="6" fill="#C9D6CF"/>
+  <rect x="560" y="85" width="80" height="62" rx="6" fill="#C9D6CF"/>
+  <rect x="665" y="85" width="80" height="62" rx="6" fill="#C9D6CF"/>
+  <rect x="455" y="175" width="80" height="62" rx="6" fill="#C9D6CF"/>
+  <rect x="560" y="175" width="80" height="62" rx="6" fill="#21724e"/>
+  <rect x="665" y="175" width="80" height="62" rx="6" fill="#C9D6CF"/>
+  <rect x="455" y="265" width="80" height="62" rx="6" fill="#C9D6CF"/>
+  <rect x="560" y="265" width="80" height="62" rx="6" fill="#C9D6CF"/>
+  <rect x="665" y="265" width="80" height="62" rx="6" fill="#C9D6CF"/>
+  <rect x="555" y="355" width="90" height="95" rx="8" fill="#14472f"/>
+  <!-- Rouleau de peinture -->
+  <rect x="830" y="150" width="200" height="60" rx="14" fill="#FFFFFF"/>
+  <path d="M1030 180 H1070 V250 H940 V280" fill="none" stroke="#FFFFFF" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="918" y="280" width="44" height="120" rx="10" fill="#FFFFFF"/>
+  <!-- Titre -->
+  <text x="600" y="555" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="58" font-weight="700" fill="#FFFFFF">Rénover un appartement</text>
+  <rect x="440" y="585" width="320" height="5" rx="2.5" fill="#FFFFFF" fill-opacity="0.7"/>
+</svg>
