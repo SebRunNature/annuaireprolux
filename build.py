@@ -438,19 +438,26 @@ def charger_annonces():
 ANNONCES = charger_annonces()
 
 
-def annonces_html(items=None):
-    """Colonne « Annonces » (à droite) : uniquement des annonces payantes, signalées et en rel="sponsored"."""
-    if ANNONCES:
-        blocs = ""
-        for a in ANNONCES:
+NB_PLACES = 3  # annonces affichées en même temps
+
+
+def annonces_html(items=None, bandeau=False):
+    """Encart « Annonces » : NB_PLACES places, uniquement des annonces payantes (signalées, en rel="sponsored").
+    Les places non occupées affichent « Cet emplacement est disponible ». `bandeau` = version large (accueil)."""
+    blocs = ""
+    for i in range(NB_PLACES):
+        if i < len(ANNONCES):
+            a = ANNONCES[i]
             site = re.sub(r"^https?://(www\.)?", "", a["url"]).rstrip("/")
             lignes = "".join(f"<p>{esc(a[k])}</p>" for k in ("ligne1", "ligne2") if a.get(k))
             blocs += (f'<div class="annonce"><a class="t" href="{esc(a["url"])}" rel="sponsored noopener" target="_blank">{esc(a["titre"])}</a>'
                       f'{lignes}<span class="u">{esc(site)}</span></div>')
-    else:
-        blocs = '<p class="libre">Cet emplacement est disponible pour votre entreprise.</p>'
-    return (f'<aside class="annonces" aria-label="Annonces sponsorisées"><h2>Annonces</h2><p class="spons">Contenus sponsorisés</p>{blocs}'
-            f'<a class="plus" href="{url("/visibilite/")}">Affichez votre annonce ici »</a></aside>')
+        else:
+            blocs += (f'<div class="annonce libre-place"><p class="libre">Cet emplacement est disponible pour votre entreprise.</p>'
+                      f'<a class="plus-place" href="{url("/visibilite/")}">Affichez votre annonce ici »</a></div>')
+    classe = "annonces annonces-bandeau" if bandeau else "annonces"
+    return (f'<aside class="{classe}" aria-label="Annonces sponsorisées"><h2>Annonces</h2><p class="spons">Contenus sponsorisés</p>'
+            f'<div class="places">{blocs}</div></aside>')
 
 
 def ecrire_liste(ch, items, titre, description, crumbs, h1, intro, noindex=False):
@@ -567,6 +574,7 @@ def build():
   <p class="chips">{raccourcis}</p>
   <ul id="results" class="list"></ul>
 </section>
+{annonces_html(bandeau=True)}
 <section class="cols">
   <div><h2>Parcourir par catégorie</h2><ul class="tiles">{tuiles}</ul></div>
   <div><h2>Parcourir par localité</h2><ul class="plain">{par_ville}</ul>
@@ -758,8 +766,8 @@ def build():
 <h2>Nos offres</h2>
 <ul class="list">{offres}</ul>
 
-<h2>Annonce dans la colonne des listes</h2>
-<p>Votre annonce s'affiche dans la colonne « Annonces » de toutes les pages de listes : groupes, métiers et localités. Elle contient un titre, deux lignes de texte et un lien vers votre site. Elle est signalée comme annonce, et son lien est balisé <code>rel="sponsored"</code>.</p>
+<h2>Annonce sur les listes, le blog et l'accueil</h2>
+<p>Votre annonce s'affiche dans l'encart « Annonces » des pages de listes (groupes, métiers et localités), de la page Blog, des articles non sponsorisés, et dans un bandeau sur la page d'accueil. Trois annonces sont affichées en même temps. Elle contient un titre, deux lignes de texte et un lien vers votre site. Elle est signalée comme annonce, et son lien est balisé <code>rel="sponsored"</code>.</p>
 <ul class="check">
 {lignes_prix}
 </ul>
@@ -912,7 +920,10 @@ d.addEventListener('change',maj);p.addEventListener('change',maj);maj();}})();
 </article>
 <p class="small">Vous souhaitez publier un article sur l'annuaire ? <a href="{url('/blog/')}#publier">Découvrez les conditions</a>.</p>
 """
+        if not a["sponsorise"]:  # encart « Annonces » seulement sur les articles non sponsorisés
+            corps = f'<div class="mise-en-page"><div class="col-liste">{corps}</div>{annonces_html()}</div>'
         ecrire(ch, page(f"{a['titre']} – {SITE_NAME}", a["resume"], ch, corps,
+                        classe_body="" if a["sponsorise"] else "liste",
                         extra_head=img_head + '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>"))
         urls.append(ch)
         a["_ch"] = ch
@@ -965,9 +976,10 @@ d.addEventListener('change',maj);p.addEventListener('change',maj);maj();}})();
 """
     if blog_indexe:
         urls.append("/blog/")
+    corps = f'<div class="mise-en-page"><div class="col-liste">{corps}</div>{annonces_html()}</div>'
     ecrire("/blog/", page(f"Blog – {SITE_NAME}",
                           "Articles et conseils pour les professionnels au Luxembourg : visibilité, référencement local, vie des entreprises.",
-                          "/blog/", corps, noindex=not blog_indexe))
+                          "/blog/", corps, noindex=not blog_indexe, classe_body="liste"))
 
     for p in PAYS_BLOG:
         arts_p = [a for a in ARTICLES if a["pays_slug"] == p["slug"]]

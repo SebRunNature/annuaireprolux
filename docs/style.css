@@ -123,3 +123,12 @@ main .plain li, main .tiles li, main .card h3 { text-align: left; hyphens: none;
 .pays-tiles li { display: flex; flex-direction: column; }
 .pays-tiles .tuile-btn { margin-top: auto; padding-top: 12px; }
 .pays-tiles .btn { color: #fff; }
+
+/* Annonces : 3 places, bandeau large sur l'accueil */
+.annonces .places { display: block; }
+.annonce.libre-place { padding: 10px 0; }
+.annonces .plus-place { display: block; color: var(--gris); font-size: .8rem; }
+.annonces-bandeau { position: static; margin: 22px 0; }
+.annonces-bandeau .places { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.annonces-bandeau .annonce { border-bottom: 0; border-left: 3px solid var(--accent); padding: 4px 0 4px 14px; }
+@media (max-width: 860px) { .annonces-bandeau .places { grid-template-columns: 1fr; gap: 6px; } }
