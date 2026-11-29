@@ -132,3 +132,10 @@ main .plain li, main .tiles li, main .card h3 { text-align: left; hyphens: none;
 .annonces-bandeau .places { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .annonces-bandeau .annonce { border-bottom: 0; border-left: 3px solid var(--accent); padding: 4px 0 4px 14px; }
 @media (max-width: 860px) { .annonces-bandeau .places { grid-template-columns: 1fr; gap: 6px; } }
+
+/* Accueil : une annonce en bannière cliquable (pas figée, défile avec la page) */
+.annonce-accueil { position: static; margin: 22px 0; text-align: center; }
+.annonce-accueil .spons { margin: 0 0 6px; color: var(--gris); font-size: .78rem; text-align: center; }
+.annonce-accueil a { display: block; }
+.annonce-accueil img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.annonce-accueil.libre .libre { margin: 0; padding: 16px; border: 1px dashed var(--bord); border-radius: 12px; color: var(--gris); }

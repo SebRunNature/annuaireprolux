@@ -460,6 +460,21 @@ def annonces_html(items=None, bandeau=False):
             f'<div class="places">{blocs}</div></aside>')
 
 
+def banniere_accueil():
+    """Accueil : UNE annonce en bannière cliquable (image fixée dans le code, défile avec la page).
+    Prend la première annonce active qui a une `banniere` (fichier de assets/bannieres/) ; sinon un emplacement libre."""
+    for a in ANNONCES:
+        if a.get("banniere"):
+            if not os.path.isfile(os.path.join(ROOT, "assets", "bannieres", a["banniere"])):
+                raise SystemExit(f"Bannière d'annonce introuvable : assets/bannieres/{a['banniere']}")
+            alt = a.get("banniere_alt") or a["titre"]
+            return (f'<section class="annonce-accueil" aria-label="Annonce sponsorisée"><p class="spons">Annonce · contenu sponsorisé</p>'
+                    f'<a href="{esc(a["url"])}" rel="sponsored noopener" target="_blank">'
+                    f'<img src="{url("/bannieres/" + a["banniere"])}" alt="{esc(alt)}" width="1200" height="200"></a></section>\n')
+    return (f'<section class="annonce-accueil libre" aria-label="Annonce sponsorisée"><p class="spons">Annonce · contenu sponsorisé</p>'
+            f'<p class="libre">Cet emplacement est disponible pour votre entreprise. <a href="{url("/visibilite/")}">Affichez votre annonce ici »</a></p></section>\n')
+
+
 def ecrire_liste(ch, items, titre, description, crumbs, h1, intro, noindex=False):
     """Écrit une page de liste, découpée en pages de PAR_PAGE fiches (/…/page/2/, etc.).
     Mise en page : colonne de liste (fil d'Ariane, titre, nombre d'entreprises) + colonne « Annonces ».
@@ -574,8 +589,7 @@ def build():
   <p class="chips">{raccourcis}</p>
   <ul id="results" class="list"></ul>
 </section>
-{annonces_html(bandeau=True)}
-<section class="cols">
+{banniere_accueil()}<section class="cols">
   <div><h2>Parcourir par catégorie</h2><ul class="tiles">{tuiles}</ul></div>
   <div><h2>Parcourir par localité</h2><ul class="plain">{par_ville}</ul>
   <p><a href="{url('/communes/')}">Toutes les localités →</a></p></div>
@@ -767,7 +781,7 @@ def build():
 <ul class="list">{offres}</ul>
 
 <h2>Annonce sur les listes, le blog et l'accueil</h2>
-<p>Votre annonce s'affiche dans l'encart « Annonces » des pages de listes (groupes, métiers et localités), de la page Blog, des articles non sponsorisés, et dans un bandeau sur la page d'accueil. Trois annonces sont affichées en même temps. Elle contient un titre, deux lignes de texte et un lien vers votre site. Elle est signalée comme annonce, et son lien est balisé <code>rel="sponsored"</code>.</p>
+<p>Votre annonce s'affiche dans l'encart « Annonces » des pages de listes (groupes, métiers et localités), de la page Blog, des articles non sponsorisés, et, sur la page d'accueil, sous forme d'une bannière cliquable (une seule place). Trois annonces sont affichées en même temps sur les listes et le blog. Elle contient un titre, deux lignes de texte et un lien vers votre site. Elle est signalée comme annonce, et son lien est balisé <code>rel="sponsored"</code>.</p>
 <ul class="check">
 {lignes_prix}
 </ul>
