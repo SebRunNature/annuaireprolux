@@ -1,33 +1,5 @@
 [
   {
-    "nom": "Montre de Vie",
-    "groupe": "sante",
-    "metier": "prevention-outils",
-    "ville": "Walferdange",
-    "adresse": "",
-    "code_postal": "",
-    "telephone": "",
-    "email": "montredevie@proton.me",
-    "site": "https://montre-de-vie.com/",
-    "logo": "montre-de-vie.webp",
-    "source": "Inscription",
-    "description": "Montre de Vie est un calculateur d'âge biologique et d'espérance de vie sur mesure. Un seul outil, deux informations : vous remplissez un formulaire sur votre mode de vie et vos biomarqueurs, puis un algorithme calcule votre âge biologique et votre espérance de vie, avec une seule réponse, qui se veut honnête. L'outil vous indique ensuite trois leviers prioritaires sur lesquels agir. Son slogan résume l'idée : « Ta vie en temps réel ». Montre de Vie est un outil d'information, qui ne remplace pas l'avis d'un médecin. Vous pouvez contacter son éditeur par e-mail pour toute question sur l'outil ou sur son fonctionnement."
-  },
-  {
-    "nom": "Run Nature",
-    "groupe": "beaute-loisirs",
-    "metier": "sport-plein-air",
-    "ville": "Walferdange",
-    "adresse": "",
-    "code_postal": "",
-    "telephone": "",
-    "email": "sebrunnature@gmail.com",
-    "site": "https://run-nature.com/",
-    "source": "Inscription",
-    "description": "Run Nature est un blog de trail et d'ultra-trail au Luxembourg, consacré aussi à la course à pied et aux activités de plein air dans la Grande Région. Vous y trouverez des retours d'expérience de courses et d'entraînements, des parcours avec traces GPX, des tests de matériel, des articles sur la nutrition et l'entraînement, des idées de randonnée et des outils pour les coureurs. Le blog est tenu par un pratiquant passionné, qui n'est ni médecin du sport, ni diététicien, ni entraîneur diplômé. Les articles s'appuient sur des données réelles et sur le vécu de l'auteur, et distinguent son expérience personnelle de ce qui vaut pour tout le monde. L'auteur peut être contacté par e-mail.",
-    "logo": "run-nature.webp"
-  },
-  {
     "nom": "100 Raisons",
     "groupe": "restauration",
     "metier": "restaurant",
@@ -63,6 +35,18 @@
     "description": "Entreprise de services informatiques à Luxembourg.",
     "source": "OpenStreetMap",
     "osm": "node/11750209129"
+  },
+  {
+    "nom": "42 Luxembourg",
+    "groupe": "education",
+    "metier": "ecole-formation",
+    "ville": "Esch-sur-Alzette",
+    "adresse": "14 Porte de France",
+    "code_postal": "L-4360",
+    "site": "https://42luxembourg.lu/",
+    "description": "École ou centre de formation à Esch-sur-Alzette.",
+    "source": "OpenStreetMap",
+    "osm": "node/11546026732"
   },
   {
     "nom": "46 Am Tuerm",
@@ -465,6 +449,16 @@
     "osm": "node/9074722398"
   },
   {
+    "nom": "Agence R-P Visibility",
+    "groupe": "services-entreprises",
+    "metier": "marketing",
+    "ville": "Walferdange",
+    "email": "rpvisibility@proton.me",
+    "site_texte": "agencerpvisibility.eu",
+    "description": "Agence de relations publiques et de communication basée au Luxembourg, qui travaille avec des entreprises, des indépendants et des porteurs de projets. Ses services : communication d'entreprise, relations avec les médias, image de marque et visibilité en ligne. L'agence édite aussi l'annuaire Annuaire Pro Luxembourg.",
+    "source": "Inscription"
+  },
+  {
     "nom": "Agri-Distribution",
     "groupe": "auto-transport",
     "metier": "pieces-auto",
@@ -775,6 +769,20 @@
     "osm": "node/1699508128"
   },
   {
+    "nom": "All-in metal",
+    "groupe": "industrie",
+    "metier": "fabrication",
+    "ville": "Esch-sur-Alzette",
+    "adresse": "48 Rue Joseph Kieffer",
+    "code_postal": "L-4176",
+    "telephone": "+352 661 237 980",
+    "site": "https://www.all-inmetal.lu",
+    "horaires": "Lun-Ven 08:00-12:00 ; 13:00-17:00",
+    "description": "Fabricant à Esch-sur-Alzette.",
+    "source": "OpenStreetMap",
+    "osm": "node/12802352241"
+  },
+  {
     "nom": "Alles Paletti Café",
     "groupe": "restauration",
     "metier": "cafe",
@@ -787,6 +795,17 @@
     "description": "Café ou bar à Mersch.",
     "source": "OpenStreetMap",
     "osm": "node/10292030529"
+  },
+  {
+    "nom": "Alma Portuguese Kitchen",
+    "groupe": "restauration",
+    "metier": "restaurant",
+    "adresse": "7 Rue de la Gare",
+    "code_postal": "L-6117",
+    "source": "OpenStreetMap",
+    "osm": "node/13907509801",
+    "ville": "Junglinster",
+    "description": "Restaurant à Junglinster."
   },
   {
     "nom": "Alter Domus",
@@ -1004,6 +1023,19 @@
     "description": "Restaurant à Luxembourg.",
     "source": "OpenStreetMap",
     "osm": "way/169658003"
+  },
+  {
+    "nom": "AMECO S.à r.l.",
+    "groupe": "industrie",
+    "metier": "fabrication",
+    "ville": "Roost",
+    "adresse": "2 Route de Bissen",
+    "code_postal": "L-7759",
+    "telephone": "+352 85 97 91-1",
+    "site": "https://www.ameco.lu/",
+    "description": "Fabricant à Roost.",
+    "source": "OpenStreetMap",
+    "osm": "way/49811122"
   },
   {
     "nom": "American Vintage",
@@ -1380,6 +1412,19 @@
     "description": "Lieu de loisirs à Luxembourg.",
     "source": "OpenStreetMap",
     "osm": "way/171829851"
+  },
+  {
+    "nom": "Appart Hotel Ernz Noire",
+    "groupe": "restauration",
+    "metier": "hotel",
+    "adresse": "2 Route de Beaufort",
+    "code_postal": "L-6360",
+    "email": "reservation@ernznoire.lu",
+    "site": "https://ernznoire.lu/",
+    "source": "OpenStreetMap",
+    "osm": "node/13257262401",
+    "ville": "Grundhof",
+    "description": "Hôtel ou hébergement à Grundhof."
   },
   {
     "nom": "Appart-Rent Funckenhaus",
@@ -1783,6 +1828,21 @@
     "osm": "node/4582437757"
   },
   {
+    "nom": "Athena",
+    "groupe": "restauration",
+    "metier": "restaurant",
+    "adresse": "59 Rue Adolphe Fischer",
+    "code_postal": "L-1520",
+    "telephone": "+352 26 48 37 51",
+    "email": "athena1@pt.lu",
+    "site": "https://restaurant-athena.lu/",
+    "horaires": "Mar-Ven 11:30-14:30, 18:30-00:00 ; Sam 18:30-23:00 ; Dim 11:30-14:30",
+    "source": "OpenStreetMap",
+    "osm": "node/930617406",
+    "ville": "Luxembourg",
+    "description": "Restaurant à Luxembourg."
+  },
+  {
     "nom": "Atmos",
     "groupe": "restauration",
     "metier": "restaurant",
@@ -2124,6 +2184,33 @@
     "description": "Magasin d'électronique et informatique à Luxembourg.",
     "source": "OpenStreetMap",
     "osm": "node/2138273355"
+  },
+  {
+    "nom": "Aupa",
+    "groupe": "restauration",
+    "metier": "cafe",
+    "code_postal": "L-1260",
+    "site": "https://www.aupacoffee.com/",
+    "horaires": "Lun-Ven 07:30-16:30 ; Sam 09:00-17:00",
+    "source": "OpenStreetMap",
+    "osm": "node/13244290996",
+    "ville": "Luxembourg",
+    "description": "Café ou bar à Luxembourg."
+  },
+  {
+    "nom": "Aurels Luxembourg",
+    "groupe": "services-entreprises",
+    "metier": "conseil",
+    "ville": "Luxembourg",
+    "adresse": "259 Route de Longwy",
+    "code_postal": "L-1941",
+    "telephone": "+352 621 432 190",
+    "email": "info@aurels.lu",
+    "site": "https://www.aurels.lu/",
+    "horaires": "Lun-Ven 07:00-21:00 ; Sam 08:00-20:00",
+    "description": "Cabinet de conseil à Luxembourg.",
+    "source": "OpenStreetMap",
+    "osm": "node/14272520458"
   },
   {
     "nom": "AURUM",
@@ -2862,6 +2949,20 @@
     "enseigne": "e:bcp"
   },
   {
+    "nom": "Beam Cloud Native DevOps",
+    "groupe": "services-entreprises",
+    "metier": "conseil",
+    "ville": "Luxembourg",
+    "adresse": "28 Rue de Strasbourg",
+    "code_postal": "L-2560",
+    "telephone": "+352 555 683 1",
+    "site": "https://www.beam.lu/",
+    "horaires": "Lun-Ven 09:00-18:00",
+    "description": "Cabinet de conseil à Luxembourg.",
+    "source": "OpenStreetMap",
+    "osm": "node/9684881873"
+  },
+  {
     "nom": "Beauty Barber Shop",
     "groupe": "beaute-loisirs",
     "metier": "coiffeur",
@@ -3519,6 +3620,19 @@
     "osm": "node/11500408538"
   },
   {
+    "nom": "Bernard Massard",
+    "groupe": "industrie",
+    "metier": "viticulture",
+    "ville": "Grevenmacher",
+    "adresse": "8 Rue du Pont",
+    "code_postal": "L-6773",
+    "telephone": "+352 75 05 45 1",
+    "site": "https://www.bernard-massard.lu/",
+    "description": "Vigneron à Grevenmacher.",
+    "source": "OpenStreetMap",
+    "osm": "way/257523385"
+  },
+  {
     "nom": "Bernini",
     "groupe": "restauration",
     "metier": "restaurant",
@@ -3542,6 +3656,19 @@
     "description": "Restaurant à Luxembourg.",
     "source": "OpenStreetMap",
     "osm": "node/2260738699"
+  },
+  {
+    "nom": "BEST ingénieurs-conseils",
+    "groupe": "services-entreprises",
+    "metier": "conseil",
+    "ville": "Senningerberg",
+    "adresse": "2 Rue des Sapins",
+    "code_postal": "L-2513",
+    "telephone": "+352 349090",
+    "site": "https://www.best.lu/",
+    "description": "Cabinet de conseil à Senningerberg.",
+    "source": "OpenStreetMap",
+    "osm": "way/369995296"
   },
   {
     "nom": "Bestial Chill and Grill",
@@ -3973,6 +4100,21 @@
     "osm": "node/6080205006"
   },
   {
+    "nom": "Bitzatelier",
+    "groupe": "industrie",
+    "metier": "fabrication",
+    "ville": "Stadtbredimus",
+    "adresse": "22 Lauthegaass",
+    "code_postal": "L-5450",
+    "telephone": "+352 23 69 84 20",
+    "email": "contact@bitzatelier.lu",
+    "site": "https://www.bitzatelier.lu/",
+    "horaires": "Lun-Ven 09:00-17:00",
+    "description": "Fabricant à Stadtbredimus.",
+    "source": "OpenStreetMap",
+    "osm": "way/643197105"
+  },
+  {
     "nom": "Black Mamba Sàrl",
     "groupe": "restauration",
     "metier": "cafe",
@@ -4335,6 +4477,18 @@
     "description": "Commerce d'alimentation à Dudelange.",
     "source": "OpenStreetMap",
     "osm": "node/643766415"
+  },
+  {
+    "nom": "Bouillon Batignolles Luxembourg",
+    "groupe": "restauration",
+    "metier": "restaurant",
+    "adresse": "1 Rue Nicolas van Werveke",
+    "code_postal": "L-2725",
+    "horaires": "Lun-Ven 11:45-14:00, 18:45-21:30 ; Sam-Dim 11:45-15:00, 18:45-21:30",
+    "source": "OpenStreetMap",
+    "osm": "node/14031054401",
+    "ville": "Luxembourg",
+    "description": "Restaurant à Luxembourg."
   },
   {
     "nom": "Boulangerie Bartholomé",
@@ -4768,6 +4922,19 @@
     "osm": "node/326093179"
   },
   {
+    "nom": "Brasserie de Luxembourg Mousel-Diekirch",
+    "groupe": "industrie",
+    "metier": "brasserie",
+    "ville": "Diekirch",
+    "adresse": "15 Rue de l'Industrie",
+    "code_postal": "L-9250",
+    "telephone": "+352 27 94 01 67",
+    "site": "https://brasseriedeluxembourg.lu/",
+    "description": "Brasserie ou distillerie à Diekirch.",
+    "source": "OpenStreetMap",
+    "osm": "way/663660651"
+  },
+  {
     "nom": "Brasserie des Arquebusiers",
     "groupe": "restauration",
     "metier": "restaurant",
@@ -5085,6 +5252,18 @@
     "osm": "node/1525982023"
   },
   {
+    "nom": "Brasserie Restaurant Osada",
+    "groupe": "restauration",
+    "metier": "restaurant",
+    "code_postal": "L-2143",
+    "telephone": "+352 26 20 21 14",
+    "horaires": "Dim 11:30-14:00 ; Mar 11:30-14:00 ; Mer-Sam 11:30-14:00, 18:00-21:30",
+    "source": "OpenStreetMap",
+    "osm": "node/2321325667",
+    "ville": "Luxembourg",
+    "description": "Restaurant à Luxembourg."
+  },
+  {
     "nom": "Brasserie Seppl",
     "groupe": "restauration",
     "metier": "restaurant",
@@ -5107,6 +5286,20 @@
     "description": "Lieu de loisirs à Wiltz.",
     "source": "OpenStreetMap",
     "osm": "node/944883349"
+  },
+  {
+    "nom": "Brasserie Terres Rouges",
+    "groupe": "restauration",
+    "metier": "restaurant",
+    "adresse": "36 Rue d'Audun",
+    "code_postal": "L-4018",
+    "telephone": "+352661337054",
+    "site": "http://terresrouges.lu",
+    "horaires": "Dim, Mar-Ven 11:30-14:00, 18:00-22:00 ; Sam 18:00-22:00",
+    "source": "OpenStreetMap",
+    "osm": "node/14323320001",
+    "ville": "Esch-sur-Alzette",
+    "description": "Restaurant à Esch-sur-Alzette."
   },
   {
     "nom": "Brasserie Thillenberg",
@@ -5537,6 +5730,32 @@
     "osm": "node/13653516968"
   },
   {
+    "nom": "C.M. Attert",
+    "groupe": "industrie",
+    "metier": "fabrication",
+    "ville": "Boevange-sur-Attert",
+    "adresse": "17 Rue de la Gare",
+    "code_postal": "L-8710",
+    "site": "https://www.cmattert.lu/?page_id=511",
+    "description": "Fabricant à Boevange-sur-Attert.",
+    "source": "OpenStreetMap",
+    "osm": "node/9074722387"
+  },
+  {
+    "nom": "C.M. Services",
+    "groupe": "services-entreprises",
+    "metier": "nettoyage",
+    "ville": "Luxembourg",
+    "adresse": "139 Rue de Mühlenbach",
+    "code_postal": "L-2168",
+    "telephone": "+352 29 08 86",
+    "site": "https://www.cmservices.lu/",
+    "horaires": "Lun-Ven 08:00-12:00, 14:00-17:00 ; jours fériés fermé",
+    "description": "Entreprise de nettoyage à Luxembourg.",
+    "source": "OpenStreetMap",
+    "osm": "node/2218581176"
+  },
+  {
     "nom": "ca(fé)sino",
     "groupe": "restauration",
     "metier": "cafe",
@@ -5557,6 +5776,19 @@
     "description": "Assurance à Luxembourg.",
     "source": "OpenStreetMap",
     "osm": "way/164194788"
+  },
+  {
+    "nom": "Cabinet de Kinésitherapie et de Thérapie Manuelle",
+    "groupe": "sante",
+    "metier": "kinesitherapeute",
+    "adresse": "36 Rue Auguste Charles",
+    "code_postal": "L-1326",
+    "telephone": "+352298365",
+    "site": "https://www.therapiemanuelle.lu/",
+    "source": "OpenStreetMap",
+    "osm": "node/2056856623",
+    "ville": "Luxembourg",
+    "description": "Kinésithérapeute à Luxembourg."
   },
   {
     "nom": "Cabinet de Kinésithérapie",
@@ -6539,6 +6771,20 @@
     "osm": "way/607162942"
   },
   {
+    "nom": "Café des Sports - Käerjeng",
+    "groupe": "restauration",
+    "metier": "cafe",
+    "adresse": "80 Avenue de Luxembourg",
+    "telephone": "+352 26 50 33 57",
+    "email": "team@cafedessports.lu",
+    "site": "https://cafedessports.lu/en",
+    "horaires": "Lun-Dim 09:00-01:00",
+    "source": "OpenStreetMap",
+    "osm": "node/14099267001",
+    "ville": "Käerjeng",
+    "description": "Café ou bar à Käerjeng."
+  },
+  {
     "nom": "Café du Château",
     "groupe": "restauration",
     "metier": "cafe",
@@ -7267,6 +7513,18 @@
     "osm": "node/2149813055"
   },
   {
+    "nom": "Canoe Kayak Lëtzebuerg",
+    "groupe": "beaute-loisirs",
+    "metier": "salle-sport",
+    "adresse": "7 Rue Godchaux",
+    "code_postal": "L-1634",
+    "horaires": "Sam 10:00-10:00",
+    "source": "OpenStreetMap",
+    "osm": "node/14419145501",
+    "ville": "Luxembourg",
+    "description": "Salle de sport ou piscine à Luxembourg."
+  },
+  {
     "nom": "Capelli Hair Salon",
     "groupe": "beaute-loisirs",
     "metier": "coiffeur",
@@ -7720,6 +7978,33 @@
     "osm": "node/1832458399"
   },
   {
+    "nom": "Caves Benoît Kox",
+    "groupe": "industrie",
+    "metier": "viticulture",
+    "ville": "Remich",
+    "adresse": "8 Rue Neuve",
+    "code_postal": "L-5560",
+    "telephone": "+352 621364736",
+    "email": "koxb@pt.lu",
+    "description": "Vigneron à Remich.",
+    "source": "OpenStreetMap",
+    "osm": "node/5024788763"
+  },
+  {
+    "nom": "Caves Claude Bentz",
+    "groupe": "industrie",
+    "metier": "viticulture",
+    "ville": "Remich",
+    "adresse": "36 Route de Mondorf",
+    "code_postal": "L-5552",
+    "telephone": "+352 23 69 9216",
+    "email": "cbentz@pt.lu",
+    "site": "https://www.bentz.lu/",
+    "description": "Vigneron à Remich.",
+    "source": "OpenStreetMap",
+    "osm": "node/5024788768"
+  },
+  {
     "nom": "Caves du Sud",
     "groupe": "commerces",
     "metier": "alimentation",
@@ -7756,6 +8041,34 @@
     "osm": "way/636659899"
   },
   {
+    "nom": "Caves Kox-Plyta Marc",
+    "groupe": "industrie",
+    "metier": "viticulture",
+    "ville": "Remich",
+    "adresse": "32A Route de Mondorf",
+    "code_postal": "L-5552",
+    "telephone": "+352 621384039",
+    "email": "caveskox-plyta@pt.lu",
+    "site": "https://www.caves-kox.lu/",
+    "description": "Vigneron à Remich.",
+    "source": "OpenStreetMap",
+    "osm": "node/5024788769"
+  },
+  {
+    "nom": "Caves Krier Frères",
+    "groupe": "industrie",
+    "metier": "viticulture",
+    "ville": "Remich",
+    "adresse": "1 Montée Saint-Urbain",
+    "code_postal": "L-5573",
+    "telephone": "+352 23 69 601",
+    "email": "caves@krierfreres.lu",
+    "site": "https://krierfreres.lu/",
+    "description": "Vigneron à Remich.",
+    "source": "OpenStreetMap",
+    "osm": "node/5024788758"
+  },
+  {
     "nom": "Caves Leuck-Thull / Restaurant Wäistuff Leuck",
     "groupe": "commerces",
     "metier": "alimentation",
@@ -7768,6 +8081,31 @@
     "description": "Commerce d'alimentation à Lenningen.",
     "source": "OpenStreetMap",
     "osm": "way/254167070"
+  },
+  {
+    "nom": "Caves René Bentz",
+    "groupe": "industrie",
+    "metier": "viticulture",
+    "ville": "Wellenstein",
+    "adresse": "1 Mäsgewaan",
+    "code_postal": "L-5471",
+    "site": "https://cavesrenebentz.lu/",
+    "horaires": "by appointment",
+    "description": "Vigneron à Wellenstein.",
+    "source": "OpenStreetMap",
+    "osm": "way/929799216"
+  },
+  {
+    "nom": "Cebi Luxembourg S.A.",
+    "groupe": "industrie",
+    "metier": "fabrication",
+    "ville": "Steinsel",
+    "adresse": "30 Rue John F. Kennedy",
+    "code_postal": "L-7327",
+    "site": "https://www.cebi.com/en",
+    "description": "Fabricant à Steinsel.",
+    "source": "OpenStreetMap",
+    "osm": "way/107278141"
   },
   {
     "nom": "CEL",
@@ -8050,6 +8388,20 @@
     "osm": "node/11415160698"
   },
   {
+    "nom": "Centre de santé féminine Bloomme",
+    "groupe": "sante",
+    "metier": "clinique",
+    "adresse": "30;32 Rue de Clausen",
+    "code_postal": "L-1342",
+    "telephone": "+352 24 61 00 02",
+    "email": "info@bloomme.lu",
+    "site": "https://www.bloomme.lu/",
+    "source": "OpenStreetMap",
+    "osm": "node/7231625785",
+    "ville": "Luxembourg",
+    "description": "Clinique ou centre médical à Luxembourg."
+  },
+  {
     "nom": "Centre des Sports Belair",
     "groupe": "beaute-loisirs",
     "metier": "salle-sport",
@@ -8316,6 +8668,20 @@
     "description": "Salle de sport ou piscine à Esch-sur-Alzette.",
     "source": "OpenStreetMap",
     "osm": "way/381988722"
+  },
+  {
+    "nom": "Centre National pour Victimes de Violences (CNVV)",
+    "groupe": "sante",
+    "metier": "clinique",
+    "ville": "Luxembourg",
+    "adresse": "3A Val Sainte-Croix",
+    "code_postal": "L-1371",
+    "telephone": "+352 27 55 53 15",
+    "email": "info.cnvv@croix-rouge.lu",
+    "site": "https://violence.lu/centre-national-pour-victimes-de-violences",
+    "horaires": "7j/7, 24h/24",
+    "description": "Le Centre National pour Victimes de Violences (CNVV) reçoit les personnes victimes de violences, qu'elles soient physiques, sexuelles ou psychiques, quel que soit leur âge. Une équipe pluridisciplinaire assure une prise en charge ambulatoire d'urgence : soutien psychosocial, assistance médicale, intervention policière et dépôt de plainte, information juridique. Le centre se trouve au Val Sainte-Croix, près de l'arrêt de tram et de bus Stäreplaz – Etoile. Le portail violence.lu complète cette offre avec des informations, des campagnes de sensibilisation, des outils et des formations.",
+    "source": "Saisie manuelle"
   },
   {
     "nom": "Centre National Sportif et Culturel d'Coque",
@@ -9262,6 +9628,18 @@
     "osm": "node/11662456735"
   },
   {
+    "nom": "Clausel",
+    "groupe": "industrie",
+    "metier": "brasserie",
+    "ville": "Luxembourg",
+    "adresse": "10 Rives de Clausen",
+    "code_postal": "L-2165",
+    "site": "https://www.clausel.lu/",
+    "description": "Brasserie ou distillerie à Luxembourg.",
+    "source": "OpenStreetMap",
+    "osm": "node/5001884322"
+  },
+  {
     "nom": "Clement",
     "groupe": "commerces",
     "metier": "alimentation",
@@ -9586,6 +9964,20 @@
     "osm": "way/669203827"
   },
   {
+    "nom": "Colors Business Center (réception)",
+    "groupe": "services-entreprises",
+    "metier": "coworking",
+    "ville": "Bertrange",
+    "adresse": "19 Rue de l'Industrie",
+    "code_postal": "L-8069",
+    "telephone": "+352 26 97 65 83",
+    "email": "info@colors.lu",
+    "site": "http://colors.lu",
+    "description": "Espace de coworking à Bertrange.",
+    "source": "OpenStreetMap",
+    "osm": "node/14174671791"
+  },
+  {
     "nom": "Colruyt",
     "groupe": "commerces",
     "metier": "alimentation",
@@ -9854,6 +10246,83 @@
     "osm": "way/35603278"
   },
   {
+    "nom": "Crèche a Butzen Ell",
+    "groupe": "education",
+    "metier": "creche",
+    "ville": "Ell",
+    "adresse": "2 Op der Tonn",
+    "code_postal": "L-8531",
+    "telephone": "+352 26 62 08 82",
+    "horaires": "06:30-18:30",
+    "description": "Crèche ou garde d'enfants à Ell.",
+    "source": "OpenStreetMap",
+    "osm": "way/425806016"
+  },
+  {
+    "nom": "Crèche Barbara",
+    "groupe": "education",
+    "metier": "creche",
+    "ville": "Luxembourg",
+    "site": "https://www.crechebarbara.lu/",
+    "description": "Crèche, enseigne présente dans plusieurs localités du Luxembourg.",
+    "source": "OpenStreetMap",
+    "enseigne": "e:creche barbara"
+  },
+  {
+    "nom": "Crèche Boumba",
+    "groupe": "education",
+    "metier": "creche",
+    "ville": "Esch-sur-Alzette",
+    "adresse": "31 Porte de France",
+    "code_postal": "L-4360",
+    "telephone": "+352 26 55 08 08 50",
+    "site": "https://www.boumba.lu",
+    "horaires": "Lun-Ven 07:00-19:00",
+    "description": "Crèche ou garde d'enfants à Esch-sur-Alzette.",
+    "source": "OpenStreetMap",
+    "osm": "node/12097853779"
+  },
+  {
+    "nom": "Crèche Harry’s World",
+    "groupe": "education",
+    "metier": "creche",
+    "ville": "Luxembourg",
+    "adresse": "151 Rue de Merl",
+    "code_postal": "L-2146",
+    "site": "https://creche-harrysworld.lu/",
+    "horaires": "Lun-Ven 06:00-19:00 ; jours fériés fermé",
+    "description": "Crèche ou garde d'enfants à Luxembourg.",
+    "source": "OpenStreetMap",
+    "osm": "node/13309428004"
+  },
+  {
+    "nom": "Crèche Montessori",
+    "groupe": "education",
+    "metier": "creche",
+    "ville": "Dudelange",
+    "adresse": "92A Rue de la Paix",
+    "code_postal": "L-3541",
+    "site": "https://www.rockids.lu/en/creches-day-care-centres/dudelange-3/",
+    "horaires": "Lun-Ven 07:00-19:00",
+    "description": "Crèche ou garde d'enfants à Dudelange.",
+    "source": "OpenStreetMap",
+    "osm": "way/173128683"
+  },
+  {
+    "nom": "Crèche zavanouille&co",
+    "groupe": "education",
+    "metier": "creche",
+    "ville": "Oberpallen",
+    "adresse": "2 Réidenerwee",
+    "code_postal": "L-8552",
+    "telephone": "+352 26 62 57 27",
+    "site": "http://www.crechezavanouille.com/",
+    "horaires": "Lun-Ven 06:45-18:00",
+    "description": "Crèche ou garde d'enfants à Oberpallen.",
+    "source": "OpenStreetMap",
+    "osm": "node/4316311492"
+  },
+  {
     "nom": "Créateur d'Ambiance",
     "groupe": "commerces",
     "metier": "maison",
@@ -10092,6 +10561,19 @@
     "description": "Restaurant à Luxembourg.",
     "source": "OpenStreetMap",
     "osm": "way/171674246"
+  },
+  {
+    "nom": "D'Humeur Végétale",
+    "groupe": "restauration",
+    "metier": "traiteur",
+    "ville": "Dillingen",
+    "adresse": "6 route de Beaufort",
+    "code_postal": "L-6350",
+    "telephone": "+352 621 485 734",
+    "email": "info@dhumeurvegetale.lu",
+    "site": "https://dhumeurvegetale.lu",
+    "description": "D'Humeur Végétale est une entreprise de restauration mobile installée au Luxembourg. Elle est spécialisée dans les boissons détox, sans alcool et faites maison, et propose aussi de la restauration vegan. On la retrouve sur des marchés locaux, notamment à Luxembourg-Ville, et lors d'événements publics ou privés.",
+    "source": "Saisie manuelle"
   },
   {
     "nom": "D'innah",
@@ -10342,6 +10824,19 @@
     "description": "Médecin généraliste à Esch-sur-Alzette.",
     "source": "OpenStreetMap",
     "osm": "node/13440178864"
+  },
+  {
+    "nom": "David's Salon",
+    "groupe": "beaute-loisirs",
+    "metier": "coiffeur",
+    "adresse": "24 Rue Docteur Herr",
+    "code_postal": "L-9048",
+    "telephone": "+352 81 75 28",
+    "horaires": "Mar-Jeu 09:00-12:00, 13:00-18:00 ; Ven 08:00-18:00 ; Sam 07:30-15:00",
+    "source": "OpenStreetMap",
+    "osm": "node/13898909302",
+    "ville": "Ettelbruck",
+    "description": "Salon de coiffure à Ettelbruck."
   },
   {
     "nom": "De Biobuttek",
@@ -10645,6 +11140,20 @@
     "osm": "node/8963502022"
   },
   {
+    "nom": "Deloitte",
+    "groupe": "services-entreprises",
+    "metier": "conseil",
+    "ville": "Luxembourg",
+    "adresse": "20 Boulevard de Kockelscheuer",
+    "code_postal": "L-1821",
+    "telephone": "+352 451451",
+    "site": "https://www.deloitte.com/lu/en.html",
+    "horaires": "Lun-Ven 08:00-18:00 ; Sam-Dim fermé",
+    "description": "Cabinet de conseil à Luxembourg.",
+    "source": "OpenStreetMap",
+    "osm": "node/6071803699"
+  },
+  {
     "nom": "Delta Information Technologies",
     "groupe": "informatique-web",
     "metier": "services-informatiques",
@@ -10827,6 +11336,19 @@
     "osm": "node/3451751158"
   },
   {
+    "nom": "Diedenacker",
+    "groupe": "industrie",
+    "metier": "brasserie",
+    "ville": "Niederdonven",
+    "adresse": "9A Rue Puert",
+    "code_postal": "L-5433",
+    "telephone": "+352 26747108",
+    "site": "https://www.diedenacker.lu/",
+    "description": "Brasserie ou distillerie à Niederdonven.",
+    "source": "OpenStreetMap",
+    "osm": "node/10126125636"
+  },
+  {
     "nom": "Diederich",
     "groupe": "immobilier",
     "metier": "agence-immobiliere",
@@ -10875,6 +11397,20 @@
     "description": "Commerce d'alimentation à Breidweiler.",
     "source": "OpenStreetMap",
     "osm": "way/972284153"
+  },
+  {
+    "nom": "Digital Learning Hub",
+    "groupe": "education",
+    "metier": "ecole-formation",
+    "ville": "Esch-sur-Alzette",
+    "adresse": "14 Porte de France",
+    "code_postal": "L-4360",
+    "telephone": "+352 247-95242",
+    "site": "https://dlh.lu/",
+    "horaires": "Lun-Fa 08:00-16:00",
+    "description": "École ou centre de formation à Esch-sur-Alzette.",
+    "source": "OpenStreetMap",
+    "osm": "node/12744248410"
   },
   {
     "nom": "Digits Solutions Expert comptable & Formations",
@@ -11047,6 +11583,28 @@
     "osm": "node/12063855979"
   },
   {
+    "nom": "DO Recruitment Advisors",
+    "groupe": "services-entreprises",
+    "metier": "ressources-humaines",
+    "ville": "Luxembourg",
+    "adresse": "75 Boulevard Grande-Duchesse Charlotte",
+    "code_postal": "L-1331",
+    "site": "https://www.dorecruit.com/",
+    "description": "Agence de recrutement et d'intérim à Luxembourg.",
+    "source": "OpenStreetMap",
+    "osm": "way/163650141"
+  },
+  {
+    "nom": "Doctena",
+    "groupe": "sante",
+    "metier": "prevention-outils",
+    "ville": "Luxembourg",
+    "site": "https://www.doctena.lu/fr/",
+    "description": "Doctena est une plateforme luxembourgeoise de prise de rendez-vous médicaux en ligne, lancée en 2013 par Patrick Kersten, Marc Molitor et Alain Fontaine. Le site doctena.lu permet de trouver un praticien par spécialité ou par nom, puis de filtrer par lieu, par langue et par disponibilité. Les créneaux affichés sont ceux de l'agenda du médecin, en temps réel. Le patient choisit une date et une heure, réserve, puis reçoit une confirmation par e-mail ou par SMS et un rappel avant sa visite. Il est possible de prendre rendez-vous pour une autre personne, et d'annuler ou de reporter un rendez-vous depuis son compte, sans frais. D'après le site, aucun compte n'est requis pour réserver et le service est gratuit pour les patients.\n\nDoctena indique plus de 10 000 praticiens, plus de 100 spécialités (médecine générale, dentisterie, kinésithérapie, psychologie, gynécologie, ophtalmologie, ORL…) et plus de 55 langues parlées. Le site propose aussi un annuaire médical et paramédical classé par région (Luxembourg-Ville, Esch-sur-Alzette, Differdange, Dudelange, Ettelbruck, Diekirch…), ainsi que des pages pour trouver les médecins, les hôpitaux et les pharmacies de garde. Les professionnels de santé peuvent rejoindre l'offre Doctena Pro. En cas d'urgence, le site rappelle de composer le 112.",
+    "source": "Rédaction",
+    "index": true
+  },
+  {
     "nom": "Docteur Camille Leveque",
     "groupe": "sante",
     "metier": "medecin-generaliste",
@@ -11059,6 +11617,20 @@
     "source": "OpenStreetMap",
     "osm": "node/13440178858",
     "horaires": "Lun-Jeu 08:00-17:00 ; Ven 08:00-12:00"
+  },
+  {
+    "nom": "Dodo",
+    "groupe": "restauration",
+    "metier": "restaurant",
+    "adresse": "4 Rue de la Poste",
+    "code_postal": "L-2346",
+    "telephone": "+352222202",
+    "site": "https://thedodo.lu/",
+    "horaires": "Lun-Dim 12:00-23:00",
+    "source": "OpenStreetMap",
+    "osm": "node/13679014301",
+    "ville": "Luxembourg",
+    "description": "Restaurant à Luxembourg."
   },
   {
     "nom": "Dogs Corner",
@@ -11151,6 +11723,20 @@
     "osm": "node/10131150545"
   },
   {
+    "nom": "Domaine Mathis Bastian",
+    "groupe": "industrie",
+    "metier": "viticulture",
+    "ville": "Remich",
+    "adresse": "3 Rue des Églantiers",
+    "code_postal": "L-5551",
+    "telephone": "+352 23 69 82 95",
+    "email": "domaine.mathisbastian@pt.lu",
+    "site": "https://www.mathisbastian.lu/",
+    "description": "Vigneron à Remich.",
+    "source": "OpenStreetMap",
+    "osm": "way/237960671"
+  },
+  {
     "nom": "Domaine Viticole Krier-Welbes",
     "groupe": "commerces",
     "metier": "alimentation",
@@ -11163,6 +11749,20 @@
     "description": "Commerce d'alimentation à Ellange.",
     "source": "OpenStreetMap",
     "osm": "node/4553823689"
+  },
+  {
+    "nom": "Domaine Viticole Laurent & Rita Kox",
+    "groupe": "industrie",
+    "metier": "viticulture",
+    "ville": "Remich",
+    "adresse": "6A Rue des Prés",
+    "code_postal": "L-5561",
+    "telephone": "+352 23 69 84 94",
+    "email": "kox@pt.lu",
+    "site": "http://www.domainekox.lu/",
+    "description": "Vigneron à Remich.",
+    "source": "OpenStreetMap",
+    "osm": "node/5024788762"
   },
   {
     "nom": "Domino",
@@ -11767,6 +12367,19 @@
     "osm": "node/11050509089"
   },
   {
+    "nom": "Ebi Sushi",
+    "groupe": "restauration",
+    "metier": "restaurant",
+    "adresse": "1 Route de Boudersberg",
+    "code_postal": "L-3428",
+    "site": "https://sushiebi.lu/",
+    "horaires": "Lun-Dim 10:30-13:30, 17:30-21:30",
+    "source": "OpenStreetMap",
+    "osm": "node/14352839902",
+    "ville": "Dudelange",
+    "description": "Restaurant à Dudelange."
+  },
+  {
     "nom": "Echter'Grill",
     "groupe": "restauration",
     "metier": "restaurant",
@@ -11777,6 +12390,18 @@
     "description": "Restaurant à Echternach.",
     "source": "OpenStreetMap",
     "osm": "node/9875109911"
+  },
+  {
+    "nom": "Echternacher Brauerei",
+    "groupe": "industrie",
+    "metier": "brasserie",
+    "ville": "Bech",
+    "adresse": "2 Becher Gare",
+    "code_postal": "L-6230",
+    "site": "https://www.echternacher-brauerei.lu/",
+    "description": "Brasserie ou distillerie à Bech.",
+    "source": "OpenStreetMap",
+    "osm": "node/8441655565"
   },
   {
     "nom": "Ecluse",
@@ -12060,6 +12685,19 @@
     "description": "Électricien à Clervaux.",
     "source": "OpenStreetMap",
     "osm": "node/12162961456"
+  },
+  {
+    "nom": "Electris",
+    "groupe": "industrie",
+    "metier": "energie",
+    "ville": "Mersch",
+    "adresse": "25 Rue Grande-Duchesse Charlotte",
+    "code_postal": "L-7520",
+    "telephone": "+352 32007240",
+    "site": "https://electris.lu",
+    "description": "Entreprise d'énergie à Mersch.",
+    "source": "OpenStreetMap",
+    "osm": "node/3219363739"
   },
   {
     "nom": "Electro Avelca",
@@ -12523,6 +13161,20 @@
     "description": "Restaurant à Leudelange.",
     "source": "OpenStreetMap",
     "osm": "way/45738035"
+  },
+  {
+    "nom": "Etna Gourmet",
+    "groupe": "restauration",
+    "metier": "restaurant",
+    "adresse": "2-4 Avenue du dix septembre",
+    "code_postal": "L-2550",
+    "telephone": "+352661661751",
+    "site": "https://www.etnagourmet.lu/",
+    "horaires": "Lun-Ven 08:00-15:00 ; Sam 08:00-16:00",
+    "source": "OpenStreetMap",
+    "osm": "node/13676362301",
+    "ville": "Luxembourg",
+    "description": "Restaurant à Luxembourg."
   },
   {
     "nom": "Etoile Boutique",
@@ -13088,6 +13740,19 @@
     "osm": "node/12112960665"
   },
   {
+    "nom": "FirstAlloys",
+    "groupe": "industrie",
+    "metier": "fabrication",
+    "ville": "Luxembourg",
+    "adresse": "15 Rue des Jardiniers",
+    "code_postal": "L-1853",
+    "email": "info@firstalloys.com",
+    "site": "https://firstalloys.com/",
+    "description": "Fabricant à Luxembourg.",
+    "source": "OpenStreetMap",
+    "osm": "node/2270440171"
+  },
+  {
     "nom": "Fischels",
     "groupe": "auto-transport",
     "metier": "garage",
@@ -13453,6 +14118,18 @@
     "osm": "node/11910230319"
   },
   {
+    "nom": "Fonderie Massard",
+    "groupe": "industrie",
+    "metier": "fabrication",
+    "ville": "Kayl",
+    "adresse": "88 Rue de Noertzange",
+    "code_postal": "L-3670",
+    "site": "http://www.fonderiemassard.lu/",
+    "description": "Fabricant à Kayl.",
+    "source": "OpenStreetMap",
+    "osm": "way/174757282"
+  },
+  {
     "nom": "Fonk's Backwaren",
     "groupe": "commerces",
     "metier": "alimentation",
@@ -13555,6 +14232,33 @@
     "enseigne": "e:foyer"
   },
   {
+    "nom": "Foyer Calimero",
+    "groupe": "education",
+    "metier": "creche",
+    "ville": "Differdange",
+    "adresse": "1 Rue Saint-Nicolas",
+    "code_postal": "L-4636",
+    "telephone": "+352 27 77 84 70",
+    "email": "foyer.differdange@calimero.lu",
+    "site": "https://calimero.lu/",
+    "description": "Crèche ou garde d'enfants à Differdange.",
+    "source": "OpenStreetMap",
+    "osm": "node/12112960629"
+  },
+  {
+    "nom": "Foyer de jour Butzenhaus",
+    "groupe": "education",
+    "metier": "creche",
+    "ville": "Rollingen",
+    "adresse": "3 Rue de l'École",
+    "code_postal": "L-7532",
+    "site": "https://inter-actions.lu/type_portfolio/foyer-de-jour-butzenhaus/",
+    "horaires": "Lun-Ven 07:00-19:00",
+    "description": "Crèche ou garde d'enfants à Rollingen.",
+    "source": "OpenStreetMap",
+    "osm": "way/316977232"
+  },
+  {
     "nom": "Foyer Penning, Biermann & Associés",
     "groupe": "droit-finance",
     "metier": "assurance",
@@ -13564,6 +14268,18 @@
     "description": "Assurance à Luxembourg.",
     "source": "OpenStreetMap",
     "osm": "way/161863484"
+  },
+  {
+    "nom": "Franck",
+    "groupe": "industrie",
+    "metier": "fabrication",
+    "ville": "Bissen",
+    "adresse": "5 Zone Artisanale et Commerciale Klengbousbierg",
+    "code_postal": "L-7795",
+    "site": "http://www.franck-bissen.lu/front",
+    "description": "Fabricant à Bissen.",
+    "source": "OpenStreetMap",
+    "osm": "way/49811087"
   },
   {
     "nom": "Free Time Café",
@@ -13638,6 +14354,19 @@
     "description": "Magasin de mode à Luxembourg.",
     "source": "OpenStreetMap",
     "osm": "way/1286133724"
+  },
+  {
+    "nom": "FRIET & Co",
+    "groupe": "restauration",
+    "metier": "restaurant",
+    "adresse": "65 Robert-Schuman-Strooss",
+    "code_postal": "L-5751",
+    "telephone": "+352 661 478 280",
+    "horaires": "Mar-Jeu 11:30-13:30, 18:30-21:00",
+    "source": "OpenStreetMap",
+    "osm": "node/14416213301",
+    "ville": "Frisange",
+    "description": "Restaurant à Frisange."
   },
   {
     "nom": "Frising Martine",
@@ -14348,6 +15077,19 @@
     "horaires": "Lun-Ven 06:30-12:00 ; Sam 07:00-12:00"
   },
   {
+    "nom": "GEZIM Intérim",
+    "groupe": "services-entreprises",
+    "metier": "ressources-humaines",
+    "ville": "Belvaux",
+    "adresse": "12 Avenue Du Swing",
+    "code_postal": "L-4367",
+    "telephone": "+352 26 54 79",
+    "horaires": "Lun-Jeu 08:30-12:00, 13:30-18:00 ; Ven 08:30-12:00, 13:30-17:00",
+    "description": "Agence de recrutement et d'intérim à Esch-Belval Belvaux Sanem, Luxembourg.",
+    "source": "OpenStreetMap",
+    "osm": "node/13749453501"
+  },
+  {
     "nom": "GGS Sàrl",
     "groupe": "immobilier",
     "metier": "syndic",
@@ -14791,6 +15533,19 @@
     "horaires": "Lun-Sam 09:00-18:00"
   },
   {
+    "nom": "Grandpa's Greek Souvlaki",
+    "groupe": "restauration",
+    "metier": "restaurant",
+    "adresse": "60 Grand-Rue",
+    "code_postal": "L-1660",
+    "site": "https://www.grandpas.lu/",
+    "horaires": "Lun 18:00-21:00 ; Mar-Ven 11:30-21:00 ; Sam-Dim 13:00-21:00",
+    "source": "OpenStreetMap",
+    "osm": "node/4539334670",
+    "ville": "Luxembourg",
+    "description": "Restaurant à Luxembourg."
+  },
+  {
     "nom": "Green Olive",
     "groupe": "restauration",
     "metier": "restaurant",
@@ -15215,6 +15970,20 @@
     "osm": "node/5017117339"
   },
   {
+    "nom": "Hakuna Matata",
+    "groupe": "education",
+    "metier": "creche",
+    "ville": "Differdange",
+    "adresse": "42 Rue John F. Kennedy",
+    "code_postal": "L-4599",
+    "email": "info@hakunamatata.lu",
+    "site": "https://hakunamatata.lu",
+    "horaires": "Lun-Ven 06:30-19:00",
+    "description": "Crèche ou garde d'enfants à Differdange.",
+    "source": "OpenStreetMap",
+    "osm": "node/12112960551"
+  },
+  {
     "nom": "Halcyon Days",
     "groupe": "restauration",
     "metier": "hotel",
@@ -15386,6 +16155,18 @@
     "osm": "node/11500408536"
   },
   {
+    "nom": "Happy Ramen",
+    "groupe": "restauration",
+    "metier": "restaurant",
+    "adresse": "43 Rue Zénon Bernard",
+    "code_postal": "L-4031",
+    "horaires": "Mer-Lun 11:30-14:00, 17:30-22:00",
+    "source": "OpenStreetMap",
+    "osm": "node/14333229101",
+    "ville": "Esch-sur-Alzette",
+    "description": "Restaurant à Esch-sur-Alzette."
+  },
+  {
     "nom": "Harley Davidson Luxembourg",
     "groupe": "auto-transport",
     "metier": "concessionnaire",
@@ -15544,6 +16325,35 @@
     "description": "Restaurant à Hesperange.",
     "source": "OpenStreetMap",
     "osm": "node/9388411786"
+  },
+  {
+    "nom": "HfM Hoffmann Frères Mersch",
+    "groupe": "industrie",
+    "metier": "energie",
+    "ville": "Mersch",
+    "adresse": "25 Rue Grande-Duchesse Charlotte",
+    "code_postal": "L-7520",
+    "telephone": "+352 3200721",
+    "email": "info@hfm.lu",
+    "site": "https://www.hfm.lu",
+    "horaires": "Lun-Ven 08:00-18:00 ; Sam 08:00-17:00",
+    "description": "Entreprise d'énergie à Mersch.",
+    "source": "OpenStreetMap",
+    "osm": "way/158032916"
+  },
+  {
+    "nom": "Hierber Brennerei",
+    "groupe": "industrie",
+    "metier": "brasserie",
+    "ville": "Herborn",
+    "adresse": "2 Millewee",
+    "code_postal": "L-6665",
+    "telephone": "+352727602",
+    "email": "info@hierber-brennerei.lu",
+    "site": "https://www.hierber-brennerei.lu/",
+    "description": "Brasserie ou distillerie à Herborn.",
+    "source": "OpenStreetMap",
+    "osm": "way/888643414"
   },
   {
     "nom": "Hifi International",
@@ -16029,6 +16839,19 @@
     "description": "Hôtel ou hébergement à Kautenbach.",
     "source": "OpenStreetMap",
     "osm": "way/642134743"
+  },
+  {
+    "nom": "Hugo Coffee & Brunch",
+    "groupe": "restauration",
+    "metier": "restaurant",
+    "adresse": "89 Rue de Luxembourg",
+    "code_postal": "L-8140",
+    "telephone": "+352 621 161 660",
+    "horaires": "Lun-Ven 08:00-17:00 ; Sam-Dim 09:00-17:00",
+    "source": "OpenStreetMap",
+    "osm": "node/12979257901",
+    "ville": "Bridel",
+    "description": "Restaurant à Bridel."
   },
   {
     "nom": "Hygie Dentaire",
@@ -16937,6 +17760,19 @@
     "osm": "node/12099592160"
   },
   {
+    "nom": "Intercoiffure Carine",
+    "groupe": "beaute-loisirs",
+    "metier": "coiffeur",
+    "adresse": "26 Rue Docteur Herr",
+    "code_postal": "L-9048",
+    "telephone": "+352 81 79 49",
+    "horaires": "Mar-Ven 08:30-17:30 ; Sam 08:00-15:00",
+    "source": "OpenStreetMap",
+    "osm": "node/13920381501",
+    "ville": "Ettelbruck",
+    "description": "Salon de coiffure à Ettelbruck."
+  },
+  {
     "nom": "Intersport",
     "groupe": "commerces",
     "metier": "sport-loisirs",
@@ -17025,6 +17861,18 @@
     "description": "Restaurant à Mertert.",
     "source": "OpenStreetMap",
     "osm": "node/1896195318"
+  },
+  {
+    "nom": "J Medical",
+    "groupe": "sante",
+    "metier": "medecin",
+    "adresse": "272 Rue de Neudorf",
+    "code_postal": "L-2222",
+    "telephone": "+352 621 360 242",
+    "source": "OpenStreetMap",
+    "osm": "node/9259048926",
+    "ville": "Luxembourg",
+    "description": "Médecin à Luxembourg."
   },
   {
     "nom": "Jacadi",
@@ -17280,6 +18128,20 @@
     "description": "Garage à Clemency.",
     "source": "OpenStreetMap",
     "osm": "node/9210144187"
+  },
+  {
+    "nom": "Joblin",
+    "groupe": "services-entreprises",
+    "metier": "ressources-humaines",
+    "ville": "Strassen",
+    "adresse": "2A Rue Marguerite Thomas-Clement",
+    "code_postal": "L-8098",
+    "telephone": "+352 621 439 930",
+    "email": "admin@joblin.lu",
+    "site": "https://joblin.lu/",
+    "description": "Agence de recrutement et d'intérim à Strassen.",
+    "source": "OpenStreetMap",
+    "osm": "node/13536544194"
   },
   {
     "nom": "Jockers Martin",
@@ -18031,6 +18893,20 @@
     "osm": "node/11601344461"
   },
   {
+    "nom": "Koch",
+    "groupe": "industrie",
+    "metier": "fabrication",
+    "ville": "Luxembourg",
+    "adresse": "99 Rue de Hollerich",
+    "code_postal": "L-1740",
+    "telephone": "+35228371960",
+    "site": "https://www.kochmetallic.lu/",
+    "horaires": "Lun-Ven 08:00-12:00, 13:00-17:30",
+    "description": "Fabricant à Luxembourg.",
+    "source": "OpenStreetMap",
+    "osm": "node/2361026120"
+  },
+  {
     "nom": "Koener",
     "groupe": "restauration",
     "metier": "hotel",
@@ -18165,6 +19041,22 @@
     "osm": "node/2851256343"
   },
   {
+    "nom": "Krav Maga Center Luxembourg",
+    "groupe": "beaute-loisirs",
+    "metier": "salle-sport",
+    "adresse": "111 Route de Luxembourg",
+    "code_postal": "L-7241",
+    "telephone": "+352 27 99 01 60",
+    "email": "reception4@kravmagacenter.lu",
+    "site": "https://www.kravmagacenter.lu",
+    "horaires": "Lun-Jeu 07:00-22:00 ; Ven 09:00-21:00 ; Sam 09:00-15:00 ; Dim 09:00-13:00",
+    "source": "Rédaction",
+    "osm": "node/6010949360",
+    "ville": "Bereldange",
+    "description": "Le Krav Maga Center Luxembourg est un centre situé route de Luxembourg, à Bereldange. Il propose de la self-défense (krav maga), du fitness et des cours de combat, en petits groupes ou en coaching privé, ainsi qu'un programme de bien-être axé sur le mouvement, la respiration et la récupération. Des cours sont prévus pour les enfants, et des programmes sont destinés aux entreprises. Le centre se dit ouvert à tous les niveaux et à tous les âges, et son équipe annonce une expérience dans la police, l'armée et les arts martiaux. Le site (anglais, français) propose une consultation gratuite, sans contrat. Le centre est ouvert tous les jours. Téléphone : +352 27 99 01 60.",
+    "index": true
+  },
+  {
     "nom": "Kremer",
     "groupe": "commerces",
     "metier": "alimentation",
@@ -18294,6 +19186,18 @@
     "source": "OpenStreetMap",
     "osm": "node/272874194",
     "horaires": "Lun-Ven 08:30-18:30 ; Sam 09:00-12:30"
+  },
+  {
+    "nom": "Käerjenger Musekschoul",
+    "groupe": "education",
+    "metier": "ecole-formation",
+    "ville": "Bascharage",
+    "adresse": "29 Rue de la Résistance",
+    "code_postal": "L-4942",
+    "site": "https://www.kms.lu/",
+    "description": "École ou centre de formation à Bascharage.",
+    "source": "OpenStreetMap",
+    "osm": "way/485994516"
   },
   {
     "nom": "Käerjenger Stuff",
@@ -19097,6 +20001,19 @@
     "osm": "node/2384579103"
   },
   {
+    "nom": "La-Do-Ré Music Academy",
+    "groupe": "education",
+    "metier": "ecole-formation",
+    "ville": "Steinfort",
+    "adresse": "71A Rue de Kleinbettingen",
+    "code_postal": "L-8436",
+    "telephone": "+352 2799 3749",
+    "site": "https://ladore.lu/",
+    "description": "École ou centre de formation à Steinfort.",
+    "source": "OpenStreetMap",
+    "osm": "node/10916761382"
+  },
+  {
     "nom": "Labo librairie",
     "groupe": "commerces",
     "metier": "librairie-cadeaux",
@@ -19174,6 +20091,20 @@
     "source": "OpenStreetMap",
     "osm": "way/247922476",
     "horaires": "Lun-Ven 08:00-17:30"
+  },
+  {
+    "nom": "Laia Guinovart",
+    "groupe": "sante",
+    "metier": "psychotherapeute",
+    "adresse": "30 Rue de Clausen",
+    "code_postal": "L-1342",
+    "telephone": "+352 691 227 493",
+    "email": "bonjour@laia-psy.lu",
+    "site": "https://www.laia-psy.lu/",
+    "source": "OpenStreetMap",
+    "osm": "node/14365478557",
+    "ville": "Luxembourg",
+    "description": "Psychothérapeute à Luxembourg."
   },
   {
     "nom": "Lalux",
@@ -19874,6 +20805,21 @@
     "osm": "node/13283611732"
   },
   {
+    "nom": "Les Copains d'Abord",
+    "groupe": "restauration",
+    "metier": "restaurant",
+    "adresse": "24 Rue de l'Eau",
+    "code_postal": "L-1449",
+    "telephone": "+352 26 20 02 73",
+    "email": "contact@lescopainsdabordlux.com",
+    "site": "https://www.restaurantlescopainsdabordlux.lu/",
+    "horaires": "Lun-Ven 18:00-21:45 ; Sam 12:00-14:00, 18:30-21:45",
+    "source": "OpenStreetMap",
+    "osm": "node/13907446001",
+    "ville": "Luxembourg",
+    "description": "Restaurant à Luxembourg."
+  },
+  {
     "nom": "Les délices de mon moulin",
     "groupe": "restauration",
     "metier": "cafe",
@@ -19927,6 +20873,18 @@
     "osm": "way/89299859"
   },
   {
+    "nom": "Les Trois Petits Cochons",
+    "groupe": "education",
+    "metier": "creche",
+    "ville": "Petit-Nobressart",
+    "adresse": "2 Am Pesch",
+    "code_postal": "L-8557",
+    "site": "https://lestroispetitscochons.lu",
+    "description": "Crèche ou garde d'enfants à Petit-Nobressart.",
+    "source": "OpenStreetMap",
+    "osm": "way/427746177"
+  },
+  {
     "nom": "Les Vents",
     "groupe": "droit-finance",
     "metier": "comptable",
@@ -19950,6 +20908,20 @@
     "description": "Café ou bar à Luxembourg.",
     "source": "OpenStreetMap",
     "osm": "way/172275082"
+  },
+  {
+    "nom": "LEVANTINE",
+    "groupe": "restauration",
+    "metier": "restaurant",
+    "adresse": "24 Rue Notre-Dame",
+    "code_postal": "L-2240",
+    "telephone": "27 91 27 94",
+    "site": "https://levantine.lu/",
+    "horaires": "Dim, Mer-Jeu 12:00-14:00, 18:00-22:00 ; Ven-Sam 12:00-14:00, 18:00-22:30",
+    "source": "OpenStreetMap",
+    "osm": "way/169658004",
+    "ville": "Luxembourg",
+    "description": "Restaurant à Luxembourg."
   },
   {
     "nom": "Lezai",
@@ -20000,6 +20972,17 @@
     "description": "Librairie, papeterie ou cadeaux à Luxembourg.",
     "source": "OpenStreetMap",
     "osm": "node/2217683181"
+  },
+  {
+    "nom": "Librairie Ernster Dudelange",
+    "groupe": "commerces",
+    "metier": "librairie-cadeaux",
+    "adresse": "48-52 Avenue Grande-Duchesse Charlotte",
+    "code_postal": "L-3440",
+    "source": "OpenStreetMap",
+    "osm": "node/4630400750",
+    "ville": "Dudelange",
+    "description": "Librairie, papeterie ou cadeaux à Dudelange."
   },
   {
     "nom": "Librairie Papirus",
@@ -20194,6 +21177,22 @@
     "description": "Banque à Luxembourg.",
     "source": "OpenStreetMap",
     "osm": "way/50193123"
+  },
+  {
+    "nom": "Lombardi Sports",
+    "groupe": "commerces",
+    "metier": "sport-loisirs",
+    "adresse": "69 Parc d'Activités Capellen",
+    "code_postal": "L-8308",
+    "telephone": "+352 26 10 33 36",
+    "email": "info@lombardisports.lu",
+    "site": "https://lombardisports.lu/",
+    "horaires": "Lun-Ven 10:00-18:30 ; Sam 09:00-18:00",
+    "source": "Rédaction",
+    "osm": "node/14317437701",
+    "ville": "Capellen",
+    "description": "Lombardi Sports est une entreprise installée au parc d'activités de Capellen, au Luxembourg. Son site met en avant la personnalisation textile, avec des rubriques consacrées au vélo, à la course à pied et au fitness, et présente des visuels de plusieurs disciplines : football, handball, basket-ball, tennis de table, running, badminton, gymnastique et sports fun. L'entreprise indique réaliser des commandes de toutes tailles, de 1 à 1 000 unités, avec un accompagnement personnalisé et une finition soignée et professionnelle. Une page dédiée au vélo permet de demander un rendez-vous. Contact par e-mail : info@lombardisports.lu. Horaires du lundi au vendredi de 10 h à 18 h 30, et le samedi de 9 h à 18 h.",
+    "index": true
   },
   {
     "nom": "Longchamp",
@@ -20743,6 +21742,19 @@
     "osm": "node/9980085534"
   },
   {
+    "nom": "M E D I + K A Y L",
+    "groupe": "sante",
+    "metier": "medecin",
+    "adresse": "31 Rue Neuve",
+    "code_postal": "L-3781",
+    "telephone": "+352 26 56 06 80",
+    "site": "http://medikayl.lu",
+    "source": "OpenStreetMap",
+    "osm": "node/14138093201",
+    "ville": "Tétange",
+    "description": "Médecin à Tétange."
+  },
+  {
     "nom": "M's Lounge Bar",
     "groupe": "restauration",
     "metier": "cafe",
@@ -20763,6 +21775,20 @@
     "description": "Magasin de mode à Luxembourg.",
     "source": "OpenStreetMap",
     "osm": "way/128402840"
+  },
+  {
+    "nom": "M.E Beauty - Institut de Beauté",
+    "groupe": "beaute-loisirs",
+    "metier": "institut-beaute",
+    "adresse": "20 Grand-Rue",
+    "code_postal": "L-3650",
+    "telephone": "+352 27 52 12 40",
+    "site": "http://mebeauty.lu",
+    "horaires": "Lun-Sam 09:00-19:00",
+    "source": "OpenStreetMap",
+    "osm": "node/14138055801",
+    "ville": "Kayl",
+    "description": "Institut de beauté et bien-être à Kayl."
   },
   {
     "nom": "M.M Restaurant",
@@ -21058,6 +22084,20 @@
     "osm": "node/291231539"
   },
   {
+    "nom": "Maison Viticole Roeder",
+    "groupe": "industrie",
+    "metier": "viticulture",
+    "ville": "Steinheim",
+    "adresse": "27 Rue de la Montagne",
+    "code_postal": "L-6586",
+    "telephone": "+352 691628731",
+    "email": "luc.roeder@biowenzer.lu",
+    "site": "https://biowenzer.wixsite.com/biowenzer",
+    "description": "Vigneron à Steinheim.",
+    "source": "OpenStreetMap",
+    "osm": "node/8976124215"
+  },
+  {
     "nom": "Maisonbleue",
     "groupe": "commerces",
     "metier": "maison",
@@ -21104,6 +22144,21 @@
     "description": "Restaurant à Steinfort.",
     "source": "OpenStreetMap",
     "osm": "node/3736462025"
+  },
+  {
+    "nom": "Mako SA",
+    "groupe": "industrie",
+    "metier": "logistique",
+    "ville": "Bettembourg",
+    "adresse": "242 Zone d'Activité Économique Wolser A",
+    "code_postal": "L-3225",
+    "telephone": "+352 51 93 95",
+    "email": "info@mako.lu",
+    "site": "https://www.mako.lu/",
+    "horaires": "Lun-Jeu 7:00-12:00, 13:00-17:00, Ven 7:00-12:00, 13:00-18:00, Sam 7:30-12:00 ; Dim,jours fériés fermé",
+    "description": "Entreprise de logistique à Bettembourg.",
+    "source": "OpenStreetMap",
+    "osm": "way/85283803"
   },
   {
     "nom": "Malané Julien",
@@ -21402,6 +22457,18 @@
     "osm": "way/174903317"
   },
   {
+    "nom": "Marguerite's",
+    "groupe": "commerces",
+    "metier": "alimentation",
+    "adresse": "5 Rue de la Reine",
+    "code_postal": "L-2418",
+    "horaires": "Lun-Dim 10:00-18:00",
+    "source": "OpenStreetMap",
+    "osm": "node/13963028301",
+    "ville": "Luxembourg",
+    "description": "Commerce d'alimentation à Luxembourg."
+  },
+  {
     "nom": "Maria Bonita",
     "groupe": "restauration",
     "metier": "restaurant",
@@ -21595,6 +22662,18 @@
     "osm": "node/2082578460"
   },
   {
+    "nom": "Matsuri",
+    "groupe": "restauration",
+    "metier": "restaurant",
+    "adresse": "7 Avenue John F. Kennedy",
+    "code_postal": "L-1855",
+    "horaires": "Mar-Sam 11:30-14:30, 18:30-22:30",
+    "source": "OpenStreetMap",
+    "osm": "node/14031054301",
+    "ville": "Luxembourg",
+    "description": "Restaurant à Luxembourg."
+  },
+  {
     "nom": "Max + Moritz",
     "groupe": "restauration",
     "metier": "restaurant",
@@ -21665,6 +22744,19 @@
     "description": "Restaurant, enseigne présente dans plusieurs localités du Luxembourg.",
     "source": "OpenStreetMap",
     "enseigne": "e:mcdonald s"
+  },
+  {
+    "nom": "McKinsey & Company",
+    "groupe": "services-entreprises",
+    "metier": "conseil",
+    "ville": "Luxembourg",
+    "adresse": "40 Avenue Monterey",
+    "code_postal": "L-2163",
+    "telephone": "+352 (26) 56 46 11",
+    "site": "https://www.mckinsey.com/be",
+    "description": "Cabinet de conseil à Luxembourg.",
+    "source": "OpenStreetMap",
+    "osm": "node/6535450827"
   },
   {
     "nom": "Mea Culpa",
@@ -21883,6 +22975,18 @@
     "osm": "node/2042734979"
   },
   {
+    "nom": "Metal-Line",
+    "groupe": "industrie",
+    "metier": "fabrication",
+    "ville": "Michelau",
+    "adresse": "11 Sauerstrooss",
+    "code_postal": "L-9172",
+    "telephone": "+352 621503518",
+    "description": "Fabricant à Michelau.",
+    "source": "OpenStreetMap",
+    "osm": "way/825131126"
+  },
+  {
     "nom": "metropolitan",
     "groupe": "restauration",
     "metier": "cafe",
@@ -22008,6 +23112,17 @@
     "description": "Médecin généraliste à Luxembourg.",
     "source": "OpenStreetMap",
     "osm": "node/11402737327"
+  },
+  {
+    "nom": "Microtarians SIS",
+    "groupe": "education",
+    "metier": "ecole-formation",
+    "ville": "Luxembourg",
+    "adresse": "9 Rue Marie et Joseph Hackin",
+    "site": "https://www.microtarians.com",
+    "description": "École ou centre de formation à Luxembourg.",
+    "source": "OpenStreetMap",
+    "osm": "node/12981790942"
   },
   {
     "nom": "Mido Lux Kebab",
@@ -22163,6 +23278,19 @@
     "description": "Lieu de loisirs à Ettelbruck.",
     "source": "OpenStreetMap",
     "osm": "way/1523970580"
+  },
+  {
+    "nom": "Miolux",
+    "groupe": "batiment",
+    "metier": "menuisier",
+    "ville": "Strassen",
+    "adresse": "152 Rue du Cimetière",
+    "code_postal": "L-8018",
+    "telephone": "+352 24 55 96 79",
+    "email": "info@miolux.lu",
+    "site": "https://www.miolux.lu/",
+    "description": "Menuiserie à Strassen, où se trouve son siège d'exploitation (le siège social est à Baschleiden). Miolux fabrique et pose des cloisons mobiles, fabrique des châssis en aluminium et installe des pergolas bioclimatiques de la marque Renson, dont elle est ambassadrice.",
+    "source": "Saisie manuelle"
   },
   {
     "nom": "Mir së fru",
@@ -22450,6 +23578,20 @@
     "horaires": "Lun-Ven 07:30-17:30 ; Sam 08:00-13:00"
   },
   {
+    "nom": "Montre de Vie",
+    "groupe": "sante",
+    "metier": "prevention-outils",
+    "ville": "Walferdange",
+    "adresse": "",
+    "code_postal": "",
+    "telephone": "",
+    "email": "montredevie@proton.me",
+    "site": "https://montre-de-vie.com/",
+    "logo": "montre-de-vie.webp",
+    "source": "Inscription",
+    "description": "Montre de Vie est un calculateur d'âge biologique et d'espérance de vie sur mesure. Un seul outil, deux informations : vous remplissez un formulaire sur votre mode de vie et vos biomarqueurs, puis un algorithme calcule votre âge biologique et votre espérance de vie, avec une seule réponse, qui se veut honnête. L'outil vous indique ensuite trois leviers prioritaires sur lesquels agir. Son slogan résume l'idée : « Ta vie en temps réel ». Montre de Vie est un outil d'information, qui ne remplace pas l'avis d'un médecin. Vous pouvez contacter son éditeur par e-mail pour toute question sur l'outil ou sur son fonctionnement."
+  },
+  {
     "nom": "Monvillage",
     "groupe": "restauration",
     "metier": "hotel",
@@ -22474,6 +23616,21 @@
     "description": "Hôtel ou hébergement à Walferdange.",
     "source": "OpenStreetMap",
     "osm": "way/117667388"
+  },
+  {
+    "nom": "Mosar",
+    "groupe": "industrie",
+    "metier": "fabrication",
+    "ville": "Niederkorn",
+    "adresse": "8 Zone Artisanale et Commerciale Hahneboesch II",
+    "code_postal": "L-4563",
+    "telephone": "+352 58 47 23",
+    "email": "mmosar@pt.lu",
+    "site": "https://www.marbrerie.lu/",
+    "horaires": "Lun-Ven 09:00-12:00, 13:00-19:00",
+    "description": "Fabricant à Niederkorn.",
+    "source": "OpenStreetMap",
+    "osm": "way/186030357"
   },
   {
     "nom": "Mosella",
@@ -22568,6 +23725,18 @@
     "description": "Restaurant à Luxembourg.",
     "source": "OpenStreetMap",
     "osm": "way/55354720"
+  },
+  {
+    "nom": "Mr. Mai VietNam Food",
+    "groupe": "restauration",
+    "metier": "restaurant",
+    "adresse": "2 Place Léon XIII",
+    "code_postal": "L-1929",
+    "horaires": "Lun-Sam 11:00-14:30, 18:30-21:30",
+    "source": "OpenStreetMap",
+    "osm": "node/14411543502",
+    "ville": "Luxembourg",
+    "description": "Restaurant à Luxembourg."
   },
   {
     "nom": "MS-Pneus",
@@ -22960,6 +24129,15 @@
     "osm": "way/409736578"
   },
   {
+    "nom": "Nappilla",
+    "groupe": "beaute-loisirs",
+    "metier": "loisirs",
+    "ville": "Walferdange",
+    "site": "https://nappilla.home.blog/",
+    "description": "Nappilla est un blog généraliste tourné vers l'écologie. Ses articles se répartissent en six rubriques : zéro déchet et maison, hygiène et règles, santé naturelle et alimentation, bébé et famille, planète et climat, nature et sport durable.",
+    "source": "Inscription"
+  },
+  {
     "nom": "Nara Relax & Restore",
     "groupe": "beaute-loisirs",
     "metier": "institut-beaute",
@@ -22987,6 +24165,16 @@
     "description": "Institut de beauté et bien-être à Dudelange.",
     "source": "OpenStreetMap",
     "osm": "node/9880329732"
+  },
+  {
+    "nom": "Nascht",
+    "groupe": "education",
+    "metier": "creche",
+    "ville": "Luxembourg",
+    "site": "https://www.nascht.lu/",
+    "description": "Crèche, enseigne présente dans plusieurs localités du Luxembourg.",
+    "source": "OpenStreetMap",
+    "enseigne": "e:nascht"
   },
   {
     "nom": "Natha-Line",
@@ -23023,6 +24211,21 @@
     "source": "OpenStreetMap",
     "site": "https://www.naturata.lu/",
     "enseigne": "e:naturata"
+  },
+  {
+    "nom": "Naturcrèche Dippach",
+    "groupe": "education",
+    "metier": "creche",
+    "ville": "Schouweiler",
+    "adresse": "67 Rue de Dahlem",
+    "code_postal": "L-4997",
+    "telephone": "+352 2755 6901",
+    "email": "naturcreche.dippach@croix-rouge.lu",
+    "site": "https://www.croix-rouge.lu/fr/service/maisons-relais-creches/naturcreche-dippach/",
+    "horaires": "Lun-Ven 07:00-19:00",
+    "description": "Crèche ou garde d'enfants à Schouweiler.",
+    "source": "OpenStreetMap",
+    "osm": "node/12612384498"
   },
   {
     "nom": "Nawal Benzerga",
@@ -23413,6 +24616,19 @@
     "osm": "way/159509361"
   },
   {
+    "nom": "Niu Noodle Luxembourg",
+    "groupe": "restauration",
+    "metier": "restaurant",
+    "adresse": "Place de l'Europe",
+    "code_postal": "L-1499",
+    "telephone": "+352 661 686 822",
+    "horaires": "Lun-Ven 11:30-14:00",
+    "source": "OpenStreetMap",
+    "osm": "node/14020116101",
+    "ville": "Luxembourg",
+    "description": "Restaurant à Luxembourg."
+  },
+  {
     "nom": "Nizart Piazza",
     "groupe": "restauration",
     "metier": "restaurant",
@@ -23580,6 +24796,20 @@
     "description": "Hôtel ou hébergement à Bigelbach.",
     "source": "OpenStreetMap",
     "osm": "node/9854985491"
+  },
+  {
+    "nom": "Novea Fleurs",
+    "groupe": "commerces",
+    "metier": "fleuriste",
+    "adresse": "1 Rue Jean-Pierre Michels",
+    "code_postal": "L-4243",
+    "telephone": "26550464",
+    "site": "http://novea-fleurs.com",
+    "horaires": "Lun-Sam 08:00-19:00 ; Dim 08:00-13:00",
+    "source": "OpenStreetMap",
+    "osm": "node/13073867001",
+    "ville": "Esch-sur-Alzette",
+    "description": "Fleuriste à Esch-sur-Alzette."
   },
   {
     "nom": "Novotel Luxembourg Centre",
@@ -23797,6 +25027,18 @@
     "description": "Lieu de loisirs à Soleuvre.",
     "source": "OpenStreetMap",
     "osm": "way/281440032"
+  },
+  {
+    "nom": "Offergeld Logistik",
+    "groupe": "industrie",
+    "metier": "logistique",
+    "ville": "Hautcharage",
+    "adresse": "2 Rue Laangwiss",
+    "code_postal": "L-4940",
+    "site": "https://www.offergeld.de/en/locations/",
+    "description": "Entreprise de logistique à Hautcharage.",
+    "source": "OpenStreetMap",
+    "osm": "relation/8235696"
   },
   {
     "nom": "Oggi e Domani",
@@ -24192,6 +25434,19 @@
     "osm": "node/3872566459"
   },
   {
+    "nom": "Orthopädie Felten",
+    "groupe": "sante",
+    "metier": "pharmacie",
+    "adresse": "45 Avenue Frantz Clément",
+    "code_postal": "L-5612",
+    "telephone": "+3524949273",
+    "site": "https://otfelten.lu/",
+    "source": "OpenStreetMap",
+    "osm": "node/13388919601",
+    "ville": "Mondorf-les-Bains",
+    "description": "Pharmacie à Mondorf-les-Bains."
+  },
+  {
     "nom": "Oscar's Diner",
     "groupe": "restauration",
     "metier": "restaurant",
@@ -24489,6 +25744,19 @@
     "osm": "way/231830532"
   },
   {
+    "nom": "Parc Merveilleux",
+    "groupe": "beaute-loisirs",
+    "metier": "loisirs",
+    "adresse": "Route de Mondorf",
+    "code_postal": "L-3260",
+    "site": "https://www.parc-merveilleux.lu/",
+    "horaires": "Lun-Dim 09:30-19:00",
+    "source": "OpenStreetMap",
+    "osm": "way/574042641",
+    "ville": "Bettembourg",
+    "description": "Lieu de loisirs à Bettembourg."
+  },
+  {
     "nom": "pardonmycloset",
     "groupe": "commerces",
     "metier": "mode",
@@ -24780,6 +26048,18 @@
     "description": "Restaurant à Oberkorn.",
     "source": "OpenStreetMap",
     "osm": "node/2991188038"
+  },
+  {
+    "nom": "Pepe Ristorante Pizzeria",
+    "groupe": "restauration",
+    "metier": "restaurant",
+    "code_postal": "L-1617",
+    "telephone": "+3522777441",
+    "site": "https://pepe-ristorante.lu/accueil.html",
+    "source": "OpenStreetMap",
+    "osm": "node/2184846714",
+    "ville": "Luxembourg",
+    "description": "Restaurant à Luxembourg."
   },
   {
     "nom": "Peppermint Kirchberg",
@@ -25162,6 +26442,19 @@
     "source": "OpenStreetMap",
     "osm": "way/432423930",
     "horaires": "Lun-Ven 08:00-12:00, 13:30-18:30 ; Sam 08:00-12:00"
+  },
+  {
+    "nom": "Pharmacie de Remerschen",
+    "groupe": "sante",
+    "metier": "pharmacie",
+    "adresse": "32A Wäistrooss",
+    "code_postal": "L-5440",
+    "telephone": "+352281078",
+    "site": "https://remerschen.lu/",
+    "source": "OpenStreetMap",
+    "osm": "node/14356418402",
+    "ville": "Remerschen",
+    "description": "Pharmacie à Remerschen."
   },
   {
     "nom": "Pharmacie de Rumelange",
@@ -25836,6 +27129,20 @@
     "osm": "way/215826360"
   },
   {
+    "nom": "Pizzeria du Stade",
+    "groupe": "restauration",
+    "metier": "restaurant",
+    "adresse": "65 Rue du Stade",
+    "code_postal": "L-6725",
+    "email": "pizzeriadustadelux@gmail.com",
+    "site": "https://www.pizzeriadustade.com/",
+    "horaires": "Mar-Sam 17:30-21:45",
+    "source": "OpenStreetMap",
+    "osm": "node/13861049401",
+    "ville": "Grevenmacher",
+    "description": "Restaurant à Grevenmacher."
+  },
+  {
     "nom": "Pizzeria El Barbaro",
     "groupe": "restauration",
     "metier": "restaurant",
@@ -25944,6 +27251,16 @@
     "osm": "node/3219161732"
   },
   {
+    "nom": "Plum'Art",
+    "groupe": "commerces",
+    "metier": "maison",
+    "ville": "Luxembourg",
+    "telephone": "+352 26 35 14 20",
+    "site": "https://www.plum-art.lu/",
+    "description": "Plum'Art est une entreprise familiale de literie, présente depuis 2009 en Belgique et au Luxembourg. Elle propose des matelas, des lits, des boxsprings, des sommiers, des oreillers, des couettes, des canapés-lits et du linge de lit. Parmi ses services : Click & Collect, livraison sur rendez-vous, reprise de l'ancienne literie et service après-vente.",
+    "source": "Saisie manuelle"
+  },
+  {
     "nom": "Podenco",
     "groupe": "restauration",
     "metier": "restaurant",
@@ -26036,6 +27353,18 @@
     "description": "Restaurant à Rodange.",
     "source": "OpenStreetMap",
     "osm": "node/6237030585"
+  },
+  {
+    "nom": "Polsterlux S.à r.l.",
+    "groupe": "industrie",
+    "metier": "fabrication",
+    "ville": "Echternach",
+    "adresse": "9 Rue de la Montagne",
+    "code_postal": "L-6470",
+    "telephone": "+352 27401412",
+    "description": "Fabricant à Echternach.",
+    "source": "OpenStreetMap",
+    "osm": "node/10565430384"
   },
   {
     "nom": "Pomellato",
@@ -26164,6 +27493,18 @@
     "description": "Magasin d'électronique et informatique à Esch-sur-Alzette.",
     "source": "OpenStreetMap",
     "osm": "node/12231637837"
+  },
+  {
+    "nom": "Post Distribution",
+    "groupe": "industrie",
+    "metier": "logistique",
+    "ville": "Windhof",
+    "adresse": "1 Rue Pierre Flammang",
+    "code_postal": "L-8399",
+    "telephone": "+352 26301821",
+    "description": "Entreprise de logistique à Windhof.",
+    "source": "OpenStreetMap",
+    "osm": "way/128851537"
   },
   {
     "nom": "Post Shop",
@@ -26411,6 +27752,32 @@
     "osm": "node/2953929731"
   },
   {
+    "nom": "PwC",
+    "groupe": "services-entreprises",
+    "metier": "conseil",
+    "ville": "Luxembourg",
+    "adresse": "2 Rue Gerhard Mercator",
+    "code_postal": "L-2182",
+    "telephone": "+352 49 48 48 1",
+    "site": "https://www.pwc.lu/",
+    "horaires": "Lun-Ven 08:00-18:00",
+    "description": "Cabinet de conseil à Luxembourg.",
+    "source": "OpenStreetMap",
+    "osm": "way/379951375"
+  },
+  {
+    "nom": "Pâtisserie Alegria",
+    "groupe": "restauration",
+    "metier": "restaurant",
+    "adresse": "19 Rue des Capucins",
+    "code_postal": "L-1313",
+    "horaires": "Mar-Sam 09:00-19:00",
+    "source": "OpenStreetMap",
+    "osm": "node/13907445901",
+    "ville": "Luxembourg",
+    "description": "Restaurant à Luxembourg."
+  },
+  {
     "nom": "Pâtisserie Hoffmann",
     "groupe": "commerces",
     "metier": "alimentation",
@@ -26509,6 +27876,18 @@
     "description": "Restaurant à Luxembourg.",
     "source": "OpenStreetMap",
     "osm": "node/6435513240"
+  },
+  {
+    "nom": "Quadro Delizioso",
+    "groupe": "restauration",
+    "metier": "restaurant",
+    "adresse": "24 Rue de Gasperich",
+    "code_postal": "L-1617",
+    "telephone": "+35224873387",
+    "source": "OpenStreetMap",
+    "osm": "node/2184846946",
+    "ville": "Luxembourg",
+    "description": "Restaurant à Luxembourg."
   },
   {
     "nom": "Quaichleker Bichereck",
@@ -26774,6 +28153,19 @@
     "osm": "node/3082615247"
   },
   {
+    "nom": "Redelux",
+    "groupe": "services-entreprises",
+    "metier": "nettoyage",
+    "ville": "Luxembourg",
+    "adresse": "83 Rue de Strasbourg",
+    "code_postal": "L-2561",
+    "telephone": "+352480 740",
+    "site": "https://www.redelux.lu/",
+    "description": "Entreprise de nettoyage à Luxembourg.",
+    "source": "OpenStreetMap",
+    "osm": "node/2361026142"
+  },
+  {
     "nom": "Reding",
     "groupe": "batiment",
     "metier": "plombier",
@@ -26820,6 +28212,18 @@
     "description": "Lieu de loisirs à Rosport.",
     "source": "OpenStreetMap",
     "osm": "way/134119302"
+  },
+  {
+    "nom": "Reichel",
+    "groupe": "services-entreprises",
+    "metier": "nettoyage",
+    "ville": "Echternach",
+    "adresse": "51 Rue des Remparts",
+    "code_postal": "L-6477",
+    "site": "https://www.gebaeudereinigung-reichel.de/",
+    "description": "Entreprise de nettoyage à Echternach.",
+    "source": "OpenStreetMap",
+    "osm": "way/132654699"
   },
   {
     "nom": "Reiff",
@@ -27031,6 +28435,19 @@
     "description": "Restaurant à Bridel.",
     "source": "OpenStreetMap",
     "osm": "node/13516376379"
+  },
+  {
+    "nom": "Restaurant Chalet am Brill",
+    "groupe": "restauration",
+    "metier": "cafe",
+    "adresse": "Avenue Marie-Adélaïde",
+    "code_postal": "L-5635",
+    "site": "https://www.mondorf.lu/fr/contentmanager/index/content/content_id/392",
+    "horaires": "Mer-Dim 12:00-14:00, 19:00-22:00",
+    "source": "OpenStreetMap",
+    "osm": "node/988594704",
+    "ville": "Mondorf-les-Bains",
+    "description": "Café ou bar à Mondorf-les-Bains."
   },
   {
     "nom": "Restaurant Chen",
@@ -27702,6 +29119,20 @@
     "osm": "way/69353446"
   },
   {
+    "nom": "Rockids",
+    "groupe": "education",
+    "metier": "creche",
+    "ville": "Luxembourg",
+    "adresse": "22 Rue de Strasbourg",
+    "code_postal": "L-2560",
+    "telephone": "+352 621 774 510",
+    "site": "https://rockids.lu/",
+    "horaires": "Lun-Dim,jours fériés 07:00-19:00",
+    "description": "Crèche ou garde d'enfants à Luxembourg.",
+    "source": "OpenStreetMap",
+    "osm": "node/2140152397"
+  },
+  {
     "nom": "Rodif",
     "groupe": "auto-transport",
     "metier": "auto-ecole",
@@ -27904,6 +29335,20 @@
     "osm": "node/1745420674"
   },
   {
+    "nom": "Run Nature",
+    "groupe": "beaute-loisirs",
+    "metier": "sport-plein-air",
+    "ville": "Walferdange",
+    "adresse": "",
+    "code_postal": "",
+    "telephone": "",
+    "email": "sebrunnature@gmail.com",
+    "site": "https://run-nature.com/",
+    "source": "Inscription",
+    "description": "Run Nature est un blog de trail et d'ultra-trail au Luxembourg, consacré aussi à la course à pied et aux activités de plein air dans la Grande Région. Vous y trouverez des retours d'expérience de courses et d'entraînements, des parcours avec traces GPX, des tests de matériel, des articles sur la nutrition et l'entraînement, des idées de randonnée et des outils pour les coureurs. Le blog est tenu par un pratiquant passionné, qui n'est ni médecin du sport, ni diététicien, ni entraîneur diplômé. Les articles s'appuient sur des données réelles et sur le vécu de l'auteur, et distinguent son expérience personnelle de ce qui vaut pour tout le monde. L'auteur peut être contacté par e-mail.",
+    "logo": "run-nature.webp"
+  },
+  {
     "nom": "Ruppert Sarl Oberdonven",
     "groupe": "commerces",
     "metier": "alimentation",
@@ -27954,6 +29399,17 @@
     "osm": "node/12097342957"
   },
   {
+    "nom": "Ryodo",
+    "groupe": "restauration",
+    "metier": "restaurant",
+    "adresse": "27 Rue Raymond Poincaré",
+    "code_postal": "L-2342",
+    "source": "OpenStreetMap",
+    "osm": "node/13907518101",
+    "ville": "Luxembourg",
+    "description": "Restaurant à Luxembourg."
+  },
+  {
     "nom": "Réidener Schwämm",
     "groupe": "beaute-loisirs",
     "metier": "loisirs",
@@ -27991,6 +29447,17 @@
     "description": "Lieu de loisirs à Echternach.",
     "source": "OpenStreetMap",
     "osm": "way/458918210"
+  },
+  {
+    "nom": "Résidence du Lys - Perrin Apartments",
+    "groupe": "restauration",
+    "metier": "hotel",
+    "adresse": "15 Rue Adolphe Fischer",
+    "code_postal": "L-1520",
+    "source": "OpenStreetMap",
+    "osm": "node/13856218601",
+    "ville": "Luxembourg",
+    "description": "Hôtel ou hébergement à Luxembourg."
   },
   {
     "nom": "Rêve de Chine",
@@ -28851,6 +30318,19 @@
     "osm": "node/1512612248"
   },
   {
+    "nom": "Schumacher-Knepper",
+    "groupe": "industrie",
+    "metier": "viticulture",
+    "ville": "Wintrange",
+    "adresse": "28 Wäistrooss",
+    "code_postal": "L-5495",
+    "telephone": "+352 23 60 45",
+    "site": "https://www.schumacher-knepper.lu/index.php/de/",
+    "description": "Vigneron à Wintrange.",
+    "source": "OpenStreetMap",
+    "osm": "node/11652261619"
+  },
+  {
     "nom": "Schumann's Eck",
     "groupe": "restauration",
     "metier": "restaurant",
@@ -28919,6 +30399,19 @@
     "description": "Librairie, papeterie ou cadeaux à Ettelbruck.",
     "source": "OpenStreetMap",
     "osm": "node/4380707493"
+  },
+  {
+    "nom": "SEAI Kokopelli",
+    "groupe": "education",
+    "metier": "creche",
+    "ville": "Bettembourg",
+    "adresse": "185 Route de Mondorf",
+    "code_postal": "L-3260",
+    "site": "https://www.apemh.lu/services/enfants-et-famille/creches-inclusives/kokopelli/",
+    "horaires": "Lun-Ven 07:00-19:00",
+    "description": "Crèche ou garde d'enfants à Bettembourg.",
+    "source": "OpenStreetMap",
+    "osm": "way/574022730"
   },
   {
     "nom": "Seialux",
@@ -29209,6 +30702,18 @@
     "osm": "node/14297057229"
   },
   {
+    "nom": "Silversquare",
+    "groupe": "services-entreprises",
+    "metier": "coworking",
+    "ville": "Luxembourg",
+    "adresse": "21 Rue Glesener",
+    "code_postal": "L-1631",
+    "site": "https://silversquare.lu/",
+    "description": "Espace de coworking à Luxembourg.",
+    "source": "OpenStreetMap",
+    "osm": "node/11709345286"
+  },
+  {
     "nom": "Simon's Plaza",
     "groupe": "restauration",
     "metier": "hotel",
@@ -29408,6 +30913,19 @@
     "osm": "node/2959785422"
   },
   {
+    "nom": "Snack Lara",
+    "groupe": "restauration",
+    "metier": "restaurant",
+    "adresse": "133 Rue de Bonnevoie",
+    "code_postal": "L-1261",
+    "site": "http://snacklara.lu",
+    "horaires": "Lun-Dim 10:30-23:30",
+    "source": "OpenStreetMap",
+    "osm": "node/2056856652",
+    "ville": "Luxembourg",
+    "description": "Restaurant à Luxembourg."
+  },
+  {
     "nom": "Snack Shop Beim Marcel",
     "groupe": "commerces",
     "metier": "alimentation",
@@ -29554,6 +31072,19 @@
     "osm": "node/3065485753"
   },
   {
+    "nom": "Soludec",
+    "groupe": "industrie",
+    "metier": "fabrication",
+    "ville": "Niederkorn",
+    "adresse": "5 Zone Artisanale Gadderscheier",
+    "code_postal": "L-4570",
+    "telephone": "+352 26 59 91",
+    "site": "https://www.soludec.lu/",
+    "description": "Fabricant à Niederkorn.",
+    "source": "OpenStreetMap",
+    "osm": "way/280029676"
+  },
+  {
     "nom": "Sommellerie de France",
     "groupe": "commerces",
     "metier": "alimentation",
@@ -29628,6 +31159,19 @@
     "osm": "way/169622644"
   },
   {
+    "nom": "Souvlaki The Original - City",
+    "groupe": "restauration",
+    "metier": "restaurant",
+    "code_postal": "L-1249",
+    "telephone": "+352 27 40 99 99",
+    "site": "https://souvlaki.vpn.gr/",
+    "horaires": "Mar-Ven 11:15-14:15, 18:30-21:15 ; Sam 12:00-21:45",
+    "source": "OpenStreetMap",
+    "osm": "node/8593269985",
+    "ville": "Luxembourg",
+    "description": "Restaurant à Luxembourg."
+  },
+  {
     "nom": "Sovem Bains",
     "groupe": "commerces",
     "metier": "maison",
@@ -29641,6 +31185,20 @@
     "description": "Magasin maison et décoration à Luxembourg.",
     "source": "OpenStreetMap",
     "osm": "way/81016786"
+  },
+  {
+    "nom": "Spatzennascht",
+    "groupe": "education",
+    "metier": "creche",
+    "ville": "Dudelange",
+    "adresse": "74 Rue de la Fontaine",
+    "code_postal": "L-3470",
+    "telephone": "+352 26 51 10 12",
+    "email": "info@spatzennascht.lu",
+    "site": "https://www.spatzennascht.lu/",
+    "description": "Crèche ou garde d'enfants à Dudelange.",
+    "source": "OpenStreetMap",
+    "osm": "way/173925365"
   },
   {
     "nom": "Spazio",
@@ -30037,6 +31595,18 @@
     "description": "Salle de sport ou piscine à Oberkorn.",
     "source": "OpenStreetMap",
     "osm": "node/2782355470"
+  },
+  {
+    "nom": "Superman.lu",
+    "groupe": "batiment",
+    "metier": "amenagement-interieur",
+    "ville": "Dahlem",
+    "adresse": "19 Rue de Hivange",
+    "code_postal": "L-8351",
+    "telephone": "+352 661 251 177",
+    "site": "https://superman.lu/",
+    "description": "Aménagement d'intérieur à Dahlem. L'entreprise propose des travaux intérieurs (peinture, tapisserie, revêtements de sol, rénovation), le montage de meubles, le jardinage, le débarras et le nettoyage extérieur, au Luxembourg et alentours.",
+    "source": "Saisie manuelle"
   },
   {
     "nom": "Supermarché Star",
@@ -30604,6 +32174,18 @@
     "osm": "node/1178975105"
   },
   {
+    "nom": "TerraVia SA",
+    "groupe": "industrie",
+    "metier": "logistique",
+    "ville": "Bettembourg",
+    "adresse": "126 Zone d'Activité Économique Wolser A",
+    "code_postal": "L-3225",
+    "site": "https://www.terravia.lu/",
+    "description": "Entreprise de logistique à Bettembourg.",
+    "source": "OpenStreetMap",
+    "osm": "way/44786330"
+  },
+  {
     "nom": "Tesla",
     "groupe": "auto-transport",
     "metier": "concessionnaire",
@@ -30665,6 +32247,21 @@
     "description": "Magasin de mode à Luxembourg.",
     "source": "OpenStreetMap",
     "osm": "node/13291571732"
+  },
+  {
+    "nom": "Thai House",
+    "groupe": "restauration",
+    "metier": "restaurant",
+    "adresse": "19 Rue des Capucins",
+    "code_postal": "L-1313",
+    "telephone": "+352 47 12 40",
+    "email": "contact@thaihouse.lu",
+    "site": "https://thaihouse.lu",
+    "horaires": "Lun-Sam 12:00-14:00, 19:00-22:00",
+    "source": "OpenStreetMap",
+    "osm": "node/1798571734",
+    "ville": "Luxembourg",
+    "description": "Restaurant à Luxembourg."
   },
   {
     "nom": "Thai tae",
@@ -30820,6 +32417,20 @@
     "description": "Restaurant à Redange.",
     "source": "OpenStreetMap",
     "osm": "way/429703233"
+  },
+  {
+    "nom": "The Office",
+    "groupe": "services-entreprises",
+    "metier": "coworking",
+    "ville": "Luxembourg",
+    "adresse": "29 Boulevard Prince Henri",
+    "code_postal": "L-1724",
+    "telephone": "+352 621 703 530",
+    "site": "https://theoffice.lu/",
+    "horaires": "Lun-Ven 08:00-18:00",
+    "description": "Espace de coworking à Luxembourg.",
+    "source": "OpenStreetMap",
+    "osm": "node/7625587869"
   },
   {
     "nom": "The Red Face",
@@ -31143,6 +32754,37 @@
     "osm": "node/13618914767"
   },
   {
+    "nom": "Top-Optic",
+    "groupe": "sante",
+    "metier": "opticien",
+    "adresse": "1 Avenue de la Liberté",
+    "telephone": "+352 58 29 38",
+    "email": "top@topoptic.lu",
+    "site": "https://www.topoptic.lu/",
+    "source": "Rédaction",
+    "osm": "node/3030151437",
+    "ville": "Differdange",
+    "code_postal": "L-4601",
+    "horaires": "Mar-Ven 09:00-18:00 ; Sam 09:00-14:00",
+    "description": "Top-Optic est un opticien et audioprothésiste installé avenue de la Liberté, à Differdange. Le magasin indique être ouvert depuis 1995 et proposer, sur plus de 150 m², un large choix de montures de vue, de lunettes de soleil et de sport. Le site affiche les logos de marques comme Ray-Ban, Oakley, Zeiss ou Seiko. Il présente aussi des lentilles de contact journalières DAILIES (Alcon) et des solutions d'entretien Biotrue et Opti-Free PureMoist. Côté audition, on y trouve des appareils auditifs et des protections auditives Lapperre ; le magasin se déclare distributeur agréé des écouteurs Ultimate Ears. Il propose des jumelles. Le site, en français, anglais et allemand, permet de demander un rendez-vous avec un audiologue.",
+    "index": true
+  },
+  {
+    "nom": "Topolino",
+    "groupe": "education",
+    "metier": "creche",
+    "ville": "Differdange",
+    "adresse": "37 Rue Asca Rampini",
+    "code_postal": "L-4546",
+    "telephone": "+352 58 29 57-1",
+    "email": "topolino@apemh.lu",
+    "site": "https://www.apemh.lu/services/enfants-et-famille/creches-inclusives/topolino/",
+    "horaires": "Lun-Ven 07:00-19:00 ; Sam,Dim,jours fériés fermé",
+    "description": "Crèche ou garde d'enfants à Differdange.",
+    "source": "OpenStreetMap",
+    "osm": "node/13440219896"
+  },
+  {
     "nom": "Topsolar",
     "groupe": "batiment",
     "metier": "chauffagiste",
@@ -31217,6 +32859,20 @@
     "description": "Hôtel ou hébergement à Berdorf.",
     "source": "OpenStreetMap",
     "osm": "way/137078749"
+  },
+  {
+    "nom": "training.lu (Magic Moving Pixel s.a.)",
+    "groupe": "education",
+    "metier": "ecole-formation",
+    "ville": "Dudelange",
+    "adresse": "23 Avenue Grande-Duchesse Charlotte",
+    "code_postal": "L-3441",
+    "telephone": "+352 547575",
+    "site": "http://www.training.lu/",
+    "horaires": "Lun-Ven 09:00-17:00",
+    "description": "École ou centre de formation à Dudelange.",
+    "source": "OpenStreetMap",
+    "osm": "node/8676886229"
   },
   {
     "nom": "Trattoria da Gino",
@@ -31336,6 +32992,31 @@
     "description": "Lieu de loisirs à Esch-sur-Sûre.",
     "source": "OpenStreetMap",
     "osm": "node/8607035009"
+  },
+  {
+    "nom": "Twisted Cat",
+    "groupe": "industrie",
+    "metier": "brasserie",
+    "ville": "Dudelange",
+    "adresse": "2 Place Thierry Van Werveke",
+    "code_postal": "L-3481",
+    "site": "https://www.thetwistedcat.com/",
+    "description": "Brasserie ou distillerie à Dudelange.",
+    "source": "OpenStreetMap",
+    "osm": "node/11290320544"
+  },
+  {
+    "nom": "Ubik Services",
+    "groupe": "services-entreprises",
+    "metier": "conseil",
+    "ville": "Luxembourg",
+    "adresse": "19 Avenue du Bois",
+    "code_postal": "L-1251",
+    "site": "https://ubik.lu",
+    "horaires": "Lun-Ven 09:00-17:00",
+    "description": "Cabinet de conseil à Luxembourg.",
+    "source": "OpenStreetMap",
+    "osm": "node/7781528283"
   },
   {
     "nom": "UBS",
@@ -32013,6 +33694,19 @@
     "osm": "way/162076931"
   },
   {
+    "nom": "VisionLux",
+    "groupe": "sante",
+    "metier": "opticien",
+    "adresse": "31 Rue Neuve",
+    "code_postal": "L-3781",
+    "telephone": "+352 26 56 17 63",
+    "site": "http://visionlux.lu",
+    "source": "OpenStreetMap",
+    "osm": "node/14138099001",
+    "ville": "Tétange",
+    "description": "Opticien à Tétange."
+  },
+  {
     "nom": "Vito's",
     "groupe": "restauration",
     "metier": "restaurant",
@@ -32574,6 +34268,19 @@
     "osm": "way/131299775"
   },
   {
+    "nom": "Xanh",
+    "groupe": "restauration",
+    "metier": "restaurant",
+    "adresse": "14 Porte de France",
+    "code_postal": "L-4360",
+    "site": "https://www.xanhcuisine.com",
+    "horaires": "Lun-Jeu 11:00-14:30 ; Ven 11:00-21:00 ; Sam 18:00-21:00",
+    "source": "OpenStreetMap",
+    "osm": "node/6398949127",
+    "ville": "Esch-sur-Alzette",
+    "description": "Restaurant à Esch-sur-Alzette."
+  },
+  {
     "nom": "YangZhou",
     "groupe": "restauration",
     "metier": "restaurant",
@@ -32587,6 +34294,20 @@
     "description": "Restaurant à Capellen.",
     "source": "OpenStreetMap",
     "osm": "node/4422130002"
+  },
+  {
+    "nom": "Yashiki Sushi",
+    "groupe": "restauration",
+    "metier": "restaurant",
+    "adresse": "2a Rue Saint-Michel",
+    "code_postal": "L-5637",
+    "telephone": "+352 26 67 26 12",
+    "site": "http://staroftokyo.lu",
+    "horaires": "Mar-Dim 12:00-14:00, 18:00-22:30",
+    "source": "OpenStreetMap",
+    "osm": "node/14020057002",
+    "ville": "Mondorf-les-Bains",
+    "description": "Restaurant à Mondorf-les-Bains."
   },
   {
     "nom": "Yo-Chi",
@@ -32888,6 +34609,44 @@
     "osm": "way/174547317"
   },
   {
+    "nom": "École de musique de Pétange",
+    "groupe": "education",
+    "metier": "ecole-formation",
+    "ville": "Pétange",
+    "adresse": "50 Rue Batty Weber",
+    "code_postal": "L-4784",
+    "telephone": "+352 50 12 51 56 01",
+    "site": "https://www.museksschoul.lu/",
+    "description": "École ou centre de formation à Pétange.",
+    "source": "OpenStreetMap",
+    "osm": "way/1139669530"
+  },
+  {
+    "nom": "École de musique régionale de Differdange",
+    "groupe": "education",
+    "metier": "ecole-formation",
+    "ville": "Differdange",
+    "adresse": "38 Avenue Charlotte",
+    "code_postal": "L-4530",
+    "telephone": "+352 58 77 1 19 32",
+    "site": "https://edmdifferdange.lu/",
+    "description": "École ou centre de formation à Differdange.",
+    "source": "OpenStreetMap",
+    "osm": "node/12564960176"
+  },
+  {
+    "nom": "École régionale de musique de la Ville d'Echternach",
+    "groupe": "education",
+    "metier": "ecole-formation",
+    "ville": "Echternach",
+    "adresse": "10 Rue des Merciers",
+    "code_postal": "L-6464",
+    "site": "https://emechternach.com/",
+    "description": "École ou centre de formation à Echternach.",
+    "source": "OpenStreetMap",
+    "osm": "way/89699867"
+  },
+  {
     "nom": "Épicerie Costavert",
     "groupe": "commerces",
     "metier": "alimentation",
@@ -32934,1230 +34693,5 @@
     "description": "Commerce d'alimentation à Vianden.",
     "source": "OpenStreetMap",
     "osm": "node/8174216208"
-  },
-  {
-    "nom": "Aurels Luxembourg",
-    "groupe": "services-entreprises",
-    "metier": "conseil",
-    "ville": "Luxembourg",
-    "adresse": "259 Route de Longwy",
-    "code_postal": "L-1941",
-    "telephone": "+352 621 432 190",
-    "email": "info@aurels.lu",
-    "site": "https://www.aurels.lu/",
-    "horaires": "Lun-Ven 07:00-21:00 ; Sam 08:00-20:00",
-    "description": "Cabinet de conseil à Luxembourg.",
-    "source": "OpenStreetMap",
-    "osm": "node/14272520458"
-  },
-  {
-    "nom": "Beam Cloud Native DevOps",
-    "groupe": "services-entreprises",
-    "metier": "conseil",
-    "ville": "Luxembourg",
-    "adresse": "28 Rue de Strasbourg",
-    "code_postal": "L-2560",
-    "telephone": "+352 555 683 1",
-    "site": "https://www.beam.lu/",
-    "horaires": "Lun-Ven 09:00-18:00",
-    "description": "Cabinet de conseil à Luxembourg.",
-    "source": "OpenStreetMap",
-    "osm": "node/9684881873"
-  },
-  {
-    "nom": "BEST ingénieurs-conseils",
-    "groupe": "services-entreprises",
-    "metier": "conseil",
-    "ville": "Senningerberg",
-    "adresse": "2 Rue des Sapins",
-    "code_postal": "L-2513",
-    "telephone": "+352 349090",
-    "site": "https://www.best.lu/",
-    "description": "Cabinet de conseil à Senningerberg.",
-    "source": "OpenStreetMap",
-    "osm": "way/369995296"
-  },
-  {
-    "nom": "C.M. Services",
-    "groupe": "services-entreprises",
-    "metier": "nettoyage",
-    "ville": "Luxembourg",
-    "adresse": "139 Rue de Mühlenbach",
-    "code_postal": "L-2168",
-    "telephone": "+352 29 08 86",
-    "site": "https://www.cmservices.lu/",
-    "horaires": "Lun-Ven 08:00-12:00, 14:00-17:00 ; jours fériés fermé",
-    "description": "Entreprise de nettoyage à Luxembourg.",
-    "source": "OpenStreetMap",
-    "osm": "node/2218581176"
-  },
-  {
-    "nom": "Colors Business Center (réception)",
-    "groupe": "services-entreprises",
-    "metier": "coworking",
-    "ville": "Bertrange",
-    "adresse": "19 Rue de l'Industrie",
-    "code_postal": "L-8069",
-    "telephone": "+352 26 97 65 83",
-    "email": "info@colors.lu",
-    "site": "http://colors.lu",
-    "description": "Espace de coworking à Bertrange.",
-    "source": "OpenStreetMap",
-    "osm": "node/14174671791"
-  },
-  {
-    "nom": "Deloitte",
-    "groupe": "services-entreprises",
-    "metier": "conseil",
-    "ville": "Luxembourg",
-    "adresse": "20 Boulevard de Kockelscheuer",
-    "code_postal": "L-1821",
-    "telephone": "+352 451451",
-    "site": "https://www.deloitte.com/lu/en.html",
-    "horaires": "Lun-Ven 08:00-18:00 ; Sam-Dim fermé",
-    "description": "Cabinet de conseil à Luxembourg.",
-    "source": "OpenStreetMap",
-    "osm": "node/6071803699"
-  },
-  {
-    "nom": "DO Recruitment Advisors",
-    "groupe": "services-entreprises",
-    "metier": "ressources-humaines",
-    "ville": "Luxembourg",
-    "adresse": "75 Boulevard Grande-Duchesse Charlotte",
-    "code_postal": "L-1331",
-    "site": "https://www.dorecruit.com/",
-    "description": "Agence de recrutement et d'intérim à Luxembourg.",
-    "source": "OpenStreetMap",
-    "osm": "way/163650141"
-  },
-  {
-    "nom": "GEZIM Intérim",
-    "groupe": "services-entreprises",
-    "metier": "ressources-humaines",
-    "ville": "Belvaux",
-    "adresse": "12 Avenue Du Swing",
-    "code_postal": "L-4367",
-    "telephone": "+352 26 54 79",
-    "horaires": "Lun-Jeu 08:30-12:00, 13:30-18:00 ; Ven 08:30-12:00, 13:30-17:00",
-    "description": "Agence de recrutement et d'intérim à Esch-Belval Belvaux Sanem, Luxembourg.",
-    "source": "OpenStreetMap",
-    "osm": "node/13749453501"
-  },
-  {
-    "nom": "Joblin",
-    "groupe": "services-entreprises",
-    "metier": "ressources-humaines",
-    "ville": "Strassen",
-    "adresse": "2A Rue Marguerite Thomas-Clement",
-    "code_postal": "L-8098",
-    "telephone": "+352 621 439 930",
-    "email": "admin@joblin.lu",
-    "site": "https://joblin.lu/",
-    "description": "Agence de recrutement et d'intérim à Strassen.",
-    "source": "OpenStreetMap",
-    "osm": "node/13536544194"
-  },
-  {
-    "nom": "McKinsey & Company",
-    "groupe": "services-entreprises",
-    "metier": "conseil",
-    "ville": "Luxembourg",
-    "adresse": "40 Avenue Monterey",
-    "code_postal": "L-2163",
-    "telephone": "+352 (26) 56 46 11",
-    "site": "https://www.mckinsey.com/be",
-    "description": "Cabinet de conseil à Luxembourg.",
-    "source": "OpenStreetMap",
-    "osm": "node/6535450827"
-  },
-  {
-    "nom": "PwC",
-    "groupe": "services-entreprises",
-    "metier": "conseil",
-    "ville": "Luxembourg",
-    "adresse": "2 Rue Gerhard Mercator",
-    "code_postal": "L-2182",
-    "telephone": "+352 49 48 48 1",
-    "site": "https://www.pwc.lu/",
-    "horaires": "Lun-Ven 08:00-18:00",
-    "description": "Cabinet de conseil à Luxembourg.",
-    "source": "OpenStreetMap",
-    "osm": "way/379951375"
-  },
-  {
-    "nom": "Redelux",
-    "groupe": "services-entreprises",
-    "metier": "nettoyage",
-    "ville": "Luxembourg",
-    "adresse": "83 Rue de Strasbourg",
-    "code_postal": "L-2561",
-    "telephone": "+352480 740",
-    "site": "https://www.redelux.lu/",
-    "description": "Entreprise de nettoyage à Luxembourg.",
-    "source": "OpenStreetMap",
-    "osm": "node/2361026142"
-  },
-  {
-    "nom": "Reichel",
-    "groupe": "services-entreprises",
-    "metier": "nettoyage",
-    "ville": "Echternach",
-    "adresse": "51 Rue des Remparts",
-    "code_postal": "L-6477",
-    "site": "https://www.gebaeudereinigung-reichel.de/",
-    "description": "Entreprise de nettoyage à Echternach.",
-    "source": "OpenStreetMap",
-    "osm": "way/132654699"
-  },
-  {
-    "nom": "Silversquare",
-    "groupe": "services-entreprises",
-    "metier": "coworking",
-    "ville": "Luxembourg",
-    "adresse": "21 Rue Glesener",
-    "code_postal": "L-1631",
-    "site": "https://silversquare.lu/",
-    "description": "Espace de coworking à Luxembourg.",
-    "source": "OpenStreetMap",
-    "osm": "node/11709345286"
-  },
-  {
-    "nom": "The Office",
-    "groupe": "services-entreprises",
-    "metier": "coworking",
-    "ville": "Luxembourg",
-    "adresse": "29 Boulevard Prince Henri",
-    "code_postal": "L-1724",
-    "telephone": "+352 621 703 530",
-    "site": "https://theoffice.lu/",
-    "horaires": "Lun-Ven 08:00-18:00",
-    "description": "Espace de coworking à Luxembourg.",
-    "source": "OpenStreetMap",
-    "osm": "node/7625587869"
-  },
-  {
-    "nom": "Ubik Services",
-    "groupe": "services-entreprises",
-    "metier": "conseil",
-    "ville": "Luxembourg",
-    "adresse": "19 Avenue du Bois",
-    "code_postal": "L-1251",
-    "site": "https://ubik.lu",
-    "horaires": "Lun-Ven 09:00-17:00",
-    "description": "Cabinet de conseil à Luxembourg.",
-    "source": "OpenStreetMap",
-    "osm": "node/7781528283"
-  },
-  {
-    "nom": "42 Luxembourg",
-    "groupe": "education",
-    "metier": "ecole-formation",
-    "ville": "Esch-sur-Alzette",
-    "adresse": "14 Porte de France",
-    "code_postal": "L-4360",
-    "site": "https://42luxembourg.lu/",
-    "description": "École ou centre de formation à Esch-sur-Alzette.",
-    "source": "OpenStreetMap",
-    "osm": "node/11546026732"
-  },
-  {
-    "nom": "All-in metal",
-    "groupe": "industrie",
-    "metier": "fabrication",
-    "ville": "Esch-sur-Alzette",
-    "adresse": "48 Rue Joseph Kieffer",
-    "code_postal": "L-4176",
-    "telephone": "+352 661 237 980",
-    "site": "https://www.all-inmetal.lu",
-    "horaires": "Lun-Ven 08:00-12:00 ; 13:00-17:00",
-    "description": "Fabricant à Esch-sur-Alzette.",
-    "source": "OpenStreetMap",
-    "osm": "node/12802352241"
-  },
-  {
-    "nom": "AMECO S.à r.l.",
-    "groupe": "industrie",
-    "metier": "fabrication",
-    "ville": "Roost",
-    "adresse": "2 Route de Bissen",
-    "code_postal": "L-7759",
-    "telephone": "+352 85 97 91-1",
-    "site": "https://www.ameco.lu/",
-    "description": "Fabricant à Roost.",
-    "source": "OpenStreetMap",
-    "osm": "way/49811122"
-  },
-  {
-    "nom": "Bernard Massard",
-    "groupe": "industrie",
-    "metier": "viticulture",
-    "ville": "Grevenmacher",
-    "adresse": "8 Rue du Pont",
-    "code_postal": "L-6773",
-    "telephone": "+352 75 05 45 1",
-    "site": "https://www.bernard-massard.lu/",
-    "description": "Vigneron à Grevenmacher.",
-    "source": "OpenStreetMap",
-    "osm": "way/257523385"
-  },
-  {
-    "nom": "Bitzatelier",
-    "groupe": "industrie",
-    "metier": "fabrication",
-    "ville": "Stadtbredimus",
-    "adresse": "22 Lauthegaass",
-    "code_postal": "L-5450",
-    "telephone": "+352 23 69 84 20",
-    "email": "contact@bitzatelier.lu",
-    "site": "https://www.bitzatelier.lu/",
-    "horaires": "Lun-Ven 09:00-17:00",
-    "description": "Fabricant à Stadtbredimus.",
-    "source": "OpenStreetMap",
-    "osm": "way/643197105"
-  },
-  {
-    "nom": "Brasserie de Luxembourg Mousel-Diekirch",
-    "groupe": "industrie",
-    "metier": "brasserie",
-    "ville": "Diekirch",
-    "adresse": "15 Rue de l'Industrie",
-    "code_postal": "L-9250",
-    "telephone": "+352 27 94 01 67",
-    "site": "https://brasseriedeluxembourg.lu/",
-    "description": "Brasserie ou distillerie à Diekirch.",
-    "source": "OpenStreetMap",
-    "osm": "way/663660651"
-  },
-  {
-    "nom": "C.M. Attert",
-    "groupe": "industrie",
-    "metier": "fabrication",
-    "ville": "Boevange-sur-Attert",
-    "adresse": "17 Rue de la Gare",
-    "code_postal": "L-8710",
-    "site": "https://www.cmattert.lu/?page_id=511",
-    "description": "Fabricant à Boevange-sur-Attert.",
-    "source": "OpenStreetMap",
-    "osm": "node/9074722387"
-  },
-  {
-    "nom": "Caves Benoît Kox",
-    "groupe": "industrie",
-    "metier": "viticulture",
-    "ville": "Remich",
-    "adresse": "8 Rue Neuve",
-    "code_postal": "L-5560",
-    "telephone": "+352 621364736",
-    "email": "koxb@pt.lu",
-    "description": "Vigneron à Remich.",
-    "source": "OpenStreetMap",
-    "osm": "node/5024788763"
-  },
-  {
-    "nom": "Caves Claude Bentz",
-    "groupe": "industrie",
-    "metier": "viticulture",
-    "ville": "Remich",
-    "adresse": "36 Route de Mondorf",
-    "code_postal": "L-5552",
-    "telephone": "+352 23 69 9216",
-    "email": "cbentz@pt.lu",
-    "site": "https://www.bentz.lu/",
-    "description": "Vigneron à Remich.",
-    "source": "OpenStreetMap",
-    "osm": "node/5024788768"
-  },
-  {
-    "nom": "Caves Kox-Plyta Marc",
-    "groupe": "industrie",
-    "metier": "viticulture",
-    "ville": "Remich",
-    "adresse": "32A Route de Mondorf",
-    "code_postal": "L-5552",
-    "telephone": "+352 621384039",
-    "email": "caveskox-plyta@pt.lu",
-    "site": "https://www.caves-kox.lu/",
-    "description": "Vigneron à Remich.",
-    "source": "OpenStreetMap",
-    "osm": "node/5024788769"
-  },
-  {
-    "nom": "Caves Krier Frères",
-    "groupe": "industrie",
-    "metier": "viticulture",
-    "ville": "Remich",
-    "adresse": "1 Montée Saint-Urbain",
-    "code_postal": "L-5573",
-    "telephone": "+352 23 69 601",
-    "email": "caves@krierfreres.lu",
-    "site": "https://krierfreres.lu/",
-    "description": "Vigneron à Remich.",
-    "source": "OpenStreetMap",
-    "osm": "node/5024788758"
-  },
-  {
-    "nom": "Caves René Bentz",
-    "groupe": "industrie",
-    "metier": "viticulture",
-    "ville": "Wellenstein",
-    "adresse": "1 Mäsgewaan",
-    "code_postal": "L-5471",
-    "site": "https://cavesrenebentz.lu/",
-    "horaires": "by appointment",
-    "description": "Vigneron à Wellenstein.",
-    "source": "OpenStreetMap",
-    "osm": "way/929799216"
-  },
-  {
-    "nom": "Cebi Luxembourg S.A.",
-    "groupe": "industrie",
-    "metier": "fabrication",
-    "ville": "Steinsel",
-    "adresse": "30 Rue John F. Kennedy",
-    "code_postal": "L-7327",
-    "site": "https://www.cebi.com/en",
-    "description": "Fabricant à Steinsel.",
-    "source": "OpenStreetMap",
-    "osm": "way/107278141"
-  },
-  {
-    "nom": "Clausel",
-    "groupe": "industrie",
-    "metier": "brasserie",
-    "ville": "Luxembourg",
-    "adresse": "10 Rives de Clausen",
-    "code_postal": "L-2165",
-    "site": "https://www.clausel.lu/",
-    "description": "Brasserie ou distillerie à Luxembourg.",
-    "source": "OpenStreetMap",
-    "osm": "node/5001884322"
-  },
-  {
-    "nom": "Crèche a Butzen Ell",
-    "groupe": "education",
-    "metier": "creche",
-    "ville": "Ell",
-    "adresse": "2 Op der Tonn",
-    "code_postal": "L-8531",
-    "telephone": "+352 26 62 08 82",
-    "horaires": "06:30-18:30",
-    "description": "Crèche ou garde d'enfants à Ell.",
-    "source": "OpenStreetMap",
-    "osm": "way/425806016"
-  },
-  {
-    "nom": "Crèche Boumba",
-    "groupe": "education",
-    "metier": "creche",
-    "ville": "Esch-sur-Alzette",
-    "adresse": "31 Porte de France",
-    "code_postal": "L-4360",
-    "telephone": "+352 26 55 08 08 50",
-    "site": "https://www.boumba.lu",
-    "horaires": "Lun-Ven 07:00-19:00",
-    "description": "Crèche ou garde d'enfants à Esch-sur-Alzette.",
-    "source": "OpenStreetMap",
-    "osm": "node/12097853779"
-  },
-  {
-    "nom": "Crèche Harry’s World",
-    "groupe": "education",
-    "metier": "creche",
-    "ville": "Luxembourg",
-    "adresse": "151 Rue de Merl",
-    "code_postal": "L-2146",
-    "site": "https://creche-harrysworld.lu/",
-    "horaires": "Lun-Ven 06:00-19:00 ; jours fériés fermé",
-    "description": "Crèche ou garde d'enfants à Luxembourg.",
-    "source": "OpenStreetMap",
-    "osm": "node/13309428004"
-  },
-  {
-    "nom": "Crèche Montessori",
-    "groupe": "education",
-    "metier": "creche",
-    "ville": "Dudelange",
-    "adresse": "92A Rue de la Paix",
-    "code_postal": "L-3541",
-    "site": "https://www.rockids.lu/en/creches-day-care-centres/dudelange-3/",
-    "horaires": "Lun-Ven 07:00-19:00",
-    "description": "Crèche ou garde d'enfants à Dudelange.",
-    "source": "OpenStreetMap",
-    "osm": "way/173128683"
-  },
-  {
-    "nom": "Crèche zavanouille&co",
-    "groupe": "education",
-    "metier": "creche",
-    "ville": "Oberpallen",
-    "adresse": "2 Réidenerwee",
-    "code_postal": "L-8552",
-    "telephone": "+352 26 62 57 27",
-    "site": "http://www.crechezavanouille.com/",
-    "horaires": "Lun-Ven 06:45-18:00",
-    "description": "Crèche ou garde d'enfants à Oberpallen.",
-    "source": "OpenStreetMap",
-    "osm": "node/4316311492"
-  },
-  {
-    "nom": "Diedenacker",
-    "groupe": "industrie",
-    "metier": "brasserie",
-    "ville": "Niederdonven",
-    "adresse": "9A Rue Puert",
-    "code_postal": "L-5433",
-    "telephone": "+352 26747108",
-    "site": "https://www.diedenacker.lu/",
-    "description": "Brasserie ou distillerie à Niederdonven.",
-    "source": "OpenStreetMap",
-    "osm": "node/10126125636"
-  },
-  {
-    "nom": "Digital Learning Hub",
-    "groupe": "education",
-    "metier": "ecole-formation",
-    "ville": "Esch-sur-Alzette",
-    "adresse": "14 Porte de France",
-    "code_postal": "L-4360",
-    "telephone": "+352 247-95242",
-    "site": "https://dlh.lu/",
-    "horaires": "Lun-Fa 08:00-16:00",
-    "description": "École ou centre de formation à Esch-sur-Alzette.",
-    "source": "OpenStreetMap",
-    "osm": "node/12744248410"
-  },
-  {
-    "nom": "Domaine Mathis Bastian",
-    "groupe": "industrie",
-    "metier": "viticulture",
-    "ville": "Remich",
-    "adresse": "3 Rue des Églantiers",
-    "code_postal": "L-5551",
-    "telephone": "+352 23 69 82 95",
-    "email": "domaine.mathisbastian@pt.lu",
-    "site": "https://www.mathisbastian.lu/",
-    "description": "Vigneron à Remich.",
-    "source": "OpenStreetMap",
-    "osm": "way/237960671"
-  },
-  {
-    "nom": "Domaine Viticole Laurent & Rita Kox",
-    "groupe": "industrie",
-    "metier": "viticulture",
-    "ville": "Remich",
-    "adresse": "6A Rue des Prés",
-    "code_postal": "L-5561",
-    "telephone": "+352 23 69 84 94",
-    "email": "kox@pt.lu",
-    "site": "http://www.domainekox.lu/",
-    "description": "Vigneron à Remich.",
-    "source": "OpenStreetMap",
-    "osm": "node/5024788762"
-  },
-  {
-    "nom": "Echternacher Brauerei",
-    "groupe": "industrie",
-    "metier": "brasserie",
-    "ville": "Bech",
-    "adresse": "2 Becher Gare",
-    "code_postal": "L-6230",
-    "site": "https://www.echternacher-brauerei.lu/",
-    "description": "Brasserie ou distillerie à Bech.",
-    "source": "OpenStreetMap",
-    "osm": "node/8441655565"
-  },
-  {
-    "nom": "Electris",
-    "groupe": "industrie",
-    "metier": "energie",
-    "ville": "Mersch",
-    "adresse": "25 Rue Grande-Duchesse Charlotte",
-    "code_postal": "L-7520",
-    "telephone": "+352 32007240",
-    "site": "https://electris.lu",
-    "description": "Entreprise d'énergie à Mersch.",
-    "source": "OpenStreetMap",
-    "osm": "node/3219363739"
-  },
-  {
-    "nom": "FirstAlloys",
-    "groupe": "industrie",
-    "metier": "fabrication",
-    "ville": "Luxembourg",
-    "adresse": "15 Rue des Jardiniers",
-    "code_postal": "L-1853",
-    "email": "info@firstalloys.com",
-    "site": "https://firstalloys.com/",
-    "description": "Fabricant à Luxembourg.",
-    "source": "OpenStreetMap",
-    "osm": "node/2270440171"
-  },
-  {
-    "nom": "Fonderie Massard",
-    "groupe": "industrie",
-    "metier": "fabrication",
-    "ville": "Kayl",
-    "adresse": "88 Rue de Noertzange",
-    "code_postal": "L-3670",
-    "site": "http://www.fonderiemassard.lu/",
-    "description": "Fabricant à Kayl.",
-    "source": "OpenStreetMap",
-    "osm": "way/174757282"
-  },
-  {
-    "nom": "Foyer Calimero",
-    "groupe": "education",
-    "metier": "creche",
-    "ville": "Differdange",
-    "adresse": "1 Rue Saint-Nicolas",
-    "code_postal": "L-4636",
-    "telephone": "+352 27 77 84 70",
-    "email": "foyer.differdange@calimero.lu",
-    "site": "https://calimero.lu/",
-    "description": "Crèche ou garde d'enfants à Differdange.",
-    "source": "OpenStreetMap",
-    "osm": "node/12112960629"
-  },
-  {
-    "nom": "Foyer de jour Butzenhaus",
-    "groupe": "education",
-    "metier": "creche",
-    "ville": "Rollingen",
-    "adresse": "3 Rue de l'École",
-    "code_postal": "L-7532",
-    "site": "https://inter-actions.lu/type_portfolio/foyer-de-jour-butzenhaus/",
-    "horaires": "Lun-Ven 07:00-19:00",
-    "description": "Crèche ou garde d'enfants à Rollingen.",
-    "source": "OpenStreetMap",
-    "osm": "way/316977232"
-  },
-  {
-    "nom": "Franck",
-    "groupe": "industrie",
-    "metier": "fabrication",
-    "ville": "Bissen",
-    "adresse": "5 Zone Artisanale et Commerciale Klengbousbierg",
-    "code_postal": "L-7795",
-    "site": "http://www.franck-bissen.lu/front",
-    "description": "Fabricant à Bissen.",
-    "source": "OpenStreetMap",
-    "osm": "way/49811087"
-  },
-  {
-    "nom": "Hakuna Matata",
-    "groupe": "education",
-    "metier": "creche",
-    "ville": "Differdange",
-    "adresse": "42 Rue John F. Kennedy",
-    "code_postal": "L-4599",
-    "email": "info@hakunamatata.lu",
-    "site": "https://hakunamatata.lu",
-    "horaires": "Lun-Ven 06:30-19:00",
-    "description": "Crèche ou garde d'enfants à Differdange.",
-    "source": "OpenStreetMap",
-    "osm": "node/12112960551"
-  },
-  {
-    "nom": "HfM Hoffmann Frères Mersch",
-    "groupe": "industrie",
-    "metier": "energie",
-    "ville": "Mersch",
-    "adresse": "25 Rue Grande-Duchesse Charlotte",
-    "code_postal": "L-7520",
-    "telephone": "+352 3200721",
-    "email": "info@hfm.lu",
-    "site": "https://www.hfm.lu",
-    "horaires": "Lun-Ven 08:00-18:00 ; Sam 08:00-17:00",
-    "description": "Entreprise d'énergie à Mersch.",
-    "source": "OpenStreetMap",
-    "osm": "way/158032916"
-  },
-  {
-    "nom": "Hierber Brennerei",
-    "groupe": "industrie",
-    "metier": "brasserie",
-    "ville": "Herborn",
-    "adresse": "2 Millewee",
-    "code_postal": "L-6665",
-    "telephone": "+352727602",
-    "email": "info@hierber-brennerei.lu",
-    "site": "https://www.hierber-brennerei.lu/",
-    "description": "Brasserie ou distillerie à Herborn.",
-    "source": "OpenStreetMap",
-    "osm": "way/888643414"
-  },
-  {
-    "nom": "Koch",
-    "groupe": "industrie",
-    "metier": "fabrication",
-    "ville": "Luxembourg",
-    "adresse": "99 Rue de Hollerich",
-    "code_postal": "L-1740",
-    "telephone": "+35228371960",
-    "site": "https://www.kochmetallic.lu/",
-    "horaires": "Lun-Ven 08:00-12:00, 13:00-17:30",
-    "description": "Fabricant à Luxembourg.",
-    "source": "OpenStreetMap",
-    "osm": "node/2361026120"
-  },
-  {
-    "nom": "Käerjenger Musekschoul",
-    "groupe": "education",
-    "metier": "ecole-formation",
-    "ville": "Bascharage",
-    "adresse": "29 Rue de la Résistance",
-    "code_postal": "L-4942",
-    "site": "https://www.kms.lu/",
-    "description": "École ou centre de formation à Bascharage.",
-    "source": "OpenStreetMap",
-    "osm": "way/485994516"
-  },
-  {
-    "nom": "La-Do-Ré Music Academy",
-    "groupe": "education",
-    "metier": "ecole-formation",
-    "ville": "Steinfort",
-    "adresse": "71A Rue de Kleinbettingen",
-    "code_postal": "L-8436",
-    "telephone": "+352 2799 3749",
-    "site": "https://ladore.lu/",
-    "description": "École ou centre de formation à Steinfort.",
-    "source": "OpenStreetMap",
-    "osm": "node/10916761382"
-  },
-  {
-    "nom": "Les Trois Petits Cochons",
-    "groupe": "education",
-    "metier": "creche",
-    "ville": "Petit-Nobressart",
-    "adresse": "2 Am Pesch",
-    "code_postal": "L-8557",
-    "site": "https://lestroispetitscochons.lu",
-    "description": "Crèche ou garde d'enfants à Petit-Nobressart.",
-    "source": "OpenStreetMap",
-    "osm": "way/427746177"
-  },
-  {
-    "nom": "Maison Viticole Roeder",
-    "groupe": "industrie",
-    "metier": "viticulture",
-    "ville": "Steinheim",
-    "adresse": "27 Rue de la Montagne",
-    "code_postal": "L-6586",
-    "telephone": "+352 691628731",
-    "email": "luc.roeder@biowenzer.lu",
-    "site": "https://biowenzer.wixsite.com/biowenzer",
-    "description": "Vigneron à Steinheim.",
-    "source": "OpenStreetMap",
-    "osm": "node/8976124215"
-  },
-  {
-    "nom": "Mako SA",
-    "groupe": "industrie",
-    "metier": "logistique",
-    "ville": "Bettembourg",
-    "adresse": "242 Zone d'Activité Économique Wolser A",
-    "code_postal": "L-3225",
-    "telephone": "+352 51 93 95",
-    "email": "info@mako.lu",
-    "site": "https://www.mako.lu/",
-    "horaires": "Lun-Jeu 7:00-12:00, 13:00-17:00, Ven 7:00-12:00, 13:00-18:00, Sam 7:30-12:00 ; Dim,jours fériés fermé",
-    "description": "Entreprise de logistique à Bettembourg.",
-    "source": "OpenStreetMap",
-    "osm": "way/85283803"
-  },
-  {
-    "nom": "Metal-Line",
-    "groupe": "industrie",
-    "metier": "fabrication",
-    "ville": "Michelau",
-    "adresse": "11 Sauerstrooss",
-    "code_postal": "L-9172",
-    "telephone": "+352 621503518",
-    "description": "Fabricant à Michelau.",
-    "source": "OpenStreetMap",
-    "osm": "way/825131126"
-  },
-  {
-    "nom": "Microtarians SIS",
-    "groupe": "education",
-    "metier": "ecole-formation",
-    "ville": "Luxembourg",
-    "adresse": "9 Rue Marie et Joseph Hackin",
-    "site": "https://www.microtarians.com",
-    "description": "École ou centre de formation à Luxembourg.",
-    "source": "OpenStreetMap",
-    "osm": "node/12981790942"
-  },
-  {
-    "nom": "Mosar",
-    "groupe": "industrie",
-    "metier": "fabrication",
-    "ville": "Niederkorn",
-    "adresse": "8 Zone Artisanale et Commerciale Hahneboesch II",
-    "code_postal": "L-4563",
-    "telephone": "+352 58 47 23",
-    "email": "mmosar@pt.lu",
-    "site": "https://www.marbrerie.lu/",
-    "horaires": "Lun-Ven 09:00-12:00, 13:00-19:00",
-    "description": "Fabricant à Niederkorn.",
-    "source": "OpenStreetMap",
-    "osm": "way/186030357"
-  },
-  {
-    "nom": "Naturcrèche Dippach",
-    "groupe": "education",
-    "metier": "creche",
-    "ville": "Schouweiler",
-    "adresse": "67 Rue de Dahlem",
-    "code_postal": "L-4997",
-    "telephone": "+352 2755 6901",
-    "email": "naturcreche.dippach@croix-rouge.lu",
-    "site": "https://www.croix-rouge.lu/fr/service/maisons-relais-creches/naturcreche-dippach/",
-    "horaires": "Lun-Ven 07:00-19:00",
-    "description": "Crèche ou garde d'enfants à Schouweiler.",
-    "source": "OpenStreetMap",
-    "osm": "node/12612384498"
-  },
-  {
-    "nom": "Offergeld Logistik",
-    "groupe": "industrie",
-    "metier": "logistique",
-    "ville": "Hautcharage",
-    "adresse": "2 Rue Laangwiss",
-    "code_postal": "L-4940",
-    "site": "https://www.offergeld.de/en/locations/",
-    "description": "Entreprise de logistique à Hautcharage.",
-    "source": "OpenStreetMap",
-    "osm": "relation/8235696"
-  },
-  {
-    "nom": "Polsterlux S.à r.l.",
-    "groupe": "industrie",
-    "metier": "fabrication",
-    "ville": "Echternach",
-    "adresse": "9 Rue de la Montagne",
-    "code_postal": "L-6470",
-    "telephone": "+352 27401412",
-    "description": "Fabricant à Echternach.",
-    "source": "OpenStreetMap",
-    "osm": "node/10565430384"
-  },
-  {
-    "nom": "Post Distribution",
-    "groupe": "industrie",
-    "metier": "logistique",
-    "ville": "Windhof",
-    "adresse": "1 Rue Pierre Flammang",
-    "code_postal": "L-8399",
-    "telephone": "+352 26301821",
-    "description": "Entreprise de logistique à Windhof.",
-    "source": "OpenStreetMap",
-    "osm": "way/128851537"
-  },
-  {
-    "nom": "Rockids",
-    "groupe": "education",
-    "metier": "creche",
-    "ville": "Luxembourg",
-    "adresse": "22 Rue de Strasbourg",
-    "code_postal": "L-2560",
-    "telephone": "+352 621 774 510",
-    "site": "https://rockids.lu/",
-    "horaires": "Lun-Dim,jours fériés 07:00-19:00",
-    "description": "Crèche ou garde d'enfants à Luxembourg.",
-    "source": "OpenStreetMap",
-    "osm": "node/2140152397"
-  },
-  {
-    "nom": "Schumacher-Knepper",
-    "groupe": "industrie",
-    "metier": "viticulture",
-    "ville": "Wintrange",
-    "adresse": "28 Wäistrooss",
-    "code_postal": "L-5495",
-    "telephone": "+352 23 60 45",
-    "site": "https://www.schumacher-knepper.lu/index.php/de/",
-    "description": "Vigneron à Wintrange.",
-    "source": "OpenStreetMap",
-    "osm": "node/11652261619"
-  },
-  {
-    "nom": "SEAI Kokopelli",
-    "groupe": "education",
-    "metier": "creche",
-    "ville": "Bettembourg",
-    "adresse": "185 Route de Mondorf",
-    "code_postal": "L-3260",
-    "site": "https://www.apemh.lu/services/enfants-et-famille/creches-inclusives/kokopelli/",
-    "horaires": "Lun-Ven 07:00-19:00",
-    "description": "Crèche ou garde d'enfants à Bettembourg.",
-    "source": "OpenStreetMap",
-    "osm": "way/574022730"
-  },
-  {
-    "nom": "Soludec",
-    "groupe": "industrie",
-    "metier": "fabrication",
-    "ville": "Niederkorn",
-    "adresse": "5 Zone Artisanale Gadderscheier",
-    "code_postal": "L-4570",
-    "telephone": "+352 26 59 91",
-    "site": "https://www.soludec.lu/",
-    "description": "Fabricant à Niederkorn.",
-    "source": "OpenStreetMap",
-    "osm": "way/280029676"
-  },
-  {
-    "nom": "Spatzennascht",
-    "groupe": "education",
-    "metier": "creche",
-    "ville": "Dudelange",
-    "adresse": "74 Rue de la Fontaine",
-    "code_postal": "L-3470",
-    "telephone": "+352 26 51 10 12",
-    "email": "info@spatzennascht.lu",
-    "site": "https://www.spatzennascht.lu/",
-    "description": "Crèche ou garde d'enfants à Dudelange.",
-    "source": "OpenStreetMap",
-    "osm": "way/173925365"
-  },
-  {
-    "nom": "TerraVia SA",
-    "groupe": "industrie",
-    "metier": "logistique",
-    "ville": "Bettembourg",
-    "adresse": "126 Zone d'Activité Économique Wolser A",
-    "code_postal": "L-3225",
-    "site": "https://www.terravia.lu/",
-    "description": "Entreprise de logistique à Bettembourg.",
-    "source": "OpenStreetMap",
-    "osm": "way/44786330"
-  },
-  {
-    "nom": "Topolino",
-    "groupe": "education",
-    "metier": "creche",
-    "ville": "Differdange",
-    "adresse": "37 Rue Asca Rampini",
-    "code_postal": "L-4546",
-    "telephone": "+352 58 29 57-1",
-    "email": "topolino@apemh.lu",
-    "site": "https://www.apemh.lu/services/enfants-et-famille/creches-inclusives/topolino/",
-    "horaires": "Lun-Ven 07:00-19:00 ; Sam,Dim,jours fériés fermé",
-    "description": "Crèche ou garde d'enfants à Differdange.",
-    "source": "OpenStreetMap",
-    "osm": "node/13440219896"
-  },
-  {
-    "nom": "training.lu (Magic Moving Pixel s.a.)",
-    "groupe": "education",
-    "metier": "ecole-formation",
-    "ville": "Dudelange",
-    "adresse": "23 Avenue Grande-Duchesse Charlotte",
-    "code_postal": "L-3441",
-    "telephone": "+352 547575",
-    "site": "http://www.training.lu/",
-    "horaires": "Lun-Ven 09:00-17:00",
-    "description": "École ou centre de formation à Dudelange.",
-    "source": "OpenStreetMap",
-    "osm": "node/8676886229"
-  },
-  {
-    "nom": "Twisted Cat",
-    "groupe": "industrie",
-    "metier": "brasserie",
-    "ville": "Dudelange",
-    "adresse": "2 Place Thierry Van Werveke",
-    "code_postal": "L-3481",
-    "site": "https://www.thetwistedcat.com/",
-    "description": "Brasserie ou distillerie à Dudelange.",
-    "source": "OpenStreetMap",
-    "osm": "node/11290320544"
-  },
-  {
-    "nom": "École de musique de Pétange",
-    "groupe": "education",
-    "metier": "ecole-formation",
-    "ville": "Pétange",
-    "adresse": "50 Rue Batty Weber",
-    "code_postal": "L-4784",
-    "telephone": "+352 50 12 51 56 01",
-    "site": "https://www.museksschoul.lu/",
-    "description": "École ou centre de formation à Pétange.",
-    "source": "OpenStreetMap",
-    "osm": "way/1139669530"
-  },
-  {
-    "nom": "École de musique régionale de Differdange",
-    "groupe": "education",
-    "metier": "ecole-formation",
-    "ville": "Differdange",
-    "adresse": "38 Avenue Charlotte",
-    "code_postal": "L-4530",
-    "telephone": "+352 58 77 1 19 32",
-    "site": "https://edmdifferdange.lu/",
-    "description": "École ou centre de formation à Differdange.",
-    "source": "OpenStreetMap",
-    "osm": "node/12564960176"
-  },
-  {
-    "nom": "École régionale de musique de la Ville d'Echternach",
-    "groupe": "education",
-    "metier": "ecole-formation",
-    "ville": "Echternach",
-    "adresse": "10 Rue des Merciers",
-    "code_postal": "L-6464",
-    "site": "https://emechternach.com/",
-    "description": "École ou centre de formation à Echternach.",
-    "source": "OpenStreetMap",
-    "osm": "way/89699867"
-  },
-  {
-    "nom": "Crèche Barbara",
-    "groupe": "education",
-    "metier": "creche",
-    "ville": "Luxembourg",
-    "site": "https://www.crechebarbara.lu/",
-    "description": "Crèche, enseigne présente dans plusieurs localités du Luxembourg.",
-    "source": "OpenStreetMap",
-    "enseigne": "e:creche barbara"
-  },
-  {
-    "nom": "Nascht",
-    "groupe": "education",
-    "metier": "creche",
-    "ville": "Luxembourg",
-    "site": "https://www.nascht.lu/",
-    "description": "Crèche, enseigne présente dans plusieurs localités du Luxembourg.",
-    "source": "OpenStreetMap",
-    "enseigne": "e:nascht"
-  },
-  {
-    "nom": "Superman.lu",
-    "groupe": "batiment",
-    "metier": "amenagement-interieur",
-    "ville": "Dahlem",
-    "adresse": "19 Rue de Hivange",
-    "code_postal": "L-8351",
-    "telephone": "+352 661 251 177",
-    "site": "https://superman.lu/",
-    "description": "Aménagement d'intérieur à Dahlem. L'entreprise propose des travaux intérieurs (peinture, tapisserie, revêtements de sol, rénovation), le montage de meubles, le jardinage, le débarras et le nettoyage extérieur, au Luxembourg et alentours.",
-    "source": "Saisie manuelle"
-  },
-  {
-    "nom": "Miolux",
-    "groupe": "batiment",
-    "metier": "menuisier",
-    "ville": "Strassen",
-    "adresse": "152 Rue du Cimetière",
-    "code_postal": "L-8018",
-    "telephone": "+352 24 55 96 79",
-    "email": "info@miolux.lu",
-    "site": "https://www.miolux.lu/",
-    "description": "Menuiserie à Strassen, où se trouve son siège d'exploitation (le siège social est à Baschleiden). Miolux fabrique et pose des cloisons mobiles, fabrique des châssis en aluminium et installe des pergolas bioclimatiques de la marque Renson, dont elle est ambassadrice.",
-    "source": "Saisie manuelle"
-  },
-  {
-    "nom": "Centre National pour Victimes de Violences (CNVV)",
-    "groupe": "sante",
-    "metier": "clinique",
-    "ville": "Luxembourg",
-    "adresse": "3A Val Sainte-Croix",
-    "code_postal": "L-1371",
-    "telephone": "+352 27 55 53 15",
-    "email": "info.cnvv@croix-rouge.lu",
-    "site": "https://violence.lu/centre-national-pour-victimes-de-violences",
-    "horaires": "7j/7, 24h/24",
-    "description": "Le Centre National pour Victimes de Violences (CNVV) reçoit les personnes victimes de violences, qu'elles soient physiques, sexuelles ou psychiques, quel que soit leur âge. Une équipe pluridisciplinaire assure une prise en charge ambulatoire d'urgence : soutien psychosocial, assistance médicale, intervention policière et dépôt de plainte, information juridique. Le centre se trouve au Val Sainte-Croix, près de l'arrêt de tram et de bus Stäreplaz – Etoile. Le portail violence.lu complète cette offre avec des informations, des campagnes de sensibilisation, des outils et des formations.",
-    "source": "Saisie manuelle"
-  },
-  {
-    "nom": "Nappilla",
-    "groupe": "beaute-loisirs",
-    "metier": "loisirs",
-    "ville": "Walferdange",
-    "site": "https://nappilla.home.blog/",
-    "description": "Nappilla est un blog généraliste tourné vers l'écologie. Ses articles se répartissent en six rubriques : zéro déchet et maison, hygiène et règles, santé naturelle et alimentation, bébé et famille, planète et climat, nature et sport durable.",
-    "source": "Inscription"
-  },
-  {
-    "nom": "Agence R-P Visibility",
-    "groupe": "services-entreprises",
-    "metier": "marketing",
-    "ville": "Walferdange",
-    "email": "rpvisibility@proton.me",
-    "site_texte": "agencerpvisibility.eu",
-    "description": "Agence de relations publiques et de communication basée au Luxembourg, qui travaille avec des entreprises, des indépendants et des porteurs de projets. Ses services : communication d'entreprise, relations avec les médias, image de marque et visibilité en ligne. L'agence édite aussi l'annuaire Annuaire Pro Luxembourg.",
-    "source": "Inscription"
-  },
-  {
-    "nom": "Plum'Art",
-    "groupe": "commerces",
-    "metier": "maison",
-    "ville": "Luxembourg",
-    "telephone": "+352 26 35 14 20",
-    "site": "https://www.plum-art.lu/",
-    "description": "Plum'Art est une entreprise familiale de literie, présente depuis 2009 en Belgique et au Luxembourg. Elle propose des matelas, des lits, des boxsprings, des sommiers, des oreillers, des couettes, des canapés-lits et du linge de lit. Parmi ses services : Click & Collect, livraison sur rendez-vous, reprise de l'ancienne literie et service après-vente.",
-    "source": "Saisie manuelle"
-  },
-  {
-    "nom": "D'Humeur Végétale",
-    "groupe": "restauration",
-    "metier": "traiteur",
-    "ville": "Dillingen",
-    "adresse": "6 route de Beaufort",
-    "code_postal": "L-6350",
-    "telephone": "+352 621 485 734",
-    "email": "info@dhumeurvegetale.lu",
-    "site": "https://dhumeurvegetale.lu",
-    "description": "D'Humeur Végétale est une entreprise de restauration mobile installée au Luxembourg. Elle est spécialisée dans les boissons détox, sans alcool et faites maison, et propose aussi de la restauration vegan. On la retrouve sur des marchés locaux, notamment à Luxembourg-Ville, et lors d'événements publics ou privés.",
-    "source": "Saisie manuelle"
-  },
-  {
-    "nom": "Doctena",
-    "groupe": "sante",
-    "metier": "prevention-outils",
-    "ville": "Luxembourg",
-    "site": "https://www.doctena.lu/fr/",
-    "description": "Doctena est une plateforme luxembourgeoise de prise de rendez-vous médicaux en ligne, lancée en 2013 par Patrick Kersten, Marc Molitor et Alain Fontaine. Le site doctena.lu permet de trouver un praticien par spécialité ou par nom, puis de filtrer par lieu, par langue et par disponibilité. Les créneaux affichés sont ceux de l'agenda du médecin, en temps réel. Le patient choisit une date et une heure, réserve, puis reçoit une confirmation par e-mail ou par SMS et un rappel avant sa visite. Il est possible de prendre rendez-vous pour une autre personne, et d'annuler ou de reporter un rendez-vous depuis son compte, sans frais. D'après le site, aucun compte n'est requis pour réserver et le service est gratuit pour les patients.\n\nDoctena indique plus de 10 000 praticiens, plus de 100 spécialités (médecine générale, dentisterie, kinésithérapie, psychologie, gynécologie, ophtalmologie, ORL…) et plus de 55 langues parlées. Le site propose aussi un annuaire médical et paramédical classé par région (Luxembourg-Ville, Esch-sur-Alzette, Differdange, Dudelange, Ettelbruck, Diekirch…), ainsi que des pages pour trouver les médecins, les hôpitaux et les pharmacies de garde. Les professionnels de santé peuvent rejoindre l'offre Doctena Pro. En cas d'urgence, le site rappelle de composer le 112.",
-    "source": "Rédaction",
-    "index": true
-  },
-  {
-    "nom": "Lombardi Sports",
-    "groupe": "commerces",
-    "metier": "sport-loisirs",
-    "adresse": "69 Parc d'Activités Capellen",
-    "code_postal": "L-8308",
-    "telephone": "+352 26 10 33 36",
-    "email": "info@lombardisports.lu",
-    "site": "https://lombardisports.lu/",
-    "horaires": "Lun-Ven 10:00-18:30 ; Sam 09:00-18:00",
-    "source": "Rédaction",
-    "osm": "node/14317437701",
-    "ville": "Capellen",
-    "description": "Lombardi Sports est une entreprise installée au parc d'activités de Capellen, au Luxembourg. Son site met en avant la personnalisation textile, avec des rubriques consacrées au vélo, à la course à pied et au fitness, et présente des visuels de plusieurs disciplines : football, handball, basket-ball, tennis de table, running, badminton, gymnastique et sports fun. L'entreprise indique réaliser des commandes de toutes tailles, de 1 à 1 000 unités, avec un accompagnement personnalisé et une finition soignée et professionnelle. Une page dédiée au vélo permet de demander un rendez-vous. Contact par e-mail : info@lombardisports.lu. Horaires du lundi au vendredi de 10 h à 18 h 30, et le samedi de 9 h à 18 h.",
-    "index": true
-  },
-  {
-    "nom": "Krav Maga Center Luxembourg",
-    "groupe": "beaute-loisirs",
-    "metier": "salle-sport",
-    "adresse": "111 Route de Luxembourg",
-    "code_postal": "L-7241",
-    "telephone": "+352 27 99 01 60",
-    "email": "reception4@kravmagacenter.lu",
-    "site": "https://www.kravmagacenter.lu",
-    "horaires": "Lun-Jeu 07:00-22:00 ; Ven 09:00-21:00 ; Sam 09:00-15:00 ; Dim 09:00-13:00",
-    "source": "Rédaction",
-    "osm": "node/6010949360",
-    "ville": "Bereldange",
-    "description": "Le Krav Maga Center Luxembourg est un centre situé route de Luxembourg, à Bereldange. Il propose de la self-défense (krav maga), du fitness et des cours de combat, en petits groupes ou en coaching privé, ainsi qu'un programme de bien-être axé sur le mouvement, la respiration et la récupération. Des cours sont prévus pour les enfants, et des programmes sont destinés aux entreprises. Le centre se dit ouvert à tous les niveaux et à tous les âges, et son équipe annonce une expérience dans la police, l'armée et les arts martiaux. Le site (anglais, français) propose une consultation gratuite, sans contrat. Le centre est ouvert tous les jours. Téléphone : +352 27 99 01 60.",
-    "index": true
-  },
-  {
-    "nom": "Top-Optic",
-    "groupe": "sante",
-    "metier": "opticien",
-    "adresse": "1 Avenue de la Liberté",
-    "telephone": "+352 58 29 38",
-    "email": "top@topoptic.lu",
-    "site": "https://www.topoptic.lu/",
-    "source": "Rédaction",
-    "osm": "node/3030151437",
-    "ville": "Differdange",
-    "code_postal": "L-4601",
-    "horaires": "Mar-Ven 09:00-18:00 ; Sam 09:00-14:00",
-    "description": "Top-Optic est un opticien et audioprothésiste installé avenue de la Liberté, à Differdange. Le magasin indique être ouvert depuis 1995 et proposer, sur plus de 150 m², un large choix de montures de vue, de lunettes de soleil et de sport. Le site affiche les logos de marques comme Ray-Ban, Oakley, Zeiss ou Seiko. Il présente aussi des lentilles de contact journalières DAILIES (Alcon) et des solutions d'entretien Biotrue et Opti-Free PureMoist. Côté audition, on y trouve des appareils auditifs et des protections auditives Lapperre ; le magasin se déclare distributeur agréé des écouteurs Ultimate Ears. Il propose des jumelles. Le site, en français, anglais et allemand, permet de demander un rendez-vous avec un audiologue.",
-    "index": true
-  },
-  {
-    "nom": "Athena",
-    "groupe": "restauration",
-    "metier": "restaurant",
-    "adresse": "59 Rue Adolphe Fischer",
-    "code_postal": "L-1520",
-    "telephone": "+352 26 48 37 51",
-    "email": "athena1@pt.lu",
-    "site": "https://restaurant-athena.lu/",
-    "horaires": "Mar-Ven 11:30-14:30, 18:30-00:00 ; Sam 18:30-23:00 ; Dim 11:30-14:30",
-    "source": "OpenStreetMap",
-    "osm": "node/930617406",
-    "ville": "Luxembourg",
-    "description": "Restaurant à Luxembourg."
-  },
-  {
-    "nom": "Thai House",
-    "groupe": "restauration",
-    "metier": "restaurant",
-    "adresse": "19 Rue des Capucins",
-    "code_postal": "L-1313",
-    "telephone": "+352 47 12 40",
-    "email": "contact@thaihouse.lu",
-    "site": "https://thaihouse.lu",
-    "horaires": "Lun-Sam 12:00-14:00, 19:00-22:00",
-    "source": "OpenStreetMap",
-    "osm": "node/1798571734",
-    "ville": "Luxembourg",
-    "description": "Restaurant à Luxembourg."
-  },
-  {
-    "nom": "Les Copains d'Abord",
-    "groupe": "restauration",
-    "metier": "restaurant",
-    "adresse": "24 Rue de l'Eau",
-    "code_postal": "L-1449",
-    "telephone": "+352 26 20 02 73",
-    "email": "contact@lescopainsdabordlux.com",
-    "site": "https://www.restaurantlescopainsdabordlux.lu/",
-    "horaires": "Lun-Ven 18:00-21:45 ; Sam 12:00-14:00, 18:30-21:45",
-    "source": "OpenStreetMap",
-    "osm": "node/13907446001",
-    "ville": "Luxembourg",
-    "description": "Restaurant à Luxembourg."
-  },
-  {
-    "nom": "Café des Sports - Käerjeng",
-    "groupe": "restauration",
-    "metier": "cafe",
-    "adresse": "80 Avenue de Luxembourg",
-    "telephone": "+352 26 50 33 57",
-    "email": "team@cafedessports.lu",
-    "site": "https://cafedessports.lu/en",
-    "horaires": "Lun-Dim 09:00-01:00",
-    "source": "OpenStreetMap",
-    "osm": "node/14099267001",
-    "ville": "Käerjeng",
-    "description": "Café ou bar à Käerjeng."
-  },
-  {
-    "nom": "Centre de santé féminine Bloomme",
-    "groupe": "sante",
-    "metier": "clinique",
-    "adresse": "30;32 Rue de Clausen",
-    "code_postal": "L-1342",
-    "telephone": "+352 24 61 00 02",
-    "email": "info@bloomme.lu",
-    "site": "https://www.bloomme.lu/",
-    "source": "OpenStreetMap",
-    "osm": "node/7231625785",
-    "ville": "Luxembourg",
-    "description": "Clinique ou centre médical à Luxembourg."
-  },
-  {
-    "nom": "Laia Guinovart",
-    "groupe": "sante",
-    "metier": "psychotherapeute",
-    "adresse": "30 Rue de Clausen",
-    "code_postal": "L-1342",
-    "telephone": "+352 691 227 493",
-    "email": "bonjour@laia-psy.lu",
-    "site": "https://www.laia-psy.lu/",
-    "source": "OpenStreetMap",
-    "osm": "node/14365478557",
-    "ville": "Luxembourg",
-    "description": "Psychothérapeute à Luxembourg."
   }
 ]

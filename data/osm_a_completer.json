@@ -801,17 +801,6 @@
     "osm": "node/2022240673"
   },
   {
-    "nom": "Cabinet de Kinésitherapie et de Thérapie Manuelle",
-    "groupe": "sante",
-    "metier": "kinesitherapeute",
-    "adresse": "36 Rue Auguste Charles",
-    "code_postal": "L-1326",
-    "telephone": "+352298365",
-    "site": "https://www.therapiemanuelle.lu/",
-    "source": "OpenStreetMap",
-    "osm": "node/2056856623"
-  },
-  {
     "nom": "Denta.lu",
     "groupe": "sante",
     "metier": "dentiste",
@@ -1556,16 +1545,6 @@
     "osm": "node/8975178854"
   },
   {
-    "nom": "J Medical",
-    "groupe": "sante",
-    "metier": "medecin",
-    "adresse": "272 Rue de Neudorf",
-    "code_postal": "L-2222",
-    "telephone": "+352 621 360 242",
-    "source": "OpenStreetMap",
-    "osm": "node/9259048926"
-  },
-  {
     "nom": "Ottika Enza",
     "groupe": "sante",
     "metier": "opticien",
@@ -1836,17 +1815,6 @@
     "osm": "node/13308729036"
   },
   {
-    "nom": "Orthopädie Felten",
-    "groupe": "sante",
-    "metier": "pharmacie",
-    "adresse": "45 Avenue Frantz Clément",
-    "code_postal": "L-5612",
-    "telephone": "+3524949273",
-    "site": "https://otfelten.lu/",
-    "source": "OpenStreetMap",
-    "osm": "node/13388919601"
-  },
-  {
     "nom": "Bionext Munsbach",
     "groupe": "sante",
     "metier": "laboratoire",
@@ -1920,28 +1888,6 @@
     "osm": "node/13917591439"
   },
   {
-    "nom": "M E D I + K A Y L",
-    "groupe": "sante",
-    "metier": "medecin",
-    "adresse": "31 Rue Neuve",
-    "code_postal": "L-3781",
-    "telephone": "+352 26 56 06 80",
-    "site": "http://medikayl.lu",
-    "source": "OpenStreetMap",
-    "osm": "node/14138093201"
-  },
-  {
-    "nom": "VisionLux",
-    "groupe": "sante",
-    "metier": "opticien",
-    "adresse": "31 Rue Neuve",
-    "code_postal": "L-3781",
-    "telephone": "+352 26 56 17 63",
-    "site": "http://visionlux.lu",
-    "source": "OpenStreetMap",
-    "osm": "node/14138099001"
-  },
-  {
     "nom": "Pharmacie du Centre",
     "groupe": "sante",
     "metier": "pharmacie",
@@ -1963,17 +1909,6 @@
     "metier": "medecin",
     "source": "OpenStreetMap",
     "osm": "node/14335473681"
-  },
-  {
-    "nom": "Pharmacie de Remerschen",
-    "groupe": "sante",
-    "metier": "pharmacie",
-    "adresse": "32A Wäistrooss",
-    "code_postal": "L-5440",
-    "telephone": "+352281078",
-    "site": "https://remerschen.lu/",
-    "source": "OpenStreetMap",
-    "osm": "node/14356418402"
   },
   {
     "nom": "Maison Médicale du Nord",
@@ -2268,17 +2203,6 @@
     "horaires": "Lun-Ven 08:30-12:00, 14:00-18:30 ; Sam 08:30-12:00, 13:30-18:00",
     "source": "OpenStreetMap",
     "osm": "node/625988029"
-  },
-  {
-    "nom": "Delhaize",
-    "groupe": "commerces",
-    "metier": "alimentation",
-    "adresse": "46 Rue du Cimetière",
-    "code_postal": "L-1338",
-    "site": "https://magasins.delhaize.lu/fr/proxy-delhaize-bonnevoie-iii",
-    "horaires": "Lun-Sam 08:00-19:30",
-    "source": "OpenStreetMap",
-    "osm": "node/630956206"
   },
   {
     "nom": "Bagelstein",
@@ -5496,15 +5420,6 @@
     "osm": "node/4630371311"
   },
   {
-    "nom": "Librairie Ernster Dudelange",
-    "groupe": "commerces",
-    "metier": "librairie-cadeaux",
-    "adresse": "48-52 Avenue Grande-Duchesse Charlotte",
-    "code_postal": "L-3440",
-    "source": "OpenStreetMap",
-    "osm": "node/4630400750"
-  },
-  {
     "nom": "Easy Tabac & Alcool",
     "groupe": "commerces",
     "metier": "alimentation",
@@ -8503,18 +8418,6 @@
     "osm": "node/13051834731"
   },
   {
-    "nom": "Novea Fleurs",
-    "groupe": "commerces",
-    "metier": "fleuriste",
-    "adresse": "1 Rue Jean-Pierre Michels",
-    "code_postal": "L-4243",
-    "telephone": "26550464",
-    "site": "http://novea-fleurs.com",
-    "horaires": "Lun-Sam 08:00-19:00 ; Dim 08:00-13:00",
-    "source": "OpenStreetMap",
-    "osm": "node/13073867001"
-  },
-  {
     "nom": "Fischer",
     "groupe": "commerces",
     "metier": "alimentation",
@@ -8667,18 +8570,6 @@
     "osm": "node/13383329018"
   },
   {
-    "nom": "Boulangerie Bris Bois",
-    "groupe": "commerces",
-    "metier": "alimentation",
-    "adresse": "2 Grand-Rue",
-    "code_postal": "L-8372",
-    "telephone": "27 74 38 98",
-    "site": "https://www.boulangeriebrisbois.lu",
-    "horaires": "Lun-Ven 06:00-19:00 ; Sam 06:00-18:00",
-    "source": "OpenStreetMap",
-    "osm": "node/13416822901"
-  },
-  {
     "nom": "Emo",
     "groupe": "commerces",
     "metier": "alimentation",
@@ -8775,16 +8666,6 @@
     "metier": "alimentation",
     "source": "OpenStreetMap",
     "osm": "node/13912565103"
-  },
-  {
-    "nom": "Marguerite's",
-    "groupe": "commerces",
-    "metier": "alimentation",
-    "adresse": "5 Rue de la Reine",
-    "code_postal": "L-2418",
-    "horaires": "Lun-Dim 10:00-18:00",
-    "source": "OpenStreetMap",
-    "osm": "node/13963028301"
   },
   {
     "nom": "Colruyt",
@@ -13059,33 +12940,11 @@
     "osm": "node/13871464465"
   },
   {
-    "nom": "David's Salon",
-    "groupe": "beaute-loisirs",
-    "metier": "coiffeur",
-    "adresse": "24 Rue Docteur Herr",
-    "code_postal": "L-9048",
-    "telephone": "+352 81 75 28",
-    "horaires": "Mar-Jeu 09:00-12:00, 13:00-18:00 ; Ven 08:00-18:00 ; Sam 07:30-15:00",
-    "source": "OpenStreetMap",
-    "osm": "node/13898909302"
-  },
-  {
     "nom": "Centre sportif René Hartmann",
     "groupe": "beaute-loisirs",
     "metier": "salle-sport",
     "source": "OpenStreetMap",
     "osm": "node/13917703001"
-  },
-  {
-    "nom": "Intercoiffure Carine",
-    "groupe": "beaute-loisirs",
-    "metier": "coiffeur",
-    "adresse": "26 Rue Docteur Herr",
-    "code_postal": "L-9048",
-    "telephone": "+352 81 79 49",
-    "horaires": "Mar-Ven 08:30-17:30 ; Sam 08:00-15:00",
-    "source": "OpenStreetMap",
-    "osm": "node/13920381501"
   },
   {
     "nom": "Beim Paula",
@@ -13103,34 +12962,12 @@
     "osm": "node/14098641574"
   },
   {
-    "nom": "M.E Beauty - Institut de Beauté",
-    "groupe": "beaute-loisirs",
-    "metier": "institut-beaute",
-    "adresse": "20 Grand-Rue",
-    "code_postal": "L-3650",
-    "telephone": "+352 27 52 12 40",
-    "site": "http://mebeauty.lu",
-    "horaires": "Lun-Sam 09:00-19:00",
-    "source": "OpenStreetMap",
-    "osm": "node/14138055801"
-  },
-  {
     "nom": "luxfit",
     "groupe": "beaute-loisirs",
     "metier": "salle-sport",
     "horaires": "Lun-Ven 07:00-21:00 ; Sam 09:00-14:00",
     "source": "OpenStreetMap",
     "osm": "node/14257335383"
-  },
-  {
-    "nom": "Canoe Kayak Lëtzebuerg",
-    "groupe": "beaute-loisirs",
-    "metier": "salle-sport",
-    "adresse": "7 Rue Godchaux",
-    "code_postal": "L-1634",
-    "horaires": "Sam 10:00-10:00",
-    "source": "OpenStreetMap",
-    "osm": "node/14419145501"
   },
   {
     "nom": "CK Sportcenter Kockelscheuer",
@@ -14010,17 +13847,6 @@
     "osm": "way/546346007"
   },
   {
-    "nom": "Parc Merveilleux",
-    "groupe": "beaute-loisirs",
-    "metier": "loisirs",
-    "adresse": "Route de Mondorf",
-    "code_postal": "L-3260",
-    "site": "https://www.parc-merveilleux.lu/",
-    "horaires": "Lun-Dim 09:30-19:00",
-    "source": "OpenStreetMap",
-    "osm": "way/574042641"
-  },
-  {
     "nom": "Centre de Sports et Loisirs Holleschbierg",
     "groupe": "beaute-loisirs",
     "metier": "salle-sport",
@@ -14136,16 +13962,6 @@
     "metier": "loisirs",
     "source": "OpenStreetMap",
     "osm": "way/835523442"
-  },
-  {
-    "nom": "Parc Merveilleux",
-    "groupe": "beaute-loisirs",
-    "metier": "loisirs",
-    "adresse": "Route de Mondorf",
-    "code_postal": "L-3260",
-    "site": "https://www.parc-merveilleux.lu/",
-    "source": "OpenStreetMap",
-    "osm": "way/838568251"
   },
   {
     "nom": "Hall sportif Harlange",
@@ -15240,17 +15056,6 @@
     "metier": "restaurant",
     "source": "OpenStreetMap",
     "osm": "node/980980327"
-  },
-  {
-    "nom": "Restaurant Chalet am Brill",
-    "groupe": "restauration",
-    "metier": "cafe",
-    "adresse": "Avenue Marie-Adélaïde",
-    "code_postal": "L-5635",
-    "site": "https://www.mondorf.lu/fr/contentmanager/index/content/content_id/392",
-    "horaires": "Mer-Dim 12:00-14:00, 19:00-22:00",
-    "source": "OpenStreetMap",
-    "osm": "node/988594704"
   },
   {
     "nom": "Restaurant Pizzeria l'Orchidea",
@@ -17274,17 +17079,6 @@
     "osm": "node/2056856643"
   },
   {
-    "nom": "Snack Lara",
-    "groupe": "restauration",
-    "metier": "restaurant",
-    "adresse": "133 Rue de Bonnevoie",
-    "code_postal": "L-1261",
-    "site": "http://snacklara.lu",
-    "horaires": "Lun-Dim 10:30-23:30",
-    "source": "OpenStreetMap",
-    "osm": "node/2056856652"
-  },
-  {
     "nom": "Häagen-Dazs",
     "groupe": "restauration",
     "metier": "cafe",
@@ -17619,16 +17413,6 @@
     "osm": "node/2184846684"
   },
   {
-    "nom": "Pepe Ristorante Pizzeria",
-    "groupe": "restauration",
-    "metier": "restaurant",
-    "code_postal": "L-1617",
-    "telephone": "+3522777441",
-    "site": "https://pepe-ristorante.lu/accueil.html",
-    "source": "OpenStreetMap",
-    "osm": "node/2184846714"
-  },
-  {
     "nom": "Lubama",
     "groupe": "restauration",
     "metier": "cafe",
@@ -17648,16 +17432,6 @@
     "metier": "restaurant",
     "source": "OpenStreetMap",
     "osm": "node/2184846743"
-  },
-  {
-    "nom": "Quadro Delizioso",
-    "groupe": "restauration",
-    "metier": "restaurant",
-    "adresse": "24 Rue de Gasperich",
-    "code_postal": "L-1617",
-    "telephone": "+35224873387",
-    "source": "OpenStreetMap",
-    "osm": "node/2184846946"
   },
   {
     "nom": "Appayan",
@@ -18058,16 +17832,6 @@
     "site": "https://www.cc.lu/autres-services/table-de-mercure/",
     "source": "OpenStreetMap",
     "osm": "node/2314335201"
-  },
-  {
-    "nom": "Brasserie Restaurant Osada",
-    "groupe": "restauration",
-    "metier": "restaurant",
-    "code_postal": "L-2143",
-    "telephone": "+352 26 20 21 14",
-    "horaires": "Dim 11:30-14:00 ; Mar 11:30-14:00 ; Mer-Sam 11:30-14:00, 18:00-21:30",
-    "source": "OpenStreetMap",
-    "osm": "node/2321325667"
   },
   {
     "nom": "Musée Café",
@@ -19028,17 +18792,6 @@
     "osm": "node/4437665594"
   },
   {
-    "nom": "Grandpa's Greek Souvlaki",
-    "groupe": "restauration",
-    "metier": "restaurant",
-    "adresse": "60 Grand-Rue",
-    "code_postal": "L-1660",
-    "site": "https://www.grandpas.lu/",
-    "horaires": "Lun 18:00-21:00 ; Mar-Ven 11:30-21:00 ; Sam-Dim 13:00-21:00",
-    "source": "OpenStreetMap",
-    "osm": "node/4539334670"
-  },
-  {
     "nom": "Café Central",
     "groupe": "restauration",
     "metier": "cafe",
@@ -19842,17 +19595,6 @@
     "osm": "node/6322638428"
   },
   {
-    "nom": "Xanh",
-    "groupe": "restauration",
-    "metier": "restaurant",
-    "adresse": "14 Porte de France",
-    "code_postal": "L-4360",
-    "site": "https://www.xanhcuisine.com",
-    "horaires": "Lun-Jeu 11:00-14:30 ; Ven 11:00-21:00 ; Sam 18:00-21:00",
-    "source": "OpenStreetMap",
-    "osm": "node/6398949127"
-  },
-  {
     "nom": "The Game - Sports Bar",
     "groupe": "restauration",
     "metier": "cafe",
@@ -20549,17 +20291,6 @@
     "metier": "cafe",
     "source": "OpenStreetMap",
     "osm": "node/8593269974"
-  },
-  {
-    "nom": "Souvlaki The Original - City",
-    "groupe": "restauration",
-    "metier": "restaurant",
-    "code_postal": "L-1249",
-    "telephone": "+352 27 40 99 99",
-    "site": "https://souvlaki.vpn.gr/",
-    "horaires": "Mar-Ven 11:15-14:15, 18:30-21:15 ; Sam 12:00-21:45",
-    "source": "OpenStreetMap",
-    "osm": "node/8593269985"
   },
   {
     "nom": "Palais d'Asie",
@@ -22700,17 +22431,6 @@
     "osm": "node/12917148025"
   },
   {
-    "nom": "Hugo Coffee & Brunch",
-    "groupe": "restauration",
-    "metier": "restaurant",
-    "adresse": "89 Rue de Luxembourg",
-    "code_postal": "L-8140",
-    "telephone": "+352 621 161 660",
-    "horaires": "Lun-Ven 08:00-17:00 ; Sam-Dim 09:00-17:00",
-    "source": "OpenStreetMap",
-    "osm": "node/12979257901"
-  },
-  {
     "nom": "Shamrock",
     "groupe": "restauration",
     "metier": "restaurant",
@@ -22802,32 +22522,11 @@
     "osm": "node/13197236912"
   },
   {
-    "nom": "Aupa",
-    "groupe": "restauration",
-    "metier": "cafe",
-    "code_postal": "L-1260",
-    "site": "https://www.aupacoffee.com/",
-    "horaires": "Lun-Ven 07:30-16:30 ; Sam 09:00-17:00",
-    "source": "OpenStreetMap",
-    "osm": "node/13244290996"
-  },
-  {
     "nom": "Corner",
     "groupe": "restauration",
     "metier": "restaurant",
     "source": "OpenStreetMap",
     "osm": "node/13247444990"
-  },
-  {
-    "nom": "Appart Hotel Ernz Noire",
-    "groupe": "restauration",
-    "metier": "hotel",
-    "adresse": "2 Route de Beaufort",
-    "code_postal": "L-6360",
-    "email": "reservation@ernznoire.lu",
-    "site": "https://ernznoire.lu/",
-    "source": "OpenStreetMap",
-    "osm": "node/13257262401"
   },
   {
     "nom": "Cocottes",
@@ -22916,56 +22615,11 @@
     "osm": "node/13656995643"
   },
   {
-    "nom": "Etna Gourmet",
-    "groupe": "restauration",
-    "metier": "restaurant",
-    "adresse": "2-4 Avenue du dix septembre",
-    "code_postal": "L-2550",
-    "telephone": "+352661661751",
-    "site": "https://www.etnagourmet.lu/",
-    "horaires": "Lun-Ven 08:00-15:00 ; Sam 08:00-16:00",
-    "source": "OpenStreetMap",
-    "osm": "node/13676362301"
-  },
-  {
-    "nom": "Dodo",
-    "groupe": "restauration",
-    "metier": "restaurant",
-    "adresse": "4 Rue de la Poste",
-    "code_postal": "L-2346",
-    "telephone": "+352222202",
-    "site": "https://thedodo.lu/",
-    "horaires": "Lun-Dim 12:00-23:00",
-    "source": "OpenStreetMap",
-    "osm": "node/13679014301"
-  },
-  {
     "nom": "Pizza Creole",
     "groupe": "restauration",
     "metier": "restaurant",
     "source": "OpenStreetMap",
     "osm": "node/13788170350"
-  },
-  {
-    "nom": "Résidence du Lys - Perrin Apartments",
-    "groupe": "restauration",
-    "metier": "hotel",
-    "adresse": "15 Rue Adolphe Fischer",
-    "code_postal": "L-1520",
-    "source": "OpenStreetMap",
-    "osm": "node/13856218601"
-  },
-  {
-    "nom": "Pizzeria du Stade",
-    "groupe": "restauration",
-    "metier": "restaurant",
-    "adresse": "65 Rue du Stade",
-    "code_postal": "L-6725",
-    "email": "pizzeriadustadelux@gmail.com",
-    "site": "https://www.pizzeriadustade.com/",
-    "horaires": "Mar-Sam 17:30-21:45",
-    "source": "OpenStreetMap",
-    "osm": "node/13861049401"
   },
   {
     "nom": "Monument Patton",
@@ -22981,34 +22635,6 @@
     "telephone": "+352 26784418",
     "source": "OpenStreetMap",
     "osm": "node/13905344028"
-  },
-  {
-    "nom": "Pâtisserie Alegria",
-    "groupe": "restauration",
-    "metier": "restaurant",
-    "adresse": "19 Rue des Capucins",
-    "code_postal": "L-1313",
-    "horaires": "Mar-Sam 09:00-19:00",
-    "source": "OpenStreetMap",
-    "osm": "node/13907445901"
-  },
-  {
-    "nom": "Alma Portuguese Kitchen",
-    "groupe": "restauration",
-    "metier": "restaurant",
-    "adresse": "7 Rue de la Gare",
-    "code_postal": "L-6117",
-    "source": "OpenStreetMap",
-    "osm": "node/13907509801"
-  },
-  {
-    "nom": "Ryodo",
-    "groupe": "restauration",
-    "metier": "restaurant",
-    "adresse": "27 Rue Raymond Poincaré",
-    "code_postal": "L-2342",
-    "source": "OpenStreetMap",
-    "osm": "node/13907518101"
   },
   {
     "nom": "Kore Ristorante",
@@ -23086,74 +22712,11 @@
     "osm": "node/13919410102"
   },
   {
-    "nom": "Burger King",
-    "groupe": "restauration",
-    "metier": "restaurant",
-    "adresse": "Avenue du Rock'n'Roll",
-    "code_postal": "L-4361",
-    "horaires": "Dim-Jeu 10:30-23:00 ; Ven-Sam 10:30-01:00",
-    "source": "OpenStreetMap",
-    "osm": "node/13942563902"
-  },
-  {
-    "nom": "Yashiki Sushi",
-    "groupe": "restauration",
-    "metier": "restaurant",
-    "adresse": "2a Rue Saint-Michel",
-    "code_postal": "L-5637",
-    "telephone": "+352 26 67 26 12",
-    "site": "http://staroftokyo.lu",
-    "horaires": "Mar-Dim 12:00-14:00, 18:00-22:30",
-    "source": "OpenStreetMap",
-    "osm": "node/14020057002"
-  },
-  {
-    "nom": "Yashiki Sushi",
-    "groupe": "restauration",
-    "metier": "restaurant",
-    "adresse": "2a Rue Saint-Michel",
-    "code_postal": "L-5637",
-    "horaires": "Mar-Dim 12:00-14:00, 18:00-22:30",
-    "source": "OpenStreetMap",
-    "osm": "node/14020057702"
-  },
-  {
-    "nom": "Niu Noodle Luxembourg",
-    "groupe": "restauration",
-    "metier": "restaurant",
-    "adresse": "Place de l'Europe",
-    "code_postal": "L-1499",
-    "telephone": "+352 661 686 822",
-    "horaires": "Lun-Ven 11:30-14:00",
-    "source": "OpenStreetMap",
-    "osm": "node/14020116101"
-  },
-  {
     "nom": "Eliniko",
     "groupe": "restauration",
     "metier": "cafe",
     "source": "OpenStreetMap",
     "osm": "node/14024746459"
-  },
-  {
-    "nom": "Matsuri",
-    "groupe": "restauration",
-    "metier": "restaurant",
-    "adresse": "7 Avenue John F. Kennedy",
-    "code_postal": "L-1855",
-    "horaires": "Mar-Sam 11:30-14:30, 18:30-22:30",
-    "source": "OpenStreetMap",
-    "osm": "node/14031054301"
-  },
-  {
-    "nom": "Bouillon Batignolles Luxembourg",
-    "groupe": "restauration",
-    "metier": "restaurant",
-    "adresse": "1 Rue Nicolas van Werveke",
-    "code_postal": "L-2725",
-    "horaires": "Lun-Ven 11:45-14:00, 18:45-21:30 ; Sam-Dim 11:45-15:00, 18:45-21:30",
-    "source": "OpenStreetMap",
-    "osm": "node/14031054401"
   },
   {
     "nom": "Food Lounge",
@@ -23299,39 +22862,6 @@
     "osm": "node/14322544938"
   },
   {
-    "nom": "Brasserie Terres Rouges",
-    "groupe": "restauration",
-    "metier": "restaurant",
-    "adresse": "36 Rue d'Audun",
-    "code_postal": "L-4018",
-    "telephone": "+352661337054",
-    "site": "http://terresrouges.lu",
-    "horaires": "Dim, Mar-Ven 11:30-14:00, 18:00-22:00 ; Sam 18:00-22:00",
-    "source": "OpenStreetMap",
-    "osm": "node/14323320001"
-  },
-  {
-    "nom": "Happy Ramen",
-    "groupe": "restauration",
-    "metier": "restaurant",
-    "adresse": "43 Rue Zénon Bernard",
-    "code_postal": "L-4031",
-    "horaires": "Mer-Lun 11:30-14:00, 17:30-22:00",
-    "source": "OpenStreetMap",
-    "osm": "node/14333229101"
-  },
-  {
-    "nom": "Ebi Sushi",
-    "groupe": "restauration",
-    "metier": "restaurant",
-    "adresse": "1 Route de Boudersberg",
-    "code_postal": "L-3428",
-    "site": "https://sushiebi.lu/",
-    "horaires": "Lun-Dim 10:30-13:30, 17:30-21:30",
-    "source": "OpenStreetMap",
-    "osm": "node/14352839902"
-  },
-  {
     "nom": "Les étoiles du Cap Vert",
     "groupe": "restauration",
     "metier": "restaurant",
@@ -23349,27 +22879,6 @@
     "horaires": "• Lundi – Samedi : 11h00 – 22h30 • Dimanche : 12h00 – 22h30",
     "source": "OpenStreetMap",
     "osm": "node/14409329359"
-  },
-  {
-    "nom": "Mr. Mai VietNam Food",
-    "groupe": "restauration",
-    "metier": "restaurant",
-    "adresse": "2 Place Léon XIII",
-    "code_postal": "L-1929",
-    "horaires": "Lun-Sam 11:00-14:30, 18:30-21:30",
-    "source": "OpenStreetMap",
-    "osm": "node/14411543502"
-  },
-  {
-    "nom": "FRIET & Co",
-    "groupe": "restauration",
-    "metier": "restaurant",
-    "adresse": "65 Robert-Schuman-Strooss",
-    "code_postal": "L-5751",
-    "telephone": "+352 661 478 280",
-    "horaires": "Mar-Jeu 11:30-13:30, 18:30-21:00",
-    "source": "OpenStreetMap",
-    "osm": "node/14416213301"
   },
   {
     "nom": "Brasserie du theatre",
@@ -23601,18 +23110,6 @@
     "site": "https://www.brasserie-matelots.com/",
     "source": "OpenStreetMap",
     "osm": "way/169658002"
-  },
-  {
-    "nom": "LEVANTINE",
-    "groupe": "restauration",
-    "metier": "restaurant",
-    "adresse": "24 Rue Notre-Dame",
-    "code_postal": "L-2240",
-    "telephone": "27 91 27 94",
-    "site": "https://levantine.lu/",
-    "horaires": "Dim, Mer-Jeu 12:00-14:00, 18:00-22:00 ; Ven-Sam 12:00-14:00, 18:00-22:30",
-    "source": "OpenStreetMap",
-    "osm": "way/169658004"
   },
   {
     "nom": "Yamayu Santatsu",
