@@ -923,7 +923,7 @@ d.addEventListener('change',maj);p.addEventListener('change',maj);maj();}})();
         return '<nav class="chips themes" aria-label="Thèmes du blog">' + " ".join(pastilles) + "</nav>"
 
     tuiles_pays = "".join(
-        f'<li><a href="{url("/blog/" + p["slug"] + "/")}"><strong>Blog {esc(p["nom"])}</strong></a><br>{esc(p["intro"])}<br><span class="small">{nb_pays(p["slug"])} article{"s" if nb_pays(p["slug"]) > 1 else ""}</span></li>'
+        f'<li><a href="{url("/blog/" + p["slug"] + "/")}"><strong>Blog {esc(p["nom"])}</strong></a><br>{esc(p["intro"])}<br><span class="small">{nb_pays(p["slug"])} article{"s" if nb_pays(p["slug"]) > 1 else ""}</span><span class="tuile-btn"><a class="btn" href="{url("/blog/" + p["slug"] + "/")}">Voir le blog {esc(p["nom"])} →</a></span></li>'
         for p in PAYS_BLOG)
     sujet = urlquote("Proposition d'article invité")
     corps = f"""
