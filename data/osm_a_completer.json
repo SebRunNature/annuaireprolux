@@ -6022,17 +6022,6 @@
     "osm": "node/5801268666"
   },
   {
-    "nom": "AVA",
-    "groupe": "commerces",
-    "metier": "librairie-cadeaux",
-    "telephone": "+352 26 17 56 79",
-    "email": "avafoetz@ava.be",
-    "site": "https://www.ava.be/fr/shop/ava-foetz-luxembourg-/1987",
-    "horaires": "Lun-Ven 09:00-18:30 ; Sam 09:00-18:00",
-    "source": "OpenStreetMap",
-    "osm": "node/5801268667"
-  },
-  {
     "nom": "Veritas",
     "groupe": "commerces",
     "metier": "mode",
@@ -6333,17 +6322,6 @@
     "metier": "alimentation",
     "source": "OpenStreetMap",
     "osm": "node/6723333959"
-  },
-  {
-    "nom": "A.S.Adventure",
-    "groupe": "commerces",
-    "metier": "sport-loisirs",
-    "telephone": "+352 26 19 93 1",
-    "email": "team@asadventure.com",
-    "site": "https://www.asadventure.lu",
-    "horaires": "Lun-Ven 09:00-20:00 ; Sam 09:00-19:00 ; Dim fermé",
-    "source": "OpenStreetMap",
-    "osm": "node/6740052812"
   },
   {
     "nom": "Cactus Shoppi",
@@ -12668,17 +12646,6 @@
     "osm": "node/12081813130"
   },
   {
-    "nom": "Salon de beauté Selma",
-    "groupe": "beaute-loisirs",
-    "metier": "institut-beaute",
-    "adresse": "Rue Nicolas Theis",
-    "telephone": "+352 26 58 03 03",
-    "site": "https://www.institut-selma.lu/",
-    "horaires": "Lun 14:00-19:00 ; Mar-Jeu 09:00-12:00, 14:00-19:00 ; Ven 09:00-12:00, 13:00-18:00 ; Sam 09:00-12:00",
-    "source": "OpenStreetMap",
-    "osm": "node/12131524169"
-  },
-  {
     "nom": "Europa Experience Luxembourg",
     "groupe": "beaute-loisirs",
     "metier": "loisirs",
@@ -16278,17 +16245,6 @@
     "osm": "node/1782547308"
   },
   {
-    "nom": "Auberge Fuussekaul",
-    "groupe": "restauration",
-    "metier": "restaurant",
-    "telephone": "+352 26 888850",
-    "email": "info@auberge-fuussekaul.lu",
-    "site": "https://fuussekaul.lu/gastronomie-supermarkt#restaurant-auberge-fuussekaul%E2%80%8B",
-    "horaires": "Lun-Dim 11:00-23:00",
-    "source": "OpenStreetMap",
-    "osm": "node/1786061451"
-  },
-  {
     "nom": "Hôtel Bissen",
     "groupe": "restauration",
     "metier": "hotel",
@@ -16725,17 +16681,6 @@
     "metier": "cafe",
     "source": "OpenStreetMap",
     "osm": "node/1939634522"
-  },
-  {
-    "nom": "Aashirbad",
-    "groupe": "restauration",
-    "metier": "restaurant",
-    "telephone": "+352 691 561 345",
-    "email": "aashirbad070@gmail.com",
-    "site": "https://www.aashirbad.lu/",
-    "horaires": "Mar-Dim 11:45-14:00, 18:00-22:00",
-    "source": "OpenStreetMap",
-    "osm": "node/1939636167"
   },
   {
     "nom": "Mercure Luxembourg",
@@ -19550,17 +19495,6 @@
     "osm": "node/6477401915"
   },
   {
-    "nom": "Annapurna 1",
-    "groupe": "restauration",
-    "metier": "restaurant",
-    "telephone": "+352 28 99 55 89",
-    "email": "contact@anpurn.lu",
-    "site": "https://www.anpurn.lu/",
-    "horaires": "Lun-Dim 11:45-14:00, 18:00-22:00",
-    "source": "OpenStreetMap",
-    "osm": "node/6504403324"
-  },
-  {
     "nom": "Gourmet Rapide",
     "groupe": "restauration",
     "metier": "restaurant",
@@ -20568,17 +20502,6 @@
     "metier": "restaurant",
     "source": "OpenStreetMap",
     "osm": "node/8980102607"
-  },
-  {
-    "nom": "Atithi",
-    "groupe": "restauration",
-    "metier": "restaurant",
-    "telephone": "+352 26 81 37 70",
-    "email": "info@restaurant-atithi.lu",
-    "site": "https://www.restaurant-atithi.lu/",
-    "horaires": "Mar-Dim 11:45-14:15, 18:00-22:30",
-    "source": "OpenStreetMap",
-    "osm": "node/8980139524"
   },
   {
     "nom": "Boffer Ettelbreck",
@@ -22589,16 +22512,6 @@
     "adresse": "2 A Lambett",
     "source": "OpenStreetMap",
     "osm": "node/13907530003"
-  },
-  {
-    "nom": "Agave mexican food",
-    "groupe": "restauration",
-    "metier": "restaurant",
-    "adresse": "20 Rue des Bains",
-    "site": "https://www.agave-restaurant.lu/",
-    "horaires": "Mar-Sam 12:00-14:00, 18:00-22:00",
-    "source": "OpenStreetMap",
-    "osm": "node/13909026701"
   },
   {
     "nom": "Library",
@@ -27261,17 +27174,6 @@
     "metier": "concessionnaire",
     "source": "OpenStreetMap",
     "osm": "node/6647109436"
-  },
-  {
-    "nom": "Auto Moto École",
-    "groupe": "auto-transport",
-    "metier": "auto-ecole",
-    "telephone": "+352 621 522 914",
-    "email": "info@autoecoleclochedor.lu",
-    "site": "https://www.autoecoleclochedor.lu",
-    "horaires": "Lun 17:00-18:30 ; Mar 14:00-18:30 ; Mer 08:00-12:00 ; Jeu 13:00-16:30 ; Ven 12:00-14:30 ; Sam-Dim fermé",
-    "source": "OpenStreetMap",
-    "osm": "node/7017187329"
   },
   {
     "nom": "Avis",
