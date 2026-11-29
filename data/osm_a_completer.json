@@ -11932,37 +11932,6 @@
     "osm": "node/6845177495"
   },
   {
-    "nom": "PidalSPA",
-    "groupe": "beaute-loisirs",
-    "metier": "institut-beaute",
-    "site": "https://www.pidal.lu/pidal-spa/",
-    "source": "OpenStreetMap",
-    "osm": "node/6852782569"
-  },
-  {
-    "nom": "Pidal Sauna",
-    "groupe": "beaute-loisirs",
-    "metier": "institut-beaute",
-    "site": "https://www.pidal.lu/pidal-spa/nos-saunas/",
-    "source": "OpenStreetMap",
-    "osm": "node/6852782570"
-  },
-  {
-    "nom": "PidalPOOL",
-    "groupe": "beaute-loisirs",
-    "metier": "salle-sport",
-    "source": "OpenStreetMap",
-    "osm": "node/6852782571"
-  },
-  {
-    "nom": "PidalFIT",
-    "groupe": "beaute-loisirs",
-    "metier": "salle-sport",
-    "site": "https://www.pidal.lu/pidal-fit/",
-    "source": "OpenStreetMap",
-    "osm": "node/6852795987"
-  },
-  {
     "nom": "Thillenvogtei",
     "groupe": "beaute-loisirs",
     "metier": "loisirs",
@@ -12933,13 +12902,6 @@
     "metier": "salle-sport",
     "source": "OpenStreetMap",
     "osm": "way/34837772"
-  },
-  {
-    "nom": "PIDAL",
-    "groupe": "beaute-loisirs",
-    "metier": "salle-sport",
-    "source": "OpenStreetMap",
-    "osm": "way/37729108"
   },
   {
     "nom": "Piscine scolaire",

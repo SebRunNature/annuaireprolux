@@ -34987,5 +34987,19 @@
     "adresse": "37 Rue des Prés",
     "code_postal": "L-7246",
     "description": "Restaurant à Helmsange, au sein du complexe PIDAL."
+  },
+  {
+    "nom": "PIDAL",
+    "groupe": "beaute-loisirs",
+    "metier": "salle-sport",
+    "source": "OpenStreetMap",
+    "osm": "way/37729108",
+    "ville": "Helmsange",
+    "adresse": "37 Rue des Prés",
+    "code_postal": "L-7246",
+    "telephone": "+352 33 91 72 10",
+    "email": "info@pidal.lu",
+    "site": "https://www.pidal.lu/",
+    "description": "Complexe PIDAL à Helmsange : piscine, spa, sauna, fitness et restaurant."
   }
 ]
