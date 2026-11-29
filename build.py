@@ -438,6 +438,22 @@ def charger_annonces():
 ANNONCES = charger_annonces()
 
 
+ICONES_GROUPES = {
+    "sante": '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+    "batiment": '<path d="M5 15a7 7 0 0 1 14 0"/><path d="M3 15h18v3H3z"/><path d="M12 8v7"/>',
+    "restauration": '<path d="M5 3v6a3 3 0 0 0 6 0V3"/><path d="M8 12v9"/><path d="M17 21V3c-2 1.5-3 4-3 7h3"/>',
+    "commerces": '<path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+    "droit-finance": '<path d="M12 4v16"/><path d="M7 20h10"/><path d="M5 7h14"/><path d="M5 7l-3 7a3 3 0 0 0 6 0L5 7z"/><path d="M19 7l-3 7a3 3 0 0 0 6 0l-3-7z"/>',
+    "immobilier": '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
+    "informatique-web": '<path d="M3 5h18v11H3z"/><path d="M9 20h6"/><path d="M12 16v4"/>',
+    "auto-transport": '<path d="M4 14l1.5-5a2 2 0 0 1 2-1.5h9a2 2 0 0 1 2 1.5L20 14"/><path d="M3 14h18v4H3z"/><path d="M6 18v2"/><path d="M18 18v2"/><path d="M7 16h.01"/><path d="M17 16h.01"/>',
+    "services-entreprises": '<path d="M3 8h18v12H3z"/><path d="M9 8V5h6v3"/><path d="M3 13h18"/>',
+    "education": '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 9v6"/>',
+    "beaute-loisirs": '<circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8.5 8.5L20 18"/><path d="M8.5 15.5L20 6"/>',
+    "industrie": '<path d="M3 20V10l6 4v-4l6 4V5h3v15H3z"/>',
+}
+
+
 NB_PLACES = 3  # annonces affichées en même temps
 
 
@@ -561,9 +577,10 @@ def build():
         return ('<ul class="list">' + "".join(carte_blog(a, avec_pays) for a in arts) + "</ul>") if arts else "<p>Les premiers articles arrivent bientôt.</p>"
 
     # Accueil
-    pop = [g for g in sorted(PAR_GROUPE, key=lambda g: -len(PAR_GROUPE[g]))][:6]
-    raccourcis = " ".join(
-        f'<a class="chip" href="{url("/categorie/" + g + "/")}">{esc(GROUPES[g]["nom"])}</a>' for g in pop
+    pictos = "".join(
+        f'<li><a href="{url("/categorie/" + g + "/")}"><span class="ico"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONES_GROUPES.get(g, "")}</svg></span>'
+        f'<span class="lab">{esc(GROUPES[g]["nom"])}</span><span class="n">{len(PAR_GROUPE.get(g, []))}</span></a></li>'
+        for g in GROUPES
     )
     tuiles = "".join(
         f'<li><a href="{url("/categorie/" + g + "/")}">{esc(GROUPES[g]["nom"])}</a> <span>({len(PAR_GROUPE.get(g, []))})</span></li>'
@@ -578,6 +595,7 @@ def build():
   <h1>L'annuaire des professionnels au Luxembourg</h1>
   <p class="band"><span><strong>100 % gratuit</strong> pour inscrire votre entreprise</span><span>Audience : <strong>Luxembourg · France · Belgique</strong></span></p>
   <div class="searchbox">
+    <span class="fleche" aria-hidden="true"><span class="fl-txt">Un métier,<br>une ville…</span><svg viewBox="0 0 120 80" width="120" height="80" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M96 6C112 30 100 62 30 70"/><path d="M44 58L28 70l18 8"/></svg></span>
     <svg class="loupe" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
     <input id="q" type="search" placeholder="Je cherche… un plombier, un restaurant, une ville" aria-label="Rechercher une entreprise, un métier ou une ville" autocomplete="off">
   </div>
@@ -586,9 +604,9 @@ def build():
     <label><input id="f-mail" type="checkbox"> Avec e-mail</label>
     <label><input id="f-tel" type="checkbox"> Avec téléphone</label>
   </div>
-  <p class="chips">{raccourcis}</p>
   <ul id="results" class="list"></ul>
 </section>
+<section class="categories-picto" aria-label="Catégories"><ul class="picto-grid">{pictos}</ul></section>
 {banniere_accueil()}<section class="cols">
   <div><h2>Parcourir par catégorie</h2><ul class="tiles">{tuiles}</ul></div>
   <div><h2>Parcourir par localité</h2><ul class="plain">{par_ville}</ul>
