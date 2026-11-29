@@ -83,7 +83,7 @@ SHOP = {
 }
 SHOP_INV = {v: k for k, vs in SHOP.items() for v in vs}
 # Fournisseurs d'énergie, grossistes, fabricants : ce ne sont pas des artisans
-EXCLUS = {"enovos", "metro", "van marcke", "viessmann", "societe electrique de l our"}
+EXCLUS = {"enovos", "metro", "van marcke", "viessmann", "societe electrique de l our", "dsd international contractors"}
 
 
 def classer(t):

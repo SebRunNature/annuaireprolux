@@ -6534,17 +6534,6 @@
     "osm": "node/7233766698"
   },
   {
-    "nom": "AVA",
-    "groupe": "commerces",
-    "metier": "librairie-cadeaux",
-    "telephone": "+352 40 06 79",
-    "email": "bettembourg@ava.be",
-    "site": "https://www.ava.be/fr/shop/ava-bettembourg-luxembourg-/1948",
-    "horaires": "Lun-Ven 09:30-18:30 ; Sam 09:30-18:00",
-    "source": "OpenStreetMap",
-    "osm": "node/7233766701"
-  },
-  {
     "nom": "ZEB",
     "groupe": "commerces",
     "metier": "mode",
@@ -8984,17 +8973,6 @@
     "osm": "way/168584385"
   },
   {
-    "nom": "Breitling",
-    "groupe": "commerces",
-    "metier": "mode",
-    "telephone": "+35 22 65 144",
-    "email": "luxembourg@breitling.com",
-    "site": "https://www.breitling.com/lu-en/stores/breitling-boutiques/lu/breitling-boutique-luxembourg/",
-    "horaires": "Lun-Dim 10:00-18:00",
-    "source": "OpenStreetMap",
-    "osm": "way/168584405"
-  },
-  {
     "nom": "Fischer",
     "groupe": "commerces",
     "metier": "alimentation",
@@ -9830,17 +9808,6 @@
     "site": "https://lessutras.com/",
     "source": "OpenStreetMap",
     "osm": "way/1286773298"
-  },
-  {
-    "nom": "Dress Me Up",
-    "groupe": "commerces",
-    "metier": "mode",
-    "telephone": "+352 27 99 86 05",
-    "email": "info@dressmeup.lu",
-    "site": "https://www.dressmeup.lu/",
-    "horaires": "Mar-Sam 11:00-18:00",
-    "source": "OpenStreetMap",
-    "osm": "way/1286773302"
   },
   {
     "nom": "Lily Rose",
@@ -18648,17 +18615,6 @@
     "osm": "node/4432229094"
   },
   {
-    "nom": "Coyote Cafe",
-    "groupe": "restauration",
-    "metier": "cafe",
-    "telephone": "+352428586",
-    "email": "coyote@coyote.lu",
-    "site": "http://www.coyote.lu",
-    "horaires": "Lun-Dim 11:30-01:00",
-    "source": "OpenStreetMap",
-    "osm": "node/4437665594"
-  },
-  {
     "nom": "Café Central",
     "groupe": "restauration",
     "metier": "cafe",
@@ -18904,17 +18860,6 @@
     "horaires": "Lun-Dim 12:00-21:00",
     "source": "OpenStreetMap",
     "osm": "node/5005851577"
-  },
-  {
-    "nom": "Brasserie Côté Cour",
-    "groupe": "restauration",
-    "metier": "restaurant",
-    "telephone": "+352 787878",
-    "email": "restaurants@bourglinster.lu",
-    "site": "https://www.bourglinster.lu/restaurants/brasserie-cote-cour",
-    "horaires": "Mer-Sam 18:00-24:00 ; Dim 11:00-14:00 ; Lun,Mar fermé",
-    "source": "OpenStreetMap",
-    "osm": "node/5050224306"
   },
   {
     "nom": "In Vivo",
@@ -21744,17 +21689,6 @@
     "horaires": "Lun-Sam 12:00-14:30, 17:30-22:00 ; Dim 12:00-14:30",
     "source": "OpenStreetMap",
     "osm": "node/11309274969"
-  },
-  {
-    "nom": "Chez Zhou",
-    "groupe": "restauration",
-    "metier": "restaurant",
-    "telephone": "+35226953999",
-    "email": "baohaihongzhou@icloud.com",
-    "site": "https://chezzhou.com/",
-    "horaires": "Mar-Dim 11:40-14:40, 17:40-22:40",
-    "source": "OpenStreetMap",
-    "osm": "node/11328088424"
   },
   {
     "nom": "Snack Maria",
@@ -26724,17 +26658,6 @@
     "osm": "way/203080273"
   },
   {
-    "nom": "Calteux",
-    "groupe": "immobilier",
-    "metier": "agence-immobiliere",
-    "telephone": "+352 26 29 68 08",
-    "email": "info@calteux.lu",
-    "site": "https://calteux.lu/",
-    "horaires": "Lun-Dim Sur rendez-vous ; 8:30-12:00, 13:30-18:00 ; jours fériés fermé",
-    "source": "OpenStreetMap",
-    "osm": "way/1286565461"
-  },
-  {
     "nom": "Barnes",
     "groupe": "immobilier",
     "metier": "agence-immobiliere",
@@ -28307,17 +28230,6 @@
     "site": "https://www.wallerichlux.eu/",
     "source": "OpenStreetMap",
     "osm": "node/3051830542"
-  },
-  {
-    "nom": "DSD International Contractors",
-    "groupe": "industrie",
-    "metier": "fabrication",
-    "telephone": "+352 57 48 48-1",
-    "email": "dsdic@dsd-steel.com",
-    "site": "https://www.dsd-steel.com/",
-    "horaires": "Lun 08:00-17:00",
-    "source": "OpenStreetMap",
-    "osm": "node/3051830543"
   },
   {
     "nom": "Cometal",
