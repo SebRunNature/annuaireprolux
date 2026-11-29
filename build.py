@@ -253,7 +253,7 @@ def carte(e):
               + (' <span class="badge">Premium</span>' if e["premium"] else "") + "</h3>"]
     lignes.append(f'<p class="meta">{esc(e["groupe_nom"])} · {esc(e["metier_nom"])} · {esc(e["ville"])}</p>')
     if e.get("description"):
-        lignes.append(f'<p>{esc(e["description"])}</p>')
+        lignes.append(f'<p class="desc">{esc(e["description"])}</p>')
     lignes.append(f'<p class="voir"><a class="btn-fiche" href="{url("/entreprise/" + e["slug"] + "/")}" '
                   f'aria-label="Voir la fiche de {esc(e["nom"])}">Voir la fiche</a></p>')
     return '<li class="card">' + "".join(lignes) + "</li>"

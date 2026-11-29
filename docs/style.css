@@ -118,3 +118,5 @@ main .plain li, main .tiles li, main .card h3 { text-align: left; hyphens: none;
 .pays-tiles { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
 .pays-tiles li { padding: 14px 16px; border: 1px solid var(--bord); border-top: 4px solid var(--accent); border-radius: 8px; background: var(--fond); text-align: left; }
 .chips.pays .chip { font-weight: 600; }
+/* Listes : description limitée à 2 lignes, terminée par « … » */
+.card .desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
