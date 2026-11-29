@@ -34974,5 +34974,18 @@
     "site": "https://ldds.nuxa.lu/",
     "description": "Restaurant, salon de petit-déjeuner et pâtisserie à Bereldange : formules du matin, pâtisseries orientales, quiches, pizzas et burgers maison, et plats sur commande comme le couscous ou le gigot d'agneau.",
     "source": "Rédaction"
+  },
+  {
+    "nom": "Aux Berges (PIDAL)",
+    "groupe": "restauration",
+    "metier": "restaurant",
+    "telephone": "+352 33 91 72 20",
+    "site": "https://www.pidal.lu/pidal-chef/",
+    "source": "OpenStreetMap",
+    "osm": "node/6852795988",
+    "ville": "Helmsange",
+    "adresse": "37 Rue des Prés",
+    "code_postal": "L-7246",
+    "description": "Restaurant à Helmsange, au sein du complexe PIDAL."
   }
 ]

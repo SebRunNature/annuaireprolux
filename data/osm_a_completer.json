@@ -19540,15 +19540,6 @@
     "osm": "node/6838149002"
   },
   {
-    "nom": "Aux Berges",
-    "groupe": "restauration",
-    "metier": "restaurant",
-    "telephone": "+352 33 91 72 20",
-    "site": "https://www.pidal.lu/pidal-chef/",
-    "source": "OpenStreetMap",
-    "osm": "node/6852795988"
-  },
-  {
     "nom": "Casa Caplini",
     "groupe": "restauration",
     "metier": "restaurant",
