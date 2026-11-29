@@ -923,17 +923,6 @@
     "osm": "node/3025032267"
   },
   {
-    "nom": "Top-Optic",
-    "groupe": "sante",
-    "metier": "opticien",
-    "adresse": "1 Avenue de la Liberté",
-    "telephone": "+352 58 29 38",
-    "email": "topoptic@pt.lu",
-    "site": "https://www.topoptic.lu/",
-    "source": "OpenStreetMap",
-    "osm": "node/3030151437"
-  },
-  {
     "nom": "Clinique de jour Irmine",
     "groupe": "sante",
     "metier": "clinique",
@@ -1304,18 +1293,6 @@
     "site": "https://www.pharmacie.lu/pharmacie/pharmacie-de-rambrouch/",
     "source": "OpenStreetMap",
     "osm": "node/7193600177"
-  },
-  {
-    "nom": "Centre de santé féminine Bloomme",
-    "groupe": "sante",
-    "metier": "clinique",
-    "adresse": "30;32 Rue de Clausen",
-    "code_postal": "L-1342",
-    "telephone": "+352 24 61 00 02",
-    "email": "info@bloomme.lu",
-    "site": "https://www.bloomme.lu/",
-    "source": "OpenStreetMap",
-    "osm": "node/7231625785"
   },
   {
     "nom": "Pharmacie de Wincrange",
@@ -2004,18 +1981,6 @@
     "metier": "clinique",
     "source": "OpenStreetMap",
     "osm": "node/14358293148"
-  },
-  {
-    "nom": "Laia Guinovart",
-    "groupe": "sante",
-    "metier": "psychotherapeute",
-    "adresse": "30 Rue de Clausen",
-    "code_postal": "L-1342",
-    "telephone": "+352 691 227 493",
-    "email": "bonjour@laia-psy.lu",
-    "site": "https://www.laia-psy.lu/",
-    "source": "OpenStreetMap",
-    "osm": "node/14365478557"
   },
   {
     "nom": "Bionext",
@@ -8896,19 +8861,6 @@
     "osm": "node/14287548763"
   },
   {
-    "nom": "Lombardi Sports",
-    "groupe": "commerces",
-    "metier": "sport-loisirs",
-    "adresse": "69 Parc d'Activités Capellen",
-    "code_postal": "L-8308",
-    "telephone": "+35226103336",
-    "email": "info@lombardisports.lu",
-    "site": "https://lombardisports.lu/",
-    "horaires": "Lun-Ven 10:00-18:30 ; Sam 09:00-18:00",
-    "source": "OpenStreetMap",
-    "osm": "node/14317437701"
-  },
-  {
     "nom": "Matériaux Clement",
     "groupe": "commerces",
     "metier": "maison",
@@ -12118,19 +12070,6 @@
     "osm": "node/6010851106"
   },
   {
-    "nom": "Krav Maga Center Luxembourg \"By kickyoufit\"",
-    "groupe": "beaute-loisirs",
-    "metier": "salle-sport",
-    "adresse": "111 Route de Luxembourg",
-    "code_postal": "L-7241",
-    "telephone": "+35227990160",
-    "email": "reception4@kravmagacenter.lu",
-    "site": "https://www.kravmagacenter.lu",
-    "horaires": "Lun-Jeu 07:00-22:00 ; Ven 07:00-21:00 ; Sam 09:00-15:00 ; Dim 09:00-13:00",
-    "source": "OpenStreetMap",
-    "osm": "node/6010949360"
-  },
-  {
     "nom": "Lela Coiffure",
     "groupe": "beaute-loisirs",
     "metier": "coiffeur",
@@ -15226,19 +15165,6 @@
     "osm": "node/927280516"
   },
   {
-    "nom": "Athena",
-    "groupe": "restauration",
-    "metier": "restaurant",
-    "adresse": "59 Rue Adolphe Fischer",
-    "code_postal": "L-1520",
-    "telephone": "+352 26 48 37 51",
-    "email": "athena1@pt.lu",
-    "site": "https://restaurant-athena.lu/",
-    "horaires": "Mar-Ven 11:30-14:30, 18:30-00:00 ; Sam 18:30-23:00 ; Dim 11:30-14:30",
-    "source": "OpenStreetMap",
-    "osm": "node/930617406"
-  },
-  {
     "nom": "Maartplaaz",
     "groupe": "restauration",
     "metier": "restaurant",
@@ -16655,19 +16581,6 @@
     "metier": "cafe",
     "source": "OpenStreetMap",
     "osm": "node/1787269689"
-  },
-  {
-    "nom": "Thai House",
-    "groupe": "restauration",
-    "metier": "restaurant",
-    "adresse": "19 Rue des Capucins",
-    "code_postal": "L-1313",
-    "telephone": "+352 47 12 40",
-    "email": "contact@thaihouse.lu",
-    "site": "https://thaihouse.lu",
-    "horaires": "Lun-Sam 12:00-14:00, 19:00-22:00",
-    "source": "OpenStreetMap",
-    "osm": "node/1798571734"
   },
   {
     "nom": "Beim Alex",
@@ -23080,19 +22993,6 @@
     "osm": "node/13907445901"
   },
   {
-    "nom": "Les Copains d'Abord",
-    "groupe": "restauration",
-    "metier": "restaurant",
-    "adresse": "24 Rue de l'Eau",
-    "code_postal": "L-1449",
-    "telephone": "+352 26 20 02 73",
-    "email": "contact@lescopainsdabordlux.com",
-    "site": "https://www.restaurantlescopainsdabordlux.lu/",
-    "horaires": "Lun-Ven 18:00-21:45 ; Sam 12:00-14:00, 18:30-21:45",
-    "source": "OpenStreetMap",
-    "osm": "node/13907446001"
-  },
-  {
     "nom": "Alma Portuguese Kitchen",
     "groupe": "restauration",
     "metier": "restaurant",
@@ -23298,18 +23198,6 @@
     "horaires": "Lun-Dim,jours fériés 12:00-22:00",
     "source": "OpenStreetMap",
     "osm": "node/14098540853"
-  },
-  {
-    "nom": "Café des Sports - Käerjeng",
-    "groupe": "restauration",
-    "metier": "cafe",
-    "adresse": "80 Avenue de Luxembourg",
-    "telephone": "+352 26 50 33 57",
-    "email": "team@cafedessports.lu",
-    "site": "https://cafedessports.lu/en",
-    "horaires": "Lun-Dim 09:00-01:00",
-    "source": "OpenStreetMap",
-    "osm": "node/14099267001"
   },
   {
     "nom": "La Coupole",
