@@ -152,13 +152,19 @@ def charger_articles():
     return sorted(res, key=lambda a: a["date"], reverse=True)
 
 
-THEMES = [{"nom": n, "slug": slugify(n)} for n in json.load(open(os.path.join(ROOT, "data", "themes.json"), encoding="utf-8"))]
+_CFG_T = json.load(open(os.path.join(ROOT, "data", "themes.json"), encoding="utf-8"))
+THEMES = [{"nom": n, "slug": slugify(n)} for n in _CFG_T["themes"]]
 THEME_PAR_SLUG = {t["slug"]: t for t in THEMES}
+PAYS_BLOG = _CFG_T["pays"]
+PAYS_PAR_SLUG = {p["slug"]: p for p in PAYS_BLOG}
 ARTICLES = charger_articles()
 for _a in ARTICLES:
     _a["theme_slug"] = slugify(_a.get("theme", "Divers"))
     if _a["theme_slug"] not in THEME_PAR_SLUG:
         raise SystemExit(f"Article {_a['titre']} : thème « {_a.get('theme')} » inconnu (voir data/themes.json)")
+    _a["pays_slug"] = slugify(_a.get("pays", "Luxembourg"))
+    if _a["pays_slug"] not in PAYS_PAR_SLUG:
+        raise SystemExit(f"Article {_a['titre']} : pays « {_a.get('pays')} » inconnu (Luxembourg, Belgique ou France)")
 
 
 def date_fr(iso):
@@ -862,10 +868,10 @@ d.addEventListener('change',maj);p.addEventListener('change',maj);maj();}})();
             img_html = f'<p><img class="art-img" src="{url("/blog-img/" + a["image"])}" alt="{alt}" width="1200" height="630"></p>'
             img_head = f'<meta property="og:image" content="{esc(img_url)}">\n<meta property="og:title" content="{esc(a["titre"])}">\n<meta name="twitter:card" content="summary_large_image">\n'
         corps = f"""
-<p class="meta"><a href="{url('/blog/')}">Blog</a> › {esc(a['titre'])}</p>
+<p class="meta"><a href="{url('/blog/')}">Blog</a> › <a href="{url('/blog/' + a['pays_slug'] + '/')}">{esc(PAYS_PAR_SLUG[a['pays_slug']]['nom'])}</a> › {esc(a['titre'])}</p>
 <article>
 <h1>{esc(a['titre'])}</h1>
-<p class="meta"><a href="{url('/blog/theme/' + a['theme_slug'] + '/')}">{esc(THEME_PAR_SLUG[a['theme_slug']]['nom'])}</a>{(' · Par ' + auteur) if auteur else ''}</p>
+<p class="meta"><a href="{url('/blog/' + a['pays_slug'] + '/' + a['theme_slug'] + '/')}">{esc(THEME_PAR_SLUG[a['theme_slug']]['nom'])}</a>{(' · Par ' + auteur) if auteur else ''}</p>
 {bandeau}
 {img_html}
 {md_html(a['corps'], rel)}
@@ -877,29 +883,48 @@ d.addEventListener('change',maj);p.addEventListener('change',maj);maj();}})();
         urls.append(ch)
         a["_ch"] = ch
         a["_auteur_txt"] = a.get("auteur", "")
-    def carte(a):
+    def carte_blog(a, avec_pays=False):
         th = THEME_PAR_SLUG[a["theme_slug"]]
+        pays = PAYS_PAR_SLUG[a["pays_slug"]]
         vign = ""
         if a.get("image"):
             vign = f'<a class="vign" href="{url(a["_ch"])}" tabindex="-1" aria-hidden="true"><img src="{url("/blog-img/" + a["image"])}" alt="" width="240" height="126" loading="lazy"></a>'
-        return (f'<li class="card carte-blog">{vign}<div><p class="th"><a href="{url("/blog/theme/" + th["slug"] + "/")}">{esc(th["nom"])}</a>'
+        etiq = (f'<a href="{url("/blog/" + pays["slug"] + "/")}">{esc(pays["nom"])}</a> · ' if avec_pays else "")
+        return (f'<li class="card carte-blog">{vign}<div><p class="th">{etiq}<a href="{url("/blog/" + pays["slug"] + "/" + th["slug"] + "/")}">{esc(th["nom"])}</a>'
                 + (' <span class="badge">Sponsorisé</span>' if a["sponsorise"] else "")
                 + f'</p><h3><a href="{url(a["_ch"])}">{esc(a["titre"])}</a></h3><p>{esc(a["resume"])}</p>'
                 + (f'<p class="meta">Par {esc(a["_auteur_txt"])}</p>' if a["_auteur_txt"] else "") + '</div></li>')
-    def menu_themes(actif=None):
+
+    def liste_cartes(arts, avec_pays=False):
+        return ('<ul class="list">' + "".join(carte_blog(a, avec_pays) for a in arts) + "</ul>") if arts else "<p>Les premiers articles arrivent bientôt.</p>"
+
+    def nb_pays(ps):
+        return sum(1 for a in ARTICLES if a["pays_slug"] == ps)
+
+    def menu_pays(actif=None):
+        pastilles = []
+        for p in PAYS_BLOG:
+            n = nb_pays(p["slug"])
+            lib = f'{esc(p["nom"])} ({n})'
+            pastilles.append(f'<a class="chip{" on" if actif == p["slug"] else ""}" href="{url("/blog/" + p["slug"] + "/")}">{lib}</a>')
+        return '<nav class="chips pays" aria-label="Blogs par pays">' + " ".join(pastilles) + "</nav>"
+
+    def menu_themes(ps, actif=None):
         n = defaultdict(int)
         for a in ARTICLES:
-            n[a["theme_slug"]] += 1
-        pastilles = [f'<a class="chip{" on" if actif is None else ""}" href="{url("/blog/")}">Tous les articles ({len(ARTICLES)})</a>']
+            if a["pays_slug"] == ps:
+                n[a["theme_slug"]] += 1
+        pastilles = [f'<a class="chip{" on" if actif is None else ""}" href="{url("/blog/" + ps + "/")}">Tous les articles ({nb_pays(ps)})</a>']
         for t in THEMES:
             if n[t["slug"]]:
-                pastilles.append(f'<a class="chip{" on" if actif == t["slug"] else ""}" href="{url("/blog/theme/" + t["slug"] + "/")}">{esc(t["nom"])} ({n[t["slug"]]})</a>')
+                pastilles.append(f'<a class="chip{" on" if actif == t["slug"] else ""}" href="{url("/blog/" + ps + "/" + t["slug"] + "/")}">{esc(t["nom"])} ({n[t["slug"]]})</a>')
             else:
                 pastilles.append(f'<span class="chip off">{esc(t["nom"])}</span>')
         return '<nav class="chips themes" aria-label="Thèmes du blog">' + " ".join(pastilles) + "</nav>"
-    def liste_cartes(arts):
-        return '<ul class="list">' + "".join(carte(a) for a in arts) + "</ul>" if arts else "<p>Les premiers articles arrivent bientôt.</p>"
-    liste_blog = liste_cartes(ARTICLES)
+
+    tuiles_pays = "".join(
+        f'<li><a href="{url("/blog/" + p["slug"] + "/")}"><strong>Blog {esc(p["nom"])}</strong></a><br>{esc(p["intro"])}<br><span class="small">{nb_pays(p["slug"])} article{"s" if nb_pays(p["slug"]) > 1 else ""}</span></li>'
+        for p in PAYS_BLOG)
     sujet = urlquote("Proposition d'article invité")
     corps = f"""
 <h1>Blog : actualités et conseils pour les professionnels au Luxembourg</h1>
@@ -914,9 +939,10 @@ d.addEventListener('change',maj);p.addEventListener('change',maj);maj();}})();
 </ul>
 <p><a class="btn" href="mailto:{esc(mail_contact)}?subject={sujet}">Proposer un article</a> · <a href="{url('/visibilite/')}">Voir les offres de visibilité</a></p>
 </aside>
+<h2>Trois blogs, un par pays</h2>
+<ul class="tiles pays-tiles">{tuiles_pays}</ul>
 <h2>Derniers articles</h2>
-{menu_themes()}
-{liste_blog}
+{liste_cartes(ARTICLES, True)}
 """
     if blog_indexe:
         urls.append("/blog/")
@@ -924,20 +950,34 @@ d.addEventListener('change',maj);p.addEventListener('change',maj);maj();}})();
                           "Articles et conseils pour les professionnels au Luxembourg : visibilité, référencement local, vie des entreprises.",
                           "/blog/", corps, noindex=not blog_indexe))
 
-    for t in THEMES:
-        arts = [a for a in ARTICLES if a["theme_slug"] == t["slug"]]
-        if not arts:
-            continue
-        ch = f"/blog/theme/{t['slug']}/"
+    for p in PAYS_BLOG:
+        arts_p = [a for a in ARTICLES if a["pays_slug"] == p["slug"]]
+        ch = f"/blog/{p['slug']}/"
         corps = f"""
-<p class="meta"><a href="{url('/blog/')}">Blog</a> › {esc(t['nom'])}</p>
-<h1>Blog : {esc(t['nom'])}</h1>
+<p class="meta"><a href="{url('/blog/')}">Blog</a> › {esc(p['nom'])}</p>
+<h1>Blog {esc(p['nom'])} : actualités et conseils pour les professionnels</h1>
+<p>{esc(p['intro'])}</p>
+{menu_pays(p['slug'])}
+{menu_themes(p['slug'])}
+{liste_cartes(arts_p)}
+"""
+        ecrire(ch, page(f"Blog {p['nom']} – {SITE_NAME}", f"Articles et conseils pour les professionnels en {p['nom'] if p['slug'] != 'france' else 'France'} : {SITE_NAME}.", ch, corps, noindex=not arts_p))
+        if arts_p:
+            urls.append(ch)
+        for t in THEMES:
+            arts = [a for a in arts_p if a["theme_slug"] == t["slug"]]
+            if not arts:
+                continue
+            ch = f"/blog/{p['slug']}/{t['slug']}/"
+            corps = f"""
+<p class="meta"><a href="{url('/blog/')}">Blog</a> › <a href="{url('/blog/' + p['slug'] + '/')}">{esc(p['nom'])}</a> › {esc(t['nom'])}</p>
+<h1>Blog {esc(p['nom'])} : {esc(t['nom'])}</h1>
 <p>{len(arts)} article{'s' if len(arts) > 1 else ''} dans le thème « {esc(t['nom'])} ».</p>
-{menu_themes(t['slug'])}
+{menu_themes(p['slug'], t['slug'])}
 {liste_cartes(arts)}
 """
-        ecrire(ch, page(f"Blog : {t['nom']} – {SITE_NAME}", f"Articles du blog de {SITE_NAME} sur le thème {t['nom']}.", ch, corps))
-        urls.append(ch)
+            ecrire(ch, page(f"Blog {p['nom']} : {t['nom']} – {SITE_NAME}", f"Articles du blog {p['nom']} de {SITE_NAME} sur le thème {t['nom']}.", ch, corps))
+            urls.append(ch)
 
     # sitemap + robots
     today = date.today().isoformat()

@@ -1,4 +1,11 @@
-[
-  "Cosmétique", "Santé", "Écologie", "Communication", "Puériculture", "Divers",
-  "Industrie", "Assurance", "Animaux", "Économie", "Digital"
-]
+{
+  "pays": [
+    {"nom": "Luxembourg", "slug": "luxembourg", "intro": "Actualités, conseils et guides pour les entreprises, indépendants et professionnels installés au Grand-Duché."},
+    {"nom": "Belgique", "slug": "belgique", "intro": "Actualités, conseils et guides pour les entreprises, indépendants et professionnels installés en Belgique."},
+    {"nom": "France", "slug": "france", "intro": "Actualités, conseils et guides pour les entreprises, indépendants et professionnels installés en France."}
+  ],
+  "themes": [
+    "Santé et bien-être", "Industrie", "Économie", "Digital", "Communication",
+    "Écologie", "Assurance", "Animaux", "Famille", "Divers"
+  ]
+}
