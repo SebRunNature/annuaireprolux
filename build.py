@@ -260,8 +260,7 @@ def page(titre, description, chemin, corps, extra_head="", noindex=False, classe
     <nav>
       {'' if chemin == '/' else '<a href="' + url('/') + '">Accueil</a>'}
       <a href="{url('/ajouter/')}">{ico("store")}Ajouter votre entreprise</a>
-      <a href="{url('/visibilite/#reserver')}" class="o">{ico("annonce")}Ajoutez votre annonce</a>
-      <a href="{url('/visibilite/')}">{ico("visi")}Votre visibilité</a>
+      <a href="{url('/annonce/')}" class="o">{ico("annonce")}Ajoutez votre annonce</a>
       <a href="{url('/blog/')}">Blog</a>
     </nav>
   </div>
@@ -274,7 +273,7 @@ def page(titre, description, chemin, corps, extra_head="", noindex=False, classe
     <div class="foot-cols">
       <div><h2>L'annuaire</h2><ul>
         <li><a href="{url('/ajouter/')}">Ajouter une entreprise</a></li>
-        <li><a href="{url('/visibilite/#reserver')}">Ajouter une annonce</a></li>
+        <li><a href="{url('/annonce/')}">Ajouter une annonce</a></li>
         <li><a href="{url('/visibilite/')}">Boostez votre visibilité</a></li>
         <li><a href="{url('/blog/')}">Blog</a></li>
         <li><a href="{url('/mentions-legales/')}">Mentions légales</a></li>
@@ -538,7 +537,7 @@ def annonces_html(items=None, bandeau=False):
                       f'{lignes}<span class="u">{esc(site)}</span></div>')
         else:
             blocs += (f'<div class="annonce libre-place"><p class="libre">Cet emplacement est disponible pour votre entreprise.</p>'
-                      f'<a class="plus-place" href="{url("/visibilite/")}">Affichez votre annonce ici »</a></div>')
+                      f'<a class="plus-place" href="{url("/annonce/")}">Affichez votre annonce ici »</a></div>')
     classe = "annonces annonces-bandeau" if bandeau else "annonces"
     return (f'<aside class="{classe}" aria-label="Annonces sponsorisées"><h2>Annonces</h2><p class="spons">Contenus sponsorisés</p>'
             f'<div class="places">{blocs}</div></aside>')
@@ -556,7 +555,7 @@ def banniere_accueil():
                     f'<a href="{esc(a["url"])}" rel="sponsored noopener" target="_blank">'
                     f'<img src="{url("/bannieres/" + a["banniere"])}" alt="{esc(alt)}" width="1200" height="200"></a></section>\n')
     return (f'<section class="annonce-accueil libre" aria-label="Annonce sponsorisée"><p class="spons">Annonce · contenu sponsorisé</p>'
-            f'<p class="libre">Cet emplacement est disponible pour votre entreprise. <a href="{url("/visibilite/")}">Affichez votre annonce ici »</a></p></section>\n')
+            f'<p class="libre">Cet emplacement est disponible pour votre entreprise. <a href="{url("/annonce/")}">Affichez votre annonce ici »</a></p></section>\n')
 
 
 def ecrire_liste(ch, items, titre, description, crumbs, h1, intro, noindex=False):
@@ -894,40 +893,7 @@ def build():
 <ul class="list">{offres}</ul>
 
 <h2>Annonce sur les listes, le blog et l'accueil</h2>
-<p>Votre annonce s'affiche dans l'encart « Annonces » des pages de listes (groupes, métiers et localités), de la page Blog, des articles non sponsorisés, et, sur la page d'accueil, sous forme d'une bannière cliquable (une seule place). Trois annonces sont affichées en même temps sur les listes et le blog. Elle contient un titre, deux lignes de texte et un lien vers votre site. Elle est signalée comme annonce, et son lien est balisé <code>rel="sponsored"</code>.</p>
-<ul class="check">
-{lignes_prix}
-</ul>
-<p class="small">Prix nets, TVA non applicable. Nous ne communiquons aucun chiffre de visites : une annonce achète de la visibilité, pas un nombre de clics garanti. Nous refusons les annonces trompeuses, illégales ou sans rapport avec l'activité de l'entreprise.</p>
-
-<h3 id="reserver">Réserver une annonce</h3>
-<form action="{esc(FORM_ACTION_ANNONCES)}" method="POST" class="form" id="form-annonce">
-  <input type="hidden" name="_subject" value="Réservation d'annonce">
-  <label>Nom ou société <input name="nom" required></label>
-  <label>E-mail <input name="email" type="email" required></label>
-  <label>Titre de l'annonce <input name="titre" maxlength="60" required></label>
-  <label>Texte, ligne 1 (facultatif) <input name="ligne1" maxlength="90"></label>
-  <label>Texte, ligne 2 (facultatif) <input name="ligne2" maxlength="90"></label>
-  <label>Adresse du site (lien de l'annonce) <input name="url" type="url" placeholder="https://" required></label>
-  <label>Durée <select name="duree" id="duree" required>{options_duree}</select></label>
-  <label>Moyen de paiement <select name="paiement" id="paiement" required>
-    <option value="Wero">Wero</option>
-    <option value="Bitcoin (BTC)">Bitcoin (BTC), 20 % de remise</option>
-    <option value="USDC">USDC, 20 % de remise</option>
-    <option value="Virement (IBAN sur demande)">Virement bancaire (IBAN sur demande)</option>
-  </select></label>
-  <p class="small" id="recap" aria-live="polite"></p>
-  <button type="submit">Réserver mon annonce</button>
-  <p class="small">Après votre réservation, nous vous écrivons avec les informations de paiement. L'annonce est publiée à réception du paiement. Pour une cryptomonnaie, le montant est calculé à l'équivalent en euros le jour de notre réponse, et respecter le réseau indiqué est indispensable : un envoi sur un mauvais réseau est perdu.</p>
-</form>
-<script>
-(function(){{var d=document.getElementById('duree'),p=document.getElementById('paiement'),r=document.getElementById('recap');
-if(!d||!p||!r)return;
-function maj(){{var o=d.options[d.selectedIndex];if(!o||!o.dataset.prix){{r.textContent='';return;}}
-var c=p.value.indexOf('Bitcoin')===0||p.value==='USDC';
-r.textContent='Total : '+(c?o.dataset.crypto:o.dataset.prix)+' €'+(c?' (équivalent en '+p.value.split(' ')[0]+')':'')+', prix nets.';}}
-d.addEventListener('change',maj);p.addEventListener('change',maj);maj();}})();
-</script>
+<p>L'annonce s'affiche dans l'encart « Annonces » des pages de listes, du blog et des articles non sponsorisés, et sur la page d'accueil. Elle coûte à partir de {durees[0]["prix"]} € pour {_lib(durees[0]["mois"])}. Les emplacements, les tarifs et le formulaire de réservation sont sur la page <a href="{url('/annonce/')}">Ajoutez votre annonce</a>.</p>
 
 <h2>Transparence sur les liens</h2>
 <p>Les liens des fiches Premium et des articles sponsorisés sont balisés <code>rel="sponsored"</code>, conformément aux consignes de Google, et les contenus concernés sont signalés comme tels. Nous ne vendons pas de liens cachés et nous ne garantissons aucun classement dans les moteurs de recherche : ce que vous achetez, c'est de la visibilité et de l'audience.</p>
@@ -956,6 +922,64 @@ d.addEventListener('change',maj);p.addEventListener('change',maj);maj();}})();
 
 <p style="margin-top:28px">{cta("Fiche Premium ou article sponsorisé")}</p>
 """
+    corps_annonce = f"""
+<h1>Ajoutez votre annonce</h1>
+<p class="lead">Une annonce affiche votre entreprise dans l'encart « Annonces » du site, avec un titre, deux lignes de texte et un lien vers votre site. Elle est signalée comme annonce et son lien est balisé <code>rel="sponsored"</code>.</p>
+
+<h2>Où s'affiche l'annonce et combien elle coûte</h2>
+<p>Votre annonce s'affiche dans l'encart « Annonces » des pages de listes (groupes, métiers et localités), de la page Blog, des articles non sponsorisés, et, sur la page d'accueil, sous forme d'une bannière cliquable (une seule place). Trois annonces sont affichées en même temps sur les listes et le blog. Elle contient un titre, deux lignes de texte et un lien vers votre site. Elle est signalée comme annonce, et son lien est balisé <code>rel="sponsored"</code>.</p>
+<ul class="check">
+{lignes_prix}
+</ul>
+<p class="small">Prix nets, TVA non applicable. Nous ne communiquons aucun chiffre de visites : une annonce achète de la visibilité, pas un nombre de clics garanti. Nous refusons les annonces trompeuses, illégales ou sans rapport avec l'activité de l'entreprise.</p>
+
+<h2 id="reserver">Réserver une annonce</h2>
+<form action="{esc(FORM_ACTION_ANNONCES)}" method="POST" class="form" id="form-annonce">
+  <input type="hidden" name="_subject" value="Réservation d'annonce">
+  <label>Nom ou société <input name="nom" required></label>
+  <label>E-mail <input name="email" type="email" required></label>
+  <label>Titre de l'annonce <input name="titre" maxlength="60" required></label>
+  <label>Texte, ligne 1 (facultatif) <input name="ligne1" maxlength="90"></label>
+  <label>Texte, ligne 2 (facultatif) <input name="ligne2" maxlength="90"></label>
+  <label>Adresse du site (lien de l'annonce) <input name="url" type="url" placeholder="https://" required></label>
+  <label>Durée <select name="duree" id="duree" required>{options_duree}</select></label>
+  <label>Moyen de paiement <select name="paiement" id="paiement" required>
+    <option value="Wero">Wero</option>
+    <option value="Bitcoin (BTC)">Bitcoin (BTC), 20 % de remise</option>
+    <option value="USDC">USDC, 20 % de remise</option>
+    <option value="Virement (IBAN sur demande)">Virement bancaire (IBAN sur demande)</option>
+  </select></label>
+  <p class="small" id="recap" aria-live="polite"></p>
+  <button type="submit">Réserver mon annonce</button>
+  <p class="small">Après votre réservation, nous vous écrivons avec les informations de paiement. L'annonce est publiée à réception du paiement. Pour une cryptomonnaie, le montant est calculé à l'équivalent en euros le jour de notre réponse, et respecter le réseau indiqué est indispensable : un envoi sur un mauvais réseau est perdu.</p>
+</form>
+<script>
+(function(){{var d=document.getElementById('duree'),p=document.getElementById('paiement'),r=document.getElementById('recap');
+if(!d||!p||!r)return;
+function maj(){{var o=d.options[d.selectedIndex];if(!o||!o.dataset.prix){{r.textContent='';return;}}
+var c=p.value.indexOf('Bitcoin')===0||p.value==='USDC';
+r.textContent='Total : '+(c?o.dataset.crypto:o.dataset.prix)+' €'+(c?' (équivalent en '+p.value.split(' ')[0]+')':'')+', prix nets.';}}
+d.addEventListener('change',maj);p.addEventListener('change',maj);maj();}})();
+</script>
+
+<h2>Comment ça marche</h2>
+<ol>
+  <li>Vous remplissez le formulaire ci-dessus avec le texte de votre annonce, la durée et le moyen de paiement.</li>
+  <li>Nous vous écrivons avec les informations de paiement.</li>
+  <li>À réception du paiement, nous publions l'annonce pour la durée choisie.</li>
+</ol>
+
+<h2>Moyens de paiement</h2>
+<p>Les prix sont en euros, nets : TVA non applicable. Vous pouvez payer par <strong>Wero</strong>, par <strong>virement bancaire</strong> (l'IBAN est fourni sur demande), ou en cryptomonnaie, <strong>Bitcoin (BTC)</strong> ou <strong>USDC</strong>, avec <strong>20 % de remise</strong>.</p>
+
+<h2>Autres offres</h2>
+<p>Vous cherchez plutôt une fiche Premium, un article sponsorisé ou le pack agences ? Découvrez la page <a href="{url('/visibilite/')}">Boostez votre visibilité</a>.</p>
+"""
+    urls.append("/annonce/")
+    ecrire("/annonce/", page(f"Ajoutez votre annonce – {SITE_NAME}",
+                             "Affichez votre annonce dans l'annuaire des professionnels du Luxembourg : emplacements, tarifs de 1 à 12 mois et formulaire de réservation.",
+                             "/annonce/", corps_annonce))
+
     urls.append("/visibilite/")
     ecrire("/visibilite/", page(f"Boostez votre visibilité au Luxembourg – {SITE_NAME}",
                                 "Fiche Premium, article sponsorisé et pack agences : gagnez en visibilité locale auprès des clients du Luxembourg, de la France et de la Belgique.",
