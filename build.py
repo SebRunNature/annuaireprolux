@@ -833,6 +833,8 @@ def build():
     corps = f"""
 <h1>Ajouter votre entreprise</h1>
 <p>L'inscription est <strong>gratuite</strong>. Votre fiche est vérifiée puis publiée sous quelques jours.</p>
+<div class="aj-grid">
+<div class="aj-form">
 <form action="{esc(FORM_ACTION)}" method="POST" class="form">
   <label>Nom de l'entreprise <input name="nom" required></label>
   <label>Catégorie <select name="categorie" required>{options_cat}</select></label>
@@ -844,6 +846,44 @@ def build():
   <label>Description (2 phrases) <textarea name="description" rows="3"></textarea></label>
   <button type="submit">Envoyer</button>
 </form>
+</div>
+<aside class="aj-fun">
+  <div class="aj-svg"><svg viewBox="0 0 680 380" role="img" aria-labelledby="aj-t aj-d"><title id="aj-t">Deux boutiques côte à côte</title><desc id="aj-d">À gauche, une boutique grise au visage perplexe. À droite, une boutique verte présente dans l'annuaire, avec une épingle de localisation et un sourire discret.</desc>
+<rect x="30" y="322" width="620" height="6" rx="3" fill="#cfd8d3"/>
+<rect x="50" y="150" width="240" height="172" rx="6" fill="#f1f1ef" stroke="#8a8f8c" stroke-width="2"/>
+<path d="M38 150 L56 100 L284 100 L302 150 Z" fill="#fff" stroke="#8a8f8c" stroke-width="2"/>
+<path d="M56 100 L86 100 L78 150 L38 150 Z" fill="#c9ccca"/><path d="M126 100 L186 100 L182 150 L122 150 Z" fill="#c9ccca"/><path d="M226 100 L284 100 L302 150 L222 150 Z" fill="#c9ccca"/>
+<rect x="85" y="62" width="170" height="30" rx="6" fill="#e3e4e2"/>
+<text x="170" y="83" text-anchor="middle" font-size="20" font-weight="500" fill="#5b605d">Votre entreprise</text>
+<rect x="80" y="178" width="100" height="90" rx="4" fill="#fff" stroke="#8a8f8c" stroke-width="2"/>
+<circle cx="112" cy="215" r="6" fill="#5b605d"/><circle cx="148" cy="215" r="6" fill="#5b605d"/>
+<line x1="102" y1="200" x2="120" y2="204" stroke="#5b605d" stroke-width="3" stroke-linecap="round"/><line x1="158" y1="204" x2="140" y2="200" stroke="#5b605d" stroke-width="3" stroke-linecap="round"/>
+<path d="M114 244 Q130 238 146 244" fill="none" stroke="#5b605d" stroke-width="3" stroke-linecap="round"/>
+<text x="205" y="222" font-size="36" font-weight="500" fill="#8a8f8c">?</text>
+<rect x="210" y="200" width="55" height="122" rx="4" fill="#c9ccca"/>
+<rect x="390" y="150" width="240" height="172" rx="6" fill="#eef6f1" stroke="#21724e" stroke-width="2"/>
+<path d="M378 150 L396 100 L624 100 L642 150 Z" fill="#fff" stroke="#21724e" stroke-width="2"/>
+<path d="M396 100 L426 100 L418 150 L378 150 Z" fill="#21724e"/><path d="M466 100 L526 100 L522 150 L462 150 Z" fill="#21724e"/><path d="M566 100 L624 100 L642 150 L562 150 Z" fill="#21724e"/>
+<rect x="425" y="62" width="170" height="30" rx="6" fill="#f2a65a"/>
+<text x="510" y="83" text-anchor="middle" font-size="20" font-weight="500" fill="#12372a">Le concurrent</text>
+<rect x="420" y="178" width="100" height="90" rx="4" fill="#fff" stroke="#21724e" stroke-width="2"/>
+<circle cx="452" cy="215" r="6" fill="#12372a"/><circle cx="488" cy="215" r="6" fill="#12372a"/>
+<path d="M444 240 Q470 258 496 240" fill="none" stroke="#12372a" stroke-width="3" stroke-linecap="round"/>
+<rect x="550" y="200" width="55" height="122" rx="4" fill="#21724e"/>
+<g transform="translate(58,0)"><path d="M580 20 C560 20 548 34 548 50 C548 70 580 96 580 96 C580 96 612 70 612 50 C612 34 600 20 580 20 Z" fill="#21724e"/><circle cx="580" cy="48" r="10" fill="#fff"/></g>
+<rect x="300" y="248" width="80" height="24" rx="12" fill="#fff" stroke="#21724e" stroke-width="1.5"/>
+<text x="340" y="265" text-anchor="middle" font-size="18" fill="#12372a">chut…</text>
+<text x="510" y="350" text-anchor="middle" font-size="18" fill="#5b605d">Dans l'annuaire</text>
+<text x="170" y="350" text-anchor="middle" font-size="18" fill="#5b605d">Pas encore</text>
+</svg></div>
+  <p class="aj-cit">« Votre concurrent est déjà dans l'annuaire. Il ne dira rien, mais il sourit. »</p>
+  <ol class="aj-etapes">
+    <li><strong>Vous remplissez le formulaire</strong> (2 minutes).</li>
+    <li><strong>Nous vérifions votre fiche.</strong></li>
+    <li><strong>Votre entreprise est en ligne.</strong></li>
+  </ol>
+</aside>
+</div>
 """
     urls.append("/ajouter/")
     ecrire("/ajouter/", page(f"Ajouter votre entreprise – {SITE_NAME}",
