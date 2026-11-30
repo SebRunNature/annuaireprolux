@@ -226,3 +226,9 @@ main .plain li, main .tiles li, main .card h3 { text-align: left; hyphens: none;
   .top nav a { padding: 12px 4px; font-size: 1rem; border-top: 1px solid rgba(255,255,255,.15); }
   .top .hsearch { order: 3; }
 }
+.parcourir .tiles { grid-template-columns: repeat(3, 1fr); margin-bottom: 28px; }
+.villes-ligne { list-style: none; padding: 0; margin: 0 0 8px; display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.villes-ligne span { color: var(--gris); font-size: .85rem; }
+.villes-ligne .toutes { font-weight: 600; }
+main .villes-ligne { justify-content: flex-start; text-align: left; }
+@media (max-width: 640px) { .parcourir .tiles { grid-template-columns: repeat(2, 1fr); } }

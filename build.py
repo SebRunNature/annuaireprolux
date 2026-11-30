@@ -699,10 +699,9 @@ def build():
   <ul id="results" class="list"></ul>
 </section>
 <section class="categories-picto" aria-label="Catégories"><ul class="picto-grid">{pictos}</ul></section>
-{banniere_accueil()}<section class="cols">
-  <div><h2>Parcourir par catégorie</h2><ul class="tiles">{tuiles}</ul></div>
-  <div><h2>Parcourir par localité</h2><ul class="plain">{par_ville}</ul>
-  <p><a href="{url('/communes/')}">Toutes les localités →</a></p></div>
+{banniere_accueil()}<section class="parcourir">
+  <h2>Parcourir par catégorie</h2><ul class="tiles">{tuiles}</ul>
+  <h2>Parcourir par localité</h2><ul class="villes-ligne">{par_ville}<li class="toutes"><a href="{url('/communes/')}">Toutes les localités →</a></li></ul>
 </section>
 {bloc_articles}<section class="about">
   <h2>L'annuaire des entreprises et des professionnels au Luxembourg</h2>
