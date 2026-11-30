@@ -256,8 +256,9 @@ def page(titre, description, chemin, corps, extra_head="", noindex=False, classe
 <header class="top">
   <div class="wrap">
     <a class="brand" href="{url('/')}">{esc(SITE_NAME)}</a>
+    <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-principal"><span></span><span></span><span></span></button>
     {recherche_entete}
-    <nav>
+    <nav id="menu-principal">
       <a href="{url('/')}">Accueil</a>
       <a href="{url('/ajouter/')}">{ico("store")}Ajouter votre entreprise</a>
       <a href="{url('/annonce/')}" class="o">{ico("annonce")}Ajoutez votre annonce</a>
@@ -265,6 +266,8 @@ def page(titre, description, chemin, corps, extra_head="", noindex=False, classe
     </nav>
   </div>
 </header>
+<script>(function(){{var b=document.querySelector('.burger'),h=document.querySelector('.top');if(!b)return;
+b.addEventListener('click',function(){{var o=h.classList.toggle('menu-ouvert');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu');}});}})();</script>
 <main class="wrap">
 {corps}
 </main>
