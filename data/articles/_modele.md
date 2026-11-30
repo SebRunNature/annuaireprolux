@@ -7,6 +7,7 @@ theme: Digital   (un thème de data/themes.json ; défaut : Divers)
 resume: Résumé de 140 à 160 caractères, utilisé comme meta description et dans la liste du blog.
 image: nom-du-fichier.svg
 image_alt: Description de l'image, pour l'accessibilité
+# articles_lies: slug-article-1, slug-article-2   (facultatif : articles proches, affichés en premier dans « À lire aussi »)
 sponsorise: oui
 # annonceur: exemple.lu   (domaine de la société qui paie : seul son lien est en rel="sponsored" ; les autres liens externes, les sources, sont en noopener. Plusieurs domaines : séparés par des virgules)
 # liens_externes: nofollow   (facultatif, article éditorial : liens externes en nofollow)
