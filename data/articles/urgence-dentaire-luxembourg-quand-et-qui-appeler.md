@@ -7,6 +7,7 @@ resume: Dent cassée, rage de dents, gonflement du visage : quelles situations r
 image: urgence-dentaire-luxembourg.svg
 image_alt: Dent stylisée avec une croix de secours, avec le titre Urgence dentaire au Luxembourg
 sponsorise: oui
+annonceur: centremedicodentairedeluxembourg.lu
 ---
 Une dent qui casse, une douleur qui ne lâche pas, et la question arrive tout de suite : faut-il appeler un dentiste sans attendre, ou peut-on patienter jusqu'à un rendez-vous normal ? Voici comment faire le tri entre les vraies urgences et les situations qui peuvent attendre, et comment trouver un praticien au Luxembourg.
 

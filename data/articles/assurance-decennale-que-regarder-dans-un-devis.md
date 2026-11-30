@@ -7,6 +7,7 @@ resume: Obligation, durée de 10 ans, garanties, franchise, délai d'attestation
 image: assurance-decennale-devis.svg
 image_alt: Maison stylisée avec un toit et un écusson de protection, et le titre Assurance décennale
 sponsorise: oui
+annonceur: elly-assurance.fr
 ---
 Si vous êtes artisan du bâtiment en France, l'assurance décennale n'est pas une option. Le problème, c'est que deux contrats portant le même nom peuvent couvrir des choses assez différentes. Voici ce qu'il faut regarder avant de signer un devis.
 

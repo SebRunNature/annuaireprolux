@@ -7,6 +7,7 @@ resume: Combien d'agents, quel profil, quelles vérifications : la méthode pour
 image: comment-choisir-un-bon-agent-de-securite.svg
 image_alt: Écusson de sécurité stylisé devant une porte d'entreprise, avec le titre Choisir un agent de sécurité
 sponsorise: oui
+annonceur: armure-securite.fr
 ---
 Confier les portes de votre entreprise à quelqu'un que vous connaissez mal, ça se prépare. La bonne méthode tient en trois temps : savoir ce dont vous avez besoin, trouver qui peut y répondre, puis vérifier ce qu'on vous promet.
 

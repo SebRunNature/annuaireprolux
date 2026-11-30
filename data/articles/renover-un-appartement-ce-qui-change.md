@@ -7,6 +7,7 @@ resume: Copropriété, voisins, horaires de chantier, devis : ce qu'il faut rég
 image: renover-appartement-ce-qui-change.svg
 image_alt: Immeuble stylisé avec une fenêtre éclairée en vert et un rouleau de peinture, sous le titre Rénover un appartement
 sponsorise: oui
+annonceur: globalerenovation.com
 ---
 Dans une maison, vous décidez seul de presque tout. Dans un appartement, d'autres personnes ont leur mot à dire : le syndicat de copropriété, le syndic, et surtout les voisins, qui entendent le chantier à travers les murs. Avant de choisir la couleur des murs, mieux vaut régler ces points-là.
 

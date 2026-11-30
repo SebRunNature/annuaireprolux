@@ -12,7 +12,7 @@ import os
 import re
 import shutil
 import unicodedata
-from urllib.parse import quote as urlquote
+from urllib.parse import quote as urlquote, urlparse
 from collections import defaultdict
 from datetime import date
 
@@ -105,8 +105,25 @@ PAGES_METIER = {k for k, l in PAR_METIER.items() if len(l) >= SEUIL}
 
 
 # ---------------------------------------------------------------- blog
-def md_html(texte, rel):
-    """Mini-Markdown : ## titres, - listes, **gras**, [texte](url). Les liens externes reçoivent `rel`."""
+def rel_lien(href, rel, annonceur=None, rel_autres="noopener"):
+    """rel d'un lien externe. Sans `annonceur` : `rel` pour tous (comportement historique).
+    Avec `annonceur` (domaines séparés par des virgules) : `rel` (sponsored) seulement pour ces domaines,
+    `rel_autres` (noopener) pour les autres liens externes (sources)."""
+    if not annonceur:
+        return rel
+    hote = (urlparse(href).hostname or "").lower()
+    hote = hote[4:] if hote.startswith("www.") else hote
+    for d in annonceur.split(","):
+        d = d.strip().lower()
+        d = d[4:] if d.startswith("www.") else d
+        if d and (hote == d or hote.endswith("." + d)):
+            return rel
+    return rel_autres
+
+
+def md_html(texte, rel, annonceur=None, rel_autres="noopener"):
+    """Mini-Markdown : ## titres, - listes, **gras**, [texte](url). Les liens externes reçoivent `rel`
+    (ou, si `annonceur` est donné, seuls les liens vers l'annonceur : les autres reçoivent `rel_autres`)."""
     def inline(t):
         t = esc(t)
         t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
@@ -114,7 +131,7 @@ def md_html(texte, rel):
         def lien(m):
             href = html.unescape(m.group(2))
             if href.startswith(("http://", "https://")):
-                return f'<a href="{esc(href)}" rel="{rel}" target="_blank">{m.group(1)}</a>'
+                return f'<a href="{esc(href)}" rel="{rel_lien(href, rel, annonceur, rel_autres)}" target="_blank">{m.group(1)}</a>'
             return f'<a href="{esc(href)}">{m.group(1)}</a>'
         return re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", lien, t)
 
@@ -945,7 +962,8 @@ d.addEventListener('change',maj);p.addEventListener('change',maj);maj();}})();
         ch = f"/blog/{a['slug']}/"
         rel = "sponsored noopener" if a["sponsorise"] else ("nofollow noopener" if a.get("liens_externes", "").lower() == "nofollow" else "noopener")
         if a["sponsorise"]:
-            bandeau = '<p class="small"><span class="badge">Article sponsorisé</span> Cet article est un contenu sponsorisé : les liens sortants sont balisés rel="sponsored".</p>'
+            lien_spons = "le lien vers l'annonceur est balisé" if a.get("annonceur") else "les liens sortants sont balisés"
+            bandeau = f'<p class="small"><span class="badge">Article sponsorisé</span> Cet article est un contenu sponsorisé : {lien_spons} rel="sponsored".</p>'
         else:
             bandeau = ""
         auteur = esc(a.get("auteur", "")) if a.get("auteur") else ""
@@ -975,7 +993,7 @@ d.addEventListener('change',maj);p.addEventListener('change',maj);maj();}})();
 <p class="meta"><a href="{url('/blog/' + a['pays_slug'] + '/' + a['theme_slug'] + '/')}">{esc(THEME_PAR_SLUG[a['theme_slug']]['nom'])}</a>{(' · Par ' + auteur) if auteur else ''}</p>
 {bandeau}
 {img_html}
-{md_html(a['corps'], rel)}
+{md_html(a['corps'], rel, a.get('annonceur') if a['sponsorise'] else None, 'nofollow noopener' if a.get('liens_externes','').lower()=='nofollow' else 'noopener')}
 </article>
 <p class="small">Vous souhaitez publier un article sur l'annuaire ? <a href="{url('/blog/')}#publier">Découvrez les conditions</a>.</p>
 """
@@ -1023,7 +1041,7 @@ d.addEventListener('change',maj);p.addEventListener('change',maj);maj();}})();
 <p>Vous êtes une entreprise, une agence ou un indépendant et souhaitez publier un article sur {esc(SITE_NAME)} ? Nous acceptons des articles utiles pour nos lecteurs, sur des sujets en lien avec les entreprises, les métiers et les services au Luxembourg.</p>
 <ul class="plain">
 <li><strong>Article original</strong> : texte inédit, rédigé en français, de 600 mots minimum, sans contenu copié.</li>
-<li><strong>Lien sponsorisé</strong> : les articles proposés par des annonceurs sont signalés comme sponsorisés et leurs liens sortants portent l'attribut rel="sponsored", conformément aux recommandations de Google.</li>
+<li><strong>Lien sponsorisé</strong> : les articles proposés par des annonceurs sont signalés comme sponsorisés et le lien vers l'annonceur porte l'attribut rel="sponsored", conformément aux recommandations de Google.</li>
 <li><strong>Validation éditoriale</strong> : nous relisons chaque article et nous réservons le droit de le refuser ou de demander des modifications.</li>
 </ul>
 <p><a class="btn" href="mailto:{esc(mail_contact)}?subject={sujet}">Proposer un article</a> · <a href="{url('/visibilite/')}">Voir les offres de visibilité</a></p>

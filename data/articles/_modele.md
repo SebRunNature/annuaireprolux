@@ -8,6 +8,7 @@ resume: Résumé de 140 à 160 caractères, utilisé comme meta description et d
 image: nom-du-fichier.svg
 image_alt: Description de l'image, pour l'accessibilité
 sponsorise: oui
+# annonceur: exemple.lu   (domaine de la société qui paie : seul son lien est en rel="sponsored" ; les autres liens externes, les sources, sont en noopener. Plusieurs domaines : séparés par des virgules)
 # liens_externes: nofollow   (facultatif, article éditorial : liens externes en nofollow)
 ---
 Premier paragraphe. Un [lien vers le site du client](https://exemple.lu) s'écrit comme ceci.

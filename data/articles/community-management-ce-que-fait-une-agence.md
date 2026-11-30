@@ -7,6 +7,7 @@ resume: Community management : en quoi consiste le métier, ce qu'il apporte à 
 image: community-management-ce-que-fait-une-agence.svg
 image_alt: Trois bulles de conversation stylisées et une pastille de réaction, avec le titre Community management
 sponsorise: oui
+annonceur: webplus.tn
 ---
 Le community management consiste à animer les comptes d'une entreprise sur les réseaux sociaux : publier, répondre aux messages et aux commentaires, et suivre ce qui se dit de la marque. Le métier de community manager est né avec ces plateformes. Dans une petite structure, c'est souvent le dirigeant qui s'en charge, entre deux devis.
 
@@ -20,13 +21,13 @@ Le premier, c'est le contenu : décider quoi publier, sur quel réseau, à quel 
 
 ## Pourquoi les réseaux sociaux comptent pour une entreprise
 
-Les réseaux sociaux sont massivement utilisés. Selon le rapport Digital 2026 de DataReportal, on comptait 5,66 milliards d'« identités d'utilisateurs » dans le monde, soit 68,7 % de la population. DataReportal précise lui-même que ce chiffre ne correspond pas forcément à des personnes distinctes (une même personne peut avoir plusieurs comptes) : il s'agit donc d'un ordre de grandeur.
+Les réseaux sociaux sont massivement utilisés. Selon le rapport Digital 2026 de DataReportal, on comptait [5,66 milliards d'« identités d'utilisateurs » dans le monde, soit 68,7 % de la population](https://datareportal.com/reports/digital-2026-two-in-three-people-use-social-media). DataReportal précise lui-même que ce chiffre ne correspond pas forcément à des personnes distinctes (une même personne peut avoir plusieurs comptes) : il s'agit donc d'un ordre de grandeur.
 
-En France, le Digital Report 2026 de We Are Social et Meltwater apporte une nuance utile : seuls 11,7 % des utilisateurs publient du contenu, soit deux points de moins en un an. La plupart des gens regardent et lisent sans rien écrire. Le même rapport indique que la première raison d'usage est de rester en contact avec ses proches (55,9 %).
+En France, le Digital Report 2026 de We Are Social et Meltwater apporte une nuance utile : seuls [11,7 % des utilisateurs publient du contenu](https://www.cbnews.fr/node/97954), soit deux points de moins en un an. La plupart des gens regardent et lisent sans rien écrire. Le même rapport indique que la première raison d'usage est de rester en contact avec ses proches (55,9 %).
 
 On peut en tirer une conclusion pratique, qui est un raisonnement et non un chiffre du rapport : votre public ne commentera pas forcément vos publications, mais il les verra, et il verra aussi qu'un compte n'a pas bougé depuis des mois. Un profil créé il y a quelques années et jamais rouvert dit surtout que l'entreprise a changé d'avis.
 
-Côté plateformes, Facebook reste en tête des réseaux les plus utilisés en France, devant Instagram, YouTube et TikTok selon le classement tiré du même rapport. Le bon réseau dépend toutefois de votre clientèle : un artisan et un cabinet de conseil n'iront pas chercher le même public.
+Côté plateformes, Facebook reste en tête des réseaux les plus utilisés en France, [devant Instagram, YouTube et TikTok](https://metricool.com/fr/medias-sociaux-les-plus-utilises-en-france/) selon le classement tiré du même rapport. Le bon réseau dépend toutefois de votre clientèle : un artisan et un cabinet de conseil n'iront pas chercher le même public.
 
 ## Ce qu'un compte actif ne garantit pas
 
@@ -53,7 +54,7 @@ Le community management ne se résume pas à publier : il comprend le contenu, l
 
 ## Sources
 
-- DataReportal, « Digital 2026: 2 in 3 people on Earth now use social media »
-- CB News, synthèse du Digital Report 2026 France (We Are Social / Meltwater)
-- Metricool, réseaux sociaux les plus utilisés en France (d'après le Digital Report 2026)
+- [DataReportal, « Digital 2026: 2 in 3 people on Earth now use social media »](https://datareportal.com/reports/digital-2026-two-in-three-people-use-social-media)
+- [CB News, synthèse du Digital Report 2026 France (We Are Social / Meltwater)](https://www.cbnews.fr/node/97954)
+- [Metricool, réseaux sociaux les plus utilisés en France (d'après le Digital Report 2026)](https://metricool.com/fr/medias-sociaux-les-plus-utilises-en-france/)
 - Site de l'agence WebPlus, consulté le 30 novembre 2026
