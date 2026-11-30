@@ -232,3 +232,4 @@ main .plain li, main .tiles li, main .card h3 { text-align: left; hyphens: none;
 main .villes-ligne { justify-content: flex-start; text-align: left; }
 @media (max-width: 640px) { .parcourir .tiles { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 460px) { .foot-cols { gap: 24px 14px; } .foot-cols li, .foot-cols a, .foot-cols span { font-size: .92rem; overflow-wrap: anywhere; } }
+.art-badge { margin: 0 0 6px; } .art-badge .badge { font-size: .8rem; padding: 3px 10px; }

@@ -1087,8 +1087,7 @@ d.addEventListener('change',maj);p.addEventListener('change',maj);maj();}})();
         ch = f"/blog/{a['slug']}/"
         rel = "sponsored noopener" if a["sponsorise"] else ("nofollow noopener" if a.get("liens_externes", "").lower() == "nofollow" else "noopener")
         if a["sponsorise"]:
-            lien_spons = "le lien vers l'annonceur est balisé" if a.get("annonceur") else "les liens sortants sont balisés"
-            bandeau = f'<p class="small"><span class="badge">Article sponsorisé</span> Cet article est un contenu sponsorisé : {lien_spons} rel="sponsored".</p>'
+            bandeau = '<p class="art-badge"><span class="badge">Article sponsorisé</span></p>'
         else:
             bandeau = ""
         auteur = esc(a.get("auteur", "")) if a.get("auteur") else ""
@@ -1116,9 +1115,9 @@ d.addEventListener('change',maj);p.addEventListener('change',maj);maj();}})();
         corps = f"""
 <p class="meta"><a href="{url('/blog/')}">Blog</a> › <a href="{url('/blog/' + a['pays_slug'] + '/')}">{esc(PAYS_PAR_SLUG[a['pays_slug']]['nom'])}</a> › {esc(a['titre'])}</p>
 <article>
+{bandeau}
 <h1>{esc(a['titre'])}</h1>
 <p class="meta"><a href="{url('/blog/' + a['pays_slug'] + '/' + a['theme_slug'] + '/')}">{esc(THEME_PAR_SLUG[a['theme_slug']]['nom'])}</a>{(' · Par ' + auteur) if auteur else ''}</p>
-{bandeau}
 {img_html}
 {md_html(a['corps'], rel, a.get('annonceur') if a['sponsorise'] else None, 'nofollow noopener' if a.get('liens_externes','').lower()=='nofollow' else 'noopener')}
 </article>
