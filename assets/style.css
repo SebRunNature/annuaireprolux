@@ -209,7 +209,7 @@ main .plain li, main .tiles li, main .card h3 { text-align: left; hyphens: none;
 }
 .top .wrap { max-width: 1100px; min-height: 68px; box-sizing: border-box; }
 .aj-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 36px; align-items: start; }
-.aj-fun { background: #eef6f1; border: 1px solid #cfe3d8; border-radius: 12px; padding: 18px; position: sticky; top: 90px; }
+.aj-fun { background: #eef6f1; border: 1px solid #cfe3d8; border-radius: 12px; padding: 18px; }
 .aj-svg svg { width: 100%; height: auto; display: block; font-family: inherit; }
 .aj-cit { font-weight: 600; color: #12372a; text-align: center; margin: 12px 0; }
 .aj-etapes { margin: 0; padding-left: 1.3em; }
