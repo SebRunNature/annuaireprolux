@@ -285,11 +285,11 @@ b.addEventListener('click',function(){{var o=h.classList.toggle('menu-ouvert');b
       <div><h2>Catégories</h2><ul>{foot_cats}</ul></div>
       <div><h2>Localités</h2><ul>{foot_villes}</ul></div>
       <div><h2>Agence R-P Visibility</h2><ul>
-        <li><span>Création de site vitrine</span> <em>bientôt</em></li>
-        <li><span>Création de landing page</span> <em>bientôt</em></li>
-        <li><span>GitHub, c'est quoi ?</span> <em>bientôt</em></li>
-        <li><span>ChatSEO à votre service</span> <em>bientôt</em></li>
-        <li><span>Claude.IA, votre Agent SEO</span> <em>bientôt</em></li>
+        <li><span>Création de site vitrine</span></li>
+        <li><span>Création de landing page</span></li>
+        <li><span>GitHub, c'est quoi ?</span></li>
+        <li><span>ChatSEO à votre service</span></li>
+        <li><span>Claude.IA, votre Agent SEO</span></li>
       </ul></div>
     </div>
     <p class="foot-bar">© {date.today().year} {esc(SITE_NAME)} · Édité par {esc(CFG["legal"]["editeur"])}</p>
