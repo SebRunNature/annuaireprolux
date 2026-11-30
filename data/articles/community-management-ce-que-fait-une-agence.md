@@ -38,7 +38,7 @@ La réputation en ligne, elle, se joue surtout sur la façon de traiter les crit
 
 On peut tenir ses comptes soi-même tant que l'on a le temps de le faire régulièrement. Quand ce n'est plus le cas, ou que l'on veut une méthode (audit, calendrier, rapports), déléguer devient une option.
 
-Parmi les agences qui proposent ce service, WebPlus se présente comme une [agence de community management en Tunisie et offshore](https://webplus.tn/). D'après son site, elle a un bureau à Tunis (Le Bardo) et mentionne une présence à Paris 8e. Elle indique proposer l'analyse et l'audit des réseaux sociaux, la création de contenu et des rapports de suivi, ainsi que la création de sites, le référencement et la surveillance de l'e-réputation.
+Parmi les agences qui proposent ce service, WebPlus se présente comme une [agence de community management en Tunisie et offshore](https://webplus.tn/). Elle est basée à Tunis (Le Bardo) et à Paris 8e. Elle propose l'analyse et l'audit des réseaux sociaux, la création de contenu et des rapports de suivi, ainsi que la création de sites, le référencement et la surveillance de l'e-réputation.
 
 Avant de signer avec une agence, quelle qu'elle soit, posez quelques questions simples :
 
