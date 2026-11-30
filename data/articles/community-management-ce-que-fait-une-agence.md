@@ -3,7 +3,7 @@ date: 2026-11-30
 auteur: Annuaire Pro Luxembourg
 pays: France
 theme: Communication
-resume: Community management : en quoi consiste le métier, ce qu'il apporte à une entreprise et comment choisir une agence, avec l'exemple de WebPlus (Tunis, Paris 8e).
+resume: Community management : en quoi consiste le métier, ce qu'il apporte à une entreprise et comment choisir une agence, avec l'exemple de WebPlus (Tunis, Nanterre).
 image: community-management-ce-que-fait-une-agence.svg
 image_alt: Trois bulles de conversation stylisées et une pastille de réaction, avec le titre Community management
 sponsorise: oui
@@ -38,7 +38,7 @@ La réputation en ligne, elle, se joue surtout sur la façon de traiter les crit
 
 On peut tenir ses comptes soi-même tant que l'on a le temps de le faire régulièrement. Quand ce n'est plus le cas, ou que l'on veut une méthode (audit, calendrier, rapports), déléguer devient une option.
 
-Parmi les agences qui proposent ce service, WebPlus se présente comme une [agence de community management en Tunisie et offshore](https://webplus.tn/). Elle est basée à Tunis (Le Bardo) et à Paris 8e. Elle propose l'analyse et l'audit des réseaux sociaux, la création de contenu et des rapports de suivi, ainsi que la création de sites, le référencement et la surveillance de l'e-réputation.
+Parmi les agences qui proposent ce service, WebPlus se présente comme une [agence de community management en Tunisie et offshore](https://webplus.tn/). Elle est basée à Tunis (Le Bardo) et en France, à Nanterre (Hauts-de-Seine). Elle propose l'analyse et l'audit des réseaux sociaux, la création de contenu et des rapports de suivi, ainsi que la création de sites, le référencement et la surveillance de l'e-réputation.
 
 Avant de signer avec une agence, quelle qu'elle soit, posez quelques questions simples :
 
