@@ -6,6 +6,7 @@ theme: Assurance
 resume: Obligation, durée de 10 ans, garanties, franchise, délai d'attestation : les points à comparer dans un devis d'assurance décennale quand on est artisan.
 image: assurance-decennale-devis.svg
 image_alt: Maison stylisée avec un toit et un écusson de protection, et le titre Assurance décennale
+articles_lies: renover-un-appartement-ce-qui-change
 sponsorise: oui
 annonceur: elly-assurance.fr
 ---

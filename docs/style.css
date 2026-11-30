@@ -181,3 +181,6 @@ main .plain li, main .tiles li, main .card h3 { text-align: left; hyphens: none;
 .retour { margin: 14px 0 0; text-align: left; }
 .btn-retour { display: inline-block; padding: 6px 14px; border: 1px solid var(--accent); border-radius: 999px; color: var(--accent); font-size: .9rem; text-decoration: none; }
 .btn-retour:hover { background: var(--accent); color: #fff; }
+
+.a-lire-aussi { margin-top: 36px; padding-top: 18px; border-top: 1px solid #d9e2dd; }
+.a-lire-aussi h2 { margin: 0 0 12px; font-size: 1.15rem; }

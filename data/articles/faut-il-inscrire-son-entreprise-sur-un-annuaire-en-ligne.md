@@ -6,6 +6,7 @@ theme: Communication
 resume: Inscrire son entreprise sur un annuaire en ligne, est-ce utile ? Trois raisons de le faire, les limites à connaître et comment choisir la bonne plateforme.
 image: annuaire-pro-luxembourg.svg
 image_alt: Logo Annuaire Pro Luxembourg sur fond de drapeau luxembourgeois
+articles_lies: agence-referencement-luxembourg-a-quoi-ca-sert, community-management-ce-que-fait-une-agence
 sponsorise: non
 ---
 Oui, cela peut valoir la peine, surtout si votre entreprise sert une clientèle locale. Mais ce n'est pas une solution miracle, et il vaut mieux le savoir avant de passer des heures à remplir des formulaires.

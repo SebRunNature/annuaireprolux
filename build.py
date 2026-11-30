@@ -615,6 +615,26 @@ def build():
     def liste_cartes(arts, avec_pays=False):
         return ('<ul class="list">' + "".join(carte_blog(a, avec_pays) for a in arts) + "</ul>") if arts else "<p>Les premiers articles arrivent bientôt.</p>"
 
+    def articles_proches(a, n=3):
+        """Encart « À lire aussi » : d'abord les articles choisis à la main (`articles_lies:`), puis même pays + même thème,
+        puis même pays, puis les plus récents. L'article lui-même est exclu."""
+        par_slug = {x["slug"]: x for x in ARTICLES}
+        choix = []
+        for sl in [t.strip() for t in a.get("articles_lies", "").split(",") if t.strip()]:
+            if sl not in par_slug:
+                raise SystemExit(f"Article {a['_nom']} : articles_lies « {sl} » introuvable")
+            if par_slug[sl] is not a and par_slug[sl] not in choix:
+                choix.append(par_slug[sl])
+        for crit in (lambda x: x["pays_slug"] == a["pays_slug"] and x["theme_slug"] == a["theme_slug"],
+                     lambda x: x["pays_slug"] == a["pays_slug"],
+                     lambda x: True):
+            for x in ARTICLES:  # déjà trié du plus récent au plus ancien
+                if len(choix) >= n:
+                    break
+                if x is not a and x not in choix and crit(x):
+                    choix.append(x)
+        return choix[:n]
+
     # Accueil
     pictos = "".join(
         f'<li><a href="{url("/categorie/" + g + "/")}"><span class="ico"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONES_GROUPES.get(g, "")}</svg></span>'
@@ -986,6 +1006,8 @@ d.addEventListener('change',maj);p.addEventListener('change',maj);maj();}})();
             alt = esc(a.get("image_alt", a["titre"]))
             img_html = f'<p><img class="art-img" src="{url("/blog-img/" + a["image"])}" alt="{alt}" width="1200" height="630"></p>'
             img_head = f'<meta property="og:image" content="{esc(img_url)}">\n<meta property="og:title" content="{esc(a["titre"])}">\n<meta name="twitter:card" content="summary_large_image">\n'
+        proches = articles_proches(a)
+        lire_aussi = (f'<section class="a-lire-aussi"><h2>À lire aussi</h2>{liste_cartes(proches, True)}</section>' if proches else "")
         corps = f"""
 <p class="meta"><a href="{url('/blog/')}">Blog</a> › <a href="{url('/blog/' + a['pays_slug'] + '/')}">{esc(PAYS_PAR_SLUG[a['pays_slug']]['nom'])}</a> › {esc(a['titre'])}</p>
 <article>
@@ -995,6 +1017,7 @@ d.addEventListener('change',maj);p.addEventListener('change',maj);maj();}})();
 {img_html}
 {md_html(a['corps'], rel, a.get('annonceur') if a['sponsorise'] else None, 'nofollow noopener' if a.get('liens_externes','').lower()=='nofollow' else 'noopener')}
 </article>
+{lire_aussi}
 <p class="small">Vous souhaitez publier un article sur l'annuaire ? <a href="{url('/blog/')}#publier">Découvrez les conditions</a>.</p>
 """
         if not a["sponsorise"]:  # encart « Annonces » seulement sur les articles non sponsorisés

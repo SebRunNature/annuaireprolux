@@ -6,6 +6,7 @@ theme: Divers
 resume: Copropriété, voisins, horaires de chantier, devis : ce qu'il faut régler avant de rénover un appartement en France, et dans quel ordre s'y prendre.
 image: renover-appartement-ce-qui-change.svg
 image_alt: Immeuble stylisé avec une fenêtre éclairée en vert et un rouleau de peinture, sous le titre Rénover un appartement
+articles_lies: assurance-decennale-que-regarder-dans-un-devis
 sponsorise: oui
 annonceur: globalerenovation.com
 ---
