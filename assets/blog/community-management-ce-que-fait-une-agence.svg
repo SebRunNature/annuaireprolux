@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Trois bulles de conversation stylisées : community management">
+  <title>Community management</title>
+  <rect width="1200" height="630" fill="#21724e"/>
+  <rect x="0" y="470" width="1200" height="160" fill="#14472f"/>
+  <!-- Bulle de gauche -->
+  <g>
+    <rect x="130" y="95" width="440" height="150" rx="34" fill="#FFFFFF"/>
+    <path d="M200 245l-6 52 56-52z" fill="#FFFFFF"/>
+    <rect x="175" y="130" width="250" height="22" rx="11" fill="#21724e"/>
+    <rect x="175" y="170" width="350" height="14" rx="7" fill="#C9D6CF"/>
+    <rect x="175" y="196" width="280" height="14" rx="7" fill="#C9D6CF"/>
+  </g>
+  <!-- Bulle de droite -->
+  <g>
+    <rect x="630" y="160" width="440" height="150" rx="34" fill="#FFFFFF" fill-opacity="0.92"/>
+    <path d="M1000 310l6 52-56-52z" fill="#FFFFFF" fill-opacity="0.92"/>
+    <rect x="675" y="195" width="200" height="22" rx="11" fill="#6FA58A"/>
+    <rect x="675" y="235" width="350" height="14" rx="7" fill="#C9D6CF"/>
+    <rect x="675" y="261" width="240" height="14" rx="7" fill="#C9D6CF"/>
+  </g>
+  <!-- Pastille de réaction -->
+  <circle cx="520" cy="370" r="46" fill="#FFFFFF"/>
+  <path d="M520 394l-24-22a14 14 0 0 1 20-20l4 4 4-4a14 14 0 0 1 20 20z" fill="#21724e"/>
+  <!-- Titre -->
+  <text x="600" y="555" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="64" font-weight="700" fill="#FFFFFF">Community management</text>
+  <rect x="440" y="585" width="320" height="5" rx="2.5" fill="#FFFFFF" fill-opacity="0.7"/>
+</svg>
