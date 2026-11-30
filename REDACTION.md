@@ -61,7 +61,8 @@ Le site est un annuaire professionnel : plus sobre que le blog de Run Nature.
 - Titre clair et informatif, 60 caractères environ. Meta description de 140 à 160 caractères.
 - Réponse directe dans les premières phrases. Première mention complète des noms propres (entreprise, lieu, avec la localité ou le pays).
 - Un point de vue, des faits vérifiables, des sources réelles en fin d'article quand des chiffres ou des études sont cités.
-- Au moins un lien interne vers une page existante du site (vérifié dans le sitemap), et 1 à 2 liens externes réels et utiles. Jamais de lien inventé.
+- Au moins un lien interne vers une page existante du site (vérifié dans le sitemap). Les liens internes restent des liens normaux. Jamais de lien inventé.
+- Liens externes : article éditorial = 1 à 2 liens réels et utiles. Article sponsorisé = **un seul lien externe, celui de la société qui paie** (`rel="sponsored"`). Les sources (études, statistiques) y sont citées en texte simple (organisme, titre du rapport), **sans lien**, pour que `sponsored` ne s'applique qu'à l'annonceur.
 - Chaque article a une raison d'exister. Pas de production en volume pour couvrir chaque variante de mot-clé.
 - Article invité ou sponsorisé : relecture pour la clarté, les faits et la conformité (pas de promesse, pas de donnée douteuse). Refuser ou demander des modifications si le contenu est creux, copié ou trompeur.
 - Mise à jour d'un article : n'afficher une date de mise à jour que pour une vraie révision de fond.
