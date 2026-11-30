@@ -602,7 +602,7 @@ def build():
     pictos = "".join(
         f'<li><a href="{url("/categorie/" + g + "/")}"><span class="ico"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONES_GROUPES.get(g, "")}</svg></span>'
         f'<span class="lab">{esc(GROUPES[g]["nom"])}</span><span class="n">{len(PAR_GROUPE.get(g, []))}</span></a></li>'
-        for g in GROUPES
+        for g in sorted(GROUPES, key=lambda g: -len(PAR_GROUPE.get(g, [])))[:6]
     )
     tuiles = "".join(
         f'<li><a href="{url("/categorie/" + g + "/")}">{esc(GROUPES[g]["nom"])}</a> <span>({len(PAR_GROUPE.get(g, []))})</span></li>'

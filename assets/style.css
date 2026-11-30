@@ -150,9 +150,9 @@ main .plain li, main .tiles li, main .card h3 { text-align: left; hyphens: none;
 
 /* Accueil : pictogrammes de catégories */
 .categories-picto { margin: 26px 0 8px; }
-.picto-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px 8px; }
-@media (min-width: 640px) { .picto-grid { grid-template-columns: repeat(4, 1fr); } }
-@media (min-width: 960px) { .picto-grid { grid-template-columns: repeat(6, 1fr); } }
+.picto-grid { list-style: none; margin: 0; padding: 0 0 4px; display: flex; gap: 18px; overflow-x: auto; }
+.picto-grid li { flex: 0 0 104px; }
+@media (min-width: 960px) { .picto-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; overflow: visible; } .picto-grid li { flex: none; } }
 .picto-grid a { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; color: inherit; text-decoration: none; }
 .picto-grid .ico { display: grid; place-items: center; width: 68px; height: 68px; border-radius: 50%; background: #fff; color: var(--accent); border: 2px solid var(--accent); box-shadow: 0 2px 8px rgba(15, 23, 42, .06); transition: transform .18s ease, background .18s ease, color .18s ease, box-shadow .18s ease; }
 .picto-grid .lab { hyphens: none; font-size: .9rem; line-height: 1.25; max-width: 140px; }
