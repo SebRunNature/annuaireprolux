@@ -50,7 +50,6 @@ button, .btn { background: var(--accent); color: #fff; border: 0; padding: 10px 
 .foot-cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
 .foot-bar { margin: 22px 0 0; padding: 14px 0; border-top: 1px solid #2c5a47; color: #8fb3a1; font-size: .8rem; text-align: center; }
 @media (max-width: 760px) { .foot-cols { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 460px) { .foot-cols { grid-template-columns: 1fr; } }
 .band strong { color: var(--accent); }
 .tiles { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
 .tiles li { border: 1px solid var(--bord); border-left: 4px solid var(--accent); border-radius: 6px; padding: 10px 12px; background: #fff; }
@@ -232,3 +231,4 @@ main .plain li, main .tiles li, main .card h3 { text-align: left; hyphens: none;
 .villes-ligne .toutes { font-weight: 600; }
 main .villes-ligne { justify-content: flex-start; text-align: left; }
 @media (max-width: 640px) { .parcourir .tiles { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 460px) { .foot-cols { gap: 24px 14px; } .foot-cols li, .foot-cols a, .foot-cols span { font-size: .92rem; overflow-wrap: anywhere; } }
