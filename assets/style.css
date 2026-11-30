@@ -7,7 +7,10 @@ a:hover { text-decoration: underline; }
 .top { border-bottom: 1px solid var(--bord); background: #fff; }
 .top .wrap { display: flex; justify-content: space-between; align-items: center; padding-top: 14px; padding-bottom: 14px; flex-wrap: wrap; gap: 8px; }
 .brand { font-weight: 700; font-size: 1.15rem; color: var(--accent); }
-.top nav a { margin-left: 16px; font-size: .95rem; }
+.top nav { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 16px; flex: 1 1 auto; }
+.top nav a { font-size: .95rem; display: inline-flex; align-items: center; gap: 6px; }
+.top nav a.o .ico-nav { color: #e8710a; }
+.top nav a:last-child { margin-left: auto; }
 h1 { font-size: 1.7rem; line-height: 1.25; margin: 24px 0 12px; }
 h2 { font-size: 1.15rem; margin: 24px 0 8px; }
 .hero { text-align: center; padding: 16px 0 8px; }
@@ -36,7 +39,17 @@ h2 { font-size: 1.15rem; margin: 24px 0 8px; }
 .form input, .form textarea, .form select { display: block; width: 100%; max-width: 480px; padding: 9px 10px; margin-top: 4px; border: 1px solid var(--bord); border-radius: 6px; font: inherit; }
 button, .btn { background: var(--accent); color: #fff; border: 0; padding: 10px 18px; border-radius: 6px; font: inherit; cursor: pointer; display: inline-block; }
 .btn:hover { text-decoration: none; opacity: .9; }
-.foot { margin-top: 48px; padding: 20px 0; border-top: 1px solid var(--bord); color: var(--gris); font-size: .9rem; text-align: center; }
+.foot { margin-top: 48px; padding: 28px 0 0; background: #12372a; color: #cfe3d9; font-size: .9rem; }
+.foot a { color: #cfe3d9; }
+.foot h2 { margin: 0 0 10px; font-size: .85rem; font-weight: 600; color: #f2a65a; }
+.foot ul { list-style: none; margin: 0; padding: 0; }
+.foot li { padding: 3px 0; line-height: 1.4; }
+.foot em { font-size: .75rem; font-style: normal; color: #8fb3a1; }
+.foot li span { color: #8fb3a1; }
+.foot-cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.foot-bar { margin: 22px 0 0; padding: 14px 0; border-top: 1px solid #2c5a47; color: #8fb3a1; font-size: .8rem; text-align: center; }
+@media (max-width: 760px) { .foot-cols { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 460px) { .foot-cols { grid-template-columns: 1fr; } }
 .band strong { color: var(--accent); }
 .tiles { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
 .tiles li { border: 1px solid var(--bord); border-left: 4px solid var(--accent); border-radius: 6px; padding: 10px 12px; background: #fff; }

@@ -209,6 +209,18 @@ def date_fr(iso):
 
 
 # ---------------------------------------------------------------- gabarits
+_ICO = {
+    "store": '<path d="M3 21h18M3 7v1a3 3 0 0 0 6 0V7m0 1a3 3 0 0 0 6 0V7m0 1a3 3 0 0 0 6 0V7H3l2-4h14l2 4M5 21V10.85M19 21V10.85M9 21v-4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v4"/>',
+    "annonce": '<path d="M18 8a3 3 0 0 1 0 6M10 8v11a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-5M12 8l4.5-3.8A.9.9 0 0 1 18 4.9v12.2a.9.9 0 0 1-1.5.7L12 14H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/>',
+    "visi": '<path d="M3 17l6-6 4 4 8-8M14 7h7v7"/>',
+}
+
+
+def ico(nom):
+    return (f'<svg class="ico-nav" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" '
+            f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{_ICO[nom]}</svg>')
+
+
 def page(titre, description, chemin, corps, extra_head="", noindex=False, classe_body=""):
     canon = f"{SITE_URL}{chemin}"
     recherche_entete = "" if chemin == "/" else (
@@ -218,6 +230,12 @@ def page(titre, description, chemin, corps, extra_head="", noindex=False, classe
     script_entete = "" if chemin == "/" else (
         f'<script>window.SITE_SEARCH = "{url("/search.json")}";</script>\n<script src="{url("/recherche-entete.js")}?v={ASSET_V}" defer></script>\n')
     robots = '<meta name="robots" content="noindex,follow">' if noindex else ""
+    foot_cats = "".join(
+        f'<li><a href="{url("/categorie/" + g + "/")}">{esc(GROUPES[g]["nom"])}</a></li>'
+        for g in sorted(GROUPES, key=lambda g: (-len(PAR_GROUPE.get(g, [])), GROUPES[g]["nom"]))[:6])
+    foot_villes = "".join(
+        (f'<li><a href="{url("/ville/" + v + "/")}">{esc(VILLES[v])}</a></li>' if v in PAGES_VILLE else f'<li><span>{esc(VILLES[v])}</span></li>')
+        for v in sorted(PAR_VILLE, key=lambda v: (-len(PAR_VILLE[v]), VILLES[v]))[:6])
     return f"""<!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -241,9 +259,10 @@ def page(titre, description, chemin, corps, extra_head="", noindex=False, classe
     {recherche_entete}
     <nav>
       {'' if chemin == '/' else '<a href="' + url('/') + '">Accueil</a>'}
-      <a href="{url('/ajouter/')}">Ajouter votre entreprise</a>
+      <a href="{url('/ajouter/')}">{ico("store")}Ajouter votre entreprise</a>
+      <a href="{url('/visibilite/#reserver')}" class="o">{ico("annonce")}Ajoutez votre annonce</a>
+      <a href="{url('/visibilite/')}">{ico("visi")}Votre visibilité</a>
       <a href="{url('/blog/')}">Blog</a>
-      <a href="{url('/visibilite/')}">Visibilité</a>
     </nav>
   </div>
 </header>
@@ -252,12 +271,24 @@ def page(titre, description, chemin, corps, extra_head="", noindex=False, classe
 </main>
 {script_entete}<footer class="foot">
   <div class="wrap">
-    <a href="{url('/ajouter/')}">Ajouter une entreprise</a> ·
-    <a href="{url('/visibilite/')}">Boostez votre visibilité</a> ·
-    <a href="{url('/blog/')}">Blog</a> ·
-    <a href="{url('/mentions-legales/')}">Mentions légales</a> ·
-    <a href="{url('/confidentialite/')}">Confidentialité</a>
-    <p>© {date.today().year} {esc(SITE_NAME)} · Édité par {esc(CFG["legal"]["editeur"])}</p>
+    <div class="foot-cols">
+      <div><h2>L'annuaire</h2><ul>
+        <li><a href="{url('/ajouter/')}">Ajouter une entreprise</a></li>
+        <li><a href="{url('/visibilite/#reserver')}">Ajouter une annonce</a></li>
+        <li><a href="{url('/visibilite/')}">Boostez votre visibilité</a></li>
+        <li><a href="{url('/blog/')}">Blog</a></li>
+        <li><a href="{url('/mentions-legales/')}">Mentions légales</a></li>
+        <li><a href="{url('/confidentialite/')}">Confidentialité</a></li>
+      </ul></div>
+      <div><h2>Catégories</h2><ul>{foot_cats}</ul></div>
+      <div><h2>Localités</h2><ul>{foot_villes}</ul></div>
+      <div><h2>Agence R-P Visibility</h2><ul>
+        <li><span>Création de site vitrine</span> <em>bientôt</em></li>
+        <li><span>Création de site internet</span> <em>bientôt</em></li>
+        <li><span>GitHub, c'est quoi ?</span> <em>bientôt</em></li>
+      </ul></div>
+    </div>
+    <p class="foot-bar">© {date.today().year} {esc(SITE_NAME)} · Édité par {esc(CFG["legal"]["editeur"])}</p>
   </div>
 </footer>
 </body>
