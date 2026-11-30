@@ -201,3 +201,9 @@ main .plain li, main .tiles li, main .card h3 { text-align: left; hyphens: none;
 
 .top .hsearch input[type=search] { background: #fff; border-color: #fff; }
 .top .hsearch input[type=search]:focus { box-shadow: 0 0 0 3px rgba(242, 166, 90, .45); }
+@media (min-width: 761px) {
+  .top .wrap { flex-wrap: nowrap; }
+  .top .hsearch { flex: 1 1 140px; min-width: 140px; max-width: 320px; margin: 0 12px; }
+  .top nav { flex: 0 0 auto; flex-wrap: nowrap; gap: 6px 14px; }
+  .top nav a { white-space: nowrap; font-size: .92rem; }
+}
