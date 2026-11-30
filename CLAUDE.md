@@ -5,7 +5,7 @@ Site : https://annuaireproluxembourg.eu (GitHub Pages, branche main, dossier /do
 ## Décisions validées
 - 12 groupes de catégories (data/categories.json), métiers à l'intérieur. Ne pas en ajouter sans accord.
 - Pages métier/localité créées seulement à partir de `seuil_pages` = 3 fiches. Groupes vides en noindex.
-- En-tête : Accueil, Ajouter votre entreprise (picto), Ajoutez votre annonce (picto orange), Votre visibilité (picto), Blog à droite. Pied de page vert foncé en 4 colonnes de 6 lignes maximum : L'annuaire, les 6 catégories et les 6 localités avec le plus de fiches (calculées au build), Agence R-P Visibility (pages à venir, affichées sans lien avec « bientôt » tant que le site de l'agence n'a pas son domaine).
+- En-tête : fond vert foncé #12372a (comme le pied de page), texte blanc, « Ajoutez votre annonce » en orange clair #f2a65a (contrastes vérifiés : l'orange #e8710a est illisible sur le vert), barre de recherche blanche. Menu aligné à droite : Accueil, Ajouter votre entreprise (picto), Ajoutez votre annonce (picto orange), Votre visibilité (picto), Blog à droite. Pied de page vert foncé en 4 colonnes de 6 lignes maximum : L'annuaire, les 6 catégories et les 6 localités avec le plus de fiches (calculées au build), Agence R-P Visibility (pages à venir, affichées sans lien avec « bientôt » tant que le site de l'agence n'a pas son domaine).
 - Couleur d'accent #21724e. En-tête figé (sticky). Titre : « L'annuaire des professionnels au Luxembourg ».
 - Éditeur : Agence R-P Visibility, contact rpvisibility@proton.me.
 
