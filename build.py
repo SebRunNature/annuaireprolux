@@ -223,11 +223,11 @@ def ico(nom):
 
 def page(titre, description, chemin, corps, extra_head="", noindex=False, classe_body=""):
     canon = f"{SITE_URL}{chemin}"
-    recherche_entete = (
+    recherche_entete = "" if chemin == "/" else (
         f'<form class="hsearch" role="search" action="{url("/")}" method="get" autocomplete="off">'
         f'<input type="search" name="q" placeholder="Rechercher une entreprise…" aria-label="Rechercher une entreprise, un métier ou une ville">'
         f'<ul class="hs-list" hidden></ul></form>')
-    script_entete = (
+    script_entete = "" if chemin == "/" else (
         f'<script>window.SITE_SEARCH = "{url("/search.json")}";</script>\n<script src="{url("/recherche-entete.js")}?v={ASSET_V}" defer></script>\n')
     robots = '<meta name="robots" content="noindex,follow">' if noindex else ""
     foot_cats = "".join(
