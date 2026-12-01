@@ -301,7 +301,7 @@ b.addEventListener('click',function(){{var o=h.classList.toggle('menu-ouvert');b
       </ul></div>
       <div><h2>Catégories</h2><ul>{foot_cats}</ul></div>
       <div><h2>Localités</h2><ul>{foot_villes}</ul></div>
-      <div><h2>Agence R-P Visibility</h2><ul>
+      <div><h2><a href="https://agence-r-p-visibility.eu/" rel="noopener">Agence R-P Visibility</a></h2><ul>
         <li><span>Création de site vitrine</span></li>
         <li><span>Création de landing page</span></li>
         <li><span>GitHub, c'est quoi ?</span></li>
@@ -309,7 +309,7 @@ b.addEventListener('click',function(){{var o=h.classList.toggle('menu-ouvert');b
         <li><span>Claude.IA, votre Agent SEO</span></li>
       </ul></div>
     </div>
-    <p class="foot-bar">© {date.today().year} {esc(SITE_NAME)} · Édité par {esc(CFG["legal"]["editeur"])}</p>
+    <p class="foot-bar">© {date.today().year} {esc(SITE_NAME)} · Édité par <a href="{esc(CFG["legal"]["editeur_url"])}" rel="noopener">{esc(CFG["legal"]["editeur"])}</a></p>
   </div>
 </footer>
 </body>

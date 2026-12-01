@@ -5,7 +5,7 @@ Site : https://annuaireproluxembourg.eu (GitHub Pages, branche main, dossier /do
 ## Décisions validées
 - 12 groupes de catégories (data/categories.json), métiers à l'intérieur. Ne pas en ajouter sans accord.
 - Pages métier/localité créées seulement à partir de `seuil_pages` = 3 fiches. Groupes vides en noindex.
-- En-tête : fond vert foncé #12372a (comme le pied de page), texte blanc, « Ajoutez votre annonce » en orange clair #f2a65a (contrastes vérifiés : l'orange #e8710a est illisible sur le vert), barre de recherche blanche. Menu aligné à droite : Accueil, Ajouter votre entreprise (picto), Ajoutez votre annonce (picto orange, → /annonce/), Blog à droite. « Votre visibilité » n'est plus dans l'en-tête : /visibilite/ (vue d'ensemble SEO des offres payantes) reste dans le pied de page. Pied de page vert foncé en 4 colonnes de 6 lignes maximum : L'annuaire, les 6 catégories et les 6 localités avec le plus de fiches (calculées au build), Agence R-P Visibility (pages à venir, affichées sans lien et sans mention « bientôt » tant que le site de l'agence n'a pas son domaine).
+- En-tête : fond vert foncé #12372a (comme le pied de page), texte blanc, « Ajoutez votre annonce » en orange clair #f2a65a (contrastes vérifiés : l'orange #e8710a est illisible sur le vert), barre de recherche blanche. Menu aligné à droite : Accueil, Ajouter votre entreprise (picto), Ajoutez votre annonce (picto orange, → /annonce/), Blog à droite. « Votre visibilité » n'est plus dans l'en-tête : /visibilite/ (vue d'ensemble SEO des offres payantes) reste dans le pied de page. Pied de page vert foncé en 4 colonnes de 6 lignes maximum : L'annuaire, les 6 catégories et les 6 localités avec le plus de fiches (calculées au build), Agence R-P Visibility (titre de colonne lié au site https://agence-r-p-visibility.eu/, actif en HTTPS depuis le 1er déc. 2026 ; les pages listées dessous restent affichées sans lien).
 - Couleur d'accent #21724e. En-tête figé (sticky). Titre : « L'annuaire des professionnels au Luxembourg ».
 - Éditeur : Agence R-P Visibility, contact rpvisibility@proton.me.
 
@@ -16,7 +16,7 @@ Site : https://annuaireproluxembourg.eu (GitHub Pages, branche main, dossier /do
 
 ## Données
 - Import OSM : l'utilisateur exporte un JSON depuis overpass-turbo.eu (overpass-api.de est bloqué), puis `python3 -I tools/import_osm.py <export.json>`. Montrer le lot à l'utilisateur avant publication.
-- Fiches sans localité : data/osm_a_completer.json. Attribution OpenStreetMap (ODbL) à conserver dans les mentions légales (lien vers openstreetmap.org/copyright), accessibles depuis le pied de page de toutes les pages. Le pied de page affiche « Édité par Agence R-P Visibility » sans lien.
+- Fiches sans localité : data/osm_a_completer.json. Attribution OpenStreetMap (ODbL) à conserver dans les mentions légales (lien vers openstreetmap.org/copyright), accessibles depuis le pied de page de toutes les pages. Le pied de page affiche « Édité par Agence R-P Visibility » avec un lien vers https://agence-r-p-visibility.eu/ (`editeur_url` dans data/config.json).
 - Bannières premium : assets/bannieres/, 1200×400 px, <200 Ko ; le build échoue si le fichier est absent.
 
 ## Git

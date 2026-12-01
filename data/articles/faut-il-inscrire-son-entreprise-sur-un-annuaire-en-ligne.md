@@ -1,6 +1,7 @@
 titre: Faut-il inscrire son entreprise sur un annuaire en ligne ?
 date: 2026-11-27
 auteur: Agence R-P Visibility
+auteur_url: https://agence-r-p-visibility.eu/
 pays: Luxembourg
 theme: Communication
 resume: Inscrire son entreprise sur un annuaire en ligne, est-ce utile ? Trois raisons de le faire, les limites à connaître et comment choisir la bonne plateforme.
