@@ -1002,6 +1002,33 @@ def build():
                              "Contactez l'équipe de l'annuaire : question, correction d'une fiche, article invité ou offre de visibilité.",
                              "/contact/", corps))
 
+    # Page 404 (GitHub Pages la sert à la racine du domaine ; noindex, hors sitemap)
+    svg404 = (
+        '<svg viewBox="0 0 520 220" role="img" aria-labelledby="e4-t e4-d"><title id="e4-t">Erreur 404</title>'
+        '<desc id="e4-d">Les chiffres 4, 0 et 4. Le 0 est une loupe orange qui cherche en vain, avec un point d\'interrogation à l\'intérieur.</desc>'
+        '<g font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="170" fill="#21724e">'
+        '<text x="30" y="170">4</text><text x="370" y="170">4</text></g>'
+        '<circle cx="260" cy="104" r="62" fill="#eef6f1" stroke="#f2a65a" stroke-width="14"/>'
+        '<path d="M306 150 L350 196" stroke="#f2a65a" stroke-width="18" stroke-linecap="round"/>'
+        '<text x="260" y="128" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="76" fill="#12372a">?</text></svg>')
+    liens404 = [("/", "Retour à l'accueil", True), ("/ajouter/", "Ajouter votre entreprise", False),
+                ("/blog/", "Le blog", False), ("/contact/", "Nous écrire", False)]
+    boutons404 = " ".join(f'<a class="btn{"" if p else " btn-sec"}" href="{url(u)}">{t}</a>' for u, t, p in liens404)
+    corps404 = (
+        '<section class="e404"><div class="e404-svg">' + svg404 + '</div>'
+        '<h1>Cette entreprise est introuvable (et cette page aussi)</h1>'
+        '<p class="lead">Elle est peut-être partie prendre un café, ou l\'adresse a été mal recopiée. '
+        'Pour un annuaire, c\'est un peu gênant : nous allons nous faire discrets.</p>'
+        '<p class="e404-btns">' + boutons404 + '</p>'
+        '<p class="e404-auto" id="e404-auto" hidden>Retour automatique à l\'accueil dans <strong id="e404-n">15</strong> s. '
+        '<button type="button" class="lien-btn" id="e404-stop">Rester ici</button></p>'
+        '<p class="small">Un ancien lien ou une fiche manquante ? <a href="' + url("/contact/") + '">Dites-le-nous</a>, nous corrigerons.</p></section>'
+        '<script>(function(){var a=document.getElementById("e404-auto"),n=document.getElementById("e404-n"),s=document.getElementById("e404-stop");'
+        'if(!a||!n||!s)return;var t=15;a.hidden=false;var h=setInterval(function(){t--;n.textContent=t;if(t<=0){clearInterval(h);location.replace("' + url("/") + '");}},1000);'
+        's.addEventListener("click",function(){clearInterval(h);a.hidden=true;});})();</script>')
+    with open(os.path.join(OUT, "404.html"), "w", encoding="utf-8") as f:
+        f.write(page(f"Page introuvable – {SITE_NAME}", "Cette page n'existe pas.", "/404/", corps404, noindex=True))
+
     # Visibilité (offres payantes) — tarifs et contenu dans data/config.json
     from urllib.parse import quote
     contact = CFG["legal"]["contact"]

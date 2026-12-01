@@ -248,3 +248,14 @@ main .villes-ligne { justify-content: flex-start; text-align: left; }
 /* Pied de page : titre du lien vers l'agence en mauve clair (lisible sur le vert foncé) */
 .foot h2 a { color: #b78bff; }
 .foot h2 a:hover { color: #d2b5ff; text-decoration: underline; }
+
+/* Page 404 */
+.e404 { text-align: center; padding: 12px 0 8px; }
+.e404-svg svg { width: min(100%, 460px); height: auto; display: block; margin: 0 auto; }
+.e404 h1 { margin-top: 8px; }
+.e404-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 22px 0 14px; }
+.btn.btn-sec { background: #fff; color: var(--accent); border: 2px solid var(--accent); }
+.btn.btn-sec:hover { background: #eef6f1; }
+.e404-auto { margin: 10px 0; color: #475569; }
+.lien-btn { background: none; border: 0; padding: 0; font: inherit; color: var(--accent); text-decoration: underline; cursor: pointer; }
+main .e404 p, main .e404 .lead { text-align: center; hyphens: none; }
