@@ -248,10 +248,10 @@ def page(titre, description, chemin, corps, extra_head="", noindex=False, classe
     robots = '<meta name="robots" content="noindex,follow">' if noindex else ""
     foot_cats = "".join(
         f'<li><a href="{url("/categorie/" + g + "/")}">{esc(GROUPES[g]["nom"])}</a></li>'
-        for g in sorted(GROUPES, key=lambda g: (-len(PAR_GROUPE.get(g, [])), GROUPES[g]["nom"]))[:6])
+        for g in sorted(GROUPES, key=lambda g: (-len(PAR_GROUPE.get(g, [])), GROUPES[g]["nom"]))[:7])
     foot_villes = "".join(
         (f'<li><a href="{url("/ville/" + v + "/")}">{esc(VILLES[v])}</a></li>' if v in PAGES_VILLE else f'<li><span>{esc(VILLES[v])}</span></li>')
-        for v in sorted(PAR_VILLE, key=lambda v: (-len(PAR_VILLE[v]), VILLES[v]))[:6])
+        for v in sorted(PAR_VILLE, key=lambda v: (-len(PAR_VILLE[v]), VILLES[v]))[:7])
     return f"""<!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -294,6 +294,7 @@ b.addEventListener('click',function(){{var o=h.classList.toggle('menu-ouvert');b
         <li><a href="{url('/ajouter/')}">Ajouter une entreprise</a></li>
         <li><a href="{url('/annonce/')}">Ajouter une annonce</a></li>
         <li><a href="{url('/visibilite/')}">Boostez votre visibilité</a></li>
+        <li><a href="{url('/contact/')}">Contact</a></li>
         <li><a href="{url('/blog/')}">Blog</a></li>
         <li><a href="{url('/mentions-legales/')}">Mentions légales</a></li>
         <li><a href="{url('/confidentialite/')}">Confidentialité</a></li>
