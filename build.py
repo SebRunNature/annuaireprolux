@@ -928,6 +928,59 @@ def build():
                              "Inscrivez gratuitement votre entreprise dans l'annuaire des professionnels au Luxembourg.",
                              "/ajouter/", corps))
 
+    # Contact (page fun, formulaire Formspree ; ?sujet=article présélectionne l'article invité)
+    corps = f"""
+<h1>Contact</h1>
+<p>Une question, une fiche à corriger, un article à proposer ? Écrivez-nous : un humain lit chaque message (et il a même un café).</p>
+<div class="aj-grid">
+<div class="aj-form">
+<form action="{esc(FORM_ACTION)}" method="POST" class="form" id="form-contact">
+  <label>Votre nom <input name="nom" required autocomplete="name"></label>
+  <label>Votre e-mail <input name="email" type="email" required autocomplete="email"></label>
+  <label>Votre sujet <select name="sujet" id="sujet-contact">
+    <option value="Question générale">Une question générale</option>
+    <option value="Proposition d'article invité">Proposer un article invité</option>
+    <option value="Correction ou suppression d'une fiche">Corriger ou supprimer une fiche</option>
+    <option value="Offres de visibilité">Les offres de visibilité</option>
+    <option value="Autre">Autre chose</option>
+  </select></label>
+  <label>Votre message <textarea name="message" rows="6" required></textarea></label>
+  <button type="submit">Envoyer</button>
+</form>
+<script>(function(){{try{{var q=new URLSearchParams(location.search).get("sujet");if(q==="article"){{document.getElementById("sujet-contact").value="Proposition d'article invité";}}}}catch(e){{}}}})();</script>
+</div>
+<aside class="aj-fun">
+  <div class="aj-svg"><svg viewBox="0 0 680 380" role="img" aria-labelledby="ct-t ct-d"><title id="ct-t">Une boîte aux lettres qui attend votre message</title><desc id="ct-d">Une boîte aux lettres verte au visage souriant, un drapeau orange levé, et une enveloppe qui s'envole vers elle avec une petite horloge.</desc>
+<rect x="30" y="330" width="620" height="6" rx="3" fill="#cfd8d3"/>
+<rect x="318" y="238" width="30" height="94" rx="4" fill="#8a8f8c"/>
+<rect x="190" y="110" width="300" height="140" rx="70" fill="#21724e"/>
+<rect x="190" y="160" width="300" height="90" fill="#21724e"/>
+<rect x="215" y="150" width="170" height="14" rx="7" fill="#12372a"/>
+<circle cx="300" cy="200" r="9" fill="#fff"/><circle cx="350" cy="200" r="9" fill="#fff"/>
+<circle cx="302" cy="202" r="4" fill="#12372a"/><circle cx="352" cy="202" r="4" fill="#12372a"/>
+<path d="M298 226 Q325 246 352 226" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+<rect x="470" y="70" width="8" height="90" rx="3" fill="#8a8f8c"/>
+<path d="M478 72 L540 90 L478 110 Z" fill="#f2a65a" stroke="#12372a" stroke-width="2"/>
+<g transform="rotate(-14 150 90)"><rect x="70" y="60" width="110" height="74" rx="6" fill="#fff" stroke="#12372a" stroke-width="2.5"/><path d="M72 64 L125 104 L178 64" fill="none" stroke="#12372a" stroke-width="2.5" stroke-linejoin="round"/></g>
+<path d="M190 150 Q230 130 250 148" fill="none" stroke="#8a8f8c" stroke-width="2.5" stroke-dasharray="6 6" stroke-linecap="round"/>
+<rect x="515" y="190" width="120" height="44" rx="22" fill="#fff" stroke="#21724e" stroke-width="2"/>
+<text x="575" y="218" text-anchor="middle" font-size="19" fill="#12372a">On répond !</text>
+<text x="340" y="365" text-anchor="middle" font-size="18" fill="#5b605d">Ici, aucun message ne reste sans réponse</text>
+</svg></div>
+  <p class="aj-cit">« Pas de robot, pas de répondeur : juste quelqu'un qui lit votre message. »</p>
+  <ul class="aj-etapes">
+    <li><strong>Articles invités :</strong> texte original, 600 mots minimum. Lien d'annonceur signalé comme sponsorisé.</li>
+    <li><strong>Fiche à corriger ?</strong> Indiquez le nom de l'entreprise et ce qui doit changer.</li>
+    <li><strong>Délai :</strong> nous répondons dès que possible.</li>
+  </ul>
+</aside>
+</div>
+"""
+    urls.append("/contact/")
+    ecrire("/contact/", page(f"Contact – {SITE_NAME}",
+                             "Contactez l'équipe de l'annuaire : question, correction d'une fiche, article invité ou offre de visibilité.",
+                             "/contact/", corps))
+
     # Visibilité (offres payantes) — tarifs et contenu dans data/config.json
     from urllib.parse import quote
     contact = CFG["legal"]["contact"]
@@ -1205,7 +1258,7 @@ d.addEventListener('change',maj);p.addEventListener('change',maj);maj();}})();
 <li><strong>Lien sponsorisé</strong> : les articles proposés par des annonceurs sont signalés comme sponsorisés et le lien vers l'annonceur porte l'attribut rel="sponsored", conformément aux recommandations de Google.</li>
 <li><strong>Validation éditoriale</strong> : nous relisons chaque article et nous réservons le droit de le refuser ou de demander des modifications.</li>
 </ul>
-<p><a class="btn" href="mailto:{esc(mail_contact)}?subject={sujet}">Proposer un article</a> · <a href="{url('/visibilite/')}">Voir les offres de visibilité</a></p>
+<p><a class="btn" href="{url('/contact/?sujet=article')}">Proposer un article</a> · <a href="{url('/visibilite/')}">Voir les offres de visibilité</a></p>
 </aside>
 <h2>Trois blogs, un par pays</h2>
 <ul class="tiles pays-tiles">{tuiles_pays}</ul>
