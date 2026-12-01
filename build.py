@@ -237,6 +237,9 @@ def ico(nom):
             f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{_ICO[nom]}</svg>')
 
 
+SCRIPT_PLX = """<script>(function(){var l=document.querySelectorAll('.plx-l');if(!l.length||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;var t=false;function m(){t=false;var y=window.scrollY||0;for(var i=0;i<l.length;i++){l[i].style.transform='translate3d(0,'+(y*l[i].getAttribute('data-vitesse')).toFixed(1)+'px,0)';}}window.addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(m);}},{passive:true});})();</script>"""
+
+
 def page(titre, description, chemin, corps, extra_head="", noindex=False, classe_body=""):
     canon = f"{SITE_URL}{chemin}"
     recherche_entete = "" if chemin == "/" else (
@@ -703,7 +706,23 @@ def build():
     bloc_articles = (f'<section class="home-blog"><h2>Derniers articles du blog</h2>{liste_cartes(ARTICLES[:3], True)}'
                      f'<p><a href="{url("/blog/")}">Tous les articles du blog →</a></p></section>\n') if ARTICLES else ""
     corps = f"""
-<section class="hero">
+<section class="hero hero-plx">
+<div class="plx" aria-hidden="true">
+  <div class="plx-l" data-vitesse="0.05"><svg viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice"><circle cx="1010" cy="70" r="46" fill="#f2a65a" fill-opacity=".30"/><path d="M0 260 V200 Q150 150 300 190 T600 180 T900 185 T1200 170 V260 Z" fill="#dcebe3"/></svg></div>
+  <div class="plx-l" data-vitesse="0.10"><svg viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice" fill="#a9cdb9"><rect x="790" y="110" width="34" height="130"/><rect x="838" y="84" width="40" height="156"/><path d="M838 84 L878 84 L878 98 Z" fill="#dcebe3"/><rect x="892" y="124" width="30" height="116"/><rect x="972" y="78" width="46" height="162"/><rect x="1032" y="116" width="32" height="124"/><rect x="1080" y="140" width="40" height="100"/><rect x="60" y="150" width="30" height="90"/><rect x="100" y="132" width="26" height="108"/><path d="M0 260 V225 H1200 V260 Z"/></svg></div>
+  <div class="plx-l" data-vitesse="0.16"><svg viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice" fill="#21724e">
+    <path d="M0 260 V196 L36 192 L70 178 L118 184 L170 174 L520 178 L546 214 L560 260 Z"/>
+    <path d="M700 260 V196 L718 186 L1200 190 V260 Z"/>
+    <rect x="252" y="142" width="84" height="36"/><path d="M260 142 L266 104 L272 142 Z"/><path d="M284 142 L290 70 L296 142 Z"/><path d="M308 142 L314 104 L320 142 Z"/>
+    <rect x="344" y="150" width="30" height="28"/><path d="M340 150 L359 134 L378 150 Z"/><rect x="150" y="152" width="40" height="26"/><path d="M146 152 L170 136 L194 152 Z"/>
+    <rect x="426" y="108" width="8" height="70"/><circle cx="430" cy="102" r="6"/><path d="M420 112 L430 104 L440 112 L430 108 Z"/>
+    <path d="M534 232 Q624 96 714 232" fill="none" stroke="#21724e" stroke-width="14"/><rect x="516" y="170" width="214" height="9" rx="2"/>
+    <path d="M572 179 V196 M598 179 V150 M624 179 V138 M650 179 V150 M676 179 V196" stroke="#21724e" stroke-width="5" fill="none"/>
+    <path d="M600 260 V240 Q624 226 648 240 V260 Z" fill="#dcebe3"/>
+    <rect x="760" y="156" width="30" height="34"/><path d="M756 156 L775 140 L794 156 Z"/><rect x="800" y="162" width="44" height="28"/>
+    <circle cx="70" cy="190" r="14"/><circle cx="96" cy="194" r="11"/><circle cx="1130" cy="186" r="13"/><circle cx="1160" cy="190" r="10"/>
+  </svg></div>
+</div>
   <h1>L'annuaire des professionnels au Luxembourg</h1>
   <p class="band"><span><strong>100 % gratuit</strong> pour inscrire votre entreprise</span><span>Audience : <strong>Luxembourg · France · Belgique</strong></span></p>
   <div class="searchbox">
@@ -731,6 +750,7 @@ def build():
 </section>
 <script>window.SITE_SEARCH = "{url('/search.json')}";</script>
 <script src="{url('/search.js')}?v={ASSET_V}" defer></script>
+{SCRIPT_PLX}
 """
     ecrire("/", page(f"{SITE_NAME} – L'annuaire des professionnels au Luxembourg",
                      "Trouvez une entreprise au Luxembourg par métier ou par localité : coordonnées, site web et e-mail.",
