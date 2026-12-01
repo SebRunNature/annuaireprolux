@@ -4538,7 +4538,7 @@
     "metier": "alimentation",
     "ville": "Mertzig",
     "site": "https://www.jjm.lu/",
-    "description": "Jos & Jean-Marie est une boulangerie qui compte plusieurs points de vente au Luxembourg. Son adresse principale se trouve dans la zone industrielle de Mertzig, où se situent le site de production, les bureaux et un point d'enlèvement des commandes. Pour la contacter, écrivez à boulangerie@jjm.lu ou appelez le +352 88 92 86. Les points de vente ont chacun leur page, avec leurs horaires, sur jjm.lu.",
+    "description": "Jos & Jean-Marie est une boulangerie qui compte plusieurs points de vente au Luxembourg. Son adresse principale se trouve dans la zone industrielle de Mertzig, où se situent le site de production, les bureaux et un point d'enlèvement des commandes. Pour la contacter, utilisez les coordonnées indiquées sur la fiche. Les points de vente ont chacun leur page, avec leurs horaires, sur jjm.lu.",
     "source": "Rédaction",
     "enseigne": "e:boulangerie jos jean marie",
     "adresse": "4 Zone Industrielle",
@@ -6028,7 +6028,7 @@
     "ville": "Luxembourg",
     "telephone": "+352 28 28 - 3461",
     "site": "https://www.cactus.lu/",
-    "description": "Cactus est un groupe de distribution familial luxembourgeois, dont le siège se trouve à la Belle-Étoile, à Bertrange. L'histoire commence en 1900, quand Joseph Leesch ouvre une épicerie près de la gare de Luxembourg-Ville. Le premier supermarché Cactus ouvre à Bereldange en 1967, et le premier Cactus shoppi à Ettelbruck en 2008. L'enseigne regroupe aujourd'hui des supermarchés, des magasins Cactus hobbi (électronique, maison, jardin, loisirs), des Cactus shoppi franchisés pour la vente à emporter et des restaurants. Le site cactus.lu présente aussi la livraison à domicile, les cartes cadeaux, le service après-vente, un service photo et la Carte Cactus gratuite. Le service client répond au +352 28 28 - 3461 les jours ouvrables.",
+    "description": "Cactus est un groupe de distribution familial luxembourgeois, dont le siège se trouve à la Belle-Étoile, à Bertrange. L'histoire commence en 1900, quand Joseph Leesch ouvre une épicerie près de la gare de Luxembourg-Ville. Le premier supermarché Cactus ouvre à Bereldange en 1967, et le premier Cactus shoppi à Ettelbruck en 2008. L'enseigne regroupe aujourd'hui des supermarchés, des magasins Cactus hobbi (électronique, maison, jardin, loisirs), des Cactus shoppi franchisés pour la vente à emporter et des restaurants. Le site cactus.lu présente aussi la livraison à domicile, les cartes cadeaux, le service après-vente, un service photo et la Carte Cactus gratuite. Le service client répond par téléphone les jours ouvrables.",
     "source": "Rédaction",
     "enseigne": "e:cactus",
     "index": true
@@ -9988,7 +9988,7 @@
     "metier": "alimentation",
     "ville": "Luxembourg",
     "site": "https://www.colruyt.lu/",
-    "description": "Colruyt est une enseigne de distribution alimentaire. Au Luxembourg, l'entité nationale est Colruyt Luxembourg S.A., dont le siège se trouve dans la zone industrielle Um Woeller, à Sanem ; elle fait partie du groupe belge Colruyt Group. Le site colruyt.lu présente l'offre (produits frais, bière, vin, produits pour les tout-petits), les promotions de la semaine, le programme d'avantages Xtra, la commande de courses en ligne avec Collect&Go et une offre destinée aux professionnels. Le service client répond au +352 28 37 16 03 ou à l'adresse info@colruyt.lu.",
+    "description": "Colruyt est une enseigne de distribution alimentaire. Au Luxembourg, l'entité nationale est Colruyt Luxembourg S.A., dont le siège se trouve dans la zone industrielle Um Woeller, à Sanem ; elle fait partie du groupe belge Colruyt Group. Le site colruyt.lu présente l'offre (produits frais, bière, vin, produits pour les tout-petits), les promotions de la semaine, le programme d'avantages Xtra, la commande de courses en ligne avec Collect&Go et une offre destinée aux professionnels. Le service client répond par téléphone ou par e-mail.",
     "source": "Rédaction",
     "enseigne": "e:colruyt",
     "telephone": "+352 28 37 16 03",
@@ -19058,7 +19058,7 @@
     "source": "Rédaction",
     "osm": "node/6010949360",
     "ville": "Bereldange",
-    "description": "Le Krav Maga Center Luxembourg est un centre situé route de Luxembourg, à Bereldange. Il propose de la self-défense (krav maga), du fitness et des cours de combat, en petits groupes ou en coaching privé, ainsi qu'un programme de bien-être axé sur le mouvement, la respiration et la récupération. Des cours sont prévus pour les enfants, et des programmes sont destinés aux entreprises. Le centre se dit ouvert à tous les niveaux et à tous les âges, et son équipe annonce une expérience dans la police, l'armée et les arts martiaux. Le site (anglais, français) propose une consultation gratuite, sans contrat. Le centre est ouvert tous les jours. Téléphone : +352 27 99 01 60.",
+    "description": "Le Krav Maga Center Luxembourg est un centre situé route de Luxembourg, à Bereldange. Il propose de la self-défense (krav maga), du fitness et des cours de combat, en petits groupes ou en coaching privé, ainsi qu'un programme de bien-être axé sur le mouvement, la respiration et la récupération. Des cours sont prévus pour les enfants, et des programmes sont destinés aux entreprises. Le centre se dit ouvert à tous les niveaux et à tous les âges, et son équipe annonce une expérience dans la police, l'armée et les arts martiaux. Le site (anglais, français) propose une consultation gratuite, sans contrat. Le centre est ouvert tous les jours.",
     "index": true
   },
   {
@@ -21196,7 +21196,7 @@
     "source": "Rédaction",
     "osm": "node/14317437701",
     "ville": "Capellen",
-    "description": "Lombardi Sports est une entreprise installée au parc d'activités de Capellen, au Luxembourg. Son site met en avant la personnalisation textile, avec des rubriques consacrées au vélo, à la course à pied et au fitness, et présente des visuels de plusieurs disciplines : football, handball, basket-ball, tennis de table, running, badminton, gymnastique et sports fun. L'entreprise indique réaliser des commandes de toutes tailles, de 1 à 1 000 unités, avec un accompagnement personnalisé et une finition soignée et professionnelle. Une page dédiée au vélo permet de demander un rendez-vous. Contact par e-mail : info@lombardisports.lu. Horaires du lundi au vendredi de 10 h à 18 h 30, et le samedi de 9 h à 18 h.",
+    "description": "Lombardi Sports est une entreprise installée au parc d'activités de Capellen, au Luxembourg. Son site met en avant la personnalisation textile, avec des rubriques consacrées au vélo, à la course à pied et au fitness, et présente des visuels de plusieurs disciplines : football, handball, basket-ball, tennis de table, running, badminton, gymnastique et sports fun. L'entreprise indique réaliser des commandes de toutes tailles, de 1 à 1 000 unités, avec un accompagnement personnalisé et une finition soignée et professionnelle. Une page dédiée au vélo permet de demander un rendez-vous. Horaires du lundi au vendredi de 10 h à 18 h 30, et le samedi de 9 h à 18 h.",
     "index": true
   },
   {

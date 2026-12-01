@@ -5,6 +5,7 @@ Aucune dépendance : Python 3 suffit.
   python3 build.py
 Lit data/*.json et écrit le site statique dans docs/ (servi par GitHub Pages).
 """
+import base64
 import html
 import json
 import subprocess
@@ -28,6 +29,21 @@ SITE_URL = CFG["url_site"].rstrip("/")          # ex. https://annuaireprolux.eu
 BASE_PATH = CFG["base_path"].rstrip("/")        # "" avec domaine perso, "/annuaireprolux" sinon
 FORM_ACTION = CFG["formulaire_action"]
 FORM_ACTION_ANNONCES = CFG.get("formulaire_annonces_action", CFG["formulaire_action"])
+
+
+ICO_TEL = ('<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M7 3H4.5A1.5 1.5 0 0 0 3 4.5C3 14 10 21 19.5 21a1.5 1.5 0 0 0 1.5-1.5V17l-4.5-1.8-2 2a12 12 0 0 1-6-6l2-2L9 5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>')
+ICO_MAIL = ('<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></g></svg>')
+
+
+def bouton_contact(genre, valeur, nom):
+    """Bouton « Voir le numéro » / « Voir l'e-mail » : la valeur n'est pas écrite en clair dans la page (inversée puis encodée en base64), contact.js l'affiche au clic."""
+    code = base64.b64encode(valeur[::-1].encode("utf-8")).decode()
+    if genre == "t":
+        ico, libelle, aria = ICO_TEL, "Voir le numéro", f"Voir le numéro de téléphone de {nom}"
+    else:
+        ico, libelle, aria = ICO_MAIL, "Voir l'e-mail", f"Voir l'adresse e-mail de {nom}"
+    return (f'<button type="button" class="reveal" data-k="{genre}" data-v="{code}" aria-label="{esc(aria)}">'
+            f'{ico}<span>{libelle}</span></button><noscript> Activez JavaScript pour afficher cette information.</noscript>')
 
 
 def esc(s):
@@ -501,7 +517,7 @@ ANNONCES = charger_annonces()
 def _version_assets():
     import hashlib
     h = hashlib.md5()
-    for f in ("style.css", "search.js", "recherche-entete.js"):
+    for f in ("style.css", "search.js", "recherche-entete.js", "contact.js"):
         p = os.path.join(ROOT, "assets", f)
         if os.path.isfile(p):
             h.update(open(p, "rb").read())
@@ -598,6 +614,7 @@ def build():
     # CSS + recherche
     shutil.copy(os.path.join(ROOT, "assets", "style.css"), os.path.join(OUT, "style.css"))
     shutil.copy(os.path.join(ROOT, "assets", "search.js"), os.path.join(OUT, "search.js"))
+    shutil.copy(os.path.join(ROOT, "assets", "contact.js"), os.path.join(OUT, "contact.js"))
     shutil.copy(os.path.join(ROOT, "assets", "recherche-entete.js"), os.path.join(OUT, "recherche-entete.js"))
     fav_src = os.path.join(ROOT, "assets", "favicon")
     if os.path.isdir(fav_src):
@@ -771,6 +788,14 @@ def build():
         if e["indexable"]:
             urls.append(ch)
         rel = "sponsored noopener" if e["premium"] else "nofollow noopener"
+        # Fiches gratuites : le téléphone et l'e-mail ne s'affichent qu'au clic, ils ne doivent pas être recopiés dans la description.
+        # Fiches Premium : coordonnées toujours visibles (argument de la « citation d'entreprise »), pas de masquage.
+        desc_brute = "" if e["premium"] else (e.get("description") or "")
+        if e.get("email") and e["email"].lower() in desc_brute.lower():
+            raise SystemExit(f"E-mail recopié dans la description : {e['nom']} (il s'affiche déjà via « Voir l'e-mail »)")
+        chiffres = re.sub(r"\D", "", e.get("telephone") or "")
+        if len(chiffres) >= 8 and chiffres in re.sub(r"\D", "", desc_brute):
+            raise SystemExit(f"Téléphone recopié dans la description : {e['nom']} (il s'affiche déjà via « Voir le numéro »)")
         lignes = []
         adr = ", ".join(x for x in [e.get("adresse"), f"{e.get('code_postal', '')} {e['ville']}".strip()] if x)
         itin = ""
@@ -781,9 +806,15 @@ def build():
         if e.get("horaires"):
             lignes.append(f"<dt>Horaires</dt><dd>{esc(e['horaires'])}</dd>")
         if e.get("telephone"):
-            lignes.append(f'<dt>Téléphone</dt><dd><a href="tel:{esc(re.sub(r"[^+0-9]", "", e["telephone"]))}">{esc(e["telephone"])}</a></dd>')
+            if e["premium"]:
+                lignes.append(f'<dt>Téléphone</dt><dd><a href="tel:{esc(re.sub(r"[^+0-9]", "", e["telephone"]))}">{esc(e["telephone"])}</a></dd>')
+            else:
+                lignes.append(f'<dt>Téléphone</dt><dd>{bouton_contact("t", e["telephone"], e["nom"])}</dd>')
         if e.get("email"):
-            lignes.append(f'<dt>E-mail</dt><dd><a href="mailto:{esc(e["email"])}">{esc(e["email"])}</a></dd>')
+            if e["premium"]:
+                lignes.append(f'<dt>E-mail</dt><dd><a href="mailto:{esc(e["email"])}">{esc(e["email"])}</a></dd>')
+            else:
+                lignes.append(f'<dt>E-mail</dt><dd>{bouton_contact("m", e["email"], e["nom"])}</dd>')
         if e.get("site"):
             lignes.append(f'<dt>Site web</dt><dd><a href="{esc(e["site"])}" rel="{rel}" target="_blank">{esc(e["site"])}</a></dd>')
         elif e.get("site_texte"):  # adresse affichée en simple texte, sans lien (domaine pas encore actif)
@@ -794,11 +825,14 @@ def build():
                         "postalCode": e.get("code_postal", ""), "addressLocality": e["ville"],
                         "addressCountry": "LU"},
         }
-        if e.get("telephone"):
+        # Fiches gratuites : pas de téléphone dans les données structurées (affiché seulement au clic). Premium : visible, donc balisé.
+        if e["premium"] and e.get("telephone"):
             ld["telephone"] = e["telephone"]
         if e.get("site"):
             ld["url"] = e["site"]
         extra = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'
+        if not e["premium"] and (e.get("telephone") or e.get("email")):
+            extra += f'\n<script src="{url("/contact.js")}?v={ASSET_V}" defer></script>'
         ville_crumb = (f'<a href="{url("/ville/" + e["ville_slug"] + "/")}">{esc(e["ville"])}</a>'
                        if e["ville_slug"] in PAGES_VILLE else esc(e["ville"]))
         banniere = ""

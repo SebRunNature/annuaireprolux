@@ -233,3 +233,7 @@ main .villes-ligne { justify-content: flex-start; text-align: left; }
 @media (max-width: 640px) { .parcourir .tiles { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 460px) { .foot-cols { gap: 24px 14px; } .foot-cols li, .foot-cols a, .foot-cols span { font-size: .92rem; overflow-wrap: anywhere; } }
 .art-badge { margin: 0 0 6px; } .art-badge .badge { font-size: .8rem; padding: 3px 10px; }
+.reveal { display: inline-flex; align-items: center; gap: 7px; background: #fff; color: var(--accent); border: 1px solid var(--accent); padding: 4px 12px; border-radius: 999px; font: inherit; font-size: .92rem; cursor: pointer; }
+.reveal:hover, .reveal:focus-visible { background: var(--accent); color: #fff; }
+.reveal svg { flex: none; }
+
