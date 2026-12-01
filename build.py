@@ -305,7 +305,7 @@ b.addEventListener('click',function(){{var o=h.classList.toggle('menu-ouvert');b
       <div><h2>Catégories</h2><ul>{foot_cats}</ul></div>
       <div><h2>Localités</h2><ul>{foot_villes}</ul></div>
       <div><h2><a href="https://agence-r-p-visibility.eu/" rel="noopener">Agence R-P Visibility</a></h2><ul>
-        <li><span>Création de site vitrine</span></li>
+        <li><a href="https://agence-r-p-visibility.eu/site-vitrine/" rel="noopener">Création de site vitrine</a></li>
         <li><span>Création de landing page</span></li>
         <li><span>GitHub, c'est quoi ?</span></li>
         <li><span>ChatSEO à votre service</span></li>
