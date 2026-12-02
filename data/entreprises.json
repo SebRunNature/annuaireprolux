@@ -35002,5 +35002,16 @@
     "site": "https://www.pidal.lu/",
     "description": "Complexe PIDAL à Helmsange : piscine, spa, sauna, fitness et restaurant.",
     "mots_cles": "piscine spa sauna fitness bien-être"
+  },
+  {
+    "nom": "Nodz",
+    "groupe": "droit-finance",
+    "metier": "conseil-financier",
+    "ville": "Luxembourg",
+    "site": "https://www.nodz.io/fr",
+    "description": "Nodz est un service de staking de cryptomonnaies, basé au Luxembourg. La société fait tourner des validateurs et s'occupe de l'infrastructure, de la maintenance et des opérations réseau ; d'après son site, les utilisateurs gardent leurs actifs dans leur propre portefeuille et Nodz n'en prend jamais possession. Les réseaux listés sont Ethereum, Solana, Bitcoin, Avalanche, Starknet, Livepeer, Gnosis et Walrus. Le service s'adresse aux particuliers, aux institutions, aux trésoreries d'entreprise et aux sociétés Web3. Les frais, dont la commission du validateur, sont affichés avant de staker, et le site précise que les récompenses ne sont pas garanties.",
+    "mots_cles": "staking crypto cryptomonnaie validateur ethereum solana bitcoin blockchain web3",
+    "source": "Rédaction",
+    "index": true
   }
 ]
