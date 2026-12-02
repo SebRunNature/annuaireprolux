@@ -268,5 +268,8 @@ main .e404 p, main .e404 .lead { text-align: center; hyphens: none; }
 .auteur-bio li { margin: 0; padding: 0; }
 .auteur-bio li::before { content: none; }
 .auteur-bio a { display: inline-flex; align-items: center; gap: .35rem; color: inherit; text-decoration: none; }
-.auteur-bio a:hover { text-decoration: underline; }
+.auteur-bio a { transition: color .2s, text-shadow .2s; }
+.auteur-bio a svg { transition: filter .2s; }
+.auteur-bio a:hover, .auteur-bio a:focus-visible { color: var(--accent); text-decoration: none; text-shadow: 0 2px 6px rgba(33,114,78,.35); }
+.auteur-bio a:hover svg, .auteur-bio a:focus-visible svg { filter: drop-shadow(0 2px 3px rgba(33,114,78,.4)); }
 .auteur-bio svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
