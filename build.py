@@ -309,7 +309,7 @@ b.addEventListener('click',function(){{var o=h.classList.toggle('menu-ouvert');b
         <li><a href="https://agence-r-p-visibility.eu/landing-page/" rel="noopener">Création de landing page</a></li>
         <li><a href="https://agence-r-p-visibility.eu/blog/creer-site-vitrine-github-pages/" rel="noopener">GitHub, c'est quoi ?</a></li>
         <li><span>ChatSEO à votre service</span></li>
-        <li><span>Claude.IA, votre Agent SEO</span></li>
+        <li><a href="https://agence-r-p-visibility.eu/claude-assistant-seo/" rel="noopener">Claude, votre assistant SEO</a></li>
       </ul></div>
     </div>
     <p class="foot-bar">© {date.today().year} {esc(SITE_NAME)} · Édité par <a href="{esc(CFG["legal"]["editeur_url"])}" rel="noopener">{esc(CFG["legal"]["editeur"])}</a></p>
