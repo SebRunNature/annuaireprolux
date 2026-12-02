@@ -9,6 +9,7 @@ image_alt: Trois bulles de conversation stylisées et une pastille de réaction,
 articles_lies: agence-referencement-luxembourg-a-quoi-ca-sert, faut-il-inscrire-son-entreprise-sur-un-annuaire-en-ligne
 sponsorise: oui
 annonceur: webplus.tn
+bio: Je gère moi-même la présence en ligne de mes sites, ce qui m'aide à expliquer ce que recouvre le community management.
 ---
 Le community management consiste à animer les comptes d'une entreprise sur les réseaux sociaux : publier, répondre aux messages et aux commentaires, et suivre ce qui se dit de la marque. Le métier de community manager est né avec ces plateformes. Dans une petite structure, c'est souvent le dirigeant qui s'en charge, entre deux devis.
 

@@ -9,6 +9,7 @@ image_alt: Maison stylisée avec un toit et un écusson de protection, et le tit
 articles_lies: renover-un-appartement-ce-qui-change
 sponsorise: oui
 annonceur: elly-assurance.fr
+bio: J'édite l'Annuaire Pro Luxembourg et je mets en mots des questions très concrètes, comme celles que l'on se pose avant de signer un devis.
 ---
 Si vous êtes artisan du bâtiment en France, l'assurance décennale n'est pas une option. Le problème, c'est que deux contrats portant le même nom peuvent couvrir des choses assez différentes. Voici ce qu'il faut regarder avant de signer un devis.
 
