@@ -4,7 +4,7 @@
     "ligne1": "Comparez les promos des supermarchés au Luxembourg",
     "ligne2": "Même produit, même semaine : voyez où il est le moins cher",
     "url": "https://moinscher.lu/",
-    "fin": "2027-11-29",
+    "fin": "2099-12-31",
     "banniere": "moinscher-annonce.svg",
     "banniere_alt": "moinscher.lu : et si vos courses vous coûtaient moins cher ? Voyez dans quel supermarché il est le moins cher. Je compare."
   },
@@ -12,6 +12,6 @@
     "titre": "Montre de Vie",
     "ligne1": "Calculateur d'âge biologique et d'espérance de vie sur mesure",
     "url": "https://montre-de-vie.com/",
-    "fin": "2027-11-29"
+    "fin": "2099-12-31"
   }
 ]

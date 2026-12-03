@@ -37,7 +37,9 @@ Site : https://annuaireproluxembourg.eu (GitHub Pages, branche main, dossier /do
 - Avant d'écrire tout texte (descriptions de fiches, intros de pages, blog, X, e-mails), lire `REDACTION.md` et l'appliquer. Aucune donnée, statistique, avis ou opinion inventés ; hashtags : 4 minimum sur X ; vouvoiement sur le site.
 
 ## Fiches Premium (logo et ancre)
-- Champs : `premium: true`, `logo` (fichier dans assets/logos/, préparé avec `tools/logo.py`), `ancre` (texte du lien), `banniere` optionnelle.
+- **Coordonnées masquées sur toutes les fiches** (règle définitive, 3 déc. 2026) : téléphone et e-mail ne s'affichent qu'au clic (« Voir le numéro », « Voir l'e-mail »), Premium comprises. Seule l'adresse du site reste visible en clair.
+- Les fiches Premium passent en tête de leur liste, sur fond orangé léger (#fff4e8), badge « Premium ».
+- Champs : `premium: true`, `logo` facultatif (fichier dans assets/logos/, préparé avec `tools/logo.py`), `ancre` (texte du lien), `banniere` optionnelle.
 - Description Premium : **100 à 115 mots**, uniquement des faits fournis. `ancre` = phrase présente dans la description, rendue en lien rel="sponsored" vers le site ; l'URL complète reste affichée dans « Site web ». Ancre courte, descriptive, jamais composée uniquement de mots-clés.
 
 ## Réseaux de succursales (une seule fiche par enseigne)
@@ -46,7 +48,7 @@ Site : https://annuaireproluxembourg.eu (GitHub Pages, branche main, dossier /do
 - Ne touche jamais aux fiches Premium ni aux fiches saisies à la main (source autre qu'OpenStreetMap).
 
 ## Annonces latérales (colonne « Annonces » des listes)
-- La colonne ne contient que des annonces payantes, lues dans `data/annonces.json` : `titre`, `ligne1`, `ligne2` (facultatives), `url`, `fin` (AAAA-MM-JJ). Lien en rel="sponsored noopener". Une annonce dont la date de fin est passée disparaît au build suivant ; vide = encart « Cet emplacement est disponible ».
+- La colonne ne contient que des annonces payantes, lues dans `data/annonces.json` : `titre`, `ligne1`, `ligne2` (facultatives), `url`, `fin` (AAAA-MM-JJ). Titre et adresse du site cliquables, en rel="sponsored noopener". Une annonce dont la date de fin est passée disparaît au build suivant ; vide = encart « Cet emplacement est disponible ».
 - Formule unique « toutes les pages » ; prix dans `data/config.json` (clé `annonce`) : 30 / 85 / 160 / 300 € pour 1 / 3 / 6 / 12 mois, −20 % en BTC ou USDC. Page dédiée /annonce/ (description, emplacements, tarifs, formulaire de réservation `#reserver`) ; /visibilite/ y renvoie. Réservation par formulaire sur /annonce/, paiement manuel (Wero, BTC, USDC, IBAN sur demande) : ne jamais publier d'IBAN, d'adresse crypto ni de numéro de téléphone privé sur le site.
 
 ## Bio d'auteur (articles de Sébastien)

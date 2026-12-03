@@ -381,7 +381,7 @@ def carte(e):
         lignes.append(f'<p class="desc">{esc(e["description"])}</p>')
     lignes.append(f'<p class="voir"><a class="btn-fiche" href="{url("/entreprise/" + e["slug"] + "/")}" '
                   f'aria-label="Voir la fiche de {esc(e["nom"])}">Voir la fiche</a></p>')
-    return '<li class="card">' + "".join(lignes) + "</li>"
+    return f'<li class="card{" premium" if e["premium"] else ""}">' + "".join(lignes) + "</li>"
 
 
 # ---------------------------------------------------------------- textes d'introduction (métiers et localités)
@@ -587,7 +587,7 @@ def annonces_html(items=None, bandeau=False):
             site = re.sub(r"^https?://(www\.)?", "", a["url"]).rstrip("/")
             lignes = "".join(f"<p>{esc(a[k])}</p>" for k in ("ligne1", "ligne2") if a.get(k))
             blocs += (f'<div class="annonce"><a class="t" href="{esc(a["url"])}" rel="sponsored noopener" target="_blank">{esc(a["titre"])}</a>'
-                      f'{lignes}<span class="u">{esc(site)}</span></div>')
+                      f'{lignes}<a class="u" href="{esc(a["url"])}" rel="sponsored noopener" target="_blank">{esc(site)}</a></div>')
         else:
             blocs += (f'<div class="annonce libre-place"><p class="libre">Cet emplacement est disponible pour votre entreprise.</p>'
                       f'<a class="plus-place" href="{url("/annonce/")}">Affichez votre annonce ici »</a></div>')
@@ -826,9 +826,9 @@ def build():
         if e["indexable"]:
             urls.append(ch)
         rel = "sponsored noopener" if e["premium"] else "nofollow noopener"
-        # Fiches gratuites : le téléphone et l'e-mail ne s'affichent qu'au clic, ils ne doivent pas être recopiés dans la description.
-        # Fiches Premium : coordonnées toujours visibles (argument de la « citation d'entreprise »), pas de masquage.
-        desc_brute = "" if e["premium"] else (e.get("description") or "")
+        # Toutes les fiches (Premium comprises) : le téléphone et l'e-mail ne s'affichent qu'au clic ;
+        # ils ne doivent pas être recopiés dans la description. Seule l'adresse du site reste visible.
+        desc_brute = e.get("description") or ""
         if e.get("email") and e["email"].lower() in desc_brute.lower():
             raise SystemExit(f"E-mail recopié dans la description : {e['nom']} (il s'affiche déjà via « Voir l'e-mail »)")
         chiffres = re.sub(r"\D", "", e.get("telephone") or "")
@@ -844,15 +844,9 @@ def build():
         if e.get("horaires"):
             lignes.append(f"<dt>Horaires</dt><dd>{esc(e['horaires'])}</dd>")
         if e.get("telephone"):
-            if e["premium"]:
-                lignes.append(f'<dt>Téléphone</dt><dd><a href="tel:{esc(re.sub(r"[^+0-9]", "", e["telephone"]))}">{esc(e["telephone"])}</a></dd>')
-            else:
-                lignes.append(f'<dt>Téléphone</dt><dd>{bouton_contact("t", e["telephone"], e["nom"])}</dd>')
+            lignes.append(f'<dt>Téléphone</dt><dd>{bouton_contact("t", e["telephone"], e["nom"])}</dd>')
         if e.get("email"):
-            if e["premium"]:
-                lignes.append(f'<dt>E-mail</dt><dd><a href="mailto:{esc(e["email"])}">{esc(e["email"])}</a></dd>')
-            else:
-                lignes.append(f'<dt>E-mail</dt><dd>{bouton_contact("m", e["email"], e["nom"])}</dd>')
+            lignes.append(f'<dt>E-mail</dt><dd>{bouton_contact("m", e["email"], e["nom"])}</dd>')
         if e.get("site"):
             lignes.append(f'<dt>Site web</dt><dd><a href="{esc(e["site"])}" rel="{rel}" target="_blank">{esc(e["site"])}</a></dd>')
         elif e.get("site_texte"):  # adresse affichée en simple texte, sans lien (domaine pas encore actif)
@@ -863,13 +857,11 @@ def build():
                         "postalCode": e.get("code_postal", ""), "addressLocality": e["ville"],
                         "addressCountry": "LU"},
         }
-        # Fiches gratuites : pas de téléphone dans les données structurées (affiché seulement au clic). Premium : visible, donc balisé.
-        if e["premium"] and e.get("telephone"):
-            ld["telephone"] = e["telephone"]
+        # Pas de téléphone dans les données structurées : il ne s'affiche qu'au clic, sur toutes les fiches.
         if e.get("site"):
             ld["url"] = e["site"]
         extra = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'
-        if not e["premium"] and (e.get("telephone") or e.get("email")):
+        if e.get("telephone") or e.get("email"):
             extra += f'\n<script src="{url("/contact.js")}?v={ASSET_V}" defer></script>'
         ville_crumb = (f'<a href="{url("/ville/" + e["ville_slug"] + "/")}">{esc(e["ville"])}</a>'
                        if e["ville_slug"] in PAGES_VILLE else esc(e["ville"]))
