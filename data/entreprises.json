@@ -23586,7 +23586,7 @@
     "nom": "Montre de Vie",
     "groupe": "sante",
     "metier": "prevention-outils",
-    "ville": "Walferdange",
+    "ville": "Bereldange",
     "adresse": "",
     "code_postal": "",
     "telephone": "",
@@ -23594,7 +23594,9 @@
     "site": "https://montre-de-vie.com/",
     "logo": "montre-de-vie.webp",
     "source": "Inscription",
-    "description": "Montre de Vie est un calculateur d'âge biologique et d'espérance de vie sur mesure. Un seul outil, deux informations : vous remplissez un formulaire sur votre mode de vie et vos biomarqueurs, puis un algorithme calcule votre âge biologique et votre espérance de vie, avec une seule réponse, qui se veut honnête. L'outil vous indique ensuite trois leviers prioritaires sur lesquels agir. Son slogan résume l'idée : « Ta vie en temps réel ». Montre de Vie est un outil d'information, qui ne remplace pas l'avis d'un médecin. Vous pouvez contacter son éditeur par e-mail pour toute question sur l'outil ou sur son fonctionnement."
+    "description": "Montre de Vie est un calculateur d'âge biologique et d'espérance de vie sur mesure. Un seul outil, deux informations : vous remplissez un formulaire sur votre mode de vie et vos biomarqueurs, puis un algorithme calcule votre âge biologique et votre espérance de vie, avec une seule réponse, qui se veut honnête. L'outil vous indique ensuite trois leviers prioritaires sur lesquels agir. Son slogan résume l'idée : « Ta vie en temps réel ». Montre de Vie est un outil d'information, qui ne remplace pas l'avis d'un médecin. Vous pouvez contacter son éditeur par e-mail pour toute question sur l'outil ou sur son fonctionnement.",
+    "premium": true,
+    "ancre": "calculateur d'âge biologique et d'espérance de vie"
   },
   {
     "nom": "Monvillage",
@@ -29343,7 +29345,7 @@
     "nom": "Run Nature",
     "groupe": "beaute-loisirs",
     "metier": "sport-plein-air",
-    "ville": "Walferdange",
+    "ville": "Bereldange",
     "adresse": "",
     "code_postal": "",
     "telephone": "",
@@ -29351,7 +29353,9 @@
     "site": "https://run-nature.com/",
     "source": "Inscription",
     "description": "Run Nature est un blog de trail et d'ultra-trail au Luxembourg, consacré aussi à la course à pied et aux activités de plein air dans la Grande Région. Vous y trouverez des retours d'expérience de courses et d'entraînements, des parcours avec traces GPX, des tests de matériel, des articles sur la nutrition et l'entraînement, des idées de randonnée et des outils pour les coureurs. Le blog est tenu par un pratiquant passionné, qui n'est ni médecin du sport, ni diététicien, ni entraîneur diplômé. Les articles s'appuient sur des données réelles et sur le vécu de l'auteur, et distinguent son expérience personnelle de ce qui vaut pour tout le monde. L'auteur peut être contacté par e-mail.",
-    "logo": "run-nature.webp"
+    "logo": "run-nature.webp",
+    "premium": true,
+    "ancre": "blog de trail et d'ultra-trail au Luxembourg"
   },
   {
     "nom": "Ruppert Sarl Oberdonven",
