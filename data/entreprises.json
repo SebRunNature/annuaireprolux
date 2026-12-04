@@ -36906,5 +36906,21 @@
     "enseigne_magasin": "colruyt",
     "bouton_promo": true,
     "index": true
+  },
+  {
+    "nom": "ShallPass",
+    "groupe": "education",
+    "metier": "ecole-formation",
+    "categories_sup": [
+      [
+        "auto-transport",
+        "auto-ecole"
+      ]
+    ],
+    "ville": "Luxembourg",
+    "email": "contact@shallpass.lu",
+    "site": "https://shallpass.lu/",
+    "description": "ShallPass aide les candidats à préparer et à réussir l'examen théorique du permis moto au Luxembourg, avec des questions d'entraînement et un suivi de progression basés sur le format officiel de l'examen. C'est un outil d'entraînement en ligne, indépendant de la SNCA, qui s'utilise dans le navigateur, sur téléphone ou sur ordinateur, sans application à installer. Les questions sont illustrées, expliquées et renvoient aux articles du Code de la route luxembourgeois. Le site est disponible en français, en luxembourgeois et en anglais, avec une formule de découverte gratuite.",
+    "source": "Inscription"
   }
 ]
