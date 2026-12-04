@@ -113,6 +113,13 @@ VILLES = {}
 for e in ENTREPRISES:
     PAR_GROUPE[e["groupe"]].append(e)
     PAR_METIER[(e["groupe"], e["metier"])].append(e)
+    # Catégories secondaires : la même fiche (une seule page) apparaît aussi dans ces listes
+    for cg, cm in e.get("categories_sup", []):
+        if cg not in GROUPES or cm not in GROUPES[cg]["metiers"]:
+            raise SystemExit(f"Catégorie secondaire inconnue: {cg}/{cm} ({e['nom']})")
+        if cg != e["groupe"] and e not in PAR_GROUPE[cg]:
+            PAR_GROUPE[cg].append(e)
+        PAR_METIER[(cg, cm)].append(e)
     PAR_VILLE[e["ville_slug"]].append(e)
     VILLES[e["ville_slug"]] = e["ville"]
 

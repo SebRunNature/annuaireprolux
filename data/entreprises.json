@@ -459,7 +459,13 @@
     "source": "Inscription",
     "premium": true,
     "dofollow": true,
-    "ancre": "agence de référencement au Luxembourg"
+    "ancre": "agence de référencement au Luxembourg",
+    "categories_sup": [
+      [
+        "services-entreprises",
+        "marketing"
+      ]
+    ]
   },
   {
     "nom": "Agri-Distribution",
