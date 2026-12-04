@@ -6,7 +6,7 @@ pays: Luxembourg
 theme: Économie
 resume: moinscher.lu lit chaque semaine les prospectus de Lidl, Delhaize, Aldi, Cactus et Colruyt et vous dit où chaque produit en promo est le moins cher.
 image: moinscher-lu-comparateur-promotions.svg
-image_alt: Caddie de supermarché stylisé entouré d'étiquettes de prix, avec le titre Comparateur de promos au Luxembourg
+image_alt: Caddie de supermarché et étiquettes de prix stylisés en blanc sur fond vert, avec le titre Comparateur de promos
 sponsorise: oui
 # Aucun paiement : les liens vers moinscher.lu restent en dofollow (seul le domaine listé ci-dessous serait en sponsored)
 annonceur: agence-r-p-visibility.eu
