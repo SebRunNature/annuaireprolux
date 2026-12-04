@@ -28640,13 +28640,14 @@
     "ville": "Ahn",
     "adresse": "37 Route du Vin",
     "code_postal": "L-5401",
-    "telephone": "+352 760106",
+    "telephone": "+352 76 01 06",
     "email": "mathesah@vo.lu",
-    "site": "http://www.restaurant-mathes.lu/",
-    "horaires": "Mer-Dim 12:00-14:00, 19:00-21:30",
-    "description": "Restaurant à Ahn.",
-    "source": "OpenStreetMap",
-    "osm": "way/246698402"
+    "site": "https://www.restaurant-mathes.com/",
+    "horaires": "Déjeuner : mer-dim 12:00-14:00. Dîner : mer-sam 19:00-21:00.",
+    "description": "Le Restaurant Mathes est un restaurant gastronomique installé depuis 1949 route du Vin, à Ahn, au bord de la Moselle. La cuisine s'appuie sur des produits locaux, dont certains viennent du jardin du restaurant, avec le poisson comme spécialité. Le chef, Ivan Gerald Lemanski, a été formé dans des cuisines étoilées en Allemagne. En été, la terrasse donne sur la Moselle.",
+    "source": "Rédaction",
+    "osm": "way/246698402",
+    "index": true
   },
   {
     "nom": "Restaurant Nations",
@@ -35033,5 +35034,101 @@
     "premium": true,
     "ancre": "comparateur de promotions des supermarchés au Luxembourg",
     "description": "moinscher.lu est un comparateur de promotions des supermarchés au Luxembourg, mis à jour chaque semaine. Les prix sont relevés dans les catalogues promotionnels que les enseignes publient librement, sur Internet ou en magasin, comme ceux de Cactus, Delhaize, Lidl, Aldi ou Colruyt. Pour un même produit, le site indique dans quelle enseigne il est le moins cher, en comparant uniquement des offres valables sur la même période, au kilo ou au litre. Les offres réservées aux cartes de fidélité sont présentées à part. Vous pouvez ajouter des produits à votre liste de courses, sans carte à présenter ni compte à créer. Pour toute question, contactez l'éditeur par e-mail."
+  },
+  {
+    "ville": "Ahn",
+    "code_postal": "L-5401",
+    "source": "Rédaction",
+    "index": true,
+    "nom": "INL – Inland Navigation Luxembourg S.A.",
+    "groupe": "industrie",
+    "metier": "logistique",
+    "adresse": "9 Route du Vin",
+    "telephone": "+352 26 70 52 05",
+    "email": "wim.m@inl.lu",
+    "site": "https://inl-group.com/",
+    "description": "Inland Navigation Luxembourg (INL) est une société de navigation intérieure dont l'adresse est route du Vin, à Ahn, au bord de la Moselle. Son site, en allemand, présente l'entreprise, ses services et son activité de transport fluvial (Binnenschifffahrt). Il publie aussi ses offres d'emploi, par exemple pour des postes de capitaine et de timonier."
+  },
+  {
+    "ville": "Ahn",
+    "code_postal": "L-5401",
+    "source": "Rédaction",
+    "index": true,
+    "nom": "Maison Viticole Schmit-Fohl",
+    "groupe": "industrie",
+    "metier": "viticulture",
+    "adresse": "8 Rue de Niederdonven",
+    "telephone": "+352 76 02 31",
+    "email": "contact@schmit-fohl.lu",
+    "site": "https://www.schmit-fohl.lu/",
+    "description": "La Maison Viticole Schmit-Fohl est un domaine de vigneron indépendant à Ahn, sur la Moselle luxembourgeoise. La famille y est installée depuis sept générations, et le vignoble est cultivé en bio. Le domaine produit des vins tranquilles et des crémants, vendus dans sa boutique en ligne, et organise des journées de dégustation."
+  },
+  {
+    "ville": "Ahn",
+    "code_postal": "L-5401",
+    "source": "Rédaction",
+    "index": true,
+    "nom": "Caves Berna-Ley Albert",
+    "groupe": "industrie",
+    "metier": "viticulture",
+    "adresse": "7 Rue de la Résistance",
+    "telephone": "+352 76 02 08",
+    "email": "info@cavesberna.lu",
+    "site": "https://www.cavesberna.lu/",
+    "description": "Les Caves Berna sont un domaine familial d'Ahn, sur la Moselle luxembourgeoise, tenu par la même famille depuis trois générations. Le domaine cultive 8 hectares de vignes et produit des vins de cépage (elbling, rivaner, auxerrois, pinot blanc, pinot gris, riesling, gewurztraminer, pinot noir, chardonnay) ainsi que des crémants. Les dégustations se font sur rendez-vous, pour des groupes de 12 personnes au plus, et les vins se commandent aussi en ligne."
+  },
+  {
+    "ville": "Ahn",
+    "code_postal": "L-5401",
+    "source": "Rédaction",
+    "index": true,
+    "nom": "Duhr Frères – Clos Mon Vieux Moulin",
+    "groupe": "industrie",
+    "metier": "viticulture",
+    "adresse": "25 Rue de Niederdonven",
+    "telephone": "+352 76 07 46",
+    "email": "info@duhrfreres.lu",
+    "site": "https://www.duhrfreres.lu/",
+    "description": "Le Clos Mon Vieux Moulin est le domaine viticole de la famille Duhr à Ahn, acquis en 1689 avec un ancien moulin à farine ; la génération actuelle est la onzième. Le domaine couvre 14 hectares et huit cépages, et produit des vins AOP et des crémants de Luxembourg. Les vins sont vendus en ligne et sur place, et des dégustations privées sont proposées sur rendez-vous, dans une salle qui donne sur une terrasse face aux vignes."
+  },
+  {
+    "ville": "Ahn",
+    "code_postal": "L-5401",
+    "source": "Rédaction",
+    "index": true,
+    "nom": "Max-Lahr et Fils",
+    "groupe": "industrie",
+    "metier": "viticulture",
+    "categories_sup": [
+      [
+        "industrie",
+        "brasserie"
+      ]
+    ],
+    "adresse": "6 Rue des Vignes",
+    "telephone": "+352 76 84 11;+352 621 250 820",
+    "email": "info@max-lahr.lu",
+    "site": "https://www.max-lahr.lu/",
+    "description": "Max-Lahr et Fils est un domaine viticole et une distillerie à Ahn, sur la Moselle luxembourgeoise. Le domaine produit des vins, des crémants et des eaux-de-vie de fruits, vendus avec du jus de raisin et des bons cadeaux dans sa boutique en ligne. Il tient aussi une Weinstube et accueille des groupes : mariages, journées d'équipe, randonnées dans les vignes."
+  },
+  {
+    "ville": "Ahn",
+    "code_postal": "L-5401",
+    "source": "Rédaction",
+    "index": true,
+    "nom": "Winery Jeff Konsbrück",
+    "groupe": "industrie",
+    "metier": "viticulture",
+    "categories_sup": [
+      [
+        "restauration",
+        "cafe"
+      ]
+    ],
+    "adresse": "35 Rue de la Résistance",
+    "telephone": "+352 691 827 319",
+    "email": "jeff@winery-jk.lu",
+    "site": "https://www.winery-jeffkonsbruck.lu/",
+    "description": "La Winery Jeff Konsbrück est un domaine viticole d'Ahn, sur la Moselle luxembourgeoise, qui produit des vins et des crémants bio. Sur place, un bar à vins avec bistrot sert des spécialités locales, à côté de la boutique ; les tables se réservent sur le site. Le domaine organise aussi des randonnées dans les vignes avec dégustation. Horaires du bar variables selon la saison : à vérifier sur le site."
   }
 ]
