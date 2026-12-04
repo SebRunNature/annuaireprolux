@@ -450,13 +450,16 @@
   },
   {
     "nom": "Agence R-P Visibility",
-    "groupe": "services-entreprises",
-    "metier": "marketing",
+    "groupe": "informatique-web",
+    "metier": "agence-web",
     "ville": "Walferdange",
     "email": "rpvisibility@proton.me",
     "site": "https://agence-r-p-visibility.eu/",
-    "description": "Agence de relations publiques et de communication basée au Luxembourg, qui travaille avec des entreprises, des indépendants et des porteurs de projets. Ses services : communication d'entreprise, relations avec les médias, image de marque et visibilité en ligne. L'agence édite aussi l'annuaire Annuaire Pro Luxembourg.",
-    "source": "Inscription"
+    "description": "Agence R-P Visibility est une agence de référencement au Luxembourg. Elle travaille la visibilité des entreprises, des indépendants et des porteurs de projets sur Google, sur Bing et dans les réponses des moteurs de recherche à base d'IA, en suivant les consignes publiées par Google. Ses services : audit et optimisation de site (titres, descriptions, erreurs 404, Search Console), rédaction de contenus, création de sites vitrines hébergés sur GitHub Pages sans abonnement mensuel et création de landing pages. L'agence utilise des outils d'IA comme Claude dans son travail. Elle édite aussi l'Annuaire Pro Luxembourg. Pour un premier échange, contactez l'agence par e-mail.",
+    "source": "Inscription",
+    "premium": true,
+    "dofollow": true,
+    "ancre": "agence de référencement au Luxembourg"
   },
   {
     "nom": "Agri-Distribution",

@@ -121,6 +121,15 @@ PAGES_METIER = {k for k, l in PAR_METIER.items() if len(l) >= SEUIL}
 
 
 # ---------------------------------------------------------------- blog
+AGENCE_DOMAINE = "agence-r-p-visibility.eu"
+
+
+def est_agence(href):
+    """Lien vers le site de l'agence (éditeur) : toujours en nofollow, sauf depuis sa fiche (champ `dofollow`)."""
+    hote = (urlparse(href).hostname or "").lower()
+    return hote == AGENCE_DOMAINE or hote.endswith("." + AGENCE_DOMAINE)
+
+
 def rel_lien(href, rel, annonceur=None, rel_autres="noopener"):
     """rel d'un lien externe. Sans `annonceur` : `rel` pour tous (comportement historique).
     Avec `annonceur` (domaines séparés par des virgules) : `rel` (sponsored) seulement pour ces domaines,
@@ -147,7 +156,8 @@ def md_html(texte, rel, annonceur=None, rel_autres="noopener"):
         def lien(m):
             href = html.unescape(m.group(2))
             if href.startswith(("http://", "https://")):
-                return f'<a href="{esc(href)}" rel="{rel_lien(href, rel, annonceur, rel_autres)}" target="_blank">{m.group(1)}</a>'
+                r = "nofollow noopener" if est_agence(href) else rel_lien(href, rel, annonceur, rel_autres)
+                return f'<a href="{esc(href)}" rel="{r}" target="_blank">{m.group(1)}</a>'
             return f'<a href="{esc(href)}">{m.group(1)}</a>'
         return re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", lien, t)
 
@@ -226,7 +236,7 @@ _BIO_SVG = {
     "linkedin": '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>',
     "x": '<path d="M4 4l16 16M20 4 4 20"/>',
 }
-BIO_LIENS = [("agence", "Agence RP", "https://agence-r-p-visibility.eu/", ""),
+BIO_LIENS = [("agence", "Agence RP", "https://agence-r-p-visibility.eu/", "nofollow "),
              ("linkedin", "LinkedIn", "https://lu.linkedin.com/in/seb-lux-77792818", "me "),
              ("x", "X", "https://x.com/Seb_Run_Nature", "me ")]
 
@@ -329,15 +339,15 @@ b.addEventListener('click',function(){{var o=h.classList.toggle('menu-ouvert');b
       </ul></div>
       <div><h2>Catégories</h2><ul>{foot_cats}</ul></div>
       <div><h2>Localités</h2><ul>{foot_villes}</ul></div>
-      <div><h2><a href="https://agence-r-p-visibility.eu/" rel="noopener">Agence R-P Visibility</a></h2><ul>
-        <li><a href="https://agence-r-p-visibility.eu/site-vitrine/" rel="noopener">Création de site vitrine</a></li>
-        <li><a href="https://agence-r-p-visibility.eu/landing-page/" rel="noopener">Création de landing page</a></li>
-        <li><a href="https://agence-r-p-visibility.eu/blog/creer-site-vitrine-github-pages/" rel="noopener">GitHub, c'est quoi ?</a></li>
+      <div><h2><a href="https://agence-r-p-visibility.eu/" rel="nofollow noopener">Agence R-P Visibility</a></h2><ul>
+        <li><a href="https://agence-r-p-visibility.eu/site-vitrine/" rel="nofollow noopener">Création de site vitrine</a></li>
+        <li><a href="https://agence-r-p-visibility.eu/landing-page/" rel="nofollow noopener">Création de landing page</a></li>
+        <li><a href="https://agence-r-p-visibility.eu/blog/creer-site-vitrine-github-pages/" rel="nofollow noopener">GitHub, c'est quoi ?</a></li>
         <li><span>ChatSEO à votre service</span></li>
-        <li><a href="https://agence-r-p-visibility.eu/claude-assistant-seo-luxembourg/" rel="noopener">Claude, votre assistant SEO</a></li>
+        <li><a href="https://agence-r-p-visibility.eu/claude-assistant-seo-luxembourg/" rel="nofollow noopener">Claude, votre assistant SEO</a></li>
       </ul></div>
     </div>
-    <p class="foot-bar">© {date.today().year} {esc(SITE_NAME)} · Édité par <a href="{esc(CFG["legal"]["editeur_url"])}" rel="noopener">{esc(CFG["legal"]["editeur"])}</a></p>
+    <p class="foot-bar">© {date.today().year} {esc(SITE_NAME)} · Édité par <a href="{esc(CFG["legal"]["editeur_url"])}" rel="nofollow noopener">{esc(CFG["legal"]["editeur"])}</a></p>
   </div>
 </footer>
 </body>
@@ -822,7 +832,8 @@ def build():
         ch = f"/entreprise/{e['slug']}/"
         if e["indexable"]:
             urls.append(ch)
-        rel = "sponsored noopener" if e["premium"] else "nofollow noopener"
+        # `dofollow: true` : lien normal (sites édités par Agence R-P Visibility, rien de payé) ; sinon sponsored (Premium) ou nofollow
+        rel = "noopener" if e.get("dofollow") else ("sponsored noopener" if e["premium"] else "nofollow noopener")
         # Toutes les fiches (Premium comprises) : le téléphone et l'e-mail ne s'affichent qu'au clic ;
         # ils ne doivent pas être recopiés dans la description. Seule l'adresse du site reste visible.
         desc_brute = e.get("description") or ""
@@ -1178,7 +1189,7 @@ d.addEventListener('change',maj);p.addEventListener('change',maj);maj();}})();
 
     # Pages légales
     L = CFG["legal"]
-    editeur = (f'<a href="{esc(L["editeur_url"])}" rel="noopener" target="_blank">{esc(L["editeur"])}</a>'
+    editeur = (f'<a href="{esc(L["editeur_url"])}" rel="nofollow noopener" target="_blank">{esc(L["editeur"])}</a>'
                if L.get("editeur_url") else esc(L["editeur"]))
     mail = f'<a href="mailto:{esc(L["contact"])}">{esc(L["contact"])}</a>'
     corps = f"""
@@ -1233,7 +1244,8 @@ d.addEventListener('change',maj);p.addEventListener('change',maj);maj();}})();
             bandeau = ""
         auteur = esc(a.get("auteur", "")) if a.get("auteur") else ""
         if a.get("auteur") and a.get("auteur_url"):
-            auteur = f'<a href="{esc(a["auteur_url"])}" rel="{rel}" target="_blank">{auteur}</a>'
+            r_aut = "nofollow noopener" if est_agence(a["auteur_url"]) else rel
+            auteur = f'<a href="{esc(a["auteur_url"])}" rel="{r_aut}" target="_blank">{auteur}</a>'
         ld = {"@context": "https://schema.org", "@type": "Article", "headline": a["titre"],
               "datePublished": a["date"], "description": a["resume"],
               "mainEntityOfPage": f"{SITE_URL}{ch}",
