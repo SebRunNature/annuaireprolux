@@ -9,7 +9,7 @@ image: agence-referencement-luxembourg.svg
 image_alt: Barre de recherche et liste de résultats stylisées, avec le titre Référencement au Luxembourg
 articles_lies: faut-il-inscrire-son-entreprise-sur-un-annuaire-en-ligne, community-management-ce-que-fait-une-agence
 sponsorise: non
-bio: Le référencement, je le pratique d'abord sur mes propres sites avant d'en parler, à l'Agence R-P Visibility.
+bio: Le référencement, nous le pratiquons d'abord sur nos propres sites avant d'en parler.
 ---
 Une agence de référencement (ou agence SEO) travaille pour que votre site apparaisse dans les résultats de recherche quand vos futurs clients tapent les mots qui décrivent votre activité. Au Luxembourg, il y a un intérêt à choisir une agence qui connaît le marché : les recherches se font en français, en allemand, en luxembourgeois ou en anglais, parfois dans la même journée, et la clientèle locale n'est pas celle d'un pays voisin.
 

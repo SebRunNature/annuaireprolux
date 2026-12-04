@@ -8,7 +8,7 @@ image: comment-choisir-un-bon-agent-de-securite.svg
 image_alt: Écusson de sécurité stylisé devant une porte d'entreprise, avec le titre Choisir un agent de sécurité
 sponsorise: oui
 annonceur: armure-securite.fr
-bio: Je tiens l'Annuaire Pro Luxembourg et j'écris ces guides pour aider à choisir un prestataire en connaissance de cause.
+bio: Ces guides sont là pour aider à choisir un prestataire en connaissance de cause.
 ---
 Confier les portes de votre entreprise à quelqu'un que vous connaissez mal, ça se prépare. La bonne méthode tient en trois temps : savoir ce dont vous avez besoin, trouver qui peut y répondre, puis vérifier ce qu'on vous promet.
 

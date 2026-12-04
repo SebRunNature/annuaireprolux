@@ -8,7 +8,7 @@ image: urgence-dentaire-luxembourg.svg
 image_alt: Dent stylisée avec une croix de secours, avec le titre Urgence dentaire au Luxembourg
 sponsorise: oui
 annonceur: centremedicodentairedeluxembourg.lu
-bio: Pour l'Annuaire Pro Luxembourg, je mets de l'ordre dans les bons réflexes à connaître avant d'avoir besoin d'un professionnel.
+bio: Nous rassemblons ici les bons réflexes à connaître avant d'avoir besoin d'un professionnel.
 ---
 Une dent qui casse, une douleur qui ne lâche pas, et la question arrive tout de suite : faut-il appeler un dentiste sans attendre, ou peut-on patienter jusqu'à un rendez-vous normal ? Voici comment faire le tri entre les vraies urgences et les situations qui peuvent attendre, et comment trouver un praticien au Luxembourg.
 

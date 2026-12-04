@@ -8,7 +8,7 @@ image: effacer-ses-traces-en-ligne.svg
 image_alt: Fenêtre de navigateur stylisée avec une gomme qui efface des lignes, et le titre Effacer ses traces en ligne
 sponsorise: non
 liens_externes: nofollow
-bio: Éditeur de sites web, je vois de près ce que le web garde de nous : d'où ce guide pour reprendre la main sur ses données.
+bio: En éditant des sites web, nous voyons de près ce que le web garde de nous : d'où ce guide pour reprendre la main sur ses données.
 ---
 Pour effacer vos traces sur un ordinateur ou un téléphone, supprimez l'historique, les cookies et les formulaires enregistrés dans votre navigateur. Sous Windows, le raccourci Ctrl + Maj + Suppr ouvre directement la fenêtre de suppression dans Chrome, Edge et Firefox.
 
