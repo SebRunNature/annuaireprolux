@@ -455,17 +455,25 @@
     "ville": "Walferdange",
     "email": "rpvisibility@proton.me",
     "site": "https://agence-r-p-visibility.eu/",
-    "description": "Agence R-P Visibility est une agence de référencement au Luxembourg. Elle travaille la visibilité des entreprises, des indépendants et des porteurs de projets sur Google, sur Bing et dans les réponses des moteurs de recherche à base d'IA, en suivant les consignes publiées par Google. Ses services : audit et optimisation de site (titres, descriptions, erreurs 404, Search Console), rédaction de contenus, création de sites vitrines hébergés sur GitHub Pages sans abonnement mensuel et création de landing pages. L'agence utilise des outils d'IA comme Claude dans son travail. Elle édite aussi l'Annuaire Pro Luxembourg. Pour un premier échange, contactez l'agence par e-mail.",
+    "description": "Côté technique, Agence R-P Visibility conçoit des sites web simples et rapides pour les entreprises et les indépendants. Son offre principale est la création de site vitrine au Luxembourg hébergé sur GitHub Pages : quatre pages (accueil, services, à propos, contact), sans abonnement mensuel d'hébergement. L'agence réalise aussi des landing pages, ces pages uniques pensées pour une offre ou une campagne. Elle prend en charge la partie technique du référencement : vitesse de chargement, affichage sur téléphone, erreurs 404, titres et descriptions, suivi dans la Search Console. Ses outils au quotidien : GitHub, Cloudflare, HTML, CSS et un peu de Python. Pour un devis, contactez l'agence par e-mail.",
+    "source": "Inscription",
+    "premium": true,
+    "dofollow": true,
+    "ancre": "création de site vitrine au Luxembourg"
+  },
+  {
+    "nom": "Agence R-P Visibility",
+    "groupe": "services-entreprises",
+    "metier": "marketing",
+    "ville": "Walferdange",
+    "email": "rpvisibility@proton.me",
+    "site": "https://agence-r-p-visibility.eu/",
+    "description": "Côté marketing, Agence R-P Visibility est une agence de référencement au Luxembourg qui aide les entreprises, les indépendants et les porteurs de projets à être trouvés en ligne. Son travail porte sur la visibilité dans Google et Bing, mais aussi dans les réponses des moteurs de recherche à base d'IA, en suivant les consignes publiées par Google. Concrètement : choix des mots-clés, contenus utiles écrits pour vos clients, articles de blog et pages pensées pour la recherche locale. L'agence utilise des outils d'IA comme Claude, Grok ou ChatGPT pour gagner du temps, sans jamais promettre une position sur Google. Elle édite aussi l'Annuaire Pro Luxembourg.",
     "source": "Inscription",
     "premium": true,
     "dofollow": true,
     "ancre": "agence de référencement au Luxembourg",
-    "categories_sup": [
-      [
-        "services-entreprises",
-        "marketing"
-      ]
-    ]
+    "slug": "agence-r-p-visibility-marketing-walferdange"
   },
   {
     "nom": "Agri-Distribution",

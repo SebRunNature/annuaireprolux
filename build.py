@@ -73,7 +73,7 @@ for e in ENTREPRISES:
         raise SystemExit(f"Groupe/métier inconnu: {g}/{m} ({e['nom']})")
     e["groupe_nom"] = GROUPES[g]["nom"]
     e["metier_nom"] = GROUPES[g]["metiers"][m]
-    e["slug"] = slugify(f"{e['nom']}-{e['ville']}")
+    e["slug"] = e.get("slug") or slugify(f"{e['nom']}-{e['ville']}")  # `slug` facultatif : deux fiches d'une même entreprise
     e["ville_slug"] = slugify(e["ville"])
     e["premium"] = bool(e.get("premium"))
 
