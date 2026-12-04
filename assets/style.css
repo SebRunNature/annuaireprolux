@@ -280,7 +280,8 @@ main .e404 p, main .e404 .lead { text-align: center; hyphens: none; }
 .annonce a.u:hover, .annonce a.u:focus-visible { text-decoration: underline; }
 
 /* Bouton « Comparateur de promotions » (moinscher.lu), test du 4 déc. 2026 : marine et corail */
-.promo-cta { margin: 14px 0 18px; }
+.promo-cta { margin: 0 0 0 auto; }
+@media (max-width: 640px) { .promo-cta { margin: 4px 0 0; } }
 .btn-promo { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; background: #1b2a4a; color: #fff; border: 2px solid #ff7f6b; border-radius: 999px; font-weight: 600; text-decoration: none; }
 .btn-promo .ico { color: #ff7f6b; }
 .btn-promo:hover, .btn-promo:focus-visible { background: #ff7f6b; color: #1b2a4a; }

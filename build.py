@@ -909,9 +909,8 @@ def build():
 <div class="entete">{logo_html(e, "logo-box")}<div>
 <h1>{esc(e['nom'])}{' <span class="badge">Premium</span>' if e['premium'] else ''}</h1>
 <p class="meta">{esc(e['metier_nom'])} · {esc(e['ville'])}</p>
-</div></div>
+</div>{bouton_promo(e)}</div>
 <p>{description_html(e, rel)}</p>
-{bouton_promo(e)}
 {banniere}
 <dl class="infos">{''.join(lignes)}</dl>
 <p class="small">Une information est incorrecte ? <a href="{url('/ajouter/')}">Écrivez-nous</a> pour la corriger ou la supprimer.</p>

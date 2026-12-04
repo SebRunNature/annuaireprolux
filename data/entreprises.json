@@ -21011,7 +21011,8 @@
     "site": "https://www.lidl.lu/",
     "description": "Commerce d'alimentation, enseigne présente dans plusieurs localités du Luxembourg.",
     "source": "OpenStreetMap",
-    "enseigne": "e:lidl"
+    "enseigne": "e:lidl",
+    "bouton_promo": true
   },
   {
     "nom": "Lies & Iess",
@@ -35154,7 +35155,8 @@
     "site": "https://www.lidl.lu/s/fr-LU/magasins/strassen/route-d-arlon-9/",
     "description": "Supermarché Lidl situé route d'Arlon, à Strassen, à l'ouest de Luxembourg-Ville. Ses horaires d'ouverture sont indiqués sur la page du magasin, sur lidl.lu.",
     "source": "Rédaction",
-    "enseigne_magasin": "lidl"
+    "enseigne_magasin": "lidl",
+    "bouton_promo": true
   },
   {
     "nom": "Lidl Bertrange",
@@ -35166,7 +35168,8 @@
     "site": "https://www.lidl.lu/s/fr-LU/magasins/bertrange/rue-de-l-industrie-28/",
     "description": "Supermarché Lidl de Bertrange, installé rue de l'Industrie. Ses horaires d'ouverture sont indiqués sur la page du magasin, sur lidl.lu.",
     "source": "Rédaction",
-    "enseigne_magasin": "lidl"
+    "enseigne_magasin": "lidl",
+    "bouton_promo": true
   },
   {
     "nom": "Lidl Windhof",
@@ -35178,7 +35181,8 @@
     "site": "https://www.lidl.lu/s/fr-LU/magasins/koerich/rue-d-arlon-7/",
     "description": "Supermarché Lidl de Windhof (commune de Koerich), rue d'Arlon, près de la frontière belge. Ses horaires d'ouverture sont indiqués sur la page du magasin, sur lidl.lu.",
     "source": "Rédaction",
-    "enseigne_magasin": "lidl"
+    "enseigne_magasin": "lidl",
+    "bouton_promo": true
   },
   {
     "nom": "Lidl Mersch",
@@ -35190,7 +35194,8 @@
     "site": "https://www.lidl.lu/s/fr-LU/magasins/mersch/rue-edouard-kraus-6/",
     "description": "Supermarché Lidl de Mersch, au centre du pays, rue Edouard Kraus. Ses horaires d'ouverture sont indiqués sur la page du magasin, sur lidl.lu.",
     "source": "Rédaction",
-    "enseigne_magasin": "lidl"
+    "enseigne_magasin": "lidl",
+    "bouton_promo": true
   },
   {
     "nom": "Lidl Differdange",
@@ -35202,7 +35207,8 @@
     "site": "https://www.lidl.lu/s/fr-LU/magasins/",
     "description": "Supermarché Lidl de Differdange, dans le sud du pays, rue de Soleuvre. Ses horaires d'ouverture se trouvent dans la recherche de magasins de lidl.lu.",
     "source": "Rédaction",
-    "enseigne_magasin": "lidl"
+    "enseigne_magasin": "lidl",
+    "bouton_promo": true
   },
   {
     "nom": "Lidl Dudelange",
@@ -35214,7 +35220,8 @@
     "site": "https://www.lidl.lu/s/fr-LU/magasins/dudelange/route-de-luxembourg-241/",
     "description": "Supermarché Lidl situé route de Luxembourg, à Dudelange. Ses horaires d'ouverture sont indiqués sur la page du magasin, sur lidl.lu.",
     "source": "Rédaction",
-    "enseigne_magasin": "lidl"
+    "enseigne_magasin": "lidl",
+    "bouton_promo": true
   },
   {
     "nom": "Lidl Foetz",
@@ -35226,7 +35233,8 @@
     "site": "https://www.lidl.lu/s/fr-LU/magasins/mondercange/rue-du-brill-28/",
     "description": "Supermarché Lidl de Foetz (commune de Mondercange), rue du Brill, dans la zone commerciale. Ses horaires d'ouverture sont indiqués sur la page du magasin, sur lidl.lu.",
     "source": "Rédaction",
-    "enseigne_magasin": "lidl"
+    "enseigne_magasin": "lidl",
+    "bouton_promo": true
   },
   {
     "nom": "Lidl Pétange",
@@ -35238,7 +35246,8 @@
     "site": "https://www.lidl.lu/s/fr-LU/magasins/",
     "description": "Supermarché Lidl de Pétange, rue Pierre Grégoire, dans le sud-ouest du pays. Ses horaires d'ouverture se trouvent dans la recherche de magasins de lidl.lu.",
     "source": "Rédaction",
-    "enseigne_magasin": "lidl"
+    "enseigne_magasin": "lidl",
+    "bouton_promo": true
   },
   {
     "nom": "Lidl Diekirch",
@@ -35250,7 +35259,8 @@
     "site": "https://www.lidl.lu/s/fr-LU/magasins/diekirch/route-d-ettelbruck-26/",
     "description": "Supermarché Lidl de Diekirch, route d'Ettelbruck, dans le nord du pays. Ses horaires d'ouverture sont indiqués sur la page du magasin, sur lidl.lu.",
     "source": "Rédaction",
-    "enseigne_magasin": "lidl"
+    "enseigne_magasin": "lidl",
+    "bouton_promo": true
   },
   {
     "nom": "Lidl Ingeldorf",
@@ -35262,7 +35272,8 @@
     "site": "https://www.lidl.lu/s/fr-LU/magasins/",
     "description": "Supermarché Lidl d'Ingeldorf, route d'Ettelbruck, entre Ettelbruck et Diekirch. Ses horaires d'ouverture se trouvent dans la recherche de magasins de lidl.lu.",
     "source": "Rédaction",
-    "enseigne_magasin": "lidl"
+    "enseigne_magasin": "lidl",
+    "bouton_promo": true
   },
   {
     "nom": "Lidl Pommerloch",
@@ -35274,7 +35285,8 @@
     "site": "https://www.lidl.lu/s/fr-LU/magasins/winseler/bastnicherstrooss-14/",
     "description": "Supermarché Lidl de Pommerloch (commune de Winseler), dans l'Éislek, au nord du pays. Ses horaires d'ouverture sont indiqués sur la page du magasin, sur lidl.lu.",
     "source": "Rédaction",
-    "enseigne_magasin": "lidl"
+    "enseigne_magasin": "lidl",
+    "bouton_promo": true
   },
   {
     "nom": "Lidl Troisvierges",
@@ -35286,6 +35298,7 @@
     "site": "https://www.lidl.lu/s/fr-LU/magasins/troisvierges/route-de-stavelot-16/",
     "description": "Supermarché Lidl de Troisvierges, route de Stavelot (lieu-dit Schmëtt), à la pointe nord du Luxembourg. Ses horaires d'ouverture sont indiqués sur la page du magasin, sur lidl.lu.",
     "source": "Rédaction",
-    "enseigne_magasin": "lidl"
+    "enseigne_magasin": "lidl",
+    "bouton_promo": true
   }
 ]
