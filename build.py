@@ -46,6 +46,19 @@ def bouton_contact(genre, valeur, nom):
             f'{ico}<span>{libelle}</span></button><noscript> Activez JavaScript pour afficher cette information.</noscript>')
 
 
+ICO_ETIQUETTE = ('<svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" '
+                 'stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/>'
+                 '<circle cx="7.5" cy="7.5" r="1.5"/></svg>')
+
+
+def bouton_promo(e):
+    """Bouton « Comparateur de promotions » vers moinscher.lu (champ `bouton_promo: true`), lien nofollow (site du user, test du 4 déc. 2026)."""
+    if not e.get("bouton_promo"):
+        return ""
+    return ('<p class="promo-cta"><a class="btn-promo" href="https://moinscher.lu/" rel="nofollow noopener" target="_blank">'
+            f'{ICO_ETIQUETTE}<span>Comparateur de promotions</span></a></p>')
+
+
 def esc(s):
     return html.escape(str(s or ""), quote=True)
 
@@ -898,6 +911,7 @@ def build():
 <p class="meta">{esc(e['metier_nom'])} · {esc(e['ville'])}</p>
 </div></div>
 <p>{description_html(e, rel)}</p>
+{bouton_promo(e)}
 {banniere}
 <dl class="infos">{''.join(lignes)}</dl>
 <p class="small">Une information est incorrecte ? <a href="{url('/ajouter/')}">Écrivez-nous</a> pour la corriger ou la supprimer.</p>
