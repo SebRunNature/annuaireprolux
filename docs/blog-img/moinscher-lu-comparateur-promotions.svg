@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Comparateur de promos au Luxembourg">
+  <title>Comparateur de promos au Luxembourg</title>
+  <rect width="1200" height="630" fill="#f4f8f5"/>
+  <rect x="0" y="560" width="1200" height="70" fill="#12372a"/>
+  <!-- Caddie stylisé -->
+  <g fill="none" stroke="#12372a" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M110 190 L170 190 L215 420 L470 420"/>
+    <path d="M180 240 L500 240 L465 380 L205 380"/>
+    <path d="M275 240 L288 380 M370 240 L366 380"/>
+  </g>
+  <circle cx="240" cy="475" r="26" fill="#12372a"/>
+  <circle cx="440" cy="475" r="26" fill="#12372a"/>
+  <!-- Étiquettes de prix -->
+  <g font-family="Arial, Helvetica, sans-serif" font-weight="700" text-anchor="middle">
+    <g transform="translate(255 130) rotate(-10)">
+      <rect x="-70" y="-38" width="140" height="76" rx="12" fill="#ffffff" stroke="#9aa9a0" stroke-width="4"/>
+      <text x="0" y="14" font-size="38" fill="#7a867f">2,49 €</text>
+    </g>
+    <g transform="translate(420 110) rotate(8)">
+      <rect x="-70" y="-38" width="140" height="76" rx="12" fill="#ffffff" stroke="#9aa9a0" stroke-width="4"/>
+      <text x="0" y="14" font-size="38" fill="#7a867f">2,15 €</text>
+    </g>
+    <g transform="translate(560 200) rotate(-6)">
+      <rect x="-80" y="-44" width="160" height="88" rx="14" fill="#21724e"/>
+      <text x="0" y="16" font-size="44" fill="#ffffff">1,79 €</text>
+    </g>
+  </g>
+  <!-- Titre -->
+  <g font-family="Georgia, 'Times New Roman', serif" font-weight="700">
+    <text x="680" y="300" font-size="64" fill="#12372a">Comparateur</text>
+    <text x="680" y="380" font-size="64" fill="#12372a">de promos</text>
+    <text x="680" y="460" font-size="52" fill="#21724e">au Luxembourg</text>
+  </g>
+  <rect x="680" y="490" width="300" height="6" rx="3" fill="#f2a65a"/>
+  <text x="600" y="605" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#ffffff">Lidl · Delhaize · Aldi · Cactus · Colruyt</text>
+</svg>
