@@ -35551,7 +35551,8 @@
     "description": "Hypermarché Cactus du centre commercial Belle Étoile, à Bertrange, ouvert en 1974. Le siège du groupe Cactus se trouve aussi à la Belle-Étoile. Les horaires d'ouverture sont indiqués sur cactus.lu.",
     "source": "Rédaction",
     "enseigne_magasin": "cactus",
-    "bouton_promo": true
+    "bouton_promo": true,
+    "index": false
   },
   {
     "nom": "Cactus Bascharage",
@@ -35565,7 +35566,8 @@
     "description": "Hypermarché Cactus de Bascharage (commune de Käerjeng), avenue de Luxembourg, dans le sud-ouest du pays. Les horaires d'ouverture sont indiqués sur cactus.lu.",
     "source": "Rédaction",
     "enseigne_magasin": "cactus",
-    "bouton_promo": true
+    "bouton_promo": true,
+    "index": false
   },
   {
     "nom": "Cactus Bereldange",
@@ -35594,7 +35596,8 @@
     "description": "Supermarché Cactus de la zone d'activités Wolser, à Bettembourg. Cactus est présent à Bettembourg depuis 1980. Les horaires d'ouverture sont indiqués sur cactus.lu.",
     "source": "Rédaction",
     "enseigne_magasin": "cactus",
-    "bouton_promo": true
+    "bouton_promo": true,
+    "index": false
   },
   {
     "nom": "Cactus Echternach",
@@ -35608,7 +35611,8 @@
     "description": "Supermarché Cactus d'Echternach, rue des Remparts, dans l'est du pays. Les horaires d'ouverture sont indiqués sur cactus.lu.",
     "source": "Rédaction",
     "enseigne_magasin": "cactus",
-    "bouton_promo": true
+    "bouton_promo": true,
+    "index": false
   },
   {
     "nom": "Cactus Esch-Lallange",
@@ -35622,7 +35626,8 @@
     "description": "Supermarché Cactus du quartier de Lallange, à Esch-sur-Alzette, rue de Mondercange. Les horaires d'ouverture sont indiqués sur cactus.lu.",
     "source": "Rédaction",
     "enseigne_magasin": "cactus",
-    "bouton_promo": true
+    "bouton_promo": true,
+    "index": false
   },
   {
     "nom": "Cactus Howald",
@@ -35636,7 +35641,8 @@
     "description": "Supermarché Cactus de Howald (commune de Hesperange), rue des Scillas, au sud de Luxembourg-Ville. Les horaires d'ouverture sont indiqués sur cactus.lu.",
     "source": "Rédaction",
     "enseigne_magasin": "cactus",
-    "bouton_promo": true
+    "bouton_promo": true,
+    "index": false
   },
   {
     "nom": "Cactus Ingeldorf",
@@ -35650,7 +35656,8 @@
     "description": "Supermarché Cactus d'Ingeldorf (commune d'Erpeldange), route d'Ettelbrück, entre Ettelbruck et Diekirch. Les horaires d'ouverture sont indiqués sur cactus.lu.",
     "source": "Rédaction",
     "enseigne_magasin": "cactus",
-    "bouton_promo": true
+    "bouton_promo": true,
+    "index": false
   },
   {
     "nom": "Cactus Kayl",
@@ -35664,7 +35671,8 @@
     "description": "Supermarché Cactus de Tétange (commune de Kayl), rue Principale, dans le sud du pays. Les horaires d'ouverture sont indiqués sur cactus.lu.",
     "source": "Rédaction",
     "enseigne_magasin": "cactus",
-    "bouton_promo": true
+    "bouton_promo": true,
+    "index": false
   },
   {
     "nom": "Cactus Marnach",
@@ -35678,7 +35686,8 @@
     "description": "Supermarché Cactus de Marnach (commune de Clervaux), Marbuergerstrooss, dans le nord du pays. Les horaires d'ouverture sont indiqués sur cactus.lu.",
     "source": "Rédaction",
     "enseigne_magasin": "cactus",
-    "bouton_promo": true
+    "bouton_promo": true,
+    "index": false
   },
   {
     "nom": "Cactus Mersch",
@@ -35692,7 +35701,8 @@
     "description": "Supermarché Cactus de Mersch, rue Lohr. Cactus a ouvert son premier supermarché à Mersch en 1978. Les horaires d'ouverture sont indiqués sur cactus.lu.",
     "source": "Rédaction",
     "enseigne_magasin": "cactus",
-    "bouton_promo": true
+    "bouton_promo": true,
+    "index": false
   },
   {
     "nom": "Cactus Pétange",
@@ -35706,7 +35716,8 @@
     "description": "Supermarché Cactus de Pétange, rue Pierre Grégoire. Cactus est présent à Pétange depuis 1982. Les horaires d'ouverture sont indiqués sur cactus.lu.",
     "source": "Rédaction",
     "enseigne_magasin": "cactus",
-    "bouton_promo": true
+    "bouton_promo": true,
+    "index": false
   },
   {
     "nom": "Cactus Redange",
@@ -35720,7 +35731,8 @@
     "description": "Supermarché Cactus de Redange-sur-Attert, rue de la Piscine, dans l'ouest du pays. Cactus est présent à Redange depuis 1984. Les horaires d'ouverture sont indiqués sur cactus.lu.",
     "source": "Rédaction",
     "enseigne_magasin": "cactus",
-    "bouton_promo": true
+    "bouton_promo": true,
+    "index": false
   },
   {
     "nom": "Cactus Remich",
@@ -35734,7 +35746,8 @@
     "description": "Supermarché Cactus de Remich, route de l'Europe, sur la Moselle. Cactus est présent à Remich depuis 1983. Les horaires d'ouverture sont indiqués sur cactus.lu.",
     "source": "Rédaction",
     "enseigne_magasin": "cactus",
-    "bouton_promo": true
+    "bouton_promo": true,
+    "index": false
   },
   {
     "nom": "Cactus Roodt-sur-Syre",
@@ -35748,7 +35761,8 @@
     "description": "Supermarché Cactus de Roodt-sur-Syre, situé rue Strachen à Mensdorf (commune de Betzdorf). Les horaires d'ouverture sont indiqués sur cactus.lu.",
     "source": "Rédaction",
     "enseigne_magasin": "cactus",
-    "bouton_promo": true
+    "bouton_promo": true,
+    "index": false
   },
   {
     "nom": "Cactus Windhof",
@@ -35762,6 +35776,7 @@
     "description": "Supermarché Cactus de Windhof (commune de Koerich), route d'Arlon, près de la frontière belge. Les horaires d'ouverture sont indiqués sur cactus.lu.",
     "source": "Rédaction",
     "enseigne_magasin": "cactus",
-    "bouton_promo": true
+    "bouton_promo": true,
+    "index": false
   }
 ]
