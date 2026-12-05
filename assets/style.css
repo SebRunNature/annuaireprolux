@@ -48,6 +48,8 @@ button, .btn { background: var(--accent); color: #fff; border: 0; padding: 10px 
 .foot em { font-size: .75rem; font-style: normal; color: #8fb3a1; }
 .foot li span { color: #8fb3a1; }
 .foot-cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.foot-fb { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.foot-fb svg { flex: none; }
 .foot-bar { margin: 22px 0 0; padding: 14px 0; border-top: 1px solid #2c5a47; color: #8fb3a1; font-size: .8rem; text-align: center; }
 @media (max-width: 760px) { .foot-cols { grid-template-columns: repeat(2, 1fr); } }
 .band strong { color: var(--accent); }
