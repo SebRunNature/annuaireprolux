@@ -383,6 +383,7 @@ b.addEventListener('click',function(){{var o=h.classList.toggle('menu-ouvert');b
         <li><a href="https://agence-r-p-visibility.eu/claude-assistant-seo-luxembourg/" rel="nofollow noopener">Claude, votre assistant SEO</a></li>
       </ul></div>
     </div>
+    <p class="foot-promesse">Pas de robot ici : chaque fiche est validée par un vrai humain (café inclus).</p>
     <p class="foot-bar">© {date.today().year} {esc(SITE_NAME)} · Édité par <a href="{esc(CFG["legal"]["editeur_url"])}" rel="nofollow noopener">{esc(CFG["legal"]["editeur"])}</a> · <a class="foot-fb" href="https://www.facebook.com/AnnuaireProLuxembourg/" rel="me noopener" target="_blank"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>Suivez-nous sur Facebook</a></p>
   </div>
 </footer>
@@ -805,6 +806,7 @@ def build():
 {bloc_articles}<section class="about">
   <h2>L'annuaire des entreprises et des professionnels au Luxembourg</h2>
   <p>{esc(SITE_NAME)} est un annuaire gratuit qui permet de trouver rapidement une entreprise, un artisan ou un prestataire de services au Luxembourg. Chaque fiche rassemble les informations utiles : adresse, numéro de téléphone, adresse e-mail et site web.</p>
+  <p>Chaque fiche est relue et validée par un humain. Oui, oui, il en reste, derrière un écran.</p>
   <p>Utilisez la barre de recherche ou parcourez les catégories : <a href="{url('/categorie/sante/')}">santé et bien-être</a>, <a href="{url('/categorie/batiment/')}">bâtiment et artisans</a> (plombiers, électriciens, chauffagistes), <a href="{url('/categorie/restauration/')}">restauration et hôtellerie</a>, <a href="{url('/categorie/droit-finance/')}">droit, comptabilité et finance</a> (avocats, comptables, fiduciaires), <a href="{url('/categorie/immobilier/')}">immobilier</a>, <a href="{url('/categorie/informatique-web/')}">informatique et web</a>, <a href="{url('/categorie/auto-transport/')}">auto et transport</a> et bien d'autres. Vous pouvez aussi filtrer par localité, ou ne garder que les entreprises qui ont un site web, un e-mail ou un téléphone.</p>
   <p>Vous dirigez une entreprise au Luxembourg ? <a href="{url('/ajouter/')}">L'inscription est 100 % gratuite</a>. Pour gagner en visibilité auprès des clients du Luxembourg, de la France et de la Belgique, découvrez la <a href="{url('/visibilite/')}">fiche Premium et les articles sponsorisés</a>.</p>
 </section>
@@ -944,7 +946,7 @@ def build():
     ) + '<optgroup label="Autre"><option value="Autre (précisé dans la description)">Autre (précisez dans la description)</option></optgroup>'
     corps = f"""
 <h1>Ajouter votre entreprise</h1>
-<p>L'inscription est <strong>gratuite</strong>. Votre fiche est vérifiée puis publiée sous quelques jours.</p>
+<p>L'inscription est <strong>gratuite</strong>. Chaque fiche est vérifiée manuellement avant publication, pour garantir des informations fiables et un annuaire de qualité.</p>
 <div class="aj-grid">
 <div class="aj-form">
 <form action="{esc(FORM_ACTION)}" method="POST" class="form">
