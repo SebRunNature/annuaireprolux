@@ -226,6 +226,17 @@ def charger_articles():
         meta["_ajout"] = _date_ajout_git(os.path.join(dossier, nom))
         meta["_nom"] = nom
         res.append(meta)
+    # Publication différée : un article daté dans le futur n'est pas publié avant sa date (build du jour, UTC en CI).
+    # PUBLIER_TOUT=1 pour prévisualiser tous les articles en local.
+    if not os.environ.get("PUBLIER_TOUT"):
+        aujourdhui = date.today().isoformat()
+        futurs = {a["slug"] for a in res if a["date"] > aujourdhui}
+        res = [a for a in res if a["date"] <= aujourdhui]
+        for a in res:  # pas de lien vers un article pas encore publié
+            a["corps"] = re.sub(r"\[([^\]]+)\]\(/blog/([^/)]+)/\)",
+                                lambda m: m.group(1) if m.group(2) in futurs else m.group(0), a["corps"])
+            if a.get("articles_lies"):
+                a["articles_lies"] = ", ".join(x.strip() for x in a["articles_lies"].split(",") if x.strip() and x.strip() not in futurs)
     # plus récent d'abord ; à date égale, le dernier ajouté au dépôt passe devant
     return sorted(res, key=lambda a: (a["date"], a["_ajout"], a["_nom"]), reverse=True)
 
@@ -248,9 +259,12 @@ for _a in ARTICLES:
 
 
 # ---------------------------------------------------------------- bio d'auteur (encart de fin d'article)
-BIO_FIXE = ("Au quotidien, nous travaillons avec GitHub, Cloudflare, HTML, CSS, un peu de Python et nos amis les IA "
+BIO_FIXE = ("Au quotidien, nous travaillons avec GitHub, Cloudflare, HTML, CSS et nos amis les IA "
             "(Claude, Grok ou ChatGPT) : ils nous rendent plus productifs et nous aident à régler quelques problèmes. "
             "Pas tous, malheureusement. Vous souhaitez être plus visible ? N'hésitez pas à nous contacter.")
+# Articles signés Agence R-P Visibility : prénom de l'auteur sous le titre de l'encart + texte fixe centré sur le référencement
+BIO_RP = ("Le référencement, le SEO, le GEO, c'est au quotidien. "
+          "Vous souhaitez être plus visible ? N'hésitez pas à nous contacter.")
 _BIO_SVG = {
     "agence": '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
     "linkedin": '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>',
@@ -261,15 +275,17 @@ BIO_LIENS = [("agence", "Agence RP", "https://agence-r-p-visibility.eu/", "nofol
              ("x", "X", "https://x.com/Seb_Run_Nature", "me ")]
 
 
-def bio_auteur(phrase):
+def bio_auteur(phrase, auteur=""):
     """Encart « À propos de l'auteur » : phrase adaptée à l'article (champ `bio:`) + texte fixe sobre + liens courts à pictogrammes SVG (Agence RP, LinkedIn, X)."""
     if not phrase:
         return ""
     lis = "".join(
         f'<li><a href="{u}" rel="{r}noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true">{_BIO_SVG[i]}</svg>{n}</a></li>'
         for i, n, u, r in BIO_LIENS)
+    rp = "R-P Visibility" in (auteur or "")
+    nom = '<p><strong>Sébastien</strong></p>' if rp else ""
     return (f'<aside class="auteur-bio" aria-label="À propos de l\'auteur"><h2>À propos de l\'auteur</h2>'
-            f'<p>{html.escape(phrase)} {BIO_FIXE}</p><ul>{lis}</ul></aside>')
+            f'{nom}<p>{html.escape(phrase)} {BIO_RP if rp else BIO_FIXE}</p><ul>{lis}</ul></aside>')
 
 
 def date_fr(iso):
@@ -1294,7 +1310,7 @@ d.addEventListener('change',maj);p.addEventListener('change',maj);maj();}})();
 {img_html}
 {md_html(a['corps'], rel, a.get('annonceur') if a['sponsorise'] else None, 'nofollow noopener' if a.get('liens_externes','').lower()=='nofollow' else 'noopener')}
 </article>
-{bio_auteur(a.get('bio'))}
+{bio_auteur(a.get('bio'), a.get('auteur'))}
 {lire_aussi}
 <p class="small">Vous souhaitez publier un article sur l'annuaire ? <a href="{url('/blog/')}#publier">Découvrez les conditions</a>.</p>
 """

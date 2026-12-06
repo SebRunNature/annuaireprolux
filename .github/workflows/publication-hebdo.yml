@@ -1,0 +1,33 @@
+name: Publication hebdomadaire des articles
+
+on:
+  schedule:
+    - cron: "0 5 * * 1"   # lundi 05:00 UTC (06:00 ou 07:00 à Paris)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # build.py lit l'historique git (date d'ajout des articles)
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Générer le site
+        run: python3 build.py
+      - name: Publier si le site a changé
+        run: |
+          if [ -n "$(git status --porcelain docs)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add docs
+            git commit -m "Publication hebdomadaire des articles"
+            git push
+          else
+            echo "Rien à publier."
+          fi
