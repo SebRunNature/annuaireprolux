@@ -377,3 +377,8 @@ main .e404 p, main .e404 .lead { text-align: center; hyphens: none; }
 #appel-res:empty { display: none; }
 @media (max-width: 640px) { .appel { grid-template-columns: minmax(0, 1fr); } }
 .appel form, #appel-res { min-width: 0; }
+.inscrire { margin: 14px 0 0; font-size: .95rem; color: #334155; }
+.inscrire a { font-weight: 700; text-decoration: underline; }
+@media (min-width: 1020px) { .hero .searchbox { margin-top: 56px; } .hero .searchbox .fleche { top: -50px; } .hero .searchbox .fl-txt { font-size: 1.15rem; } .hero .searchbox .fleche svg { width: 90px; } }
+.hero-plx { padding-bottom: 200px; }
+@media (max-width: 640px) { .hero-plx { padding-bottom: 140px; } }
