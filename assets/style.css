@@ -308,3 +308,72 @@ main .e404 p, main .e404 .lead { text-align: center; hyphens: none; }
 .champs-premium h2 { font-size: 1.1rem; }
 .form:has(input[value="Premium"]:checked) .champs-premium { display: block; }
 .form p.aide { text-align: left; hyphens: none; }
+
+/* En-tête clair (déc. 2026) et accroche du pied de page */
+.top { background: #fff; border-bottom: 1px solid var(--bord); box-shadow: 0 2px 12px rgba(15, 23, 42, .05); }
+.brand { display: inline-flex; align-items: center; gap: 10px; color: #12372a; letter-spacing: -.01em; white-space: nowrap; }
+.brand:hover { text-decoration: none; }
+.top nav a { color: #12372a; font-weight: 500; padding: 8px 12px; border-radius: 999px; }
+.top nav a:hover { background: #eef6f1; text-decoration: none; }
+.top nav a.o { color: #12372a; }
+.top nav a.o .ico-nav { color: #b45309; }
+.top nav a.cta, .top nav a.cta .ico-nav { color: #fff; }
+.top nav a.cta { background: #12372a; font-weight: 600; padding: 10px 18px; }
+.top nav a.cta:hover { background: var(--accent); }
+.top nav a:focus-visible, .brand:focus-visible { outline-color: var(--accent); }
+.top .hsearch input[type=search] { background: #f1f5f4; border-color: transparent; }
+.top .hsearch input[type=search]:focus { background: #fff; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(33, 114, 78, .2); }
+.burger span { background: #12372a; }
+.foot-punch { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding-bottom: 24px; margin-bottom: 24px; border-bottom: 1px solid #2c5a47; }
+.foot-punch p { margin: 0; flex: 1 1 320px; font-size: 1.5rem; line-height: 1.3; font-weight: 700; color: #fff; }
+.foot-punch em { font-size: inherit; font-style: normal; color: #f2a65a; }
+.foot .foot-punch a { background: #f2a65a; color: #12372a; font-weight: 700; padding: 12px 22px; border-radius: 999px; }
+.foot .foot-punch a:hover { background: #fff; text-decoration: none; }
+@media (min-width: 761px) { .top .wrap { gap: 12px; } .top nav { gap: 4px; margin-left: auto; } }
+@media (min-width: 761px) and (max-width: 999px) {
+  .top .wrap { flex-wrap: wrap; min-height: 0; }
+  .burger { display: block; }
+  .top .hsearch { order: 3; flex: 1 1 100%; max-width: none; margin: 0; }
+  .top nav { display: none; order: 4; flex: 1 1 100%; flex-direction: column; align-items: stretch; }
+  .top.menu-ouvert nav { display: flex; }
+}
+@media (max-width: 999px) { .top nav a.cta { justify-content: center; margin: 6px 0; } }
+@media (max-width: 420px) { .brand { font-size: 1rem; } }
+
+/* Bouton annonce en contour orange */
+.top nav a.o { border: 2px solid #e8710a; color: #8a4204; padding: 8px 16px; font-weight: 600; justify-content: center; }
+.top nav a.o .ico-nav { color: #8a4204; }
+.top nav a.o:hover { background: #f2a65a; border-color: #f2a65a; color: #12372a; }
+@media (max-width: 999px) { .top nav a.o { margin: 6px 0 0; } .top nav a.o, .top nav a.cta { padding: 12px 18px; border-radius: 999px; } .top nav a.o { border-top: 2px solid #e8710a; } .top nav a.cta { border-top: 0; } }
+/* Accueil : titre surligné, bandeau article, raccourcis, nouveautés, qui m'a appelé */
+.hero h1 { font-size: clamp(2rem, 6vw, 3.1rem); line-height: 1.12; font-weight: 800; letter-spacing: -.02em; }
+.hero h1 mark { background: linear-gradient(transparent 60%, #f7c08a 60%, #f7c08a 94%, transparent 94%); color: inherit; white-space: nowrap; }
+.bandeau-art { display: flex; align-items: center; gap: 16px; margin: 16px 0; padding: 12px 16px; border: 1px solid var(--bord); border-radius: 14px; box-shadow: 0 4px 18px rgba(15, 23, 42, .07); }
+.bandeau-art img { flex: none; width: 120px; height: 63px; object-fit: cover; border-radius: 8px; }
+.bandeau-art p { margin: 0; flex: 1; min-width: 0; line-height: 1.35; }
+.bandeau-art span { display: block; font-size: .78rem; color: var(--gris); }
+.bandeau-art a { flex: none; background: #12372a; color: #fff; font-weight: 600; font-size: .9rem; padding: 9px 18px; border-radius: 999px; }
+.bandeau-art a:hover { background: var(--accent); text-decoration: none; }
+@media (max-width: 640px) { .bandeau-art { flex-wrap: wrap; gap: 10px; } .bandeau-art img { width: 72px; height: 38px; } .bandeau-art a { flex: 1 1 100%; text-align: center; } }
+.raccourcis { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; list-style: none; padding: 0; margin: 14px 0 0; }
+.raccourcis a { display: inline-block; padding: 8px 16px; background: #fff; border: 1px solid #cfe3d8; border-radius: 999px; color: #12372a; font-weight: 600; font-size: .92rem; }
+.raccourcis a:hover { background: #12372a; border-color: #12372a; color: #fff; text-decoration: none; }
+.nouveaux ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; list-style: none; padding: 0; margin: 12px 0; }
+.nouveaux a { display: flex; flex-direction: column; height: 100%; padding: 14px 16px; border: 1px solid var(--bord); border-top: 4px solid var(--accent); border-radius: 12px; color: #0f172a; }
+.nouveaux a:hover { box-shadow: 0 6px 18px rgba(15, 23, 42, .1); text-decoration: none; }
+.nouveaux span, .nouveaux em { font-size: .8rem; font-style: normal; color: var(--gris); }
+.nouveaux em { margin-top: 6px; }
+@media (max-width: 760px) { .nouveaux ul { grid-template-columns: repeat(2, 1fr); } }
+.nouveaux strong { line-height: 1.3; text-align: left; overflow-wrap: anywhere; }
+.bandeau-art p, .appel p { text-align: left; hyphens: manual; }
+.appel { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; align-items: center; margin: 28px 0; padding: 20px; background: #eef6f1; border-radius: 14px; }
+.appel h2, .appel p { margin: 0; }
+.appel p { font-size: .92rem; color: #334155; }
+.appel form { display: flex; gap: 8px; }
+.appel input { flex: 1; min-width: 0; padding: 10px 16px; font: inherit; border: 1px solid #cfe3d8; border-radius: 999px; }
+.appel button { border-radius: 999px; background: #12372a; }
+#appel-res { grid-column: 1 / -1; font-weight: 600; }
+#appel-res a { display: block; }
+#appel-res:empty { display: none; }
+@media (max-width: 640px) { .appel { grid-template-columns: minmax(0, 1fr); } }
+.appel form, #appel-res { min-width: 0; }
