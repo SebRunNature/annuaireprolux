@@ -7,7 +7,7 @@ theme: Communication
 resume: Comment inscrire son entreprise dans un annuaire professionnel au Luxembourg : choisir la plateforme, préparer ses informations, créer la fiche et la valider.
 image: inscrire-entreprise-annuaire-professionnel.svg
 image_alt: Formulaire de fiche d'entreprise stylisé avec une coche de validation, sous le titre Mode d'emploi
-articles_lies: faut-il-inscrire-son-entreprise-sur-un-annuaire-en-ligne, decrire-son-entreprise-dans-un-annuaire-que-mettre, referencement-premiers-resultats-une-ou-deux-semaines
+articles_lies: faut-il-inscrire-son-entreprise-sur-un-annuaire-en-ligne, decrire-son-entreprise-dans-un-annuaire-que-mettre, referencement-premiers-resultats-une-ou-deux-semaines, histoire-annuaire-pro-luxembourg-depuis-2017
 sponsorise: non
 bio: Nous avons rassemblé ici ce qu'il faut avoir sous la main avant d'ouvrir un formulaire d'annuaire.
 ---

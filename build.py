@@ -167,7 +167,7 @@ def rel_lien(href, rel, annonceur=None, rel_autres="noopener"):
 
 
 def md_html(texte, rel, annonceur=None, rel_autres="noopener"):
-    """Mini-Markdown : ## titres, - listes, **gras**, [texte](url). Les liens externes reçoivent `rel`
+    """Mini-Markdown : ## titres, - listes, **gras**, [texte](url), ![alt](fichier) seul dans son paragraphe. Les liens externes reçoivent `rel`
     (ou, si `annonceur` est donné, seuls les liens vers l'annonceur : les autres reçoivent `rel_autres`)."""
     def inline(t):
         t = esc(t)
@@ -184,7 +184,13 @@ def md_html(texte, rel, annonceur=None, rel_autres="noopener"):
     sortie, liste_ouverte = [], False
     for bloc in re.split(r"\n\s*\n", texte.strip()):
         lignes = bloc.strip().splitlines()
-        if all(l.startswith("- ") for l in lignes):
+        image = re.fullmatch(r"!\[([^\]]+)\]\(([\w.-]+)\)", bloc.strip())
+        if image:  # ![texte alternatif](fichier de assets/blog/)
+            alt, fichier = image.groups()
+            if not os.path.isfile(os.path.join(ROOT, "assets", "blog", fichier)):
+                raise SystemExit(f"Image d'article introuvable : assets/blog/{fichier}")
+            sortie.append(f'<p><img src="{url("/blog-img/" + fichier)}" alt="{esc(alt)}" loading="lazy" style="display:block;max-width:100%;height:auto"></p>')
+        elif all(l.startswith("- ") for l in lignes):
             sortie.append("<ul>" + "".join(f"<li>{inline(l[2:])}</li>" for l in lignes) + "</ul>")
         elif bloc.startswith("## "):
             sortie.append(f"<h2>{inline(bloc[3:].strip())}</h2>")
