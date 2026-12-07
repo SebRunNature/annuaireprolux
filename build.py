@@ -640,6 +640,38 @@ def annonces_html(items=None, bandeau=False):
             f'<div class="places">{blocs}</div></aside>')
 
 
+def banniere_modele(e):
+    """Bannière passe-partout 928×120 d'une fiche Premium sans bannière sur mesure.
+    Nom, métier et localité viennent de la fiche. Facultatif : `banniere_texte`, `banniere_couleur` (#rrggbb), `logo`."""
+    fond = e.get("banniere_couleur") or "#14352a"
+    if not re.fullmatch(r"#[0-9a-fA-F]{6}", fond):
+        raise SystemExit(f"banniere_couleur invalide : {fond} ({e['nom']})")
+    r, v, b = (int(fond[i:i + 2], 16) for i in (1, 3, 5))
+    encre = "#111827" if 0.299 * r + 0.587 * v + 0.114 * b > 150 else "#ffffff"
+
+    x, logo = 32, ""
+    if e.get("logo"):
+        chemin = os.path.join(ROOT, "assets", "logos", e["logo"])
+        mime = {"svg": "image/svg+xml", "png": "image/png", "jpg": "image/jpeg", "jpeg": "image/jpeg", "webp": "image/webp"}[e["logo"].rsplit(".", 1)[-1].lower()]
+        with open(chemin, "rb") as f:
+            data = base64.b64encode(f.read()).decode()
+        logo = ('<rect x="24" y="18" width="150" height="82" rx="10" fill="#fff"/>'
+                f'<image x="34" y="26" width="130" height="66" preserveAspectRatio="xMidYMid meet" href="data:{mime};base64,{data}"/>')
+        x = 198
+
+    def ligne(texte, y, taille, gras):
+        # réduit la taille si le texte est long, pour qu'il ne dépasse jamais
+        place = 790 - x
+        taille = min(taille, int(place / (max(len(texte), 1) * (0.62 if gras == 800 else 0.52))))
+        return f'<text x="{x}" y="{y}" font-size="{taille}" font-weight="{gras}" fill="{encre}">{esc(texte)}</text>'
+
+    sous = e.get("banniere_texte") or f"{e['metier_nom']} · {e['ville']}"
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 928 120" width="928" height="120" font-family="Arial, Helvetica, sans-serif">'
+            f'<rect width="928" height="120" fill="{fond}"/>'
+            f'<g fill="{encre}" opacity=".10"><circle cx="880" cy="8" r="96"/><circle cx="800" cy="128" r="58"/></g>'
+            f'{logo}{ligne(e["nom"], 62, 42, 800)}{ligne(sous, 94, 22, 400)}</svg>')
+
+
 def banniere_accueil():
     """Accueil : UNE annonce en bannière cliquable (image fixée dans le code, défile avec la page).
     Prend la première annonce active qui a une `banniere` (fichier de assets/bannieres/) ; sinon un emplacement libre."""
@@ -702,6 +734,9 @@ def build():
     bann_src = os.path.join(ROOT, "assets", "bannieres")
     if os.path.isdir(bann_src):
         shutil.copytree(bann_src, os.path.join(OUT, "bannieres"))
+    photos_src = os.path.join(ROOT, "assets", "photos")
+    if os.path.isdir(photos_src):
+        shutil.copytree(photos_src, os.path.join(OUT, "photos"))
     blog_src = os.path.join(ROOT, "assets", "blog")
     if os.path.isdir(blog_src):
         shutil.copytree(blog_src, os.path.join(OUT, "blog-img"))
@@ -912,11 +947,26 @@ def build():
         ville_crumb = (f'<a href="{url("/ville/" + e["ville_slug"] + "/")}">{esc(e["ville"])}</a>'
                        if e["ville_slug"] in PAGES_VILLE else esc(e["ville"]))
         banniere = ""
-        if e["premium"] and e.get("banniere"):
-            if not os.path.isfile(os.path.join(ROOT, "assets", "bannieres", e["banniere"])):
-                raise SystemExit(f"Bannière introuvable : assets/bannieres/{e['banniere']} ({e['nom']})")
+        if e["premium"]:
+            fichier = e.get("banniere")
+            if not fichier:
+                fichier = f"auto-{e['slug']}.svg"
+                os.makedirs(os.path.join(OUT, "bannieres"), exist_ok=True)
+                with open(os.path.join(OUT, "bannieres", fichier), "w", encoding="utf-8") as f:
+                    f.write(banniere_modele(e))
+            elif not os.path.isfile(os.path.join(ROOT, "assets", "bannieres", fichier)):
+                raise SystemExit(f"Bannière introuvable : assets/bannieres/{fichier} ({e['nom']})")
             alt = e.get("banniere_alt") or f"{e['nom']} – {e['metier_nom']} à {e['ville']}"
-            banniere = f'<img class="banniere" src="{url("/bannieres/" + e["banniere"])}" alt="{esc(alt)}" width="1200" height="400">'
+            banniere = f'<img class="banniere" src="{url("/bannieres/" + fichier)}" alt="{esc(alt)}" width="928" height="120">'
+        galerie = ""
+        if e["premium"] and e.get("photos"):
+            vignettes = []
+            for ph in e["photos"][:4]:
+                if not os.path.isfile(os.path.join(ROOT, "assets", "photos", ph["fichier"])):
+                    raise SystemExit(f"Photo introuvable : assets/photos/{ph['fichier']} ({e['nom']})")
+                src = url("/photos/" + ph["fichier"])
+                vignettes.append(f'<a href="{src}"><img src="{src}" alt="{esc(ph["alt"])}" width="700" height="400" loading="lazy"></a>')
+            galerie = f'<div class="galerie">{"".join(vignettes)}</div>'
         if (e["groupe"], e["metier"]) in PAGES_METIER:
             retour = f'<a class="btn-retour" href="{url("/categorie/" + e["groupe"] + "/" + e["metier"] + "/")}">← Retour à la liste : {esc(e["metier_nom"])}</a>'
         else:
@@ -928,8 +978,9 @@ def build():
 <h1>{esc(e['nom'])}{' <span class="badge">Premium</span>' if e['premium'] else ''}</h1>
 <p class="meta">{esc(e['metier_nom'])} · {esc(e['ville'])}</p>
 </div>{bouton_promo(e)}</div>
-<p>{description_html(e, rel)}</p>
 {banniere}
+<p>{description_html(e, rel)}</p>
+{galerie}
 <dl class="infos">{''.join(lignes)}</dl>
 <p class="small">Une information est incorrecte ? <a href="{url('/ajouter/')}">Écrivez-nous</a> pour la corriger ou la supprimer.</p>
 """

@@ -81,7 +81,7 @@ ol { padding-left: 22px; }
 main p, main details p, main li { text-align: justify; hyphens: auto; }
 main .band, main .band span, main .chips, main .meta, main .crumbs, main .small, main .hero p { text-align: center; hyphens: none; }
 main .plain li, main .tiles li, main .card h3 { text-align: left; hyphens: none; }
-.banniere { display: block; width: 100%; height: auto; aspect-ratio: 3 / 1; object-fit: cover; border-radius: 10px; margin: 16px 0; border: 1px solid var(--bord); }
+.banniere { display: block; width: 100%; height: auto; aspect-ratio: 928 / 120; object-fit: cover; border-radius: 10px; margin: 16px 0; border: 1px solid var(--bord); }
 .top { position: sticky; top: 0; z-index: 100; box-shadow: 0 1px 6px rgba(15, 23, 42, .06); }
 
 .entete { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin: 6px 0 4px; }
@@ -290,3 +290,7 @@ main .e404 p, main .e404 .lead { text-align: center; hyphens: none; }
 .btn-promo .ico { color: #ff7f6b; }
 .btn-promo:hover, .btn-promo:focus-visible { background: #ff7f6b; color: #1b2a4a; }
 .btn-promo:hover .ico, .btn-promo:focus-visible .ico { color: #1b2a4a; }
+
+.galerie { display: grid; grid-template-columns: repeat(4, minmax(0, 190px)); justify-content: center; gap: 32px; margin: 24px 0; }
+.galerie img { display: block; width: 100%; height: auto; border: 1px solid var(--bord); border-radius: 8px; }
+@media (max-width: 640px) { .galerie { grid-template-columns: 1fr; gap: 18px; } }

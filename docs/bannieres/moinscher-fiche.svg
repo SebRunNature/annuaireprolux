@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 928 120" width="928" height="120" role="img" aria-label="moinscher.lu, comparateur de prix des supermarchés au Luxembourg">
+<rect width="928" height="120" fill="#151f3d"/>
+<g font-family="Arial, Helvetica, sans-serif" font-weight="800">
+<text x="32" y="72" font-size="44" fill="#fff">moins<tspan fill="#ff7a45">cher</tspan>.lu</text>
+<rect x="316" y="30" width="2" height="54" fill="#3a466b"/>
+<text x="346" y="55" font-size="27" fill="#fff">Les mêmes produits, <tspan fill="#ff7a45">moins chers</tspan></text>
+<text x="346" y="89" font-size="22" font-weight="400" fill="#d5dcef">Comparateur de prix au Luxembourg</text>
+</g>
+<g transform="translate(826 24)"><path d="M0 40 L24 7 L76 0 L82 62 L25 72 Z" fill="#ff6b1a"/><circle cx="22" cy="40" r="6" fill="#151f3d"/>
+<text x="52" y="48" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="31" text-anchor="middle" fill="#fff">-€</text></g>
+<rect y="111" width="928" height="3" fill="#e30613"/><rect y="114" width="928" height="3" fill="#fff"/><rect y="117" width="928" height="3" fill="#3b8ee0"/>
+</svg>

@@ -35014,7 +35014,7 @@
     "index": true
   },
   {
-    "nom": "moinscher.lu",
+    "nom": "moinscher.lu", "banniere": "moinscher-fiche.svg", "banniere_alt": "moinscher.lu, comparateur de prix des supermarchés au Luxembourg", "photos": [{"fichier": "moinscher-lu-accueil.webp", "alt": "Page d'accueil de moinscher.lu, comparateur de prix au Luxembourg"}, {"fichier": "moinscher-lu-categories.webp", "alt": "Catégories et enseignes sur moinscher.lu, comparateur de prix au Luxembourg"}, {"fichier": "moinscher-lu-blog.webp", "alt": "Blog de moinscher.lu : guides pour acheter moins cher au Luxembourg"}, {"fichier": "moinscher-lu-produit.webp", "alt": "Prix d'un produit sur moinscher.lu, comparateur de prix au Luxembourg"}],
     "groupe": "informatique-web",
     "metier": "services-informatiques",
     "ville": "Bereldange",

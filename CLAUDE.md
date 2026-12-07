@@ -21,7 +21,8 @@ Site : https://annuaireproluxembourg.eu (GitHub Pages, branche main, dossier /do
 ## Données
 - Import OSM : l'utilisateur exporte un JSON depuis overpass-turbo.eu (overpass-api.de est bloqué), puis `python3 -I tools/import_osm.py <export.json>`. Montrer le lot à l'utilisateur avant publication.
 - Fiches sans localité : data/osm_a_completer.json. Attribution OpenStreetMap (ODbL) à conserver dans les mentions légales (lien vers openstreetmap.org/copyright), accessibles depuis le pied de page de toutes les pages. Le pied de page affiche « Édité par Agence R-P Visibility » avec un lien vers https://agence-r-p-visibility.eu/ (`editeur_url` dans data/config.json).
-- Bannières premium : assets/bannieres/, 1200×400 px, <200 Ko ; le build échoue si le fichier est absent.
+- Bannières premium (7 déc. 2026) : **928×120 px**, <200 Ko, sur la page de la fiche seulement, sous le nom. Sur mesure : `banniere` (fichier de assets/bannieres/, le build échoue s'il est absent) et `banniere_alt`. Sans `banniere`, `banniere_modele()` la génère (nom, métier, localité ; facultatif `banniere_couleur`, `banniere_texte`, `logo`).
+- Images premium : `photos: [{"fichier", "alt"}]` (4 maximum, assets/photos/, WebP 7:4), entre le texte et les coordonnées ; une colonne sur mobile ; sans images, pas de bloc.
 
 ## Git
 - Commit : `git -c user.name="Claude" -c user.email="noreply@anthropic.com" commit`, push : `git -c push.negotiate=true push origin HEAD`.
