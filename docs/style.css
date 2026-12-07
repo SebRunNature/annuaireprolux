@@ -294,3 +294,17 @@ main .e404 p, main .e404 .lead { text-align: center; hyphens: none; }
 .galerie { display: grid; grid-template-columns: repeat(4, minmax(0, 190px)); justify-content: center; gap: 32px; margin: 24px 0; }
 .galerie img { display: block; width: 100%; height: auto; border: 1px solid var(--bord); border-radius: 8px; }
 @media (max-width: 640px) { .galerie { grid-template-columns: 1fr; gap: 18px; } }
+
+.formules, .images-choix { border: 0; padding: 0; margin: 0 0 14px; }
+.formules legend, .images-choix legend { font-weight: 600; margin-bottom: 6px; }
+.form .formule { display: block; max-width: 480px; padding: 12px 14px; margin: 8px 0; border: 2px solid var(--bord); border-radius: 10px; cursor: pointer; }
+.form .formule input, .form .images-choix input { display: inline-block; width: auto; margin: 0 8px 0 0; }
+.form .formule .prix { float: right; color: var(--accent); font-weight: 600; }
+.form .formule .det, .form .aide { display: block; color: var(--gris); font-size: .88rem; font-weight: 400; }
+.form span.aide { display: inline; }
+.form .formule:has(input:checked) { border-color: var(--accent); background: #f0f8f4; }
+.form .premium-choix:has(input:checked) { border-color: #e8710a; background: #fff4e8; }
+.champs-premium { display: none; max-width: 480px; padding: 4px 14px 10px; margin: 0 0 14px; border: 1px solid #f2a65a; border-radius: 10px; background: #fffaf4; }
+.champs-premium h2 { font-size: 1.1rem; }
+.form:has(input[value="Premium"]:checked) .champs-premium { display: block; }
+.form p.aide { text-align: left; hyphens: none; }

@@ -1001,6 +1001,15 @@ def build():
 <div class="aj-grid">
 <div class="aj-form">
 <form action="{esc(FORM_ACTION)}" method="POST" class="form">
+  <fieldset class="formules">
+    <legend>Choisissez votre fiche</legend>
+    <label class="formule"><input type="radio" name="formule" value="Gratuite" checked>
+      <strong>Gratuite</strong> <span class="prix">0 €</span>
+      <span class="det">Fiche vérifiée à la main, classée par ordre alphabétique.</span></label>
+    <label class="formule premium-choix"><input type="radio" name="formule" value="Premium">
+      <strong>Premium</strong> <span class="prix">{esc(CFG["offres"][0]["prix"])}, une seule fois</span>
+      <span class="det">Traitée en priorité, en tête des listes avec badge, logo, bannière, 4 images et description de 100 à 115 mots.</span></label>
+  </fieldset>
   <label>Nom de l'entreprise <input name="nom" required></label>
   <label>Catégorie <select name="categorie" required>{options_cat}</select></label>
   <label>Adresse <input name="adresse" required></label>
@@ -1008,7 +1017,18 @@ def build():
   <label>Téléphone <input name="telephone"></label>
   <label>E-mail <input name="email" type="email" required></label>
   <label>Site web <input name="site" type="url" placeholder="https://"></label>
-  <label>Description (2 phrases) <textarea name="description" rows="3"></textarea></label>
+  <label>Description <span class="aide">(2 phrases ; 100 à 115 mots en Premium)</span> <textarea name="description" rows="4"></textarea></label>
+  <div class="champs-premium">
+    <h2>Votre fiche Premium</h2>
+    <label>Couleur de votre marque (facultatif) <input name="couleur" placeholder="Exemple : bleu foncé ou #1d3a8a"></label>
+    <label>Phrase pour la bannière (facultatif) <input name="phrase_banniere" maxlength="60"></label>
+    <fieldset class="images-choix">
+      <legend>Logo et images</legend>
+      <label><input type="radio" name="images" value="J'envoie mon logo et mes images"> J'envoie mon logo et mes images (4 maximum)</label>
+      <label><input type="radio" name="images" value="Faites-le pour moi"> Faites-le pour moi : 4 captures de mon site et la bannière</label>
+    </fieldset>
+    <p class="aide">Vos fichiers sont à envoyer à {esc(CFG["legal"]["contact"])}. Aucun paiement en ligne : après vérification de votre demande, nous vous indiquons comment régler (Wero, Bitcoin ou USDC).</p>
+  </div>
   <button type="submit">Envoyer</button>
 </form>
 </div>
