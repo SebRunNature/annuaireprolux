@@ -330,21 +330,21 @@ main .e404 p, main .e404 .lead { text-align: center; hyphens: none; }
 .foot .foot-punch a { background: #f2a65a; color: #12372a; font-weight: 700; padding: 12px 22px; border-radius: 999px; }
 .foot .foot-punch a:hover { background: #fff; text-decoration: none; }
 @media (min-width: 761px) { .top .wrap { gap: 12px; } .top nav { gap: 4px; margin-left: auto; } }
-@media (min-width: 761px) and (max-width: 999px) {
+@media (min-width: 761px) and (max-width: 1179px) {
   .top .wrap { flex-wrap: wrap; min-height: 0; }
   .burger { display: block; }
   .top .hsearch { order: 3; flex: 1 1 100%; max-width: none; margin: 0; }
   .top nav { display: none; order: 4; flex: 1 1 100%; flex-direction: column; align-items: stretch; }
   .top.menu-ouvert nav { display: flex; }
 }
-@media (max-width: 999px) { .top nav a.cta { justify-content: center; margin: 6px 0; } }
+@media (max-width: 1179px) { .top nav a.cta { justify-content: center; margin: 6px 0; } }
 @media (max-width: 420px) { .brand { font-size: 1rem; } }
 
 /* Bouton annonce en contour orange */
 .top nav a.o { border: 2px solid #e8710a; color: #8a4204; padding: 8px 16px; font-weight: 600; justify-content: center; }
 .top nav a.o .ico-nav { color: #8a4204; }
 .top nav a.o:hover { background: #f2a65a; border-color: #f2a65a; color: #12372a; }
-@media (max-width: 999px) { .top nav a.o { margin: 6px 0 0; } .top nav a.o, .top nav a.cta { padding: 12px 18px; border-radius: 999px; } .top nav a.o { border-top: 2px solid #e8710a; } .top nav a.cta { border-top: 0; } }
+@media (max-width: 1179px) { .top nav a.o { margin: 6px 0 0; } .top nav a.o, .top nav a.cta { padding: 12px 18px; border-radius: 999px; } .top nav a.o { border-top: 2px solid #e8710a; } .top nav a.cta { border-top: 0; } }
 /* Accueil : titre surligné, bandeau article, raccourcis, nouveautés, qui m'a appelé */
 .hero h1 { font-size: clamp(2rem, 6vw, 3.1rem); line-height: 1.12; font-weight: 800; letter-spacing: -.02em; }
 .hero h1 mark { background: linear-gradient(transparent 60%, #f7c08a 60%, #f7c08a 94%, transparent 94%); color: inherit; white-space: nowrap; }
@@ -365,20 +365,42 @@ main .e404 p, main .e404 .lead { text-align: center; hyphens: none; }
 .nouveaux em { margin-top: 6px; }
 @media (max-width: 760px) { .nouveaux ul { grid-template-columns: repeat(2, 1fr); } }
 .nouveaux strong { line-height: 1.3; text-align: left; overflow-wrap: anywhere; }
-.bandeau-art p, .appel p { text-align: left; hyphens: manual; }
-.appel { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; align-items: center; margin: 28px 0; padding: 20px; background: #eef6f1; border-radius: 14px; }
-.appel h2, .appel p { margin: 0; }
-.appel p { font-size: .92rem; color: #334155; }
-.appel form { display: flex; gap: 8px; }
-.appel input { flex: 1; min-width: 0; padding: 10px 16px; font: inherit; border: 1px solid #cfe3d8; border-radius: 999px; }
-.appel button { border-radius: 999px; background: #12372a; }
-#appel-res { grid-column: 1 / -1; font-weight: 600; }
-#appel-res a { display: block; }
-#appel-res:empty { display: none; }
-@media (max-width: 640px) { .appel { grid-template-columns: minmax(0, 1fr); } }
-.appel form, #appel-res { min-width: 0; }
+.bandeau-art p { text-align: left; hyphens: manual; }
+
 .inscrire { margin: 14px 0 0; font-size: .95rem; color: #334155; }
 .inscrire a { font-weight: 700; text-decoration: underline; }
 @media (min-width: 1020px) { .hero .searchbox { margin-top: 56px; } .hero .searchbox .fleche { top: -50px; } .hero .searchbox .fl-txt { font-size: 1.15rem; } .hero .searchbox .fleche svg { width: 90px; } }
 .hero-plx { padding-bottom: 200px; }
 @media (max-width: 640px) { .hero-plx { padding-bottom: 140px; } }
+
+/* En-tête : Blog en pastille et « Qui m'a contacté ? » */
+.top .wrap { max-width: 1240px; }
+.top nav a.blog { background: #e3f1e9; font-weight: 700; padding: 9px 16px; }
+.top nav a.blog:hover { background: #cde6d9; }
+.appel-zone { position: relative; }
+#appel-btn { display: inline-flex; align-items: center; gap: 6px; background: none; color: #12372a; border: 0; border-radius: 999px; padding: 9px 12px; font-size: .92rem; font-weight: 600; white-space: nowrap; }
+#appel-btn:hover, #appel-btn[aria-expanded="true"] { background: #eef6f1; }
+#appel-pan { position: absolute; top: calc(100% + 12px); left: 0; z-index: 120; width: 280px; padding: 12px; background: #fff; border: 1px solid var(--bord); border-radius: 14px; box-shadow: 0 10px 30px rgba(15, 23, 42, .16); }
+#appel-pan[hidden] { display: none; }
+#appel-form { display: flex; gap: 6px; }
+#appel-num { flex: 1; min-width: 0; padding: 8px 14px; font: inherit; border: 1px solid #cfe3d8; border-radius: 999px; }
+#appel-form button { border-radius: 999px; background: #12372a; padding: 8px 14px; }
+#appel-res { margin-top: 8px; font-size: .9rem; font-weight: 600; }
+#appel-res:empty { display: none; }
+#appel-res a { display: block; padding: 3px 0; }
+@media (max-width: 1179px) { .top nav a.blog { margin: 6px 0; justify-content: center; border-top: 0; } .appel-zone { text-align: center; } #appel-pan { position: static; width: auto; margin: 6px 0; box-shadow: none; text-align: left; } }
+/* Accueil : photo teintée de vert et skyline blanche */
+.hero.hero-plx { background: linear-gradient(rgba(8, 40, 28, .62), rgba(12, 60, 42, .22) 55%, rgba(18, 80, 55, .08)), url(hero-tram.webp) center 62% / cover no-repeat, #12372a; border-radius: 14px 14px 0 0; padding-bottom: 150px; color: #fff; }
+.hero-plx .plx { border-radius: 0; }
+.hero-plx .plx-l { height: 170px; bottom: -2px; }
+.hero.hero-plx h1 { color: #fff; text-shadow: 0 2px 14px rgba(0, 0, 0, .45); }
+.hero.hero-plx h1 mark { background: #f2a65a; color: #12372a; text-shadow: none; padding: 0 .18em; border-radius: 6px; }
+.hero.hero-plx .filters, .hero.hero-plx .filters label, .hero.hero-plx .inscrire, .hero.hero-plx .inscrire a, .hero.hero-plx .searchbox .fleche { color: #fff; text-shadow: 0 1px 6px rgba(0, 0, 0, .6); }
+.hero.hero-plx .list { color: #0f172a; }
+@media (max-width: 640px) { .hero.hero-plx { padding-bottom: 100px; } .hero-plx .plx-l { height: 120px; } }
+.hero.hero-plx .filters { display: inline-block; margin-top: 12px; padding: 4px 8px; background: rgba(8, 40, 28, .66); border-radius: 18px; }
+.hero.hero-plx .raccourcis { margin-top: 12px; }
+/* Skyline détaillée (assets/skyline.svg) */
+.hero.hero-plx { padding-bottom: 208px; }
+.hero-plx .plx-l { height: 193px; bottom: -1px; }
+@media (max-width: 640px) { .hero.hero-plx { padding-bottom: 108px; } .hero-plx .plx-l { height: 100px; } }

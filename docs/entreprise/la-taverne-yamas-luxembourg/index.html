@@ -11,9 +11,9 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/style.css?v=69c88b86">
+<link rel="stylesheet" href="/style.css?v=e7a96b5c">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "La Taverne Yamas", "address": {"@type": "PostalAddress", "streetAddress": "6 Rue d'Anvers", "postalCode": "L-1130", "addressLocality": "Luxembourg", "addressCountry": "LU"}, "url": "https://taverneyamas.lu/"}</script>
-<script src="/contact.js?v=69c88b86" defer></script>
+<script src="/contact.js?v=e7a96b5c" defer></script>
 </head>
 <body>
 <header class="top">
@@ -22,7 +22,14 @@
     <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-principal"><span></span><span></span><span></span></button>
     <form class="hsearch" role="search" action="/" method="get" autocomplete="off"><input type="search" name="q" placeholder="Un métier, une ville…" aria-label="Rechercher une entreprise, un métier ou une ville"><ul class="hs-list" hidden></ul></form>
     <nav id="menu-principal">
-      <a href="/blog/">Blog</a>
+      <a href="/blog/" class="blog"><svg class="ico-nav" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM8 9h8M8 13h8M8 17h5"/></svg>Blog</a>
+      <div class="appel-zone">
+        <button type="button" id="appel-btn" aria-expanded="false" aria-controls="appel-pan"><svg class="ico-nav" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Qui m'a contacté ?</button>
+        <div id="appel-pan" hidden>
+          <form id="appel-form"><input id="appel-num" type="tel" inputmode="tel" placeholder="Numéro reçu" aria-label="Numéro de téléphone" required><button type="submit">OK</button></form>
+          <div id="appel-res" role="status"></div>
+        </div>
+      </div>
       <a href="/annonce/" class="o"><svg class="ico-nav" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a3 3 0 0 1 0 6M10 8v11a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-5M12 8l4.5-3.8A.9.9 0 0 1 18 4.9v12.2a.9.9 0 0 1-1.5.7L12 14H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/></svg>Ajouter mon annonce</a>
       <a href="/ajouter/" class="cta"><svg class="ico-nav" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Référencer mon entreprise</a>
     </nav>
@@ -30,6 +37,21 @@
 </header>
 <script>(function(){var b=document.querySelector('.burger'),h=document.querySelector('.top');if(!b)return;
 b.addEventListener('click',function(){var o=h.classList.toggle('menu-ouvert');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu');});})();</script>
+<script>(function(){var b=document.getElementById('appel-btn'),p=document.getElementById('appel-pan'),f=document.getElementById('appel-form'),n=document.getElementById('appel-num'),r=document.getElementById('appel-res'),base;
+if(!b)return;function ouvrir(o){p.hidden=!o;b.setAttribute('aria-expanded',o);if(o)n.focus();}
+b.addEventListener('click',function(){ouvrir(p.hidden);});
+document.addEventListener('click',function(e){if(!p.hidden&&!e.target.closest('.appel-zone'))ouvrir(false);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!p.hidden){ouvrir(false);b.focus();}});
+f.addEventListener('submit',function(ev){ev.preventDefault();
+var v=n.value.replace('(0)','').replace(/[^0-9+]/g,''),c=v.replace(/^([+]|00)352/,'').replace(/[^0-9]/g,'');
+if(c.length>8&&c.indexOf('352')===0)c=c.slice(3);
+if(c.length<5){r.textContent='Ce numéro est trop court.';return;}
+base=base||fetch('/appel.json').then(function(x){if(!x.ok)throw 0;return x.json();});
+Promise.all([base,crypto.subtle.digest('SHA-256',new TextEncoder().encode(c))]).then(function(t){
+var h=Array.prototype.map.call(new Uint8Array(t[1]),function(o){return ('0'+o.toString(16)).slice(-2);}).join(''),l=t[0][h];
+if(!l){r.textContent="Ce numéro ne figure sur aucune fiche de l'annuaire.";return;}
+r.textContent='';l.slice(0,5).forEach(function(e){var a=document.createElement('a');a.href=e[2];a.textContent=e[0]+' · '+e[1];r.appendChild(a);});
+}).catch(function(){base=null;r.textContent='La recherche est indisponible pour le moment.';});});})();</script>
 <main class="wrap">
 
 <p class="retour"><a class="btn-retour" href="/categorie/restauration/restaurant/">← Retour à la liste : Restaurants</a></p>
@@ -46,7 +68,7 @@ b.addEventListener('click',function(){var o=h.classList.toggle('menu-ouvert');b.
 
 </main>
 <script>window.SITE_SEARCH = "/search.json";</script>
-<script src="/recherche-entete.js?v=69c88b86" defer></script>
+<script src="/recherche-entete.js?v=e7a96b5c" defer></script>
 <footer class="foot">
   <div class="wrap">
     <div class="foot-punch">
