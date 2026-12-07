@@ -12,7 +12,7 @@ Site : https://annuaireproluxembourg.eu (GitHub Pages, branche main, dossier /do
 - Accueil : pas de bloc « 100 % gratuit / Audience » sous le titre (retiré le 7 déc. 2026, ne pas annoncer d'audience sans chiffres) ; ligne « Votre entreprise n'y est pas ? Inscription gratuite. » sous les raccourcis.
 - Accueil (7 déc. 2026) : bandeau d'un article tiré au sort à chaque visite (plus de section « Derniers articles du blog »), raccourcis par métier, « Nouveaux sur l'annuaire » (mettre `ajout: AAAA-MM-JJ` sur toute nouvelle fiche saisie à la main), « Qui m'a appelé ? » (docs/appel.json : empreintes des numéros, jamais les numéros en clair).
 - Header (7 déc. 2026, soir) : Blog en pastille vert clair, bouton « Qui m'a contacté ? » (ouvre un petit champ de recherche par numéro, sur toutes les pages ; plus de bloc sur l'accueil), menu replié sous 1180 px.
-- Hero de l'accueil : photo du tram teintée de vert (assets/hero-tram.webp, fournie par le user, panneau publicitaire recadré) et skyline blanche détaillée (assets/skyline.svg, dessin original : palais, cathédrale, Gëlle Fra, pont Adolphe, Spuerkeess, Trois Glands, Philharmonie, Kirchberg). Ne pas copier les visuels d'autres annuaires.
+- Hero de l'accueil : photo du tram teintée de vert (assets/hero-tram.webp, fournie par le user, panneau publicitaire recadré) avec effet parallaxe à conserver (photo, silhouettes lointaines, skyline à trois vitesses) et skyline blanche détaillée (assets/skyline.svg, dessin original : palais, cathédrale, Gëlle Fra, pont Adolphe, Spuerkeess, Trois Glands, Philharmonie, Kirchberg). Ne pas copier les visuels d'autres annuaires.
 - Éditeur : Agence R-P Visibility, contact rpvisibility@proton.me.
 
 ## SEO / Google

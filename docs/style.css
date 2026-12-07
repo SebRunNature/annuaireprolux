@@ -390,7 +390,7 @@ main .e404 p, main .e404 .lead { text-align: center; hyphens: none; }
 #appel-res a { display: block; padding: 3px 0; }
 @media (max-width: 1179px) { .top nav a.blog { margin: 6px 0; justify-content: center; border-top: 0; } .appel-zone { text-align: center; } #appel-pan { position: static; width: auto; margin: 6px 0; box-shadow: none; text-align: left; } }
 /* Accueil : photo teintée de vert et skyline blanche */
-.hero.hero-plx { background: linear-gradient(rgba(8, 40, 28, .62), rgba(12, 60, 42, .22) 55%, rgba(18, 80, 55, .08)), url(hero-tram.webp) center 62% / cover no-repeat, #12372a; border-radius: 14px 14px 0 0; padding-bottom: 150px; color: #fff; }
+.hero.hero-plx { background: #0b2a1e; border-radius: 14px 14px 0 0; padding-bottom: 150px; color: #fff; }
 .hero-plx .plx { border-radius: 0; }
 .hero-plx .plx-l { height: 170px; bottom: -2px; }
 .hero.hero-plx h1 { color: #fff; text-shadow: 0 2px 14px rgba(0, 0, 0, .45); }
@@ -404,3 +404,5 @@ main .e404 p, main .e404 .lead { text-align: center; hyphens: none; }
 .hero.hero-plx { padding-bottom: 208px; }
 .hero-plx .plx-l { height: 193px; bottom: -1px; }
 @media (max-width: 640px) { .hero.hero-plx { padding-bottom: 108px; } .hero-plx .plx-l { height: 100px; } }
+.hero-plx .plx-l.plx-photo { top: 0; bottom: 0; height: auto; background: linear-gradient(rgba(8, 40, 28, .62), rgba(12, 60, 42, .22) 55%, rgba(18, 80, 55, .08)), url(hero-tram.webp) center 62% / cover no-repeat; }
+.hero-plx .plx { border-radius: 14px 14px 0 0; }

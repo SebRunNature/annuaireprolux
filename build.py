@@ -897,10 +897,17 @@ def build():
     par_ville = "".join(lien_ville(v) for v in sorted(top_villes, key=lambda v: VILLES[v]))
     with open(os.path.join(ROOT, "assets", "skyline.svg"), encoding="utf-8") as f:
         skyline = f.read()
+    # Arrière-plan lointain de la skyline : silhouettes pâles qui défilent moins vite que le premier plan
+    blocs = "".join(f"M{x} 250V{250 - h}h{w * .5:.0f}l{w * .5:.0f} 8V250z" for x, w, h in
+                    ((0, 46, 96), (58, 34, 124), (150, 50, 108), (262, 40, 90), (352, 30, 132), (462, 54, 100), (560, 36, 118),
+                     (640, 48, 94), (720, 32, 136), (850, 44, 104), (934, 30, 140), (1020, 56, 98), (1110, 38, 128)))
+    lointain = f'<svg viewBox="0 0 1200 250" preserveAspectRatio="xMidYMax slice"><path d="{blocs}" fill="#fff" fill-opacity=".28"/></svg>'
     corps = f"""
 {bandeau_article}<section class="hero hero-plx">
 <div class="plx" aria-hidden="true">
-  <div class="plx-l" data-vitesse="0">{skyline}</div>
+  <div class="plx-l plx-photo" data-vitesse="0.30"></div>
+  <div class="plx-l" data-vitesse="0.05">{lointain}</div>
+  <div class="plx-l" data-vitesse="0.14">{skyline}</div>
 </div>
   <h1>Trouvez le <mark>bon pro</mark> au Luxembourg</h1>
   <div class="searchbox">
