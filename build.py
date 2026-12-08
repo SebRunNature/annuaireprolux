@@ -290,9 +290,8 @@ def bio_auteur(phrase, auteur=""):
         f'<li><a href="{u}" rel="{r}noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true">{_BIO_SVG[i]}</svg>{n}</a></li>'
         for i, n, u, r in BIO_LIENS)
     rp = "R-P Visibility" in (auteur or "")
-    nom = '<p><strong>Sébastien</strong></p>' if rp else ""
     return (f'<aside class="auteur-bio" aria-label="À propos de l\'auteur"><h2>À propos de l\'auteur</h2>'
-            f'{nom}<p>{html.escape(phrase)} {BIO_RP if rp else BIO_FIXE}</p><ul>{lis}</ul></aside>')
+            f'<p>{html.escape(phrase)} {BIO_RP if rp else BIO_FIXE}</p><ul>{lis}</ul></aside>')
 
 
 def date_fr(iso):
