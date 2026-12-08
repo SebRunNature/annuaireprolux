@@ -37639,5 +37639,23 @@
     "description": "Boutique Acuitis de la place de Paris, à Luxembourg. Elle propose des lunettes et des solutions auditives.",
     "source": "Rédaction",
     "ajout": "2026-12-07"
+  },
+  {
+    "nom": "DS Phoenix",
+    "groupe": "sante",
+    "metier": "bien-etre",
+    "ville": "Capellen",
+    "adresse": "52 Rue du Kiem",
+    "code_postal": "L-8328",
+    "telephone": "+352 621 757 055",
+    "email": "contact@dsphoenix.lu",
+    "site": "https://www.dsphoenix.lu/",
+    "horaires": "Sur rendez-vous, du lundi au samedi",
+    "description": "Deborah Schettini, naturopathe et praticienne en soins énergétiques à Capellen, propose des consultations de naturopathie, du Reiki Usui, de l'acupression, du massage balinais et des ateliers. Ces approches de bien-être, sur rendez-vous, ne remplacent pas un avis médical.",
+    "titre_seo": "DS Phoenix : naturopathe à Capellen, Reiki et acupression",
+    "desc_seo": "Deborah Schettini à Capellen : naturopathie, Reiki Usui, acupression, massage balinais et ateliers, sur rendez-vous.",
+    "vignette": "ds-phoenix.svg",
+    "source": "Rédaction",
+    "ajout": "2026-12-08"
   }
 ]
