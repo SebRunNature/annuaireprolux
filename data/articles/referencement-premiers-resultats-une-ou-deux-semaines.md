@@ -31,6 +31,8 @@ Début décembre 2026, nous avons saisi en navigation privée la requête « s'i
 
 À l'inverse, plusieurs pages passaient devant l'article, et nous n'avons pas repéré l'annuaire parmi les sources affichées de l'aperçu IA de Google. Un test isolé ne prouve rien : les résultats varient selon le lieu, l'appareil et le moment, et d'autres actions ont pu jouer. Il montre simplement qu'un contenu soigné peut être repéré assez vite.
 
+Le 8 décembre 2026, nous avons refait l'essai en magasin, sur deux Mac de démonstration, avec Safari. Pour « inscrire ma société sur un annuaire numérique au Luxembourg » et « s'inscrire sur un annuaire professionnel au Luxembourg », Annuaire Pro Luxembourg arrivait en première position. Ce sont des requêtes longues et très précises, donc moins disputées qu'un simple « annuaire Luxembourg ».
+
 ## Les éléments à soigner, un par un
 
 **Les liens depuis d'autres sites et la popularité.** Une page que personne ne mentionne, et que votre propre site ne relie pas, est difficile à découvrir. Un lien venant d'un site sérieux ou d'un annuaire de qualité aide les moteurs à la trouver. Ces liens se gagnent par du contenu utile : en acheter en masse expose à être traité comme du spam, et les liens payants doivent être signalés. Nous y revenons dans [notre article sur les annuaires](/blog/faut-il-inscrire-son-entreprise-sur-un-annuaire-en-ligne/).
