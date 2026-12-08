@@ -7,9 +7,8 @@ theme: Économie
 resume: moinscher.lu lit chaque semaine les prospectus de Lidl, Delhaize, Aldi, Cactus et Colruyt et vous dit où chaque produit en promo est le moins cher.
 image: moinscher-lu-comparateur-promotions.svg
 image_alt: Caddie de supermarché et étiquettes de prix stylisés en blanc sur fond vert, avec le titre Comparateur de promos
-sponsorise: oui
+sponsorise: non
 # Aucun paiement : les liens vers moinscher.lu restent en dofollow (seul le domaine listé ci-dessous serait en sponsored)
-annonceur: agence-r-p-visibility.eu
 bio: Faire ses courses au Luxembourg demande parfois un peu de calcul : cet article présente un outil qui le fait à votre place.
 ---
 [moinscher.lu](https://moinscher.lu/) est un comparateur de promotions des supermarchés au Luxembourg. Chaque semaine, il lit les prospectus numériques de cinq enseignes (Lidl, Delhaize, Aldi, Cactus et Colruyt), en extrait le nom et le prix de chaque article, puis vous indique dans quel magasin un produit en promotion est le moins cher. Pas de compte, pas d'inscription, pas de cookies.
