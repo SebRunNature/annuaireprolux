@@ -38175,12 +38175,15 @@
     "groupe": "industrie",
     "metier": "agriculture",
     "ville": "Lellingen",
-    "adresse": "",
+    "adresse": "3 Bei Hencksebréck",
     "code_postal": "L-9760",
     "telephone": "",
-    "description": "Exploitation agricole en agriculture biologique à Lellingen, dans l'Éislek.",
+    "description": "Roland Scharll mène sa ferme biologique à Lellingen, dans le nord du pays, avec l'aide de sa femme et de son père. L'exploitation est conduite en bio depuis 2010, avec une devise simple : moins, c'est plus. Selon son portrait publié par Bio-Lëtzebuerg, elle compte environ 102 hectares, 90 bovins de race Fleckvieh, dont une cinquantaine de vaches laitières, et quelque 220 poules pondeuses. Le principe suivi : ne garder que les animaux que ses propres terres peuvent nourrir. Le déclic de la conversion ? Le jour où il est rentré auprès de ses enfants les mains couvertes de produits de traitement, et a décidé de ne plus utiliser de substances toxiques.",
     "source": "Rédaction",
-    "ajout": "2026-12-08"
+    "ajout": "2026-12-08",
+    "index": true,
+    "titre_seo": "Ferme biologique Roland Scharll à Lellingen (Éislek)",
+    "desc_seo": "Ferme familiale bio depuis 2010 à Lellingen : vaches laitières et allaitantes de race Fleckvieh, poules pondeuses, environ 102 ha."
   },
   {
     "nom": "Haflingerhaff Lellingen",
@@ -38559,8 +38562,11 @@
     "adresse": "111 Route de Mersch",
     "code_postal": "L-7432",
     "telephone": "",
-    "description": "Heinen Frères et Cie est une entreprise de sylviculture et d'exploitation forestière établie à Gosseldange, dans la commune de Lintgen. La société est active depuis 1993.",
+    "description": "Heinen Frères et Cie est une entreprise de sylviculture et d'exploitation forestière établie 111 route de Mersch, à Gosseldange, dans la commune de Lintgen. La société est active depuis 1993. Vous êtes propriétaire d'une forêt et vous préparez une coupe ? Bon à savoir : au-delà de 40 m³ de bois, le propriétaire doit en principe adresser une notification préalable à l'Administration de la nature et des forêts, sous peine d'amende. D'autres règles peuvent s'appliquer selon le lieu et le type de coupe : vérifiez votre cas sur guichet.lu avant de lancer les travaux.",
     "source": "Rédaction",
-    "ajout": "2026-12-08"
+    "ajout": "2026-12-08",
+    "index": true,
+    "titre_seo": "Heinen Frères, exploitation forestière à Gosseldange",
+    "desc_seo": "Sylviculture et exploitation forestière à Gosseldange (commune de Lintgen). Et à savoir avant une coupe de bois au Luxembourg."
   }
 ]

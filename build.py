@@ -986,14 +986,19 @@ def build():
                          f'<p class="chips">{chips}</p>' if chips else "")
 
     # Métiers (seulement à partir de SEUIL fiches)
+    # Textes sur mesure facultatifs (data/intros.json, clé "groupe/metier")
+    with open("data/intros.json", encoding="utf-8") as fi:
+        intros = json.load(fi)
     for (g, m) in PAGES_METIER:
         ch = f"/categorie/{g}/{m}/"
         urls.append(ch)
         lib = GROUPES[g]["metiers"][m]
-        ecrire_liste(ch, PAR_METIER[(g, m)], f"{lib} au Luxembourg",
-                     f"Annuaire : {lib.lower()} au Luxembourg. Coordonnées, téléphone et site web.",
+        perso = intros.get(f"{g}/{m}", {})
+        ecrire_liste(ch, PAR_METIER[(g, m)], perso.get("titre", f"{lib} au Luxembourg"),
+                     perso.get("desc", f"Annuaire : {lib.lower()} au Luxembourg. Coordonnées, téléphone et site web."),
                      f'<a href="{url("/")}">Accueil</a> › <a href="{url("/categorie/" + g + "/")}">{esc(GROUPES[g]["nom"])}</a> › {esc(lib)}',
-                     f"{esc(lib)} au Luxembourg", intro_metier(g, m))
+                     f"{esc(lib)} au Luxembourg",
+                     "".join(f'<p class="intro">{esc(t)}</p>' for t in perso["paragraphes"]) if perso else intro_metier(g, m))
 
     # Localités (seulement à partir de SEUIL fiches)
     for v in PAGES_VILLE:
