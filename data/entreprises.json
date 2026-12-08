@@ -8638,11 +8638,14 @@
     "code_postal": "L-8508",
     "telephone": "+352 23 62421",
     "site": "https://www.cmred.lu",
-    "description": "Cabinet médical situé au 18, rue de la Piscine à Redange-sur-Attert. Les horaires variant d'une source à l'autre, appelez le centre ou consultez son site avant de vous déplacer.",
+    "description": "Le Centre Médical Redange réunit des médecins au 18, rue de la Piscine, à Redange-sur-Attert. Consultations et visites se font sur rendez-vous, pris en ligne ou par téléphone ; les demandes urgentes passent par téléphone.\n\nLes patients déjà connus du centre peuvent demander un renouvellement d'ordonnance par e-mail ou avec le formulaire au bas de la page d'accueil du site. La demande est traitée en 1 à 2 jours ouvrables.",
     "source": "Rédaction",
     "osm": "way/127880116",
-    "titre_seo": "Centre Médical Redange : téléphone et adresse",
-    "desc_seo": "Cabinet médical au 18, rue de la Piscine à Redange-sur-Attert : numéro de téléphone, adresse, itinéraire et site web du centre."
+    "titre_seo": "Centre Médical Redange : téléphone et horaires",
+    "desc_seo": "Cabinet médical à Redange-sur-Attert : téléphone, horaires du secrétariat, prise de rendez-vous et renouvellement d'ordonnance.",
+    "email": "secretariat@cmred.lu",
+    "fax": "+352 23 62 42 32",
+    "horaires": "Secrétariat : Lun-Ven 07:00-18:00 ; Sam 07:00-12:00"
   },
   {
     "nom": "Centre Médico Dentaire Kehlen",
@@ -11951,10 +11954,12 @@
     "code_postal": "L-4601",
     "telephone": "+352 27 40 55 70",
     "site": "https://www.dr-ponsart.lu",
-    "description": "Médecin spécialiste à Differdange.",
-    "source": "OpenStreetMap",
+    "description": "Le Dr Pascale Ponsart est psychiatre, d'inspiration cognitivo-comportementale. Son cabinet se trouve au 2B, avenue de la Liberté, à Differdange. La psychiatrie est la spécialité médicale qui diagnostique et traite les troubles psychiques, comme la dépression ou les troubles anxieux.",
+    "source": "Rédaction",
     "osm": "node/3161500686",
-    "horaires": "Mar-Jeu 10:00-14:00 ; jours fériés,Ven,Sam,Dim,Lun fermé"
+    "horaires": "Mar-Jeu 10:00-14:00 ; jours fériés,Ven,Sam,Dim,Lun fermé",
+    "titre_seo": "Dr Pascale Ponsart, psychiatre à Differdange",
+    "desc_seo": "Cabinet de psychiatrie du Dr Pascale Ponsart, 2B avenue de la Liberté à Differdange : téléphone, horaires et site web."
   },
   {
     "nom": "Dr. Anik Hedo",

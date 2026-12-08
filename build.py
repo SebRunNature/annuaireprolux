@@ -294,6 +294,25 @@ def bio_auteur(phrase, auteur=""):
             f'<p>{html.escape(phrase)} {BIO_RP if rp else BIO_FIXE}</p><ul>{lis}</ul></aside>')
 
 
+LIENS_SANTE = [
+    ("Pharmacie.lu", "https://www.pharmacie.lu/", "Pharmacies de garde"),
+    ("112.lu", "https://112.public.lu/fr.html", "Portail des secours au Grand-Duché"),
+    ("Cns.lu", "https://cns.public.lu/fr.html", "Caisse nationale de santé"),
+    ("Secu.lu", "https://www.secu.lu/", "Institutions de sécurité sociale"),
+    ("Guichet.lu", "https://guichet.public.lu/fr.html", "Démarches et formulaires en ligne"),
+]
+
+
+def liens_sante(e):
+    """Encart « Liens utiles » sous les fiches des métiers de santé seulement (médical et paramédical)."""
+    if e.get("groupe") != "sante" or e.get("metier") == "association-sante":
+        return ""
+    lis = "".join(f'<li><a href="{u}" rel="noopener" target="_blank">{n}</a><span>{t}</span></li>' for n, u, t in LIENS_SANTE)
+    return ('<aside class="liens-sante" aria-labelledby="ls-t"><h2 id="ls-t">Liens utiles santé</h2>'
+            '<p>En cas d\'urgence, composez le <a href="tel:112"><strong>112</strong></a>.</p>'
+            f'<ul>{lis}</ul></aside>')
+
+
 def date_fr(iso):
     mois = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août",
             "septembre", "octobre", "novembre", "décembre"]
@@ -1015,6 +1034,8 @@ def build():
             q = urlquote(f"{adr}, Luxembourg")
             itin = f' · <a href="https://www.google.com/maps/search/?api=1&query={q}" rel="nofollow noopener" target="_blank">Itinéraire</a>'
         lignes.append(f"<dt>Adresse</dt><dd>{esc(adr)}{itin}</dd>")
+        if e.get("fax"):
+            lignes.append(f"<dt>Fax</dt><dd>{esc(e['fax'])}</dd>")
         if e.get("horaires"):
             lignes.append(f"<dt>Horaires</dt><dd>{esc(e['horaires'])}</dd>")
         if e.get("telephone"):
@@ -1076,6 +1097,7 @@ def build():
 {galerie}
 <dl class="infos">{''.join(lignes)}</dl>
 <p class="small">Une information est incorrecte ? <a href="{url('/ajouter/')}">Écrivez-nous</a> pour la corriger ou la supprimer.</p>
+{liens_sante(e)}
 """
         ecrire(ch, page(e.get("titre_seo") or f"{e['nom']} – {e['metier_nom']} à {e['ville']}",
                         e.get("desc_seo") or f"{e['nom']} : {e['metier_nom'].lower()} à {e['ville']}. Adresse, téléphone et site web.",
