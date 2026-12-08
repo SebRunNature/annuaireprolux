@@ -420,9 +420,9 @@ main .e404 p, main .e404 .lead { text-align: center; hyphens: none; }
 
 /* Liens utiles sous les fiches santé */
 .liens-sante { text-align: left; margin: 28px 0 8px; padding: 18px 20px; background: #f1f7f4; border: 1px solid #cfe3d9; border-radius: 12px; }
-.liens-sante h2 { margin: 0 0 4px; font-size: 1.15rem; }
-.liens-sante p { margin: 0 0 12px; }
-.liens-sante ul { text-align: left; hyphens: manual; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+.liens-sante h2 { margin: 0 0 12px; font-size: 1.15rem; }
+.liens-sante ul { text-align: left; hyphens: manual; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 10px; }
+@media (min-width: 760px) { .liens-sante ul { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 .liens-sante li { background: #fff; border: 1px solid #dbe9e2; border-radius: 8px; padding: 10px 12px; }
 .liens-sante li a { display: block; font-weight: 700; }
 .liens-sante li span { display: block; text-align: left; font-size: .9rem; color: #4d5a54; }

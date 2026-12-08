@@ -309,7 +309,6 @@ def liens_sante(e):
         return ""
     lis = "".join(f'<li><a href="{u}" rel="noopener" target="_blank">{n}</a><span>{t}</span></li>' for n, u, t in LIENS_SANTE)
     return ('<aside class="liens-sante" aria-labelledby="ls-t"><h2 id="ls-t">Liens utiles santé</h2>'
-            '<p>En cas d\'urgence, composez le <a href="tel:112"><strong>112</strong></a>.</p>'
             f'<ul>{lis}</ul></aside>')
 
 
