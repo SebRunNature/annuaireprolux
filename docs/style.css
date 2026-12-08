@@ -414,3 +414,6 @@ main .e404 p, main .e404 .lead { text-align: center; hyphens: none; }
 /* Logo de l'en-tête */
 .brand img { display: block; width: auto; height: 52px; }
 @media (max-width: 760px) { .brand img { height: 44px; } }
+
+/* Cases de recherche : une case ne se sépare jamais de son texte */
+.filters label { white-space: nowrap; display: inline-block; }
