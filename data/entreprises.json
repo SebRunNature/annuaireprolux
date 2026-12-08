@@ -37388,7 +37388,8 @@
     "osm": "node/3843484449",
     "description": "Bereloptik est un opticien installé route de Luxembourg, à Bereldange. Le magasin propose des examens de vue, des lunettes et des lentilles de contact.",
     "source": "Rédaction",
-    "ajout": "2026-12-07"
+    "ajout": "2026-12-07",
+    "vignette": "bereloptik.svg"
   },
   {
     "nom": "Optical Center Bereldange",
@@ -37481,7 +37482,8 @@
     "slug": "alain-afflelou-mersch",
     "description": "Magasin Alain Afflelou du Topaze Shopping Center, à Mersch. Il propose des montures pour adultes et enfants ainsi que des lentilles.",
     "source": "Rédaction",
-    "ajout": "2026-12-07"
+    "ajout": "2026-12-07",
+    "vignette": "alain-afflelou-mersch.svg"
   },
   {
     "nom": "Un Autre Regard",
@@ -37601,7 +37603,8 @@
     "horaires": "Lun-Sam 09:00-18:00",
     "description": "A Vue d'Œil est un opticien indépendant de l'avenue de la Liberté, à Luxembourg. Le contrôle de la vue se fait sur rendez-vous et les montures vont des créateurs aux grandes marques.",
     "source": "Rédaction",
-    "ajout": "2026-12-07"
+    "ajout": "2026-12-07",
+    "vignette": "a-vue-d-oeil.svg"
   },
   {
     "nom": "Acuitis Place de Paris",

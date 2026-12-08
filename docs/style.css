@@ -355,16 +355,17 @@ main .e404 p, main .e404 .lead { text-align: center; hyphens: none; }
 .bandeau-art a { flex: none; background: #12372a; color: #fff; font-weight: 600; font-size: .9rem; padding: 9px 18px; border-radius: 999px; }
 .bandeau-art a:hover { background: var(--accent); text-decoration: none; }
 @media (max-width: 640px) { .bandeau-art { flex-wrap: wrap; gap: 10px; } .bandeau-art img { width: 72px; height: 38px; } .bandeau-art a { flex: 1 1 100%; text-align: center; } }
-.raccourcis { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; list-style: none; padding: 0; margin: 14px 0 0; }
-.raccourcis a { display: inline-block; padding: 8px 16px; background: #fff; border: 1px solid #cfe3d8; border-radius: 999px; color: #12372a; font-weight: 600; font-size: .92rem; }
-.raccourcis a:hover { background: #12372a; border-color: #12372a; color: #fff; text-decoration: none; }
-.nouveaux ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; list-style: none; padding: 0; margin: 12px 0; }
-.nouveaux a { display: flex; flex-direction: column; height: 100%; padding: 14px 16px; border: 1px solid var(--bord); border-top: 4px solid var(--accent); border-radius: 12px; color: #0f172a; }
-.nouveaux a:hover { box-shadow: 0 6px 18px rgba(15, 23, 42, .1); text-decoration: none; }
-.nouveaux span, .nouveaux em { font-size: .8rem; font-style: normal; color: var(--gris); }
-.nouveaux em { margin-top: 6px; }
-@media (max-width: 760px) { .nouveaux ul { grid-template-columns: repeat(2, 1fr); } }
-.nouveaux strong { line-height: 1.3; text-align: left; overflow-wrap: anywhere; }
+.nouveaux ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; list-style: none; padding: 0; margin: 12px 0; }
+.nouveaux a { display: flex; flex-direction: column; height: 100%; overflow: hidden; border: 1px solid var(--bord); border-radius: 16px; background: #fff; color: #0f172a; transition: transform .18s ease, box-shadow .18s ease; }
+.nouveaux a:hover { transform: translateY(-3px); box-shadow: 0 10px 26px rgba(15, 23, 42, .12); text-decoration: none; }
+.nouveaux .vig { display: block; background: #e3f1e9; }
+.nouveaux .vig svg { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; }
+.nouveaux .corps { display: flex; flex: 1; flex-direction: column; gap: 6px; padding: 14px 16px 16px; text-align: left; hyphens: manual; }
+.nouveaux .met { font-size: .8rem; color: var(--gris); }
+.nouveaux strong { font-size: 1.1rem; line-height: 1.3; overflow-wrap: anywhere; }
+.nouveaux .txt { font-size: .9rem; line-height: 1.45; color: #334155; }
+.nouveaux .voir { margin-top: auto; padding-top: 6px; font-size: .9rem; font-weight: 700; color: var(--accent); }
+@media (max-width: 760px) { .nouveaux ul { grid-template-columns: 1fr; max-width: 420px; margin-inline: auto; } }
 .bandeau-art p { text-align: left; hyphens: manual; }
 
 .inscrire { margin: 14px 0 0; font-size: .95rem; color: #334155; }
@@ -399,10 +400,13 @@ main .e404 p, main .e404 .lead { text-align: center; hyphens: none; }
 .hero.hero-plx .list { color: #0f172a; }
 @media (max-width: 640px) { .hero.hero-plx { padding-bottom: 100px; } .hero-plx .plx-l { height: 120px; } }
 .hero.hero-plx .filters { display: inline-block; margin-top: 12px; padding: 4px 8px; background: rgba(8, 40, 28, .66); border-radius: 18px; }
-.hero.hero-plx .raccourcis { margin-top: 12px; }
 /* Skyline détaillée (assets/skyline.svg) */
 .hero.hero-plx { padding-bottom: 208px; }
 .hero-plx .plx-l { height: 193px; bottom: -1px; }
 @media (max-width: 640px) { .hero.hero-plx { padding-bottom: 108px; } .hero-plx .plx-l { height: 100px; } }
-.hero-plx .plx-l.plx-photo { top: 0; bottom: 0; height: auto; background: linear-gradient(rgba(8, 40, 28, .62), rgba(12, 60, 42, .22) 55%, rgba(18, 80, 55, .08)), url(hero-tram.webp) center 62% / cover no-repeat; }
+.hero-plx .plx-l.plx-photo { top: 0; bottom: 0; height: auto; background: linear-gradient(rgba(8, 40, 28, .62), rgba(12, 60, 42, .22) 55%, rgba(18, 80, 55, .08)), url(hero-pont-adolphe.webp) center 22% / cover no-repeat; }
 .hero-plx .plx { border-radius: 14px 14px 0 0; }
+/* Photo du pont Adolphe : placée sous le titre pour que le pont reste visible */
+.hero.hero-plx { padding-bottom: 300px; }
+.hero-plx .plx-l.plx-photo { top: 150px; background: linear-gradient(#0b2a1e 0, rgba(11, 42, 30, .55) 55px, rgba(11, 42, 30, 0) 150px), url(hero-pont-adolphe.webp) center top / cover no-repeat; }
+@media (max-width: 640px) { .hero.hero-plx { padding-bottom: 250px; } .hero-plx .plx-l.plx-photo { top: 270px; background: linear-gradient(#0b2a1e 0, rgba(11, 42, 30, 0) 60px), url(hero-pont-adolphe.webp) 22% top / cover no-repeat; } }

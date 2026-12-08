@@ -759,7 +759,7 @@ def build():
 
     # CSS + recherche
     shutil.copy(os.path.join(ROOT, "assets", "style.css"), os.path.join(OUT, "style.css"))
-    shutil.copy(os.path.join(ROOT, "assets", "hero-tram.webp"), os.path.join(OUT, "hero-tram.webp"))
+    shutil.copy(os.path.join(ROOT, "assets", "hero-pont-adolphe.webp"), os.path.join(OUT, "hero-pont-adolphe.webp"))
     shutil.copy(os.path.join(ROOT, "assets", "search.js"), os.path.join(OUT, "search.js"))
     shutil.copy(os.path.join(ROOT, "assets", "contact.js"), os.path.join(OUT, "contact.js"))
     shutil.copy(os.path.join(ROOT, "assets", "recherche-entete.js"), os.path.join(OUT, "recherche-entete.js"))
@@ -853,13 +853,6 @@ def build():
             'var n=Math.floor(Math.random()*l.length);if(n===d)n=(n+1)%l.length;try{localStorage.setItem("ba",n)}catch(e){}'
             'var a=l[n],g=function(i){return document.getElementById(i)};g("ba-img").src=a.i;g("ba-titre").textContent=a.t;'
             'g("ba-etq").textContent=a.s?"Article sponsorisé":"À lire sur le blog";g("ba-lien").href=a.u;})();</script>\n')
-    # Raccourcis par métier
-    raccourcis = "".join(
-        f'<li><a href="{url("/categorie/" + g + "/" + m + "/")}">{lib}</a></li>'
-        for g, m, lib in (("restauration", "restaurant", "Restaurant"), ("sante", "dentiste", "Dentiste"), ("auto-transport", "garage", "Garage"),
-                          ("beaute-loisirs", "coiffeur", "Coiffeur"), ("batiment", "plombier", "Plombier"), ("batiment", "electricien", "Électricien"),
-                          ("sante", "pharmacie", "Pharmacie"), ("sante", "opticien", "Opticien"))
-        if (g, m) in PAGES_METIER)
     # Nouveaux sur l'annuaire : fiches avec `ajout` (AAAA-MM-JJ), les plus récentes d'abord, une localité différente tant que possible
     recents = sorted((e for e in ENTREPRISES if e.get("ajout")), key=lambda e: e["ajout"], reverse=True)
     choix, villes_vues = [], set()
@@ -867,10 +860,24 @@ def build():
         if e["ville"] not in villes_vues:
             choix.append(e)
             villes_vues.add(e["ville"])
-    choix = (choix + [e for e in recents if e not in choix])[:6]
-    bloc_nouveaux = ("<section class=\"nouveaux\"><h2>Nouveaux sur l'annuaire</h2><ul>" + "".join(
-        f'<li><a href="{url("/entreprise/" + e["slug"] + "/")}"><span>{esc(GROUPES[e["groupe"]]["metiers"][e["metier"]])}</span>'
-        f'<strong>{esc(e["nom"])}</strong><em>{esc(e["ville"])}</em></a></li>' for e in choix) + "</ul></section>\n") if choix else ""
+    choix = (choix + [e for e in recents if e not in choix])[:3]
+
+    def carte_nouveau(e):
+        # `vignette` : dessin SVG propre à la société (assets/vignettes/) ; sinon pictogramme de sa catégorie
+        if e.get("vignette"):
+            with open(os.path.join(ROOT, "assets", "vignettes", e["vignette"]), encoding="utf-8") as f:
+                dessin = f.read().strip()
+        else:
+            dessin = ('<svg viewBox="-24 -6 72 36" fill="none" stroke="#12372a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">'
+                      f'<circle cx="12" cy="12" r="15" fill="#fff" stroke="none"/>{ICONES_GROUPES.get(e["groupe"], "")}</svg>')
+        texte = re.split(r"(?<=\.)\s", (e.get("description") or "").strip())[0]
+        return (f'<li><a href="{url("/entreprise/" + e["slug"] + "/")}"><span class="vig" aria-hidden="true">{dessin}</span>'
+                f'<span class="corps"><span class="met">{esc(GROUPES[e["groupe"]]["metiers"][e["metier"]])} · {esc(e["ville"])}</span>'
+                f'<strong>{esc(e["nom"])}</strong>' + (f'<span class="txt">{esc(texte)}</span>' if texte else "")
+                + '<span class="voir">Voir la fiche →</span></span></a></li>')
+
+    bloc_nouveaux = ("<section class=\"nouveaux\"><h2>Nouveaux sur l'annuaire</h2><ul>"
+                     + "".join(carte_nouveau(e) for e in choix) + "</ul></section>\n") if choix else ""
     # Qui m'a appelé ? Les numéros ne sont pas écrits en clair : le fichier ne contient que leurs empreintes SHA-256
     appels = {}
     for e in ENTREPRISES:
@@ -886,15 +893,12 @@ def build():
         json.dump(appels, f, ensure_ascii=False, separators=(",", ":"))
     pictos = "".join(
         f'<li><a href="{url("/categorie/" + g + "/")}"><span class="ico"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONES_GROUPES.get(g, "")}</svg></span>'
-        f'<span class="lab">{esc(GROUPES[g]["nom"])}</span><span class="n">{len(PAR_GROUPE.get(g, []))}</span></a></li>'
-        for g in sorted(GROUPES, key=lambda g: -len(PAR_GROUPE.get(g, [])))[:6]
-    )
-    tuiles = "".join(
-        f'<li><a href="{url("/categorie/" + g + "/")}">{esc(GROUPES[g]["nom"])}</a> <span>({len(PAR_GROUPE.get(g, []))})</span></li>'
-        for g in GROUPES
+        f'<span class="lab">{esc(GROUPES[g]["nom"])}</span></a></li>'
+        # six catégories parmi les plus recherchées (choix éditorial) ; les 12 sont liées dans le texte « à propos »
+        for g in ("restauration", "sante", "batiment", "auto-transport", "beaute-loisirs", "immobilier")
     )
     top_villes = sorted(PAR_VILLE, key=lambda v: (-len(PAR_VILLE[v]), VILLES[v]))[:10]
-    par_ville = "".join(lien_ville(v) for v in sorted(top_villes, key=lambda v: VILLES[v]))
+    par_ville = "".join(lien_ville(v, False) for v in sorted(top_villes, key=lambda v: VILLES[v]))
     with open(os.path.join(ROOT, "assets", "skyline.svg"), encoding="utf-8") as f:
         skyline = f.read()
     # Arrière-plan lointain de la skyline : silhouettes pâles qui défilent moins vite que le premier plan
@@ -921,19 +925,17 @@ def build():
     <label><input id="f-tel" type="checkbox"> Avec téléphone</label>
   </div>
   <ul id="results" class="list"></ul>
-  <ul class="raccourcis" aria-label="Recherches fréquentes">{raccourcis}</ul>
   <p class="inscrire">Votre entreprise n'y est pas ? <a href="{url('/ajouter/')}">Inscription gratuite</a>.</p>
 </section>
 <section class="categories-picto" aria-label="Catégories"><ul class="picto-grid">{pictos}</ul></section>
 {banniere_accueil()}{bloc_nouveaux}<section class="parcourir">
-  <h2>Parcourir par catégorie</h2><ul class="tiles">{tuiles}</ul>
   <h2>Parcourir par localité</h2><ul class="villes-ligne">{par_ville}<li class="toutes"><a href="{url('/communes/')}">Toutes les localités →</a></li></ul>
 </section>
 <section class="about">
   <h2>L'annuaire des entreprises et des professionnels au Luxembourg</h2>
   <p>{esc(SITE_NAME)} est un annuaire gratuit qui permet de trouver rapidement une entreprise, un artisan ou un prestataire de services au Luxembourg. Chaque fiche rassemble les informations utiles : adresse, numéro de téléphone, adresse e-mail et site web.</p>
   <p>Chaque fiche est relue et validée par un humain. Oui, oui, il en reste, derrière un écran.</p>
-  <p>Utilisez la barre de recherche ou parcourez les catégories : <a href="{url('/categorie/sante/')}">santé et bien-être</a>, <a href="{url('/categorie/batiment/')}">bâtiment et artisans</a> (plombiers, électriciens, chauffagistes), <a href="{url('/categorie/restauration/')}">restauration et hôtellerie</a>, <a href="{url('/categorie/droit-finance/')}">droit, comptabilité et finance</a> (avocats, comptables, fiduciaires), <a href="{url('/categorie/immobilier/')}">immobilier</a>, <a href="{url('/categorie/informatique-web/')}">informatique et web</a>, <a href="{url('/categorie/auto-transport/')}">auto et transport</a> et bien d'autres. Vous pouvez aussi filtrer par localité, ou ne garder que les entreprises qui ont un site web, un e-mail ou un téléphone.</p>
+  <p>Utilisez la barre de recherche ou parcourez les catégories : <a href="{url('/categorie/sante/')}">santé et bien-être</a>, <a href="{url('/categorie/batiment/')}">bâtiment et artisans</a> (plombiers, électriciens, chauffagistes), <a href="{url('/categorie/restauration/')}">restauration et hôtellerie</a>, <a href="{url('/categorie/droit-finance/')}">droit, comptabilité et finance</a> (avocats, comptables, fiduciaires), <a href="{url('/categorie/immobilier/')}">immobilier</a>, <a href="{url('/categorie/informatique-web/')}">informatique et web</a>, <a href="{url('/categorie/auto-transport/')}">auto et transport</a>, <a href="{url('/categorie/commerces/')}">commerces et magasins</a>, <a href="{url('/categorie/beaute-loisirs/')}">beauté, mode et loisirs</a>, <a href="{url('/categorie/services-entreprises/')}">services aux entreprises</a>, <a href="{url('/categorie/education/')}">éducation et enfance</a> et <a href="{url('/categorie/industrie/')}">industrie</a>. Vous pouvez aussi filtrer par localité, ou ne garder que les entreprises qui ont un site web, un e-mail ou un téléphone.</p>
   <p>Vous dirigez une entreprise au Luxembourg ? <a href="{url('/ajouter/')}">L'inscription est 100 % gratuite</a>. Pour gagner en visibilité auprès des clients du Luxembourg, de la France et de la Belgique, découvrez la <a href="{url('/visibilite/')}">fiche Premium et les articles sponsorisés</a>.</p>
 </section>
 <script>window.SITE_SEARCH = "{url('/search.json')}";</script>
