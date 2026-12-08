@@ -38173,7 +38173,7 @@
   {
     "nom": "Ferme biologique Roland Scharll",
     "groupe": "industrie",
-    "metier": "fabrication",
+    "metier": "agriculture",
     "ville": "Lellingen",
     "adresse": "",
     "code_postal": "L-9760",
@@ -38548,7 +38548,7 @@
   {
     "nom": "Heinen Frères et Cie",
     "groupe": "industrie",
-    "metier": "fabrication",
+    "metier": "agriculture",
     "ville": "Gosseldange",
     "adresse": "111 Route de Mersch",
     "code_postal": "L-7432",
