@@ -307,7 +307,7 @@ def liens_sante(e):
     """Encart « Liens utiles » sous les fiches des métiers de santé seulement (médical et paramédical)."""
     if e.get("groupe") != "sante" or e.get("metier") == "association-sante":
         return ""
-    lis = "".join(f'<li><a href="{u}" rel="noopener" target="_blank">{n}</a><span>{t}</span></li>' for n, u, t in LIENS_SANTE)
+    lis = "".join(f'<li><a href="{u}" rel="nofollow noopener" target="_blank">{n}</a><span>{t}</span></li>' for n, u, t in LIENS_SANTE)
     return ('<aside class="liens-sante" aria-labelledby="ls-t"><h2 id="ls-t">Liens utiles santé</h2>'
             f'<ul>{lis}</ul></aside>')
 
