@@ -5288,15 +5288,19 @@
   },
   {
     "nom": "Brasserie Simon",
-    "groupe": "beaute-loisirs",
-    "metier": "loisirs",
+    "groupe": "industrie",
+    "metier": "brasserie",
     "ville": "Wiltz",
     "adresse": "14 Rue Joseph Simon",
     "code_postal": "L-9550",
     "site": "https://brasseriesimon.lu/",
-    "description": "Lieu de loisirs à Wiltz.",
-    "source": "OpenStreetMap",
-    "osm": "node/944883349"
+    "description": "La Brasserie Simon brasse de la bière à Wiltz, avec un savoir-faire qui remonte à 1824. L'entreprise est restée familiale depuis cinq générations. Les bureaux se trouvent au 14 rue Joseph Simon.",
+    "source": "Rédaction",
+    "osm": "node/944883349",
+    "telephone": "+352 95 80 15 1",
+    "fax": "+352 95 90 85",
+    "email": "info@brasseriesimon.lu",
+    "horaires": "Lun-Ven 07:00-12:00, 14:00-17:00"
   },
   {
     "nom": "Brasserie Terres Rouges",
@@ -15374,9 +15378,16 @@
     "code_postal": "L-9748",
     "telephone": "+352 92 93 95 70",
     "email": "info@golfclervaux.lu",
-    "description": "Hôtel ou hébergement à Eselborn.",
-    "source": "OpenStreetMap",
-    "osm": "way/93181116"
+    "description": "Le Golf de Clervaux, à Eselborn, propose un parcours de 18 trous, un putting green, un practice et un parcours compact. Sur place, le Golf Hotel et Le Bistro répondent au +352 95 84 30 : de quoi prévoir un séjour autour du golf.",
+    "source": "Rédaction",
+    "osm": "way/93181116",
+    "site": "https://www.golfclervaux.lu/",
+    "categories_sup": [
+      [
+        "beaute-loisirs",
+        "sport-plein-air"
+      ]
+    ]
   },
   {
     "nom": "Gonner Haus",
@@ -18932,9 +18943,11 @@
     "adresse": "14 Grand-Rue",
     "code_postal": "L-9710",
     "site": "https://www.hotelkoener.lu/default.aspx",
-    "description": "Hôtel ou hébergement à Clervaux.",
-    "source": "OpenStreetMap",
-    "osm": "way/810486948"
+    "description": "L'hôtel Koener est un établissement 4 étoiles situé 14 Grand-Rue, à Clervaux. Il fait partie d'Excellence Group, comme l'hôtel Le Clervaux, dans la même rue.",
+    "source": "Rédaction",
+    "osm": "way/810486948",
+    "email": "info@excellence-hotels.com",
+    "telephone": "+352 92 93 92"
   },
   {
     "nom": "Koeppe Jemp",
@@ -20355,9 +20368,10 @@
     "adresse": "9 Grand-Rue",
     "code_postal": "L-9710",
     "site": "https://www.le-clervaux.com/contact_hotel_leclervaux_luxembourg.aspx",
-    "description": "Hôtel ou hébergement à Clervaux.",
-    "source": "OpenStreetMap",
-    "osm": "way/204310498"
+    "description": "Le Clervaux est un hôtel 4 étoiles de la Grand-Rue, à Clervaux. Il fait partie d'Excellence Group, qui exploite aussi l'hôtel Koener, quelques numéros plus loin.",
+    "source": "Rédaction",
+    "osm": "way/204310498",
+    "email": "info@excellence-hotels.com"
   },
   {
     "nom": "Le Club Les Thermes",
@@ -29056,8 +29070,8 @@
     "telephone": "+352 92 17 45 1",
     "email": "info@touristcenter.lu",
     "site": "https://www.robbesscheier.lu/de",
-    "description": "Lieu de loisirs à Munshausen.",
-    "source": "OpenStreetMap",
+    "description": "La Robbesscheier, à Munshausen, propose des activités à réserver autour de la vie rurale : poterie, nourrissage des animaux de la mini-ferme, potager, boulangerie, scierie et construction en bois, laine, abeilles, bougies en cire, promenades à dos d'âne ou en charrette à cheval.",
+    "source": "Rédaction",
     "osm": "node/7576969813"
   },
   {
@@ -38257,6 +38271,125 @@
     "email": "info@campingvaldor.com",
     "site": "https://www.valdor.lu/",
     "description": "Camping 4 étoiles au bord de la Clerve, à Enscherange, avec tentes safari, tiny house, bistro et épicerie.",
+    "source": "Rédaction",
+    "ajout": "2026-12-08"
+  },
+  {
+    "nom": "No-Nail Boxes",
+    "groupe": "industrie",
+    "metier": "fabrication",
+    "ville": "Wiltz",
+    "adresse": "25 Salzbaach",
+    "code_postal": "L-9559",
+    "telephone": "+352 81 92 81 1",
+    "email": "info@nnb.lu",
+    "site": "https://no-nailboxes.com/",
+    "description": "No-Nail Boxes fabrique à Wiltz des caisses pliantes en contreplaqué renforcé d'acier, sur mesure, à usage unique ou réutilisables. Certaines versions sont certifiées pour le transport de marchandises dangereuses.",
+    "source": "Rédaction",
+    "ajout": "2026-12-08"
+  },
+  {
+    "nom": "Lifteurop",
+    "groupe": "industrie",
+    "metier": "fabrication",
+    "ville": "Wiltz",
+    "adresse": "25 Salzbaach",
+    "code_postal": "L-9559",
+    "telephone": "+352 26 95 19 1",
+    "email": "info@lifteurop.com",
+    "site": "https://lifteurop.com/",
+    "description": "Lifteurop conçoit et fournit du matériel de levage à Wiltz : élingues, palonniers, pinces de levage. L'entreprise dispose d'un bureau d'études et propose des contrôles et des réparations sur site.",
+    "source": "Rédaction",
+    "ajout": "2026-12-08"
+  },
+  {
+    "nom": "Circuit Foil",
+    "groupe": "industrie",
+    "metier": "fabrication",
+    "ville": "Wiltz",
+    "adresse": "6 Salzbaach",
+    "code_postal": "L-9559",
+    "telephone": "+352 95 75 51 1",
+    "email": "office@circuitfoil.com",
+    "site": "https://www.circuitfoil.com/",
+    "description": "Circuit Foil produit à Wiltz des feuilles de cuivre électrodéposé de 1 à 210 µm pour l'électronique : smartphones, 5G, substrats de circuits intégrés, cartes à puce. L'usine est implantée à Wiltz depuis le début des années 1960 et fait partie de Solus Advanced Materials.",
+    "source": "Rédaction",
+    "ajout": "2026-12-08"
+  },
+  {
+    "nom": "IVC Luxembourg",
+    "groupe": "industrie",
+    "metier": "fabrication",
+    "ville": "Wiltz",
+    "adresse": "26 Route de Winseler",
+    "code_postal": "L-9577",
+    "telephone": "+352 26 95 52 11",
+    "email": "info@ivcgroup.com",
+    "site": "https://www.ivcgroup.com",
+    "description": "L'usine IVC de Wiltz, anciennement Eurosol, appartient depuis 2005 au groupe IVC, spécialisé dans les revêtements de sol en vinyle. Le groupe fait partie de Mohawk Industries depuis 2015.",
+    "source": "Rédaction",
+    "ajout": "2026-12-08"
+  },
+  {
+    "nom": "Visit Wiltz - Château de Wiltz",
+    "groupe": "beaute-loisirs",
+    "metier": "loisirs",
+    "ville": "Wiltz",
+    "adresse": "35 Rue du Château",
+    "code_postal": "L-9516",
+    "telephone": "+352 95 99 39 250",
+    "email": "info@visitwiltz.lu",
+    "site": "https://www.visitwiltz.lu/",
+    "description": "Visit Wiltz accueille les visiteurs dans la cour du château de Wiltz. C'est le bon point de départ pour préparer une visite de la ville et de ses environs.",
+    "source": "Rédaction",
+    "ajout": "2026-12-08"
+  },
+  {
+    "nom": "The Family of Man",
+    "groupe": "beaute-loisirs",
+    "metier": "loisirs",
+    "ville": "Clervaux",
+    "adresse": "Château de Clervaux, Montée du Château",
+    "code_postal": "L-9712",
+    "telephone": "+352 92 96 57",
+    "email": "fom@cna.etat.lu",
+    "site": "https://www.steichencollections-cna.lu/fra/nous-visiter/1_the-family-of-man",
+    "horaires": "Mer-Dim 12:00-18:00",
+    "description": "The Family of Man, l'exposition photographique d'Edward Steichen inscrite au registre Mémoire du monde de l'UNESCO, se visite au château de Clervaux, du mercredi au dimanche. Tarif plein 6 €, réduit 4 €, gratuit jusqu'à 21 ans et avec le Kulturpass. La saison 2026 se termine le 31 décembre : vérifiez les dates avant de venir en 2027.",
+    "source": "Rédaction",
+    "ajout": "2026-12-08"
+  },
+  {
+    "nom": "Advensys Conseil",
+    "groupe": "services-entreprises",
+    "metier": "conseil",
+    "ville": "Clervaux",
+    "adresse": "34 Grand-Rue",
+    "code_postal": "L-9710",
+    "telephone": "+352 26 90 87 1",
+    "email": "contact@advensys-conseil.lu",
+    "site": "https://advensys-conseil.lu/",
+    "categories_sup": [
+      [
+        "droit-finance",
+        "comptable"
+      ]
+    ],
+    "description": "Advensys Conseil accompagne entreprises et particuliers depuis Clervaux : comptabilité, création de sociétés et de fonds, conseil fiscal, coaching, portage salarial et déclarations d'impôt des particuliers.",
+    "source": "Rédaction",
+    "ajout": "2026-12-08"
+  },
+  {
+    "nom": "Business Center Clervaux",
+    "groupe": "services-entreprises",
+    "metier": "coworking",
+    "ville": "Clervaux",
+    "adresse": "82 Grand-Rue",
+    "code_postal": "L-9711",
+    "telephone": "+352 20 40 30 75",
+    "email": "info@societe-lux.lu",
+    "site": "https://www.societe-lux.lu/",
+    "description": "Business Center Clervaux (LuxBusiness-Clervaux) aide à s'installer au Luxembourg : création et domiciliation de société, bureaux meublés, secrétariat, comptabilité et fiscalité, autorisation d'établissement, ouverture de compte bancaire et immatriculation de véhicules.",
     "source": "Rédaction",
     "ajout": "2026-12-08"
   }
