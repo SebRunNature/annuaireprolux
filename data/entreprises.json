@@ -38489,10 +38489,12 @@
     "ville": "Grass",
     "adresse": "33 Rue Charles Kieffer",
     "code_postal": "L-8389",
-    "telephone": "",
-    "description": "Hanin travaille le vitrage, les fenêtres et les portes en PVC, aluminium et acier, avec un atelier de vitrage à Grass.",
+    "telephone": "+352 26 37 59 40",
+    "description": "Hanin, maison fondée en 1905, réalise à Grass des vitrages, miroirs, fenêtres et portes sur mesure en PVC, aluminium ou acier, de la prise de mesure à la pose. En cas de bris de vitre ou de souci avec un châssis, un volet ou une porte, l'atelier propose aussi un service de dépannage.",
     "source": "Rédaction",
-    "ajout": "2026-12-08"
+    "ajout": "2026-12-08",
+    "site": "https://www.hanin.be/",
+    "horaires": "Lun-Ven 08:00-17:30"
   },
   {
     "nom": "Nexus Consulting",
@@ -38501,10 +38503,13 @@
     "ville": "Grass",
     "adresse": "4 Rue de Kleinbettingen",
     "code_postal": "L-8362",
-    "telephone": "",
-    "description": "Nexus accompagne particuliers et professionnels dans leurs projets de construction, de rénovation et de transformation, depuis Grass.",
+    "telephone": "+352 621 888 515",
+    "description": "Nexus pilote depuis Grass des projets de construction et de rénovation, avec près de 20 ans d'expérience en gestion de projets : coordination des études et des travaux, contrôle du budget et du planning, assistance au maître d'ouvrage, jusqu'à la réception et la levée des réserves.",
     "source": "Rédaction",
-    "ajout": "2026-12-08"
+    "ajout": "2026-12-08",
+    "email": "info@nexus-consulting.lu",
+    "site": "https://www.nexus-consulting.lu/",
+    "horaires": "Lun-Ven 08:00-17:00"
   },
   {
     "nom": "Fiscoges",
@@ -38513,20 +38518,42 @@
     "ville": "Grass",
     "adresse": "9 Rue Principale",
     "code_postal": "L-8362",
-    "telephone": "",
-    "description": "Fiscoges est un bureau comptable installé au 9 rue Principale, à Grass.",
+    "telephone": "+352 45 93 49",
+    "description": "Fondée en 1997, la fiduciaire Fiscoges accompagne depuis Grass les entreprises en comptabilité, fiscalité et gestion, au Luxembourg et en Belgique. Elle établit aussi les déclarations d'impôts des particuliers, belges comme luxembourgeoises.",
     "source": "Rédaction",
-    "ajout": "2026-12-08"
+    "ajout": "2026-12-08",
+    "email": "anne-lise.voz@fiscoges.lu",
+    "site": "https://fiscoges.lu/",
+    "categories_sup": [
+      [
+        "droit-finance",
+        "comptable"
+      ]
+    ]
   },
   {
     "nom": "LITA Services",
     "groupe": "services-entreprises",
-    "metier": "conseil",
+    "metier": "nettoyage",
     "ville": "Gosseldange",
     "adresse": "12 Route de Schoenfels",
     "code_postal": "L-7432",
+    "telephone": "+352 621 132 278",
+    "description": "LITA Services est une société de nettoyage installée à Gosseldange : entretien de domiciles, de bureaux et de locaux, nettoyage après travaux et repassage à domicile.",
+    "source": "Rédaction",
+    "ajout": "2026-12-08",
+    "email": "contact@litaservices.lu",
+    "site": "https://litaservices.lu/"
+  },
+  {
+    "nom": "Heinen Frères et Cie",
+    "groupe": "industrie",
+    "metier": "fabrication",
+    "ville": "Gosseldange",
+    "adresse": "111 Route de Mersch",
+    "code_postal": "L-7432",
     "telephone": "",
-    "description": "LITA Services est une société installée au 12 route de Schoenfels, à Gosseldange.",
+    "description": "Heinen Frères et Cie est une entreprise de sylviculture et d'exploitation forestière établie à Gosseldange, dans la commune de Lintgen. La société est active depuis 1993.",
     "source": "Rédaction",
     "ajout": "2026-12-08"
   }
