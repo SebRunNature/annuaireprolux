@@ -38425,7 +38425,13 @@
     "desc_seo": "Coopérative maraîchère à l'Eicherfeld : panier de légumes de saison chaque semaine d'avril à novembre, sur abonnement. Vente le samedi à Bonnevoie.",
     "description": "TERRA est une coopérative maraîchère lancée en 2014 par Sophie Pixius, Pit Reichert et Marko Anyfandakis, pionnière de l'agriculture soutenue par la communauté au Luxembourg. Son jardin se trouve à l'Eicherfeld, au nord de Luxembourg-Ville. Les légumes et herbes aromatiques y sont cultivés sans chimie, au rythme des saisons. Le principe : vous vous abonnez et recevez un panier chaque semaine, d'avril à novembre, soit environ 32 semaines. À titre indicatif, la FAQ de la coopérative annonce 1 200 € la saison pour le panier de base et 1 400 € pour la formule Farmer's Friend. Des produits en plus (pain, œufs, viande) peuvent être commandés par les membres. Vous n'êtes pas abonné ? Les non-membres peuvent aussi acheter des légumes le samedi à Bonnevoie, selon les disponibilités.",
     "source": "Rédaction",
-    "ajout": "2026-12-08"
+    "ajout": "2026-12-08",
+    "categories_sup": [
+      [
+        "industrie",
+        "agriculture"
+      ]
+    ]
   },
   {
     "nom": "Domaine Viticole Beck-Frank",
