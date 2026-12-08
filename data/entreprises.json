@@ -6357,15 +6357,17 @@
     "osm": "node/11685279215"
   },
   {
-    "nom": "Café Beim Nicole",
+    "nom": "Café-Auberge Lellger Stuff",
     "groupe": "restauration",
     "metier": "cafe",
     "ville": "Lellingen",
     "adresse": "3 Ierwescht Duerf",
     "code_postal": "L-9760",
-    "description": "Café ou bar à Lellingen.",
-    "source": "OpenStreetMap",
-    "osm": "way/225175119"
+    "description": "Café-auberge de village à Lellingen, avec une petite restauration : une halte pour les randonneurs et les cyclistes.",
+    "source": "Rédaction",
+    "osm": "way/225175119",
+    "telephone": "+352 92 05 64",
+    "site": "https://www.facebook.com/1488208471414487"
   },
   {
     "nom": "Café beim Spidol",
@@ -7474,16 +7476,17 @@
   },
   {
     "nom": "Camping Kautenbach",
-    "groupe": "commerces",
-    "metier": "alimentation",
+    "groupe": "restauration",
+    "metier": "hotel",
     "ville": "Kautenbach",
     "adresse": "3 An der Weierbaach",
     "code_postal": "L-9663",
-    "telephone": "+352-95-03-03",
-    "horaires": "Lun-Dim 08:00-11:30",
-    "description": "Commerce d'alimentation à Kautenbach.",
-    "source": "OpenStreetMap",
-    "osm": "node/6699837312"
+    "telephone": "+352 95 03 03",
+    "description": "Camping 4 étoiles au bord de la Clerve, à Kautenbach : emplacements pour tentes et camping-cars, et hébergements à louer.",
+    "source": "Rédaction",
+    "osm": "node/6699837312",
+    "email": "info@campingkautenbach.lu",
+    "site": "https://www.campingkautenbach.lu/"
   },
   {
     "nom": "Candy Factory",
@@ -16848,9 +16851,9 @@
     "code_postal": "L-9663",
     "telephone": "+352 95 85 51",
     "email": "info@hotelhuberty.com",
-    "site": "https://www.hotelhuberty.com/contact",
-    "description": "Hôtel ou hébergement à Kautenbach.",
-    "source": "OpenStreetMap",
+    "site": "https://www.hotelhuberty.com/",
+    "description": "Hôtel familial de 10 chambres avec deux restaurants à Kautenbach, près de la gare et des sentiers de l'Éislek : pratique pour arriver en train et repartir à pied.",
+    "source": "Rédaction",
     "osm": "way/642134743"
   },
   {
@@ -28000,16 +28003,33 @@
     "osm": "node/8994179680"
   },
   {
-    "nom": "Rackésmillen, Hotel",
+    "nom": "Rackésmillen, moulin à eau et auberge",
     "groupe": "restauration",
     "metier": "hotel",
     "ville": "Enscherange",
     "adresse": "2 Am Burreneck",
     "code_postal": "L-9747",
     "site": "https://www.rackesmillen.lu/",
-    "description": "Hôtel ou hébergement à Enscherange.",
-    "source": "OpenStreetMap",
-    "osm": "way/809158837"
+    "description": "La Rackésmillen, à Enscherange dans la commune de Kiischpelt, est présentée comme le plus ancien moulin à eau du Luxembourg encore en activité. Sa plus ancienne trace remonte à 1334. La famille Racké l'achète en 1920 et y moud le blé jusqu'en 1954, puis Willy Racké, meunier, l'ouvre au public en 1967. La visite guidée dure environ une heure : le guide met le moulin en marche et explique son fonctionnement et son histoire. On entend et on sent les engrenages travailler. Sur place, vous trouvez aussi une auberge, un restaurant et un gîte. Certaines chambres acceptent les chiens, une information utile si vous randonnez avec le vôtre. Bon à savoir avant de venir : réservez la visite du moulin par téléphone ou en ligne. Chaque année en août, la fête du moulin (Millefest) propose des visites guidées, des animations pour les familles et un petit marché local.",
+    "source": "Rédaction",
+    "osm": "way/809158837",
+    "slug": "rackesmillen-hotel-enscherange",
+    "index": true,
+    "telephone": "+352 92 17 45 40",
+    "email": "info@touristcenter.lu",
+    "horaires": "Mer-Dim 08:00-21:30 (cuisine 12:00-14:00, 18:00-21:00)",
+    "categories_sup": [
+      [
+        "restauration",
+        "restaurant"
+      ],
+      [
+        "beaute-loisirs",
+        "loisirs"
+      ]
+    ],
+    "titre_seo": "Rackésmillen à Enscherange : moulin à eau et auberge",
+    "desc_seo": "Visite du plus ancien moulin à eau encore en activité au Luxembourg, auberge et restaurant à Enscherange : horaires, réservation et fête du moulin en août."
   },
   {
     "nom": "Rafael Correia Paiva",
@@ -38068,6 +38088,175 @@
     "email": "ewenmarcel@hotmail.de",
     "site": "https://www.mcweyer.com/",
     "description": "Association à Weyer, dans la commune de Fischbach : école d'équitation et activités équestres.",
+    "source": "Rédaction",
+    "ajout": "2026-12-08"
+  },
+  {
+    "nom": "Blummen-Këscht Sàrl",
+    "groupe": "commerces",
+    "metier": "fleuriste",
+    "ville": "Lellingen",
+    "adresse": "19 Op den Leeën",
+    "code_postal": "L-9760",
+    "telephone": "+352 26 90 47 47",
+    "email": "info@blummen-kescht.lu",
+    "site": "https://www.blummen-kescht.lu/",
+    "description": "Fleuriste et paysagiste à Lellingen : créations florales pour les mariages, les fêtes et le deuil, plantes et aménagements extérieurs.",
+    "source": "Rédaction",
+    "ajout": "2026-12-08"
+  },
+  {
+    "nom": "R. Scharll Architecture Sàrl-S",
+    "groupe": "batiment",
+    "metier": "construction",
+    "ville": "Lellingen",
+    "adresse": "3 Op Héisbrich",
+    "code_postal": "L-9760",
+    "telephone": "+352 26 90 34 07",
+    "email": "info@scharll.lu",
+    "site": "https://www.scharll.lu/",
+    "description": "Bureau d'architecture à Lellingen, inscrit à l'OAI : conception de bâtiments, transformation et assainissement.",
+    "source": "Rédaction",
+    "ajout": "2026-12-08"
+  },
+  {
+    "nom": "Bridge International S.A.",
+    "groupe": "informatique-web",
+    "metier": "services-informatiques",
+    "ville": "Lellingen",
+    "adresse": "3 Op der Tom",
+    "code_postal": "L-9760",
+    "telephone": "",
+    "description": "Société établie à Lellingen : infrastructure informatique, traitement de données et hébergement.",
+    "source": "Rédaction",
+    "ajout": "2026-12-08"
+  },
+  {
+    "nom": "F.C. Kiischpelt Wilwerwiltz",
+    "groupe": "beaute-loisirs",
+    "metier": "sport-plein-air",
+    "ville": "Lellingen",
+    "adresse": "3A Op den Leeën",
+    "code_postal": "L-9760",
+    "telephone": "+352 691 929 677",
+    "site": "https://www.facebook.com/FC-Kiischpelt-Wlwerwolz-189780261106283/",
+    "description": "Club de football de la commune de Kiischpelt, établi à Lellingen.",
+    "source": "Rédaction",
+    "ajout": "2026-12-08"
+  },
+  {
+    "nom": "Zeimes Marc Sàrl",
+    "groupe": "auto-transport",
+    "metier": "pieces-auto",
+    "ville": "Lellingen",
+    "adresse": "",
+    "code_postal": "L-9760",
+    "telephone": "",
+    "description": "Équipements et accessoires automobiles à Lellingen, commerce et services.",
+    "source": "Rédaction",
+    "ajout": "2026-12-08"
+  },
+  {
+    "nom": "Ferme biologique Roland Scharll",
+    "groupe": "industrie",
+    "metier": "fabrication",
+    "ville": "Lellingen",
+    "adresse": "",
+    "code_postal": "L-9760",
+    "telephone": "",
+    "description": "Exploitation agricole en agriculture biologique à Lellingen, dans l'Éislek.",
+    "source": "Rédaction",
+    "ajout": "2026-12-08"
+  },
+  {
+    "nom": "Haflingerhaff Lellingen",
+    "groupe": "beaute-loisirs",
+    "metier": "sport-plein-air",
+    "ville": "Lellingen",
+    "adresse": "",
+    "code_postal": "L-9760",
+    "telephone": "",
+    "description": "Élevage de chevaux Haflinger et activités équestres à Lellingen, dont des promenades à cheval.",
+    "source": "Rédaction",
+    "ajout": "2026-12-08"
+  },
+  {
+    "nom": "Di Tam's Haustierbetreuung",
+    "groupe": "commerces",
+    "metier": "veterinaire",
+    "ville": "Lellingen",
+    "adresse": "",
+    "code_postal": "L-9760",
+    "telephone": "",
+    "description": "Garde et pension familiale pour chiens et autres animaux de compagnie à Lellingen.",
+    "source": "Rédaction",
+    "ajout": "2026-12-08"
+  },
+  {
+    "nom": "Casa Perro Animal Rescue ASBL",
+    "groupe": "commerces",
+    "metier": "veterinaire",
+    "ville": "Lellingen",
+    "adresse": "",
+    "code_postal": "L-9760",
+    "telephone": "",
+    "description": "Association de Lellingen qui recueille des chiens et les propose à l'adoption.",
+    "source": "Rédaction",
+    "ajout": "2026-12-08"
+  },
+  {
+    "nom": "Open Air Konstfestival ASBL",
+    "groupe": "beaute-loisirs",
+    "metier": "loisirs",
+    "ville": "Lellingen",
+    "adresse": "",
+    "code_postal": "L-9760",
+    "telephone": "",
+    "email": "info@konstfestival.lu",
+    "site": "https://www.konstfestival.lu/",
+    "description": "Festival d'art en plein air organisé à Lellingen le 23 juin, jour de la fête nationale. La prochaine édition est annoncée le mercredi 23 juin 2027, de 11h à 19h : une date à noter dès maintenant.",
+    "source": "Rédaction",
+    "ajout": "2026-12-08"
+  },
+  {
+    "nom": "Syndicat d'Initiative Kiischpelt",
+    "groupe": "beaute-loisirs",
+    "metier": "loisirs",
+    "ville": "Wilwerwiltz",
+    "adresse": "5 Op der Gare",
+    "code_postal": "L-9776",
+    "telephone": "+352 92 17 45 40",
+    "email": "info@sik.lu",
+    "site": "https://sik.lu/",
+    "description": "Office du tourisme local : sentiers, hébergements, événements et patrimoine du Kiischpelt. Il balise notamment les sentiers qui passent par Lellingen, connus pour la floraison des jonquilles au printemps.",
+    "source": "Rédaction",
+    "ajout": "2026-12-08"
+  },
+  {
+    "nom": "Maison de vacances Peter Knubben",
+    "groupe": "restauration",
+    "metier": "hotel",
+    "ville": "Wilwerwiltz",
+    "adresse": "20 Op Leirech",
+    "code_postal": "L-9776",
+    "telephone": "+352 691 826 738",
+    "email": "knubbenlux@pt.lu",
+    "site": "https://www.knubbenlux.nl/",
+    "description": "Maison de vacances à louer à Wilwerwiltz, pour un séjour nature et randonnée dans la vallée de la Clerve.",
+    "source": "Rédaction",
+    "ajout": "2026-12-08"
+  },
+  {
+    "nom": "Camping Val d'Or Sàrl",
+    "groupe": "restauration",
+    "metier": "hotel",
+    "ville": "Enscherange",
+    "adresse": "2 Um Gaertchen",
+    "code_postal": "L-9747",
+    "telephone": "+352 92 06 91",
+    "email": "info@campingvaldor.com",
+    "site": "https://www.valdor.lu/",
+    "description": "Camping 4 étoiles au bord de la Clerve, à Enscherange, avec tentes safari, tiny house, bistro et épicerie.",
     "source": "Rédaction",
     "ajout": "2026-12-08"
   }
