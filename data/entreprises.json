@@ -3570,10 +3570,13 @@
     "ville": "Bereldange",
     "adresse": "35 Route de Luxembourg",
     "code_postal": "L-7240",
-    "telephone": "+352 33 91 98",
-    "description": "Restaurant à Bereldange.",
-    "source": "OpenStreetMap",
-    "osm": "node/1363841772"
+    "telephone": "+352 26 33 22 22",
+    "description": "Café-brasserie à Bereldange, route de Luxembourg : cuisine de brasserie, pizzas et plats de saison, jeu de quilles et livraison.",
+    "source": "Rédaction",
+    "osm": "node/1363841772",
+    "email": "cafebrasserieberelerstuff@gmail.com",
+    "site": "https://www.berelerstuff.lu/",
+    "horaires": "Mar-Ven 09:00-00:00 ; Sam-Dim 10:00-00:00"
   },
   {
     "nom": "Berfin Grill",
@@ -21149,10 +21152,12 @@
     "adresse": "16 Route de Luxembourg",
     "code_postal": "L-7240",
     "telephone": "+352 33 99 83",
-    "site": "https://losfizio.lu/",
-    "description": "Restaurant à Bereldange.",
-    "source": "OpenStreetMap",
-    "osm": "way/120512665"
+    "site": "https://www.losfizio.lu/",
+    "description": "Restaurant italien route de Luxembourg, à Bereldange : pizzas, pâtes fraîches, viandes et poissons, avec une terrasse.",
+    "source": "Rédaction",
+    "osm": "way/120512665",
+    "email": "aadelli@pt.lu",
+    "horaires": "Mar-Ven 11:45-14:00, 18:00-21:45 ; Sam 18:00-21:45 ; Dim 12:00-14:00 ; Lun fermé"
   },
   {
     "nom": "Lo Stadio",
@@ -34962,13 +34967,15 @@
     "groupe": "restauration",
     "metier": "restaurant",
     "telephone": "+352 26 33 17 10",
-    "horaires": "Lun-Dim 12:00-15:00 ; 18:00-23:00",
-    "source": "OpenStreetMap",
+    "horaires": "Lun, Mer-Dim 10:30-14:00, 17:30-21:30 ; Mar fermé",
+    "source": "Rédaction",
     "osm": "node/1356938068",
     "ville": "Bereldange",
     "adresse": "2 Rue de Bridel",
     "code_postal": "L-7217",
-    "description": "Restaurant à Bereldange."
+    "description": "Restaurant asiatique rue de Bridel, à Bereldange : spécialités chinoises et thaïlandaises, sushis, buffet à volonté et vente à emporter.",
+    "email": "info@chezzhang.lu",
+    "site": "https://chezzhang.com/"
   },
   {
     "nom": "Les Douceurs de Sihem",
@@ -34977,11 +34984,18 @@
     "ville": "Bereldange",
     "adresse": "64 Rue du Dix Octobre",
     "code_postal": "L-7243",
-    "telephone": "+352 56 12 89",
-    "email": "sihem@ldds.lu",
-    "site": "https://ldds.nuxa.lu/",
+    "telephone": "+352 27 53 43 20",
+    "email": "douceursdesihem@gmail.com",
+    "site": "https://www.facebook.com/p/Douceurs-de-Sihem-61594290047010/",
     "description": "Restaurant, salon de petit-déjeuner et pâtisserie à Bereldange : formules du matin, pâtisseries orientales, quiches, pizzas et burgers maison, et plats sur commande comme le couscous ou le gigot d'agneau.",
-    "source": "Rédaction"
+    "source": "Rédaction",
+    "horaires": "Lun-Mer 06:30-21:00 ; Jeu-Sam 06:30-22:00 ; Dim 07:00-15:00",
+    "categories_sup": [
+      [
+        "commerces",
+        "alimentation"
+      ]
+    ]
   },
   {
     "nom": "Aux Berges (PIDAL)",
@@ -35603,12 +35617,13 @@
     "adresse": "200 Route de Luxembourg",
     "code_postal": "L-7241",
     "telephone": "+352 28 28 90 11",
-    "site": "https://www.cactus.lu/",
-    "description": "Cactus Bereldange est le supermarché Cactus de la route de Luxembourg, à Bereldange (commune de Walferdange), au nord de Luxembourg-Ville. C'est ici que tout a commencé pour l'enseigne : le 19 octobre 1967, Paul et Alfred Leesch y ont ouvert le premier supermarché Cactus. Le magasin faisait alors découvrir aux Luxembourgeois le supermarché « à l'américaine » : libre-service, caddies, large assortiment et parking, sur 1 100 m² de surface de vente avec sept caisses. Selon l'histoire de l'enseigne, Paul Leesch a choisi le nom Cactus parce qu'il se comprend dans toutes les langues. Aujourd'hui, Cactus Bereldange fait partie du réseau de supermarchés du groupe familial luxembourgeois Cactus. Les horaires d'ouverture sont indiqués sur cactus.lu. Pour comparer les promotions de Cactus avec celles des autres supermarchés avant de faire vos courses, utilisez le bouton « Comparateur de promotions ».",
+    "site": "https://www.cactus.lu/fr/nos-magasins/cactus-bereldange",
+    "description": "Cactus Bereldange est le supermarché Cactus de la route de Luxembourg, à Bereldange (commune de Walferdange), au nord de Luxembourg-Ville. C'est ici que tout a commencé pour l'enseigne : le 19 octobre 1967, Paul et Alfred Leesch y ont ouvert le premier supermarché Cactus. Le magasin faisait alors découvrir aux Luxembourgeois le supermarché « à l'américaine » : libre-service, caddies, large assortiment et parking, sur 1 100 m² de surface de vente avec sept caisses. Selon l'histoire de l'enseigne, Paul Leesch a choisi le nom Cactus parce qu'il se comprend dans toutes les langues. Aujourd'hui, Cactus Bereldange fait partie du réseau de supermarchés du groupe familial luxembourgeois Cactus. Sur place : pain, viennoiseries et pâtisseries, Bruno Coffee Shop, Point Post, distributeur Bancomat et parking. Pour comparer les promotions de Cactus avec celles des autres supermarchés avant de faire vos courses, utilisez le bouton « Comparateur de promotions ».",
     "source": "Rédaction",
     "enseigne_magasin": "cactus",
     "bouton_promo": true,
-    "index": true
+    "index": true,
+    "horaires": "Lun-Ven 08:00-20:00 ; Sam 08:00-19:00 ; Dim 08:00-13:00"
   },
   {
     "nom": "Cactus Bettembourg",
@@ -37657,5 +37672,66 @@
     "vignette": "ds-phoenix.svg",
     "source": "Rédaction",
     "ajout": "2026-12-08"
+  },
+  {
+    "nom": "Fischer ACG Bereldange",
+    "groupe": "commerces",
+    "metier": "alimentation",
+    "ville": "Bereldange",
+    "adresse": "107 Route de Luxembourg",
+    "code_postal": "L-7241",
+    "telephone": "+352 27 84 95 09",
+    "site": "https://fischer1913.com/fr-lu/nos-salons/fischer-acg-bereldange",
+    "horaires": "Lun-Ven 06:00-20:00 ; Sam-Dim 07:00-20:00",
+    "description": "Boulangerie-pâtisserie Fischer à Bereldange : pains, viennoiseries, pâtisseries et sandwichs, avec un salon pour consommer sur place. Ouvert aussi le dimanche.",
+    "source": "Rédaction",
+    "ajout": "2026-12-08",
+    "vignette": "fischer-bereldange.svg"
+  },
+  {
+    "nom": "Igorance les Créateurs",
+    "groupe": "beaute-loisirs",
+    "metier": "coiffeur",
+    "ville": "Bereldange",
+    "adresse": "71 Rue de Bridel",
+    "code_postal": "L-7217",
+    "telephone": "+352 33 66 43",
+    "email": "igor.lachwa@gmail.com",
+    "site": "https://www.igorance.lu/bereldange/",
+    "horaires": "Mar-Ven 10:00-19:00 ; Sam 09:00-17:00 ; Dim-Lun fermé",
+    "description": "Salon de coiffure mixte rue de Bridel, à Bereldange : coupe et coloration, avec réservation en ligne sur Salonkee.",
+    "source": "Rédaction",
+    "ajout": "2026-12-08",
+    "vignette": "igorance.svg"
+  },
+  {
+    "nom": "Leeloo by Chris",
+    "groupe": "beaute-loisirs",
+    "metier": "coiffeur",
+    "ville": "Bereldange",
+    "adresse": "12 Route de Luxembourg",
+    "code_postal": "L-7240",
+    "telephone": "+352 33 58 85",
+    "site": "http://leeloobychris.com/",
+    "horaires": "Mar-Ven 09:00-18:00 ; Sam 08:30-16:00",
+    "description": "Coiffure mixte à Bereldange : lissage, botox capillaire, extensions et visagisme. Rendez-vous via Salonkee.",
+    "source": "Rédaction",
+    "ajout": "2026-12-08",
+    "vignette": "leeloo.svg"
+  },
+  {
+    "nom": "Boissenet & MM",
+    "groupe": "beaute-loisirs",
+    "metier": "coiffeur",
+    "ville": "Bereldange",
+    "adresse": "1A Route de Luxembourg",
+    "code_postal": "L-7240",
+    "telephone": "+352 33 38 21",
+    "site": "https://salonkee.lu/salon/boissenetmm?lang=fr",
+    "horaires": "Mar-Jeu 09:00-18:00 ; Ven 09:00-19:30 ; Sam 09:00-16:00",
+    "description": "Salon de coiffure pour femmes, hommes et enfants à Bereldange : coloration, balayage, barbe et onglerie.",
+    "source": "Rédaction",
+    "ajout": "2026-12-08",
+    "vignette": "boissenet.svg"
   }
 ]
