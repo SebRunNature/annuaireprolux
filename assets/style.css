@@ -410,3 +410,7 @@ main .e404 p, main .e404 .lead { text-align: center; hyphens: none; }
 .hero.hero-plx { padding-bottom: 300px; }
 .hero-plx .plx-l.plx-photo { top: 150px; background: linear-gradient(#0b2a1e 0, rgba(11, 42, 30, .55) 55px, rgba(11, 42, 30, 0) 150px), url(hero-pont-adolphe.webp) center top / cover no-repeat; }
 @media (max-width: 640px) { .hero.hero-plx { padding-bottom: 250px; } .hero-plx .plx-l.plx-photo { top: 270px; background: linear-gradient(#0b2a1e 0, rgba(11, 42, 30, 0) 60px), url(hero-pont-adolphe.webp) 22% top / cover no-repeat; } }
+
+/* Logo de l'en-tête */
+.brand img { display: block; width: auto; height: 52px; }
+@media (max-width: 760px) { .brand img { height: 44px; } }

@@ -372,7 +372,7 @@ def page(titre, description, chemin, corps, extra_head="", noindex=False, classe
 <body{(f' class="{classe_body}"' if classe_body else "")}>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="{url('/')}"><img src="{url('/favicon.svg')}" alt="" width="32" height="32">{esc(SITE_NAME)}</a>
+    <a class="brand" href="{url('/')}"><img src="{url('/logo-annuaire-pro-luxembourg.png')}" alt="Annuaire Pro Luxembourg, annuaire des entreprises et des professionnels" width="265" height="52"></a>
     <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-principal"><span></span><span></span><span></span></button>
     {recherche_entete}
     <nav id="menu-principal">
@@ -760,6 +760,7 @@ def build():
     # CSS + recherche
     shutil.copy(os.path.join(ROOT, "assets", "style.css"), os.path.join(OUT, "style.css"))
     shutil.copy(os.path.join(ROOT, "assets", "hero-pont-adolphe.webp"), os.path.join(OUT, "hero-pont-adolphe.webp"))
+    shutil.copy(os.path.join(ROOT, "assets", "logo-annuaire-pro-luxembourg.png"), os.path.join(OUT, "logo-annuaire-pro-luxembourg.png"))
     shutil.copy(os.path.join(ROOT, "assets", "search.js"), os.path.join(OUT, "search.js"))
     shutil.copy(os.path.join(ROOT, "assets", "contact.js"), os.path.join(OUT, "contact.js"))
     shutil.copy(os.path.join(ROOT, "assets", "recherche-entete.js"), os.path.join(OUT, "recherche-entete.js"))
