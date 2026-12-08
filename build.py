@@ -1077,8 +1077,8 @@ def build():
 <dl class="infos">{''.join(lignes)}</dl>
 <p class="small">Une information est incorrecte ? <a href="{url('/ajouter/')}">Écrivez-nous</a> pour la corriger ou la supprimer.</p>
 """
-        ecrire(ch, page(f"{e['nom']} – {e['metier_nom']} à {e['ville']}",
-                        f"{e['nom']} : {e['metier_nom'].lower()} à {e['ville']}. Adresse, téléphone et site web.",
+        ecrire(ch, page(e.get("titre_seo") or f"{e['nom']} – {e['metier_nom']} à {e['ville']}",
+                        e.get("desc_seo") or f"{e['nom']} : {e['metier_nom'].lower()} à {e['ville']}. Adresse, téléphone et site web.",
                         ch, corps, extra_head=extra, noindex=not e["indexable"]))
 
     # Ajouter

@@ -8638,10 +8638,11 @@
     "code_postal": "L-8508",
     "telephone": "+352 23 62421",
     "site": "https://www.cmred.lu",
-    "description": "Médecin généraliste à Redange.",
-    "source": "OpenStreetMap",
+    "description": "Cabinet médical situé au 18, rue de la Piscine à Redange-sur-Attert. Les horaires variant d'une source à l'autre, appelez le centre ou consultez son site avant de vous déplacer.",
+    "source": "Rédaction",
     "osm": "way/127880116",
-    "horaires": "Lun-Sam 07:00-20:00"
+    "titre_seo": "Centre Médical Redange : téléphone et adresse",
+    "desc_seo": "Cabinet médical au 18, rue de la Piscine à Redange-sur-Attert : numéro de téléphone, adresse, itinéraire et site web du centre."
   },
   {
     "nom": "Centre Médico Dentaire Kehlen",
@@ -11613,7 +11614,9 @@
     "site": "https://www.doctena.lu/fr/",
     "description": "Doctena est une plateforme luxembourgeoise de prise de rendez-vous médicaux en ligne, lancée en 2013 par Patrick Kersten, Marc Molitor et Alain Fontaine. Le site doctena.lu permet de trouver un praticien par spécialité ou par nom, puis de filtrer par lieu, par langue et par disponibilité. Les créneaux affichés sont ceux de l'agenda du médecin, en temps réel. Le patient choisit une date et une heure, réserve, puis reçoit une confirmation par e-mail ou par SMS et un rappel avant sa visite. Il est possible de prendre rendez-vous pour une autre personne, et d'annuler ou de reporter un rendez-vous depuis son compte, sans frais. D'après le site, aucun compte n'est requis pour réserver et le service est gratuit pour les patients.\n\nDoctena indique plus de 10 000 praticiens, plus de 100 spécialités (médecine générale, dentisterie, kinésithérapie, psychologie, gynécologie, ophtalmologie, ORL…) et plus de 55 langues parlées. Le site propose aussi un annuaire médical et paramédical classé par région (Luxembourg-Ville, Esch-sur-Alzette, Differdange, Dudelange, Ettelbruck, Diekirch…), ainsi que des pages pour trouver les médecins, les hôpitaux et les pharmacies de garde. Les professionnels de santé peuvent rejoindre l'offre Doctena Pro. En cas d'urgence, le site rappelle de composer le 112.",
     "source": "Rédaction",
-    "index": true
+    "index": true,
+    "titre_seo": "Doctena Luxembourg : rendez-vous médical en ligne",
+    "desc_seo": "Comment fonctionne Doctena au Luxembourg : trouver un praticien, réserver, annuler ou reporter un rendez-vous, médecins et pharmacies de garde."
   },
   {
     "nom": "Docteur Camille Leveque",
@@ -18664,9 +18667,11 @@
     "telephone": "+352 26 55 04 26",
     "site": "https://www.king-jouet.lu/magasins/es-esch-sur-alzette/magasin-foetz-1350.htm",
     "horaires": "Lun-Ven 09:30-19:00 ; Sam 09:00-19:00",
-    "description": "Magasin de sport et loisirs à Foetz.",
-    "source": "OpenStreetMap",
-    "osm": "node/919616349"
+    "description": "King Jouet est un magasin de jeux et de jouets installé au 5, rue du Brill, dans la zone commerciale de Foetz.",
+    "source": "Rédaction",
+    "osm": "node/919616349",
+    "titre_seo": "King Jouet Foetz : horaires, adresse et téléphone",
+    "desc_seo": "Magasin de jouets King Jouet au 5, rue du Brill à Foetz : horaires d'ouverture, numéro de téléphone, itinéraire et page officielle."
   },
   {
     "nom": "Kinnen",
@@ -35158,7 +35163,9 @@
     "source": "Rédaction",
     "enseigne_magasin": "lidl",
     "bouton_promo": true,
-    "index": true
+    "index": true,
+    "titre_seo": "Lidl Beggen : adresse du magasin, 182 rue de Beggen",
+    "desc_seo": "Le Lidl de Luxembourg-Beggen, près de Bereldange et Walferdange : adresse, itinéraire, page officielle du magasin et comparateur de promos."
   },
   {
     "nom": "Lidl Strassen",
@@ -35341,7 +35348,9 @@
     "source": "Rédaction",
     "enseigne_magasin": "aldi",
     "bouton_promo": true,
-    "index": true
+    "index": true,
+    "titre_seo": "ALDI Gasperich : adresse, rue Christophe Plantin",
+    "desc_seo": "Le supermarché ALDI de Luxembourg-Gasperich, 9 rue Christophe Plantin : adresse, itinéraire, recherche de magasins ALDI et comparateur de promos."
   },
   {
     "nom": "ALDI Bertrange",
@@ -35917,7 +35926,9 @@
     "enseigne_magasin": "delhaize",
     "bouton_promo": true,
     "index": true,
-    "telephone": "+352 26 95 25"
+    "telephone": "+352 26 95 25",
+    "titre_seo": "Delhaize Pommerloch : téléphone et adresse",
+    "desc_seo": "Supermarché Delhaize au 19, route de Bastogne à Pommerloch : téléphone, e-mail du service client, adresse et itinéraire."
   },
   {
     "nom": "Delhaize Schengen",
@@ -36948,7 +36959,9 @@
     "source": "Rédaction",
     "enseigne_magasin": "leclerc",
     "bouton_promo": true,
-    "index": true
+    "index": true,
+    "titre_seo": "E.Leclerc Bertrange City Concorde : horaires et dimanche",
+    "desc_seo": "Hypermarché E.Leclerc au City Concorde, route de Longwy : horaires, ouverture le dimanche de 10 h à 19 h, téléphone et adresse."
   },
   {
     "nom": "E.Leclerc Foetz",
@@ -36965,7 +36978,9 @@
     "source": "Rédaction",
     "enseigne_magasin": "leclerc",
     "bouton_promo": true,
-    "index": true
+    "index": true,
+    "titre_seo": "E.Leclerc Foetz : horaires, dimanche et téléphone",
+    "desc_seo": "Hypermarché E.Leclerc, 11 rue du Brill à Foetz : horaires de la semaine, ouverture le dimanche matin, téléphone et adresse."
   },
   {
     "nom": "E.Leclerc Luxembourg-Gasperich",

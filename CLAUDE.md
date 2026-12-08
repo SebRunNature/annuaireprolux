@@ -21,6 +21,7 @@ Site : https://annuaireproluxembourg.eu (GitHub Pages, branche main, dossier /do
 - Liens vers l'agence (agence-r-p-visibility.eu) : **toujours en rel="nofollow noopener"** partout ailleurs que sur sa fiche : pied de page (colonne Agence R-P Visibility et « Édité par »), mentions légales, lien d'auteur des articles, bio d'auteur, liens dans le texte des articles (fonction `est_agence()` dans build.py, appliquée automatiquement). Le lien « Site web » de sa fiche est le seul lien dofollow de l'annuaire vers l'agence.
 - Indexation : une fiche est indexée si premium, ou `index: true`, ou si au moins `seuil_index` (3) infos parmi téléphone, email, site, horaires, description > 60 car. Sinon noindex + hors sitemap.
 - Aucune statistique ni donnée inventée.
+- Titre et description Google sur mesure (8 déc. 2026) : champs facultatifs `titre_seo` et `desc_seo` d'une fiche, pour les pages à beaucoup d'impressions et peu de clics (Search Console). N'annoncer que ce que la page affiche vraiment, sans fait non vérifié. Mesurer sur 3 à 4 semaines avant de retoucher.
 
 ## Données
 - Import OSM : l'utilisateur exporte un JSON depuis overpass-turbo.eu (overpass-api.de est bloqué), puis `python3 -I tools/import_osm.py <export.json>`. Montrer le lot à l'utilisateur avant publication.
