@@ -431,8 +431,8 @@ main .e404 p, main .e404 .lead { text-align: center; hyphens: none; }
 .parcourir-2 .villes-ligne { margin: 0; }
 .pastilles { margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .pastille { display: inline-block; padding: 6px 14px; border-radius: 999px; background: #e3f1ea; color: var(--accent); border: 1px solid #cfe3d9; font-size: .92rem; font-weight: 600; text-decoration: none; }
-.pastille:hover, .pastille:focus-visible { background: var(--accent); color: #fff; text-decoration: none; }
 .pastille.toutes { background: #fff; }
+.pastille:hover, .pastille:focus-visible, .pastille.toutes:hover, .pastille.toutes:focus-visible { background: var(--accent); color: #fff; text-decoration: none; }
 .cartes-cat { list-style: none; margin: 24px 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 14px; }
 @media (min-width: 760px) { .cartes-cat { grid-template-columns: 1fr 1fr; } }
 .carte-cat { background: #f1f7f4; border: 1px solid #cfe3d9; border-radius: 12px; padding: 16px 18px; text-align: left; }
