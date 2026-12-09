@@ -620,6 +620,78 @@ def intro_ville(vs):
     return f'<p class="intro">{t1} {t2} {t3} {t4}</p><p class="intro">{t5}</p>'
 
 
+FAQ_ELECTRICIEN = ("Comment reconnaître un bon électricien ?",
+    "Trois repères : le respect des règles (une entreprise en ordre sur le plan légal), un devis clair et détaillé, et le soin apporté à la sécurité de l'installation. "
+    "Un site web soigné et une fiche Google bien présentée peuvent aussi donner une idée du sérieux de l'entreprise, tout comme un numéro luxembourgeois (+352). "
+    "Ce sont des repères, pas une garantie : l'annuaire ne teste pas les entreprises.")
+FAQ_PLOMBIER = ("Comment choisir un bon plombier au Luxembourg ?",
+    "Commencez par vérifier qu'il dispose d'une autorisation d'établissement et qu'il est inscrit au Registre de commerce et des sociétés (RCS). "
+    "Ces informations figurent normalement sur son site web, avec des mentions légales. Une adresse e-mail professionnelle et un numéro de téléphone luxembourgeois sont aussi bon signe. "
+    "Là encore, ce sont des repères : l'annuaire ne teste pas les entreprises.")
+
+
+def faq_bloc(questions):
+    """Questions-réponses visibles + données structurées FAQPage (le texte du JSON-LD est identique au texte affiché)."""
+    if not questions:
+        return "", ""
+    html = "".join(f'<details class="faq-q"><summary>{esc(q)}</summary><p>{esc(r)}</p></details>' for q, r in questions)
+    ld = {"@context": "https://schema.org", "@type": "FAQPage",
+          "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": r}} for q, r in questions]}
+    return (f'<h3>Questions fréquentes</h3>{html}',
+            '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + "</script>")
+
+
+def _top_metiers(fiches, k):
+    mets = defaultdict(int)
+    for e in fiches:
+        mets[(e["groupe"], e["metier"])] += 1
+    top = sorted(mets, key=lambda x: (-mets[x], GROUPES[x[0]]["metiers"][x[1]]))[:k]
+    return [((g, m), mets[(g, m)]) for g, m in top], len(mets)
+
+
+def intro_groupe(g):
+    fiches = PAR_GROUPE[g]
+    nom = esc(GROUPES[g]["nom"])
+    top, nm = _top_metiers(fiches, 3)
+    top_txt = _liste_fr([
+        (f'<a href="{url("/categorie/" + k[0] + "/" + k[1] + "/")}">{esc(GROUPES[k[0]]["metiers"][k[1]].lower())}</a>' if k in PAGES_METIER
+         else esc(GROUPES[k[0]]["metiers"][k[1]].lower())) + f" ({c})" for k, c in top])
+    nv = len({e["ville_slug"] for e in fiches})
+    return (f'<h2>Trouver un professionnel : {nom.lower()}</h2>'
+            f'<p class="intro">Cette catégorie réunit {_pl(len(fiches), "fiche", "fiches")} dans {_pl(nm, "métier", "métiers")} et {_pl(nv, "localité", "localités")}. '
+            f'Les plus représentés : {top_txt}. {_phrase_contacts(fiches)} '
+            f'Chaque fiche ouvre une page détaillée, avec l\'adresse et les coordonnées affichées au clic.</p>')
+
+
+def bas_groupe(g):
+    fiches = PAR_GROUPE[g]
+    nom = esc(GROUPES[g]["nom"]).lower()
+    metiers = [f'<a href="{url("/categorie/" + g + "/" + m + "/")}">{esc(lib.lower())}</a>' for m, lib in GROUPES[g]["metiers"].items() if (g, m) in PAGES_METIER]
+    qs = [FAQ_PLOMBIER, FAQ_ELECTRICIEN] if g == "batiment" else []
+    faq, ld = faq_bloc(qs)
+    liste_m = f" Vous y trouverez notamment : {_liste_fr(metiers)}." if metiers else ""
+    exemples = (" Un plombier pour dépanner vos toilettes, un électricien pour brancher un lustre dans votre salon : c'est le genre de recherche que l'annuaire sert."
+                if g == "batiment" else "")
+    html = (f'<section class="bas-page"><h2>Ce que vous trouverez dans la catégorie {nom}</h2>'
+            f'<p>Cet annuaire gratuit rassemble des entreprises et des professionnels du Luxembourg.{liste_m}{exemples} '
+            f'Utilisez la barre de recherche de l\'accueil pour affiner par métier ou par localité, ou parcourez <a href="{url("/categorie/")}">toutes les catégories</a>. '
+            f'Votre entreprise manque ? <a href="{url("/ajouter/")}">Ajoutez-la gratuitement</a>.</p>{faq}</section>')
+    return html, ld
+
+
+def bas_ville(vs):
+    fiches = PAR_VILLE[vs]
+    nom = esc(VILLES[vs])
+    top, _ = _top_metiers(fiches, 5)
+    liens = _liste_fr([
+        (f'<a href="{url("/categorie/" + k[0] + "/" + k[1] + "/")}">{esc(GROUPES[k[0]]["metiers"][k[1]].lower())}</a>' if k in PAGES_METIER
+         else esc(GROUPES[k[0]]["metiers"][k[1]].lower())) for k, c in top])
+    return (f'<section class="bas-page"><h2>Ce que vous trouverez à {nom}</h2>'
+            f'<p>Cette page rassemble les entreprises de {nom} présentes dans l\'annuaire, par exemple {liens}. '
+            f'Besoin d\'un professionnel dans une autre commune ? Consultez la <a href="{url("/communes/")}">liste des localités</a> '
+            f'ou parcourez <a href="{url("/categorie/")}">toutes les catégories</a>.</p></section>')
+
+
 def liste(entreprises):
     if not entreprises:
         return "<p>Aucune entreprise pour le moment.</p>"
@@ -762,7 +834,7 @@ def banniere_accueil():
             f'<p class="libre">Cet emplacement est disponible pour votre entreprise. <a href="{url("/annonce/")}">Affichez votre annonce ici »</a></p></section>\n')
 
 
-def ecrire_liste(ch, items, titre, description, crumbs, h1, intro, noindex=False):
+def ecrire_liste(ch, items, titre, description, crumbs, h1, intro, noindex=False, bas="", extra_head=""):
     """Écrit une page de liste, découpée en pages de PAR_PAGE fiches (/…/page/2/, etc.).
     Mise en page : colonne de liste (fil d'Ariane, titre, nombre d'entreprises) + colonne « Annonces ».
     `intro` = textes d'introduction, affichés seulement sur la page 1."""
@@ -773,11 +845,11 @@ def ecrire_liste(ch, items, titre, description, crumbs, h1, intro, noindex=False
         chemin = ch if n == 1 else f"{ch}page/{n}/"
         morceau = items[(n - 1) * PAR_PAGE: n * PAR_PAGE]
         milieu = intro if n == 1 else f'<p class="small">Page {n} sur {total}</p>'
-        corps = (f'<div class="mise-en-page"><div class="col-liste">{tete}{milieu}{liste(morceau)}{pagination(ch, n, total)}</div>'
+        corps = (f'<div class="mise-en-page"><div class="col-liste">{tete}{milieu}{liste(morceau)}{pagination(ch, n, total)}{bas if n == 1 else ""}</div>'
                  f'{annonces_html(items)}</div>')
         t = titre if n == 1 else f"{titre} (page {n})"
         d = description if n == 1 else f"{description} Page {n} sur {total}."
-        ecrire(chemin, page(f"{t} – {SITE_NAME}", d, chemin, corps, noindex=noindex, classe_body="liste"))
+        ecrire(chemin, page(f"{t} – {SITE_NAME}", d, chemin, corps, extra_head=extra_head if n == 1 else "", noindex=noindex, classe_body="liste"))
 
 
 def ecrire(chemin, contenu):
@@ -935,6 +1007,8 @@ def build():
         # six catégories parmi les plus recherchées (choix éditorial) ; les 12 sont liées dans le texte « à propos »
         for g in ("restauration", "sante", "batiment", "auto-transport", "beaute-loisirs", "immobilier")
     )
+    autres_cats = "".join(f'<a class="pastille" href="{url("/categorie/" + g + "/")}">{esc(GROUPES[g]["nom"])}</a>'
+                          for g in ("commerces", "droit-finance", "informatique-web", "services-entreprises", "education", "industrie") if PAR_GROUPE.get(g))
     top_villes = sorted(PAR_VILLE, key=lambda v: (-len(PAR_VILLE[v]), VILLES[v]))[:10]
     par_ville = "".join(lien_ville(v, False) for v in sorted(top_villes, key=lambda v: VILLES[v]))
     with open(os.path.join(ROOT, "assets", "skyline.svg"), encoding="utf-8") as f:
@@ -966,8 +1040,9 @@ def build():
   <p class="inscrire">Votre entreprise n'y est pas ? <a href="{url('/ajouter/')}">Inscription gratuite</a>.</p>
 </section>
 <section class="categories-picto" aria-label="Catégories"><ul class="picto-grid">{pictos}</ul></section>
-{banniere_accueil()}{bloc_nouveaux}<section class="parcourir">
-  <h2>Parcourir par localité</h2><ul class="villes-ligne">{par_ville}<li class="toutes"><a href="{url('/communes/')}">Toutes les localités →</a></li></ul>
+{banniere_accueil()}{bloc_nouveaux}<section class="parcourir parcourir-2">
+  <div class="boite"><h2>Parcourir par catégorie</h2><p class="pastilles">{autres_cats}<a class="pastille toutes" href="{url('/categorie/')}">Toutes les catégories →</a></p></div>
+  <div class="boite"><h2>Parcourir par localité</h2><ul class="villes-ligne">{par_ville}<li class="toutes"><a href="{url('/communes/')}">Toutes les localités →</a></li></ul></div>
 </section>
 <section class="about">
   <h2>L'annuaire des entreprises et des professionnels au Luxembourg</h2>
@@ -983,6 +1058,26 @@ def build():
     ecrire("/", page(f"{SITE_NAME} – L'annuaire des professionnels au Luxembourg",
                      "Trouvez une entreprise au Luxembourg par métier ou par localité : coordonnées, site web et e-mail.",
                      "/", corps))
+
+    # Page « Toutes les catégories »
+    cartes = ""
+    for g, info in GROUPES.items():
+        if not PAR_GROUPE.get(g):
+            continue
+        ms = "".join(f'<a class="pastille" href="{url("/categorie/" + g + "/" + m + "/")}">{esc(lib)}</a>'
+                     for m, lib in info["metiers"].items() if (g, m) in PAGES_METIER)
+        cartes += (f'<li class="carte-cat"><a class="carte-titre" href="{url("/categorie/" + g + "/")}"><span class="ico"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONES_GROUPES.get(g, "")}</svg></span>'
+                   f'<span>{esc(info["nom"])}</span><span class="n">{_pl(len(PAR_GROUPE[g]), "fiche", "fiches")}</span></a>'
+                   f'<p class="pastilles">{ms}</p></li>')
+    urls.append("/categorie/")
+    ecrire("/categorie/", page(f"Toutes les catégories – {SITE_NAME}",
+                               "Toutes les catégories de l'annuaire des entreprises et des professionnels du Luxembourg : santé, bâtiment, restauration, commerces, immobilier et plus.",
+                               "/categorie/",
+                               f'<p class="crumbs"><a href="{url("/")}">Accueil</a> › Catégories</p><h1>Toutes les catégories</h1>'
+                               f'<p class="intro">L\'annuaire classe les entreprises du Luxembourg en {len(GROUPES)} catégories, elles-mêmes découpées en métiers. '
+                               f'Choisissez une catégorie pour voir ses fiches, ou un métier pour aller directement à la liste. '
+                               f'Vous préférez chercher par commune ? Voyez la <a href="{url("/communes/")}">liste des localités</a>.</p>'
+                               f'<ul class="cartes-cat">{cartes}</ul>'))
 
     # Groupes (12 catégories principales)
     for g, info in GROUPES.items():
@@ -1001,9 +1096,10 @@ def build():
             corps = haut + (f'<p class="chips">{chips}</p>' if chips else "") + f'<p>Les premières entreprises arrivent bientôt. <a href="{url("/ajouter/")}">Ajoutez la vôtre gratuitement.</a></p>'
             ecrire(ch, page(f"{info['nom']} au Luxembourg – {SITE_NAME}", desc, ch, corps, noindex=True))
         else:
+            bas, ld = bas_groupe(g)
             ecrire_liste(ch, items, f"{info['nom']} au Luxembourg", desc,
-                         f'<a href="{url("/")}">Accueil</a> › {esc(info["nom"])}', f'{esc(info["nom"])} au Luxembourg',
-                         f'<p class="chips">{chips}</p>' if chips else "")
+                         f'<a href="{url("/")}">Accueil</a> › <a href="{url("/categorie/")}">Catégories</a> › {esc(info["nom"])}', f'{esc(info["nom"])} au Luxembourg',
+                         (f'<p class="chips">{chips}</p>' if chips else "") + intro_groupe(g), bas=bas, extra_head=ld)
 
     # Métiers (seulement à partir de SEUIL fiches)
     # Textes sur mesure facultatifs (data/intros.json, clé "groupe/metier")
@@ -1012,13 +1108,16 @@ def build():
     for (g, m) in PAGES_METIER:
         ch = f"/categorie/{g}/{m}/"
         urls.append(ch)
+        faq_m, ld_m = faq_bloc([{"plombier": FAQ_PLOMBIER, "electricien": FAQ_ELECTRICIEN}[m]] if g == "batiment" and m in ("plombier", "electricien") else [])
+        bas_m = f'<section class="bas-page">{faq_m}</section>' if faq_m else ""
         lib = GROUPES[g]["metiers"][m]
         perso = intros.get(f"{g}/{m}", {})
         ecrire_liste(ch, PAR_METIER[(g, m)], perso.get("titre", f"{lib} au Luxembourg"),
                      perso.get("desc", f"Annuaire : {lib.lower()} au Luxembourg. Coordonnées, téléphone et site web."),
                      f'<a href="{url("/")}">Accueil</a> › <a href="{url("/categorie/" + g + "/")}">{esc(GROUPES[g]["nom"])}</a> › {esc(lib)}',
                      f"{esc(lib)} au Luxembourg",
-                     "".join(f'<p class="intro">{esc(t)}</p>' for t in perso["paragraphes"]) if perso else intro_metier(g, m))
+                     "".join(f'<p class="intro">{esc(t)}</p>' for t in perso["paragraphes"]) if perso else intro_metier(g, m),
+                     bas=bas_m, extra_head=ld_m)
 
     # Localités (seulement à partir de SEUIL fiches)
     for v in PAGES_VILLE:
@@ -1027,7 +1126,7 @@ def build():
         ecrire_liste(ch, PAR_VILLE[v], f"Entreprises à {VILLES[v]}",
                      f"Annuaire des entreprises et professionnels à {VILLES[v]} (Luxembourg).",
                      f'<a href="{url("/")}">Accueil</a> › <a href="{url("/communes/")}">Localités</a> › {esc(VILLES[v])}',
-                     f"Entreprises à {esc(VILLES[v])}", intro_ville(v))
+                     f"Entreprises à {esc(VILLES[v])}", f"<h2>Les entreprises à {esc(VILLES[v])}</h2>" + intro_ville(v), bas=bas_ville(v))
 
     # Liste de toutes les localités
     toutes = "".join(lien_ville(v) for v in sorted(PAR_VILLE, key=lambda v: VILLES[v]))
