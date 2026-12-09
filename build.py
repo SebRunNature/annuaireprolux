@@ -151,6 +151,33 @@ def article_fiche(e):
 
 
 
+ACTIVITES_REFUSEES = [
+    "les jeux d'argent, les paris et les casinos en ligne",
+    "les produits et services illicites (stupéfiants, armes, contrefaçons)",
+    "les contenus et services pour adultes",
+    "les arnaques et promesses d'argent facile (pyramides, « revenus garantis »)",
+    "les crédits et placements financiers proposés sans autorisation",
+    "les produits de santé aux promesses miraculeuses",
+    "les faux avis, l'achat d'abonnés et les faux comptes",
+    "les contenus haineux, discriminatoires ou violents",
+]
+
+
+def activites_refusees():
+    """Liste (non exhaustive) des activités refusées, en une phrase : même texte partout sur le site."""
+    return "; ".join(ACTIVITES_REFUSEES)
+
+
+def encart_conditions():
+    """Encart « Avant de vous inscrire » (page Référencer mon entreprise)."""
+    return ('<div class="aj-conditions" id="conditions"><h2>Avant de vous inscrire</h2>'
+            "<ul><li><strong>Entreprises établies au Luxembourg uniquement.</strong> Toute demande d'une entreprise d'un autre pays est supprimée.</li>"
+            "<li><strong>Activités refusées</strong> (liste non exhaustive) :<ul class=\"refus\">"
+            + "".join(f"<li>{x[0].upper() + x[1:]}</li>" for x in ACTIVITES_REFUSEES) + "</ul></li>"
+            "<li>Nous nous réservons le droit de refuser ou de supprimer toute fiche, sans préavis.</li></ul></div>")
+
+
+
 def rel_lien(href, rel, annonceur=None, rel_autres="noopener"):
     """rel d'un lien externe. Sans `annonceur` : `rel` pour tous (comportement historique).
     Avec `annonceur` (domaines séparés par des virgules) : `rel` (sponsored) seulement pour ces domaines,
@@ -1364,33 +1391,53 @@ def build():
 </form>
 </div>
 <aside class="aj-fun">
-  <div class="aj-svg"><svg viewBox="0 0 680 380" role="img" aria-labelledby="aj-t aj-d"><title id="aj-t">Deux boutiques côte à côte</title><desc id="aj-d">À gauche, une boutique grise au visage perplexe. À droite, une boutique verte présente dans l'annuaire, avec une épingle de localisation et un sourire discret.</desc>
-<rect x="30" y="322" width="620" height="6" rx="3" fill="#cfd8d3"/>
-<rect x="50" y="150" width="240" height="172" rx="6" fill="#f1f1ef" stroke="#8a8f8c" stroke-width="2"/>
-<path d="M38 150 L56 100 L284 100 L302 150 Z" fill="#fff" stroke="#8a8f8c" stroke-width="2"/>
-<path d="M56 100 L86 100 L78 150 L38 150 Z" fill="#c9ccca"/><path d="M126 100 L186 100 L182 150 L122 150 Z" fill="#c9ccca"/><path d="M226 100 L284 100 L302 150 L222 150 Z" fill="#c9ccca"/>
-<rect x="85" y="62" width="170" height="30" rx="6" fill="#e3e4e2"/>
-<text x="170" y="83" text-anchor="middle" font-size="20" font-weight="500" fill="#5b605d">Votre entreprise</text>
-<rect x="80" y="178" width="100" height="90" rx="4" fill="#fff" stroke="#8a8f8c" stroke-width="2"/>
-<circle cx="112" cy="215" r="6" fill="#5b605d"/><circle cx="148" cy="215" r="6" fill="#5b605d"/>
-<line x1="102" y1="200" x2="120" y2="204" stroke="#5b605d" stroke-width="3" stroke-linecap="round"/><line x1="158" y1="204" x2="140" y2="200" stroke="#5b605d" stroke-width="3" stroke-linecap="round"/>
-<path d="M114 244 Q130 238 146 244" fill="none" stroke="#5b605d" stroke-width="3" stroke-linecap="round"/>
-<text x="205" y="222" font-size="36" font-weight="500" fill="#8a8f8c">?</text>
-<rect x="210" y="200" width="55" height="122" rx="4" fill="#c9ccca"/>
-<rect x="390" y="150" width="240" height="172" rx="6" fill="#eef6f1" stroke="#21724e" stroke-width="2"/>
-<path d="M378 150 L396 100 L624 100 L642 150 Z" fill="#fff" stroke="#21724e" stroke-width="2"/>
-<path d="M396 100 L426 100 L418 150 L378 150 Z" fill="#21724e"/><path d="M466 100 L526 100 L522 150 L462 150 Z" fill="#21724e"/><path d="M566 100 L624 100 L642 150 L562 150 Z" fill="#21724e"/>
-<rect x="425" y="62" width="170" height="30" rx="6" fill="#f2a65a"/>
-<text x="510" y="83" text-anchor="middle" font-size="20" font-weight="500" fill="#12372a">Le concurrent</text>
-<rect x="420" y="178" width="100" height="90" rx="4" fill="#fff" stroke="#21724e" stroke-width="2"/>
-<circle cx="452" cy="215" r="6" fill="#12372a"/><circle cx="488" cy="215" r="6" fill="#12372a"/>
-<path d="M444 240 Q470 258 496 240" fill="none" stroke="#12372a" stroke-width="3" stroke-linecap="round"/>
-<rect x="550" y="200" width="55" height="122" rx="4" fill="#21724e"/>
-<g transform="translate(58,0)"><path d="M580 20 C560 20 548 34 548 50 C548 70 580 96 580 96 C580 96 612 70 612 50 C612 34 600 20 580 20 Z" fill="#21724e"/><circle cx="580" cy="48" r="10" fill="#fff"/></g>
-<rect x="300" y="248" width="80" height="24" rx="12" fill="#fff" stroke="#21724e" stroke-width="1.5"/>
-<text x="340" y="265" text-anchor="middle" font-size="18" fill="#12372a">chut…</text>
-<text x="510" y="350" text-anchor="middle" font-size="18" fill="#5b605d">Dans l'annuaire</text>
-<text x="170" y="350" text-anchor="middle" font-size="18" fill="#5b605d">Pas encore</text>
+  {encart_conditions()}
+  <div class="aj-svg"><svg viewBox="0 0 680 380" role="img" aria-labelledby="aj-t aj-d"><title id="aj-t">Deux boutiques côte à côte</title><desc id="aj-d">À gauche, une boutique grise au visage perplexe, avec un point d'interrogation. À droite, une boutique verte souriante, présente dans l'annuaire, avec une épingle de localisation et des pots de fleurs.</desc>
+<rect x="14" y="330" width="652" height="6" rx="3" fill="#cfd8d3"/>
+<rect x="52" y="150" width="260" height="180" rx="14" fill="#f1f1ef" stroke="#7c817e" stroke-width="3"/>
+<rect x="40" y="126" width="284" height="30" rx="10" fill="#7c817e"/>
+<rect x="87" y="76" width="190" height="40" rx="12" fill="#e3e4e2" stroke="#7c817e" stroke-width="2"/>
+<text x="182.0" y="103" text-anchor="middle" font-size="21" font-weight="600" fill="#5b605d">Votre entreprise</text>
+<line x1="122" y1="116" x2="122" y2="128" stroke="#7c817e" stroke-width="3"/><line x1="242" y1="116" x2="242" y2="128" stroke="#7c817e" stroke-width="3"/>
+<path d="M52.0 156 h43.3 v26 a21.7 21.7 0 0 1 -43.3 0 z" fill="#c9ccca" stroke="#7c817e" stroke-width="2"/>
+<path d="M95.3 156 h43.3 v26 a21.7 21.7 0 0 1 -43.3 0 z" fill="#ffffff" stroke="#7c817e" stroke-width="2"/>
+<path d="M138.7 156 h43.3 v26 a21.7 21.7 0 0 1 -43.3 0 z" fill="#c9ccca" stroke="#7c817e" stroke-width="2"/>
+<path d="M182.0 156 h43.3 v26 a21.7 21.7 0 0 1 -43.3 0 z" fill="#ffffff" stroke="#7c817e" stroke-width="2"/>
+<path d="M225.3 156 h43.3 v26 a21.7 21.7 0 0 1 -43.3 0 z" fill="#c9ccca" stroke="#7c817e" stroke-width="2"/>
+<path d="M268.7 156 h43.3 v26 a21.7 21.7 0 0 1 -43.3 0 z" fill="#ffffff" stroke="#7c817e" stroke-width="2"/>
+<circle cx="130" cy="244" r="30" fill="#fff" stroke="#7c817e" stroke-width="3"/>
+<circle cx="122" cy="248" r="9" fill="#5b605d"/>
+<circle cx="234" cy="244" r="30" fill="#fff" stroke="#7c817e" stroke-width="3"/>
+<circle cx="226" cy="248" r="9" fill="#5b605d"/>
+<path d="M104 206 L148 214" stroke="#5b605d" stroke-width="4" stroke-linecap="round"/><path d="M260 206 L216 214" stroke="#5b605d" stroke-width="4" stroke-linecap="round"/>
+<path d="M152.0 300 q10 -10 20 0 t20 0 t20 0" fill="none" stroke="#5b605d" stroke-width="4" stroke-linecap="round"/>
+<text x="276" y="226" font-size="34" font-weight="600" fill="#7c817e">?</text>
+<rect x="82" y="326" width="200" height="8" rx="4" fill="#c9ccca"/>
+<rect x="376" y="150" width="260" height="180" rx="14" fill="#eef6f1" stroke="#21724e" stroke-width="3"/>
+<rect x="364" y="126" width="284" height="30" rx="10" fill="#21724e"/>
+<rect x="411" y="76" width="190" height="40" rx="12" fill="#f2a65a" stroke="#21724e" stroke-width="2"/>
+<text x="506.0" y="103" text-anchor="middle" font-size="21" font-weight="600" fill="#12372a">Le concurrent</text>
+<line x1="446" y1="116" x2="446" y2="128" stroke="#21724e" stroke-width="3"/><line x1="566" y1="116" x2="566" y2="128" stroke="#21724e" stroke-width="3"/>
+<path d="M376.0 156 h43.3 v26 a21.7 21.7 0 0 1 -43.3 0 z" fill="#21724e" stroke="#21724e" stroke-width="2"/>
+<path d="M419.3 156 h43.3 v26 a21.7 21.7 0 0 1 -43.3 0 z" fill="#ffffff" stroke="#21724e" stroke-width="2"/>
+<path d="M462.7 156 h43.3 v26 a21.7 21.7 0 0 1 -43.3 0 z" fill="#21724e" stroke="#21724e" stroke-width="2"/>
+<path d="M506.0 156 h43.3 v26 a21.7 21.7 0 0 1 -43.3 0 z" fill="#ffffff" stroke="#21724e" stroke-width="2"/>
+<path d="M549.3 156 h43.3 v26 a21.7 21.7 0 0 1 -43.3 0 z" fill="#21724e" stroke="#21724e" stroke-width="2"/>
+<path d="M592.7 156 h43.3 v26 a21.7 21.7 0 0 1 -43.3 0 z" fill="#ffffff" stroke="#21724e" stroke-width="2"/>
+<circle cx="454" cy="244" r="30" fill="#fff" stroke="#21724e" stroke-width="3"/>
+<circle cx="454" cy="244" r="11" fill="#12372a"/><circle cx="458" cy="240" r="3.5" fill="#fff"/>
+<circle cx="558" cy="244" r="30" fill="#fff" stroke="#21724e" stroke-width="3"/>
+<circle cx="558" cy="244" r="11" fill="#12372a"/><circle cx="562" cy="240" r="3.5" fill="#fff"/>
+<path d="M464.0 288 Q506.0 322 548.0 288" fill="none" stroke="#12372a" stroke-width="5" stroke-linecap="round"/>
+<circle cx="406" cy="276" r="9" fill="#f2a65a" opacity=".55"/><circle cx="606" cy="276" r="9" fill="#f2a65a" opacity=".55"/>
+<rect x="406" y="326" width="200" height="8" rx="4" fill="#7fb99d"/>
+<rect x="354" y="302" width="18" height="28" rx="4" fill="#d98a4a"/><path d="M363 302 q-14 -20 -4 -34 q10 12 4 34 q14 -22 4 -36 q-6 14 -4 36" fill="#21724e" stroke="#21724e" stroke-width="2" stroke-linejoin="round"/>
+<rect x="640" y="302" width="18" height="28" rx="4" fill="#d98a4a"/><path d="M649 302 q-14 -20 -4 -34 q10 12 4 34 q14 -22 4 -36 q-6 14 -4 36" fill="#21724e" stroke="#21724e" stroke-width="2" stroke-linejoin="round"/>
+<g transform="translate(636 10)"><path d="M0 8 C-18 8 -30 22 -30 38 C-30 58 0 84 0 84 C0 84 30 58 30 38 C30 22 18 8 0 8 Z" fill="#21724e"/><circle cx="0" cy="36" r="10" fill="#fff"/></g>
+<rect x="318" y="230" width="52" height="26" rx="13" fill="#fff" stroke="#21724e" stroke-width="1.5"/>
+<text x="344" y="248" text-anchor="middle" font-size="16" fill="#12372a">chut…</text>
+<text x="182" y="364" text-anchor="middle" font-size="18" fill="#5b605d">Pas encore</text>
+<text x="506" y="364" text-anchor="middle" font-size="18" fill="#5b605d">Dans l'annuaire</text>
 </svg></div>
   <p class="aj-cit">« Votre concurrent est déjà dans l'annuaire. Il ne dira rien, mais il sourit. »</p>
   <ol class="aj-etapes">
@@ -1447,7 +1494,7 @@ def build():
 </svg></div>
   <p class="aj-cit">« Pas de robot, pas de répondeur : juste quelqu'un qui lit votre message. »</p>
   <ul class="aj-etapes">
-    <li><strong>Articles invités :</strong> texte original, 600 mots minimum. Lien d'annonceur signalé comme sponsorisé.</li>
+    <li><strong>Articles invités :</strong> texte original, 600 mots minimum, pour le Luxembourg, la Belgique ou la France. Lien d'annonceur signalé comme sponsorisé.</li>
     <li><strong>Fiche à corriger ?</strong> Indiquez le nom de l'entreprise et ce qui doit changer.</li>
     <li><strong>Délai :</strong> nous répondons dès que possible.</li>
   </ul>
@@ -1551,7 +1598,7 @@ def build():
 <h2>Questions fréquentes</h2>
 <details><summary>Les liens sont-ils « dofollow » ?</summary><p>Non. Les liens payants portent l'attribut <code>rel="sponsored"</code>. C'est ce que demande Google pour les liens sponsorisés.</p></details>
 <details><summary>Cela améliore-t-il mon classement sur Google ?</summary><p>Nous ne promettons aucun classement. Une fiche ou un article sponsorisé apporte de la visibilité, des visiteurs et une citation locale, qui complètent un travail de référencement.</p></details>
-<details><summary>Quelles entreprises acceptez-vous ?</summary><p>Des entreprises et des professionnels réels, avec un contenu légal et pertinent pour l'annuaire. Nous refusons les contenus trompeurs, illégaux ou sans rapport avec l'activité de l'entreprise.</p></details>
+<details><summary>Quelles entreprises acceptez-vous ?</summary><p>Des entreprises et des professionnels réels, établis au Luxembourg, avec un contenu légal et pertinent pour l'annuaire. Nous refusons les contenus trompeurs, illégaux ou sans rapport avec l'activité de l'entreprise, ainsi que, de façon non exhaustive : {activites_refusees()}.</p></details>
 <details><summary>Je suis une agence ou un indépendant, puis-je commander pour mes clients ?</summary><p>Oui, le pack agences et indépendants est prévu pour cela. Écrivez-nous avec le nombre de clients ou de projets concernés.</p></details>
 <details><summary>Quel logo dois-je envoyer ?</summary><p>Le logo que vous avez, en PNG, SVG, WebP ou JPG, de préférence avec un fond transparent et d'au moins 300 pixels de large. Nous l'adaptons à la fiche, quelles que soient ses proportions. Il est affiché sans déformation.</p></details>
 <details><summary>Puis-je choisir le texte du lien vers mon site ?</summary><p>Oui, avec la fiche Premium. Votre description (100 à 115 mots) contient un lien dont vous choisissez l'intitulé : court, descriptif, en rapport avec votre activité. L'adresse complète de votre site reste affichée dans vos informations. Nous pouvons refuser un intitulé trompeur ou composé uniquement de mots-clés.</p></details>
@@ -1573,7 +1620,7 @@ def build():
 <ul class="check">
 {lignes_prix}
 </ul>
-<p class="small">Prix nets, TVA non applicable. Nous ne communiquons aucun chiffre de visites : une annonce achète de la visibilité, pas un nombre de clics garanti. Nous refusons les annonces trompeuses, illégales ou sans rapport avec l'activité de l'entreprise.</p>
+<p class="small">Prix nets, TVA non applicable. Nous ne communiquons aucun chiffre de visites : une annonce achète de la visibilité, pas un nombre de clics garanti. Nous refusons les annonces trompeuses, illégales ou sans rapport avec l'activité de l'entreprise, ainsi que, de façon non exhaustive : {activites_refusees()}.</p>
 
 <h2 id="reserver">Réserver une annonce</h2>
 <form action="{esc(FORM_ACTION_ANNONCES)}" method="POST" class="form" id="form-annonce">
@@ -1763,6 +1810,8 @@ d.addEventListener('change',maj);p.addEventListener('change',maj);maj();}})();
 <ul class="plain">
 <li><strong>Article original</strong> : texte inédit, rédigé en français, de 600 mots minimum, sans contenu copié.</li>
 <li><strong>Lien sponsorisé</strong> : les articles proposés par des annonceurs sont signalés comme sponsorisés et le lien vers l'annonceur porte l'attribut rel="sponsored", conformément aux recommandations de Google.</li>
+<li><strong>Pays acceptés</strong> : Luxembourg, Belgique et France. Un article lié à un autre pays est supprimé.</li>
+<li><strong>Sujets refusés</strong> (liste non exhaustive) : {activites_refusees()}.</li>
 <li><strong>Validation éditoriale</strong> : nous relisons chaque article et nous réservons le droit de le refuser ou de demander des modifications.</li>
 </ul>
 <p><a class="btn" href="{url('/contact/?sujet=article')}">Proposer un article</a> · <a href="{url('/visibilite/')}">Voir les offres de visibilité</a></p>

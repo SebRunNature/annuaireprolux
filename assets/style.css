@@ -479,3 +479,11 @@ main .e404 p, main .e404 .lead { text-align: center; hyphens: none; }
 .encart-aide { margin: 18px 0 26px; padding: 18px 20px; background: #f1f7f4; border: 1px solid #cfe3d9; border-left: 6px solid #21724e; border-radius: 10px; font-size: 1.12rem; line-height: 1.55; }
 .encart-aide a { font-weight: 700; white-space: nowrap; }
 .lire-article { margin: 14px 0 6px; font-size: .95rem; }
+
+.aj-conditions { text-align: left; hyphens: manual; margin: 0 0 18px; padding: 14px 16px; background: #fffaf3; border: 1px solid #f0d9b8; border-left: 5px solid #f2a65a; border-radius: 10px; font-size: .95rem; line-height: 1.5; }
+.aj-conditions h2 { margin: 0 0 8px; font-size: 1.05rem; }
+.aj-conditions ul { margin: 0; padding-left: 1.2em; }
+.aj-conditions li { margin: 6px 0; }
+.aj-conditions ul.refus { margin: 6px 0 0; padding-left: 1.1em; font-size: .92rem; }
+.aj-conditions ul.refus li { margin: 3px 0; }
+.aj-conditions, .aj-conditions li, .aj-conditions ul { text-align: left; -webkit-hyphens: manual; hyphens: manual; }
