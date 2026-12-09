@@ -448,3 +448,19 @@ main .e404 p, main .e404 .lead { text-align: center; hyphens: none; }
 .cats-liste h2 .ico-cat { flex: none; color: var(--accent); }
 .cats-liste h2 span { font-weight: 400; font-size: .9rem; color: var(--gris); }
 .cats-liste p { margin: 0; line-height: 1.8; color: #4d5a54; }
+
+/* Fiche sur mobile (ébauche) : coordonnées avant le texte, barre d'actions Itinéraire / Appeler en bas de l'écran. */
+.fiche-bloc { display: flex; flex-direction: column; }
+.fiche-bloc > * { max-width: 100%; }
+.actions-mobile { display: none; }
+@media (max-width: 760px) {
+  .fiche-bloc .infos { order: -1; margin-top: 8px; }
+  .fiche-bloc > p:first-child { margin-top: 4px; }
+  body.avec-actions { padding-bottom: 76px; }
+  .actions-mobile { display: flex; gap: 10px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid #dbe6df; box-shadow: 0 -4px 14px rgba(15, 23, 42, .08); }
+  .btn-act { flex: 1 1 0; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 14px; border-radius: 999px; font: inherit; font-size: 1rem; font-weight: 600; cursor: pointer; text-decoration: none; }
+  .btn-act svg { flex: none; width: 20px; height: 20px; }
+  .btn-itin { background: #fff; color: var(--accent); border: 2px solid var(--accent); }
+  .btn-appel { background: var(--accent); color: #fff; border: 2px solid var(--accent); }
+  .btn-act:hover, .btn-act:focus-visible { text-decoration: none; filter: brightness(.94); }
+}

@@ -35,6 +35,8 @@ FORM_ACTION_ANNONCES = CFG.get("formulaire_annonces_action", CFG["formulaire_act
 ICO_TEL = ('<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M7 3H4.5A1.5 1.5 0 0 0 3 4.5C3 14 10 21 19.5 21a1.5 1.5 0 0 0 1.5-1.5V17l-4.5-1.8-2 2a12 12 0 0 1-6-6l2-2L9 5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>')
 ICO_MAIL = ('<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></g></svg>')
 
+ICO_ITIN = ('<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3l8 8-8 8-8-8z"/><path d="M8.5 12.5V11a1.5 1.5 0 0 1 1.5-1.5h4.5M13 7.5l1.8 2-1.8 2"/></g></svg>')
+
 
 def bouton_contact(genre, valeur, nom):
     """Bouton « Voir le numéro » / « Voir l'e-mail » : la valeur n'est pas écrite en clair dans la page (inversée puis encodée en base64), contact.js l'affiche au clic."""
@@ -1247,6 +1249,16 @@ def build():
             extra += f'\n<script src="{url("/contact.js")}?v={ASSET_V}" defer></script>'
         ville_crumb = (f'<a href="{url("/ville/" + e["ville_slug"] + "/")}">{esc(e["ville"])}</a>'
                        if e["ville_slug"] in PAGES_VILLE else esc(e["ville"]))
+        # Barre d'actions fixée en bas de l'écran sur mobile : Itinéraire (gauche) et Appeler (droite), chacun seulement s'il y a la donnée.
+        # Le numéro reste inversé puis encodé en base64 : contact.js compose le numéro au clic (jamais écrit en clair dans la page).
+        actions = []
+        if e.get("adresse"):
+            q_dir = urlquote(f"{adr}, Luxembourg")
+            actions.append(f'<a class="btn-act btn-itin" href="https://www.google.com/maps/dir/?api=1&destination={q_dir}" rel="nofollow noopener" target="_blank">{ICO_ITIN}<span>Itinéraire</span></a>')
+        if e.get("telephone"):
+            code_tel = base64.b64encode(e["telephone"][::-1].encode("utf-8")).decode()
+            actions.append(f'<button type="button" class="btn-act btn-appel reveal-appel" data-v="{code_tel}" aria-label="Appeler {esc(e["nom"])}">{ICO_TEL}<span>Appeler</span></button>')
+        barre_actions = (f'<nav class="actions-mobile" aria-label="Actions rapides">{"".join(actions)}</nav>' if actions else "")
         banniere = ""
         if e["premium"]:
             fichier = e.get("banniere")
@@ -1280,15 +1292,19 @@ def build():
 <p class="meta">{esc(e['metier_nom'])} · {esc(e['ville'])}</p>
 </div></div>
 {banniere}
+<div class="fiche-bloc">
 <p>{description_html(e, rel)}</p>
 {galerie}
 <dl class="infos">{''.join(lignes)}</dl>
 <p class="small">Une information est incorrecte ? <a href="{url('/ajouter/')}">Écrivez-nous</a> pour la corriger ou la supprimer.</p>
 {liens_sante(e)}{liens_utiles(e)}
+</div>
+{barre_actions}
 """
         ecrire(ch, page(e.get("titre_seo") or f"{e['nom']} – {e['metier_nom']} à {e['ville']}",
                         e.get("desc_seo") or f"{e['nom']} : {e['metier_nom'].lower()} à {e['ville']}. Adresse, téléphone et site web.",
-                        ch, corps, extra_head=extra, noindex=not e["indexable"]))
+                        ch, corps, extra_head=extra, noindex=not e["indexable"],
+                        classe_body="avec-actions" if actions else ""))
 
     # Ajouter
     options_cat = '<option value="">Choisissez une catégorie…</option>' + "".join(

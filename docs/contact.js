@@ -15,3 +15,13 @@ document.addEventListener('click', function (ev) {
   b.replaceWith(a);
   a.focus();
 });
+
+/* Bouton « Appeler » (barre d'actions mobile) : compose le numéro au clic, sans l'écrire en clair dans la page. */
+document.addEventListener('click', function (ev) {
+  var b = ev.target.closest && ev.target.closest('.reveal-appel');
+  if (!b) return;
+  var bin = atob(b.getAttribute('data-v'));
+  var bytes = Uint8Array.from(bin, function (c) { return c.charCodeAt(0); });
+  var v = Array.from(new TextDecoder().decode(bytes)).reverse().join('');
+  window.location.href = 'tel:' + v.replace(/[^+0-9]/g, '');
+});
