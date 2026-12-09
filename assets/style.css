@@ -475,3 +475,7 @@ main .e404 p, main .e404 .lead { text-align: center; hyphens: none; }
   .foot-legal a { color: #cfe0d6; text-decoration: underline; }
   .foot-bar { margin-top: 12px; }
 }
+
+.encart-aide { margin: 18px 0 26px; padding: 18px 20px; background: #f1f7f4; border: 1px solid #cfe3d9; border-left: 6px solid #21724e; border-radius: 10px; font-size: 1.12rem; line-height: 1.55; }
+.encart-aide a { font-weight: 700; white-space: nowrap; }
+.lire-article { margin: 14px 0 6px; font-size: .95rem; }

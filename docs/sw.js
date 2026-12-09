@@ -2,7 +2,7 @@
    Pages : réseau d'abord (contenu toujours à jour), repli sur la dernière page vue, puis sur /offline.html.
    Fichiers statiques (CSS, JS, images du site) : copie en cache, rafraîchie en arrière-plan.
    Rien d'autre n'est mis en cache : ni les milliers de fiches à l'avance, ni les données de recherche. */
-const V = "apl-dd327126";
+const V = "apl-d934ff58";
 const BASE = "";
 const PRECACHE = [BASE + "/offline/", BASE + "/logo-annuaire-pro-luxembourg.png", BASE + "/icon-192.png"];
 

@@ -9,7 +9,7 @@ image: victime-violence-luxembourg-qui-appeler.svg
 image_alt: Combiné de téléphone dans un cercle, entouré d'ondes, avec la mention 24 h/24 et le titre Qui appeler
 sponsorise: non
 ---
-Si vous êtes en danger immédiat, appelez la police au **113**. Dans les autres cas, le Centre national pour victimes de violences (CNVV), géré par la Croix-Rouge luxembourgeoise, répond au [2060 1060](tel:+35220601060), 24 heures sur 24 et 7 jours sur 7. Il accueille les victimes de toutes les formes de violences, adultes comme mineurs.
+> Si vous êtes en danger immédiat, appelez la police au **113**. Dans les autres cas, le Centre national pour victimes de violences (CNVV), géré par la Croix-Rouge luxembourgeoise, répond au [2060 1060](tel:+35220601060), 24 heures sur 24 et 7 jours sur 7. Il accueille les victimes de toutes les formes de violences, adultes comme mineurs.
 
 ## En bref
 
@@ -69,7 +69,7 @@ Le premier appel n'est qu'une étape. Pour un suivi médical ou psychologique à
 
 ## Pour aller plus loin
 
-Le site [violence.lu](https://violence.lu), cité par la Croix-Rouge, rassemble des informations sur les violences et sur les aides disponibles au Luxembourg. La page de la Croix-Rouge sur le [centre national pour victimes de violences](https://www.croix-rouge.lu/en/service/national-centre-for-victims-of-violence/) donne les coordonnées à jour.
+Le site [violence.lu](https://violence.lu), cité par la Croix-Rouge, rassemble des informations sur les violences et sur les aides disponibles au Luxembourg. La page de la Croix-Rouge sur le [centre national pour victimes de violences](https://www.croix-rouge.lu/en/service/national-centre-for-victims-of-violence/) donne les coordonnées à jour. Le centre a aussi sa [fiche dans l'annuaire](/entreprise/centre-national-pour-victimes-de-violences-cnvv-luxembourg/).
 
 Cette page n'est pas le site du CNVV : elle reprend des informations officielles pour les rendre faciles à trouver.
 

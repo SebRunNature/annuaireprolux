@@ -141,6 +141,16 @@ def est_agence(href):
     return hote == AGENCE_DOMAINE or hote.endswith("." + AGENCE_DOMAINE)
 
 
+def article_fiche(e):
+    """Ligne « À lire » vers un article du blog (champ facultatif `article: <slug>` sur une fiche) ; rien si l'article n'est pas publié."""
+    s = e.get("article")
+    a = next((x for x in ARTICLES if x["slug"] == s), None) if s else None
+    if not a:
+        return ""
+    return f'<p class="lire-article">À lire : <a href="{url("/blog/" + a["slug"] + "/")}">{esc(a["titre"])}</a></p>\n'
+
+
+
 def rel_lien(href, rel, annonceur=None, rel_autres="noopener"):
     """rel d'un lien externe. Sans `annonceur` : `rel` pour tous (comportement historique).
     Avec `annonceur` (domaines séparés par des virgules) : `rel` (sponsored) seulement pour ces domaines,
@@ -181,6 +191,8 @@ def md_html(texte, rel, annonceur=None, rel_autres="noopener"):
             if not os.path.isfile(os.path.join(ROOT, "assets", "blog", fichier)):
                 raise SystemExit(f"Image d'article introuvable : assets/blog/{fichier}")
             sortie.append(f'<p><img src="{url("/blog-img/" + fichier)}" alt="{esc(alt)}" loading="lazy" style="display:block;max-width:100%;height:auto"></p>')
+        elif all(l.startswith(">") for l in lignes):  # encart mis en évidence : lignes commençant par « > »
+            sortie.append('<aside class="encart-aide">' + inline(" ".join(l.lstrip(">").strip() for l in lignes)) + "</aside>")
         elif all(l.startswith("- ") for l in lignes):
             sortie.append("<ul>" + "".join(f"<li>{inline(l[2:])}</li>" for l in lignes) + "</ul>")
         elif bloc.startswith("## "):
@@ -1297,7 +1309,7 @@ def build():
 <p>{description_html(e, rel)}</p>
 {galerie}
 <dl class="infos">{''.join(lignes)}</dl>
-<p class="small">Une information est incorrecte ? <a href="{url('/ajouter/')}">Écrivez-nous</a> pour la corriger ou la supprimer.</p>
+{article_fiche(e)}<p class="small">Une information est incorrecte ? <a href="{url('/ajouter/')}">Écrivez-nous</a> pour la corriger ou la supprimer.</p>
 {liens_sante(e)}{liens_utiles(e)}
 </div>
 {barre_actions}
