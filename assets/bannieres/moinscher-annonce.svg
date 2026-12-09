@@ -1,11 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 200" width="1200" height="200" role="img" aria-label="moinscher.lu : et si vos courses vous coûtaient moins cher ? Même produit, même semaine : voyez où il est le moins cher.">
-<rect width="1200" height="200" fill="#fff1e3"/>
-<path d="M0 0 H360 Q300 100 360 200 H0 Z" fill="#ffe08f"/>
-<g fill="none" stroke="#0f2438" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M40 112 H66 L86 160 H270 L292 118 H78"/><circle cx="110" cy="178" r="9" fill="#0f2438"/><circle cx="246" cy="178" r="9" fill="#0f2438"/></g><g transform="translate(70 50)"><path d="M0 12 L12 0 H66 V58 H12 L0 46 Z" fill="#fff" stroke="#0f2438" stroke-width="3" stroke-linejoin="round"/><circle cx="12" cy="29" r="4" fill="#0f2438"/><text x="40" y="39" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="800" text-anchor="middle" fill="#0f2438">€</text></g><g transform="translate(150 34)"><path d="M0 12 L12 0 H66 V58 H12 L0 46 Z" fill="#ff6b4a" stroke="#0f2438" stroke-width="3" stroke-linejoin="round"/><circle cx="12" cy="29" r="4" fill="#fff1e3"/><path d="M28 30 L37 39 L54 20" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g><g transform="translate(230 50)"><path d="M0 12 L12 0 H66 V58 H12 L0 46 Z" fill="#fff" stroke="#0f2438" stroke-width="3" stroke-linejoin="round"/><circle cx="12" cy="29" r="4" fill="#0f2438"/><text x="40" y="39" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="800" text-anchor="middle" fill="#0f2438">€</text></g>
-<text x="400" y="74" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="800" fill="#0f2438">Et si vos courses vous</text>
-<text x="400" y="118" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="800" fill="#0f2438">coûtaient <tspan fill="#ff6b4a">moins cher</tspan> ?</text>
-<text x="400" y="158" font-family="Arial, Helvetica, sans-serif" font-size="21" fill="#3a4d63">Voyez dans quel supermarché il est le moins cher.</text>
-<rect x="940" y="64" width="220" height="64" rx="12" fill="#0f2438"/>
-<text x="1050" y="105" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="800" text-anchor="middle" fill="#fff">Je compare →</text>
-<text x="1050" y="158" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#0f2438">moinscher<tspan fill="#ff6b4a">.lu</tspan></text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 200" width="1200" height="200" role="img" aria-label="moinscher.lu : le même produit, pas le même prix. Chaque jeudi, 7 supermarchés comparés. Je compare.">
+<defs><clipPath id="t"><path d="M0 55 L55 0 H480 V110 H55 Z"/></clipPath></defs>
+<rect width="1200" height="200" rx="24" fill="#10243b"/>
+<g transform="translate(36 32) rotate(-3 240 55)">
+<g clip-path="url(#t)"><rect width="480" height="24" fill="#ee2a3c"/><rect y="24" width="480" height="62" fill="#fff"/><rect y="86" width="480" height="24" fill="#00a2e0"/></g>
+<circle cx="40" cy="55" r="8" fill="#10243b"/>
+<text x="272" y="73" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="55" font-weight="800" fill="#10243b">moins<tspan fill="#d9472b">cher</tspan>.lu</text>
+</g>
+<text x="250" y="180" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" fill="#c9d6e6">Chaque jeudi : 7 supermarchés comparés</text>
+<text x="556" y="86" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="800" fill="#ffffff">Le même produit.</text>
+<text x="556" y="134" font-family="Arial, Helvetica, sans-serif" font-size="40" font-weight="800" fill="#ff8a6a">Pas le même prix.</text>
+<rect x="976" y="68" width="188" height="64" rx="32" fill="#ff8a6a"/>
+<text x="1070" y="108" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="800" fill="#10243b">Je compare →</text>
 </svg>
