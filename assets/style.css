@@ -447,3 +447,6 @@ main .e404 p, main .e404 .lead { text-align: center; hyphens: none; }
 .faq-q { background: #fff; border: 1px solid #dbe9e2; border-radius: 8px; padding: 10px 14px; margin: 8px 0; }
 .faq-q summary { cursor: pointer; font-weight: 700; }
 .faq-q p { margin: 8px 0 0; }
+
+.foot h2 a.foot-titre { color: #f2a65a; text-decoration: none; }
+.foot h2 a.foot-titre:hover, .foot h2 a.foot-titre:focus-visible { color: #ffc487; text-decoration: none; }

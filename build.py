@@ -448,8 +448,8 @@ b.addEventListener('click',function(){{var o=h.classList.toggle('menu-ouvert');b
         <li><a href="{url('/mentions-legales/')}">Mentions légales</a></li>
         <li><a href="{url('/confidentialite/')}">Confidentialité</a></li>
       </ul></div>
-      <div><h2>Catégories</h2><ul>{foot_cats}</ul></div>
-      <div><h2>Localités</h2><ul>{foot_villes}</ul></div>
+      <div><h2><a class="foot-titre" href="{url('/categorie/')}">Catégories</a></h2><ul>{foot_cats}</ul></div>
+      <div><h2><a class="foot-titre" href="{url('/communes/')}">Localités</a></h2><ul>{foot_villes}</ul></div>
       <div><h2><a href="https://agence-r-p-visibility.eu/" rel="nofollow noopener">Agence R-P Visibility</a></h2><ul>
         <li><a href="https://agence-r-p-visibility.eu/site-vitrine/" rel="nofollow noopener">Création de site vitrine</a></li>
         <li><a href="https://agence-r-p-visibility.eu/landing-page/" rel="nofollow noopener">Création de landing page</a></li>
