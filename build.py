@@ -441,6 +441,7 @@ b.addEventListener('click',function(){{var o=h.classList.toggle('menu-ouvert');b
       <p>Au Luxembourg, le bouche-à-oreille a maintenant <em>une adresse</em>.</p>
       <a href="{url('/ajouter/')}">Référencer mon entreprise</a>
     </div>
+    <p class="foot-legal"><a href="{url('/mentions-legales/')}">Mentions légales</a> · <a href="{url('/confidentialite/')}">Confidentialité</a></p>
     <div class="foot-cols">
       <div><h2>L'annuaire</h2><ul>
         <li><a href="{url('/ajouter/')}">Référencer mon entreprise</a></li>
