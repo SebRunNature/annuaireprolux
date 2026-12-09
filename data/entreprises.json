@@ -21883,12 +21883,15 @@
     "ville": "Luxembourg",
     "adresse": "4 Rue de Neuerburg",
     "code_postal": "L-2215",
-    "telephone": "+352 2609 4949",
+    "telephone": "+352 26 09 49 49 / +352 621 177 060",
     "email": "info@mabro.lu",
     "site": "https://www.mabro.lu",
-    "description": "Agence immobilière à Luxembourg.",
-    "source": "OpenStreetMap",
-    "osm": "node/2285589549"
+    "description": "Agence immobilière au 4 rue de Neuerburg, à Beggen (Luxembourg). Elle s'occupe de la vente et de la location de biens résidentiels et commerciaux, de biens neufs, de gestion locative et d'estimation, via un formulaire « Estimer mon bien » sur son site. Les annonces de son site couvrent plusieurs communes du pays, de Steinsel à Esch-sur-Alzette. Ouverte du lundi au samedi, de 8 h à 19 h 30.",
+    "source": "Rédaction",
+    "osm": "node/2285589549",
+    "horaires": "Lun-Sam 08:00-19:30",
+    "index": true,
+    "ajout": "2026-12-09"
   },
   {
     "nom": "Mack Herbert",
@@ -38575,5 +38578,410 @@
     "index": true,
     "titre_seo": "Heinen Frères, exploitation forestière à Gosseldange",
     "desc_seo": "Sylviculture et exploitation forestière à Gosseldange (commune de Lintgen). Et à savoir avant une coupe de bois au Luxembourg."
+  },
+  {
+    "nom": "L'Agence Real Estate",
+    "groupe": "immobilier",
+    "metier": "agence-immobiliere",
+    "ville": "Bereldange",
+    "adresse": "14 Route de Luxembourg",
+    "code_postal": "L-7240",
+    "telephone": "+352 26 33 19 23",
+    "email": "info@are.lu",
+    "site": "https://www.are.lu/",
+    "horaires": "Lun-Ven 09:00-18:00 ; Sam sur RDV",
+    "index": true,
+    "description": "Agence immobilière au 14 route de Luxembourg, à Bereldange, avec une seconde agence à Ettelbruck. Elle s'occupe de la vente et de la location de biens, et propose une estimation en ligne, présentée comme gratuite et sans engagement. Son site décrit aussi un « Pack Home » pour accompagner un propriétaire qui vend. Ouvert du lundi au vendredi, le samedi sur rendez-vous.",
+    "source": "Rédaction",
+    "ajout": "2026-12-09"
+  },
+  {
+    "nom": "Agence Immo Sylvie Becker Sàrl",
+    "groupe": "immobilier",
+    "metier": "agence-immobiliere",
+    "ville": "Bereldange",
+    "adresse": "23 Am Becheler",
+    "code_postal": "L-7213",
+    "telephone": "+352 26 33 46 46",
+    "email": "info@sylviebecker.lu",
+    "site": "https://www.sylviebecker.lu/",
+    "horaires": "Lun-Ven 08:30-17:30",
+    "description": "Agence immobilière à Bereldange, Am Becheler : vente, gestion locative et estimation de biens. Ouverte du lundi au vendredi, de 8 h 30 à 17 h 30.",
+    "source": "Rédaction",
+    "ajout": "2026-12-09"
+  },
+  {
+    "nom": "RE/MAX Real Estate Solutions",
+    "groupe": "immobilier",
+    "metier": "agence-immobiliere",
+    "ville": "Bereldange",
+    "adresse": "71 Route de Luxembourg",
+    "code_postal": "L-7240",
+    "telephone": "+352 621 663 020",
+    "email": "gilson@remax.lu",
+    "site": "https://www.remax.lu/",
+    "horaires": "Sur rendez-vous",
+    "slug": "remax-real-estate-solutions-bereldange",
+    "index": true,
+    "description": "Agence immobilière RE/MAX au 71 route de Luxembourg, à Bereldange : achat, vente et location de biens. L'agence travaille sur rendez-vous. Le site remax.lu présente l'enseigne et ses annonces au Luxembourg ; cette fiche concerne l'agence de Bereldange.",
+    "source": "Rédaction",
+    "ajout": "2026-12-09"
+  },
+  {
+    "nom": "Coconsult",
+    "groupe": "immobilier",
+    "metier": "agence-immobiliere",
+    "ville": "Bereldange",
+    "adresse": "8 Rue du Pont",
+    "code_postal": "L-7245",
+    "telephone": "+352 26 38 34 86",
+    "email": "info@coconsult.eu",
+    "site": "http://coconsult.lu/",
+    "categories_sup": [
+      [
+        "immobilier",
+        "promoteur"
+      ],
+      [
+        "immobilier",
+        "syndic"
+      ]
+    ],
+    "description": "Agence immobilière à Bereldange, rue du Pont : promotion, gestion locative et syndic de copropriété.",
+    "source": "Rédaction",
+    "ajout": "2026-12-09"
+  },
+  {
+    "nom": "Hary Putz Immobilière",
+    "groupe": "immobilier",
+    "metier": "agence-immobiliere",
+    "ville": "Bereldange",
+    "adresse": "59 Rue du Dix Octobre",
+    "code_postal": "L-7243",
+    "telephone": "+352 621 72 34 46",
+    "email": "info@haryputz.lu",
+    "site": "https://haryputz.lu/",
+    "horaires": "Lun-Ven 08:30-12:00, 13:00-17:30",
+    "categories_sup": [
+      [
+        "immobilier",
+        "promoteur"
+      ]
+    ],
+    "description": "Agence immobilière à Bereldange, rue du Dix Octobre : vente, promotion et gérance. Ouverte du lundi au vendredi, avec une pause de midi entre 12 h et 13 h.",
+    "source": "Rédaction",
+    "ajout": "2026-12-09"
+  },
+  {
+    "nom": "Eleni Group",
+    "groupe": "immobilier",
+    "metier": "agence-immobiliere",
+    "ville": "Bereldange",
+    "adresse": "17 Am Becheler",
+    "code_postal": "L-7213",
+    "telephone": "+352 55 57 89 / +352 661 571 298",
+    "email": "contact@eleni.lu",
+    "site": "https://eleni.lu/",
+    "horaires": "Lun-Ven 09:00-17:00",
+    "description": "Agence immobilière à Bereldange, Am Becheler : vente, location et estimation de biens. Ouverte du lundi au vendredi, de 9 h à 17 h.",
+    "source": "Rédaction",
+    "ajout": "2026-12-09"
+  },
+  {
+    "nom": "Bereldange Immo Sàrl",
+    "groupe": "immobilier",
+    "metier": "agence-immobiliere",
+    "ville": "Bereldange",
+    "code_postal": "L-7240",
+    "description": "Agence immobilière à Bereldange.",
+    "source": "Rédaction",
+    "ajout": "2026-12-09"
+  },
+  {
+    "nom": "Property Invest",
+    "groupe": "immobilier",
+    "metier": "agence-immobiliere",
+    "ville": "Walferdange",
+    "adresse": "101 Route de Diekirch",
+    "code_postal": "L-7220",
+    "telephone": "+352 26 33 09 30",
+    "email": "info@propertyinvest.lu",
+    "site": "https://www.propertyinvest.lu/",
+    "horaires": "Lun-Ven 08:30-12:30, 13:30-18:00 ; Sam sur RDV",
+    "categories_sup": [
+      [
+        "immobilier",
+        "promoteur"
+      ]
+    ],
+    "index": true,
+    "description": "Agence immobilière au 101 route de Diekirch, à Walferdange : achat, vente, location, estimation de biens et projets neufs pour investisseurs comme pour particuliers. Son site, en français et en anglais, indique aussi un bureau à Luxembourg-Ville (sur rendez-vous), un autre à Heiderscheid et une agence à Trèves, ainsi que la certification « Agence Certifiée » de la Chambre immobilière. Ouverte du lundi au vendredi, le samedi sur rendez-vous.",
+    "source": "Rédaction",
+    "ajout": "2026-12-09"
+  },
+  {
+    "nom": "Forst Immo Sàrl",
+    "groupe": "immobilier",
+    "metier": "agence-immobiliere",
+    "ville": "Walferdange",
+    "adresse": "94 Route de Diekirch",
+    "code_postal": "L-7220",
+    "telephone": "+352 621 771 832",
+    "horaires": "Lun-Ven 09:00-18:00, sur rendez-vous",
+    "description": "Agence immobilière à Walferdange, route de Diekirch. Ouverte du lundi au vendredi, de 9 h à 18 h, sur rendez-vous.",
+    "source": "Rédaction",
+    "ajout": "2026-12-09"
+  },
+  {
+    "nom": "La Promesse Immo Sàrl",
+    "groupe": "immobilier",
+    "metier": "agence-immobiliere",
+    "ville": "Walferdange",
+    "adresse": "1-3 Rue de Millewee",
+    "code_postal": "L-7257",
+    "site": "https://www.facebook.com/lapromesseimmo/",
+    "categories_sup": [
+      [
+        "immobilier",
+        "promoteur"
+      ]
+    ],
+    "description": "Agence immobilière à Walferdange, rue de Millewee : vente, gestion et promotion.",
+    "source": "Rédaction",
+    "ajout": "2026-12-09"
+  },
+  {
+    "nom": "Immobilier Albert 1er SA",
+    "groupe": "immobilier",
+    "metier": "agence-immobiliere",
+    "ville": "Walferdange",
+    "adresse": "2 Millewee",
+    "code_postal": "L-7257",
+    "site": "https://www.habiter.lu/",
+    "categories_sup": [
+      [
+        "immobilier",
+        "syndic"
+      ]
+    ],
+    "description": "Agence et administration immobilière à Walferdange, au 2 Millewee.",
+    "source": "Rédaction",
+    "ajout": "2026-12-09"
+  },
+  {
+    "nom": "ZEN IMMO - Julien Granger",
+    "groupe": "immobilier",
+    "metier": "agence-immobiliere",
+    "ville": "Helmsange",
+    "adresse": "90 Rue Prince Henri",
+    "code_postal": "L-7230",
+    "telephone": "+352 621 257 322",
+    "email": "jg@zen-immo.lu",
+    "site": "https://www.zen-immo.lu/",
+    "horaires": "Sur rendez-vous",
+    "description": "Agence immobilière à Helmsange, rue Prince Henri : vente, achat et estimation de biens. Les rendez-vous se prennent tous les jours, et le site est consultable en ligne à toute heure.",
+    "source": "Rédaction",
+    "ajout": "2026-12-09"
+  },
+  {
+    "nom": "Uzfruiz Sàrl",
+    "groupe": "immobilier",
+    "metier": "agence-immobiliere",
+    "ville": "Helmsange",
+    "adresse": "25 Rue des Vergers",
+    "code_postal": "L-7255",
+    "telephone": "+352 27 84 91 26 / +352 621 351 840",
+    "email": "contact@uzfruiz.lu",
+    "site": "http://www.uzfruiz.lu/",
+    "description": "Conseil, gestion de patrimoine et agence immobilière à Helmsange, rue des Vergers.",
+    "source": "Rédaction",
+    "ajout": "2026-12-09"
+  },
+  {
+    "nom": "E-Home",
+    "groupe": "immobilier",
+    "metier": "agence-immobiliere",
+    "ville": "Helmsange",
+    "adresse": "31 Route de Diekirch",
+    "code_postal": "L-7220",
+    "telephone": "+352 621 303 030",
+    "email": "info@ehome.lu",
+    "site": "https://ehome.lu/",
+    "horaires": "Lun-Sam 09:00-19:00",
+    "index": true,
+    "description": "Agence immobilière à Helmsange, route de Diekirch : vente, location et gestion de biens. Son site propose une estimation gratuite, des photos professionnelles, du home staging et des plans 3D pour présenter un bien, ainsi que la mise en relation avec des professionnels de la rénovation, de l'architecture ou de l'assurance. Ouverte du lundi au samedi, de 9 h à 19 h.",
+    "source": "Rédaction",
+    "ajout": "2026-12-09"
+  },
+  {
+    "nom": "Immogarage SA",
+    "groupe": "immobilier",
+    "metier": "agence-immobiliere",
+    "ville": "Helmsange",
+    "adresse": "68 Rue des Champs",
+    "code_postal": "L-7218",
+    "telephone": "+352 691 380 460",
+    "email": "info@immogarage.lu",
+    "site": "http://www.immogarage.lu/",
+    "horaires": "Sur rendez-vous uniquement",
+    "description": "Agence immobilière à Helmsange, rue des Champs, sur rendez-vous uniquement.",
+    "source": "Rédaction",
+    "ajout": "2026-12-09"
+  },
+  {
+    "nom": "IMMODEL",
+    "groupe": "immobilier",
+    "metier": "agence-immobiliere",
+    "ville": "Luxembourg",
+    "adresse": "167 Rue de Beggen",
+    "code_postal": "L-1220",
+    "telephone": "+352 621 833 635",
+    "email": "contact@immodel.lu",
+    "site": "https://www.immodel.lu/",
+    "description": "Agence immobilière à Beggen, rue de Beggen : recherche de biens (chasseur de biens) et investissement immobilier.",
+    "source": "Rédaction",
+    "ajout": "2026-12-09"
+  },
+  {
+    "nom": "LuxLiving Sàrl",
+    "groupe": "immobilier",
+    "metier": "agence-immobiliere",
+    "ville": "Luxembourg",
+    "adresse": "170A Rue de Beggen",
+    "code_postal": "L-1220",
+    "telephone": "+352 27 33 88 88",
+    "site": "http://www.luxliving.lu/",
+    "horaires": "Lun-Ven 08:00-18:00 ; Sam 13:00-18:00",
+    "categories_sup": [
+      [
+        "immobilier",
+        "promoteur"
+      ],
+      [
+        "immobilier",
+        "syndic"
+      ]
+    ],
+    "description": "Agence immobilière à Beggen, rue de Beggen : promotion et syndic de copropriété. Ouverte du lundi au vendredi de 8 h à 18 h, et le samedi après-midi de 13 h à 18 h.",
+    "source": "Rédaction",
+    "ajout": "2026-12-09"
+  },
+  {
+    "nom": "Aedes Sàrl",
+    "groupe": "immobilier",
+    "metier": "agence-immobiliere",
+    "ville": "Luxembourg",
+    "adresse": "8 Rue de Beggen",
+    "code_postal": "L-1220",
+    "telephone": "+352 661 240 214",
+    "site": "https://aedes.lu/",
+    "categories_sup": [
+      [
+        "immobilier",
+        "promoteur"
+      ]
+    ],
+    "description": "Promotion et gestion immobilière à Beggen, rue de Beggen.",
+    "source": "Rédaction",
+    "ajout": "2026-12-09"
+  },
+  {
+    "nom": "EIRES Real Estate",
+    "groupe": "immobilier",
+    "metier": "agence-immobiliere",
+    "ville": "Mullendorf",
+    "adresse": "44 Rue de Hunsdorf",
+    "code_postal": "L-7324",
+    "telephone": "+352 28 13 83-1",
+    "email": "contact@eires.lu",
+    "site": "https://eires.lu/",
+    "horaires": "Lun-Sam 09:00-20:00, sur rendez-vous",
+    "index": true,
+    "description": "Agence immobilière au 44 rue de Hunsdorf, à Mullendorf (Steinsel), spécialisée dans l'immobilier résidentiel et de prestige. Elle s'occupe de vente, d'achat, de location, d'estimation et de gestion locative, et oriente aussi sur le financement et la gestion de patrimoine. Son site cite Luxembourg-Ville, Strassen, Bertrange, Howald, Hesperange, Walferdange et Senningerberg, et annonce un service en français, anglais, allemand, luxembourgeois et portugais. Ouverte du lundi au samedi, de 9 h à 20 h, sur rendez-vous.",
+    "source": "Rédaction",
+    "ajout": "2026-12-09"
+  },
+  {
+    "nom": "Claude Konrath Building Concepts",
+    "groupe": "immobilier",
+    "metier": "agence-immobiliere",
+    "ville": "Steinsel",
+    "adresse": "71 Rue des Prés",
+    "code_postal": "L-7333",
+    "telephone": "+352 33 23 61 1",
+    "email": "ken-konrath@konrath.com",
+    "site": "https://konrath.lu/",
+    "horaires": "Lun-Ven 08:00-12:00, 14:00-18:00",
+    "categories_sup": [
+      [
+        "immobilier",
+        "promoteur"
+      ]
+    ],
+    "description": "Conseil, promotion et agence immobilière à Steinsel, rue des Prés. Ouverte du lundi au vendredi, de 8 h à 12 h et de 14 h à 18 h.",
+    "source": "Rédaction",
+    "ajout": "2026-12-09"
+  },
+  {
+    "nom": "AD Agence Immobilière Sàrl",
+    "groupe": "immobilier",
+    "metier": "agence-immobiliere",
+    "ville": "Steinsel",
+    "adresse": "35 Rue J.-F. Kennedy",
+    "code_postal": "L-7327",
+    "telephone": "+352 661 771 773",
+    "email": "info@adimmobiliere.lu",
+    "site": "https://www.ad-immobiliere.lu/",
+    "categories_sup": [
+      [
+        "immobilier",
+        "promoteur"
+      ]
+    ],
+    "description": "Agence immobilière à Steinsel, rue J.-F. Kennedy : vente, promotion et estimation de biens.",
+    "source": "Rédaction",
+    "ajout": "2026-12-09"
+  },
+  {
+    "nom": "KImmo Sàrl",
+    "groupe": "immobilier",
+    "metier": "agence-immobiliere",
+    "ville": "Steinsel",
+    "adresse": "71 Rue des Prés",
+    "code_postal": "L-7333",
+    "telephone": "+352 33 23 61-1 / +352 661 140 857",
+    "categories_sup": [
+      [
+        "immobilier",
+        "promoteur"
+      ]
+    ],
+    "description": "Agence et promotion immobilière à Steinsel, rue des Prés.",
+    "source": "Rédaction",
+    "ajout": "2026-12-09"
+  },
+  {
+    "nom": "L & P Immo - L & P Luxembourg",
+    "groupe": "immobilier",
+    "metier": "agence-immobiliere",
+    "ville": "Steinsel",
+    "adresse": "35 Rue J.-F. Kennedy",
+    "code_postal": "L-7327",
+    "telephone": "+352 621 343 612",
+    "description": "Agence immobilière à Steinsel, rue J.-F. Kennedy.",
+    "source": "Rédaction",
+    "ajout": "2026-12-09"
+  },
+  {
+    "nom": "Agence Immobilière ISK",
+    "groupe": "immobilier",
+    "metier": "agence-immobiliere",
+    "ville": "Steinsel",
+    "adresse": "23 Rue des Champs",
+    "code_postal": "L-7312",
+    "telephone": "+352 42 94 29",
+    "description": "Agence immobilière à Steinsel, rue des Champs.",
+    "source": "Rédaction",
+    "ajout": "2026-12-09"
   }
 ]
