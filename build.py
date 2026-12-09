@@ -296,13 +296,15 @@ def liens_sante(e):
     if e.get("groupe") != "sante" or e.get("metier") in ("association-sante", "bien-etre"):
         return ""
     lis = "".join(f'<li><a href="{u}" rel="nofollow noopener" target="_blank">{n}</a><span>{t}</span></li>' for n, u, t in LIENS_SANTE)
-    return ('<aside class="liens-sante" aria-labelledby="ls-t"><h2 id="ls-t">Liens utiles santé</h2>'
+    return ('<hr class="sep-liens"><aside class="liens-sante" aria-labelledby="ls-t"><h2 id="ls-t">Liens utiles santé</h2>'
             f'<ul>{lis}</ul></aside>')
 
 
 LIENS_ALIMENTATION = [
     ("Moinscher.lu", "https://moinscher.lu/", "Comparateur de promotions", "moinscher"),
     ("ULC.lu", "https://www.ulc.lu/", "Union luxembourgeoise des consommateurs", "ulc"),
+    ("Securite-alimentaire.lu", "https://securite-alimentaire.lu/", "Portail officiel de l'ALVA : rappels de produits", "alva"),
+    ("CECluxembourg.lu", "https://www.cecluxembourg.lu/", "Centre européen des consommateurs", "cec"),
 ]
 
 
@@ -320,7 +322,7 @@ def liens_utiles(e):
     for n, u, t, k in LIENS_ALIMENTATION:
         rel = rel_moinscher(cle) if k == "moinscher" else "nofollow noopener"
         lis += f'<li><a href="{u}" rel="{rel}" target="_blank">{n}</a><span>{t}</span></li>'
-    return ('<aside class="liens-sante liens-utiles" aria-labelledby="lu-t"><h2 id="lu-t">Liens utiles</h2>'
+    return ('<hr class="sep-liens"><aside class="liens-sante liens-utiles" aria-labelledby="lu-t"><h2 id="lu-t">Liens utiles</h2>'
             f'<ul>{lis}</ul></aside>')
 
 
