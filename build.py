@@ -47,18 +47,6 @@ def bouton_contact(genre, valeur, nom):
             f'{ico}<span>{libelle}</span></button><noscript> Activez JavaScript pour afficher cette information.</noscript>')
 
 
-ICO_ETIQUETTE = ('<svg class="ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" '
-                 'stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/>'
-                 '<circle cx="7.5" cy="7.5" r="1.5"/></svg>')
-
-
-def bouton_promo(e):
-    """Bouton « Comparateur de promotions » vers moinscher.lu (champ `bouton_promo: true`), lien nofollow (site du user, test du 4 déc. 2026)."""
-    if not e.get("bouton_promo"):
-        return ""
-    return ('<p class="promo-cta"><a class="btn-promo" href="https://moinscher.lu/" rel="nofollow noopener" target="_blank">'
-            f'{ICO_ETIQUETTE}<span>Comparateur de promotions</span></a></p>')
-
 
 def esc(s):
     return html.escape(str(s or ""), quote=True)
@@ -309,6 +297,30 @@ def liens_sante(e):
         return ""
     lis = "".join(f'<li><a href="{u}" rel="nofollow noopener" target="_blank">{n}</a><span>{t}</span></li>' for n, u, t in LIENS_SANTE)
     return ('<aside class="liens-sante" aria-labelledby="ls-t"><h2 id="ls-t">Liens utiles santé</h2>'
+            f'<ul>{lis}</ul></aside>')
+
+
+LIENS_ALIMENTATION = [
+    ("Moinscher.lu", "https://moinscher.lu/", "Comparateur de promotions", "moinscher"),
+    ("ULC.lu", "https://www.ulc.lu/", "Union luxembourgeoise des consommateurs", "ulc"),
+]
+
+
+def rel_moinscher(cle):
+    """Un lien moinscher.lu sur trois en dofollow, deux sur trois en nofollow (répartition fixe selon la clé de la fiche)."""
+    return "noopener" if sum(map(ord, cle)) % 3 == 0 else "nofollow noopener"
+
+
+def liens_utiles(e):
+    """Encart « Liens utiles » des enseignes alimentaires (champ `liens_utiles: true`) : moinscher.lu et ULC."""
+    if not e.get("liens_utiles"):
+        return ""
+    cle = e.get("slug") or e["nom"]
+    lis = ""
+    for n, u, t, k in LIENS_ALIMENTATION:
+        rel = rel_moinscher(cle) if k == "moinscher" else "nofollow noopener"
+        lis += f'<li><a href="{u}" rel="{rel}" target="_blank">{n}</a><span>{t}</span></li>'
+    return ('<aside class="liens-sante liens-utiles" aria-labelledby="lu-t"><h2 id="lu-t">Liens utiles</h2>'
             f'<ul>{lis}</ul></aside>')
 
 
@@ -1095,13 +1107,13 @@ def build():
 <div class="entete">{logo_html(e, "logo-box")}<div>
 <h1>{esc(e['nom'])}{' <span class="badge">Premium</span>' if e['premium'] else ''}</h1>
 <p class="meta">{esc(e['metier_nom'])} · {esc(e['ville'])}</p>
-</div>{bouton_promo(e)}</div>
+</div></div>
 {banniere}
 <p>{description_html(e, rel)}</p>
 {galerie}
 <dl class="infos">{''.join(lignes)}</dl>
 <p class="small">Une information est incorrecte ? <a href="{url('/ajouter/')}">Écrivez-nous</a> pour la corriger ou la supprimer.</p>
-{liens_sante(e)}
+{liens_sante(e)}{liens_utiles(e)}
 """
         ecrire(ch, page(e.get("titre_seo") or f"{e['nom']} – {e['metier_nom']} à {e['ville']}",
                         e.get("desc_seo") or f"{e['nom']} : {e['metier_nom'].lower()} à {e['ville']}. Adresse, téléphone et site web.",
