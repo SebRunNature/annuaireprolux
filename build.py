@@ -692,6 +692,20 @@ def bas_ville(vs):
             f'ou parcourez <a href="{url("/categorie/")}">toutes les catégories</a>.</p></section>')
 
 
+def intro_categories():
+    n_g = sum(1 for g in GROUPES if PAR_GROUPE.get(g))
+    n_m = len(PAGES_METIER)
+    n = len(ENTREPRISES)
+    return (f'<p class="intro">Cette page rassemble les {n_g} catégories de l\'annuaire, de la santé au bâtiment, de la restauration à l\'immobilier. '
+            f'Chaque catégorie est découpée en métiers ({n_m} au total pour l\'instant), et le chiffre à côté de son nom indique le nombre de fiches qu\'elle contient. '
+            f'L\'annuaire compte aujourd\'hui {n} fiches d\'entreprises installées au Luxembourg.</p>'
+            f'<p class="intro">Elle sert à trouver ce que vous cherchez dans le domaine qui vous intéresse. Une panne d\'électricité, une fuite sous l\'évier, '
+            f'un rendez-vous chez le dentiste, une table pour samedi soir, un garage pour la voiture ou une agence pour vendre votre maison : '
+            f'choisissez la catégorie, puis le métier, et vous arrivez directement sur la liste des entreprises concernées, avec leurs coordonnées et leur site web quand ils sont connus.</p>'
+            f'<p class="intro">Vous préférez chercher par commune ? Voyez la <a href="{url("/communes/")}">liste des localités</a>. '
+            f'Votre métier n\'apparaît pas, ou votre entreprise n\'y figure pas ? <a href="{url("/ajouter/")}">Ajoutez-la gratuitement</a>.</p>')
+
+
 def intro_communes():
     n_loc = len(PAR_VILLE)
     n = sum(len(v) for v in PAR_VILLE.values())
@@ -1074,25 +1088,22 @@ def build():
                      "Trouvez une entreprise au Luxembourg par métier ou par localité : coordonnées, site web et e-mail.",
                      "/", corps))
 
-    # Page « Toutes les catégories »
-    cartes = ""
+    # Page « Toutes les catégories » (liste simple, comme /communes/)
+    items_cat = ""
     for g, info in GROUPES.items():
         if not PAR_GROUPE.get(g):
             continue
-        ms = "".join(f'<a class="pastille" href="{url("/categorie/" + g + "/" + m + "/")}">{esc(lib)}</a>'
-                     for m, lib in info["metiers"].items() if (g, m) in PAGES_METIER)
-        cartes += (f'<li class="carte-cat"><a class="carte-titre" href="{url("/categorie/" + g + "/")}"><span class="ico"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONES_GROUPES.get(g, "")}</svg></span>'
-                   f'<span>{esc(info["nom"])}</span><span class="n">{_pl(len(PAR_GROUPE[g]), "fiche", "fiches")}</span></a>'
-                   f'<p class="pastilles">{ms}</p></li>')
+        ms = " · ".join(f'<a href="{url("/categorie/" + g + "/" + m + "/")}">{esc(lib)}</a>'
+                        for m, lib in info["metiers"].items() if (g, m) in PAGES_METIER)
+        items_cat += (f'<li><h2><svg class="ico-cat" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONES_GROUPES.get(g, "")}</svg>'
+                      f'<a href="{url("/categorie/" + g + "/")}">{esc(info["nom"])}</a> <span>({len(PAR_GROUPE[g])})</span></h2>'
+                      f'<p>{ms}</p></li>')
     urls.append("/categorie/")
     ecrire("/categorie/", page(f"Toutes les catégories – {SITE_NAME}",
                                "Toutes les catégories de l'annuaire des entreprises et des professionnels du Luxembourg : santé, bâtiment, restauration, commerces, immobilier et plus.",
                                "/categorie/",
-                               f'<p class="crumbs"><a href="{url("/")}">Accueil</a> › Catégories</p><h1>Toutes les catégories</h1>'
-                               f'<p class="intro">L\'annuaire classe les entreprises du Luxembourg en {len(GROUPES)} catégories, elles-mêmes découpées en métiers. '
-                               f'Choisissez une catégorie pour voir ses fiches, ou un métier pour aller directement à la liste. '
-                               f'Vous préférez chercher par commune ? Voyez la <a href="{url("/communes/")}">liste des localités</a>.</p>'
-                               f'<ul class="cartes-cat">{cartes}</ul>'))
+                               f'<p class="crumbs"><a href="{url("/")}">Accueil</a> › Catégories</p><h1>Toutes les catégories</h1>' + intro_categories() +
+                               f'<ul class="cats-liste">{items_cat}</ul>'))
 
     # Groupes (12 catégories principales)
     for g, info in GROUPES.items():

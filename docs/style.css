@@ -431,16 +431,6 @@ main .e404 p, main .e404 .lead { text-align: center; hyphens: none; }
 .parcourir-2 p { margin: 0; }
 .btn-toutes { display: inline-block; padding: 6px 16px; border-radius: 8px; background: #fff; border: 1px solid var(--accent); color: var(--accent); font-size: .92rem; font-weight: 600; text-decoration: none; }
 .btn-toutes:hover, .btn-toutes:focus-visible { background: var(--accent); color: #fff; text-decoration: none; }
-.pastilles { margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-.pastille { display: inline-block; padding: 6px 14px; border-radius: 999px; background: #e3f1ea; color: var(--accent); border: 1px solid #cfe3d9; font-size: .92rem; font-weight: 600; text-decoration: none; }
-.pastille.toutes { background: #fff; }
-.pastille:hover, .pastille:focus-visible, .pastille.toutes:hover, .pastille.toutes:focus-visible { background: var(--accent); color: #fff; text-decoration: none; }
-.cartes-cat { list-style: none; margin: 24px 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 14px; }
-@media (min-width: 760px) { .cartes-cat { grid-template-columns: 1fr 1fr; } }
-.carte-cat { background: #f1f7f4; border: 1px solid #cfe3d9; border-radius: 12px; padding: 16px 18px; text-align: left; }
-.carte-titre { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 1.1rem; text-decoration: none; margin-bottom: 10px; }
-.carte-titre .ico { display: grid; place-items: center; flex: none; width: 52px; height: 52px; border-radius: 50%; background: #fff; color: var(--accent); border: 2px solid var(--accent); }
-.carte-titre .n { margin-left: auto; font-weight: 400; font-size: .85rem; color: var(--gris); }
 .bas-page { text-align: left; margin: 32px 0 8px; padding: 18px 20px; background: #f1f7f4; border: 1px solid #cfe3d9; border-radius: 12px; }
 .bas-page h2 { margin: 0 0 10px; font-size: 1.15rem; }
 .bas-page h3 { margin: 18px 0 8px; font-size: 1rem; }
@@ -450,3 +440,11 @@ main .e404 p, main .e404 .lead { text-align: center; hyphens: none; }
 
 .foot h2 a.foot-titre { color: #f2a65a; text-decoration: none; }
 .foot h2 a.foot-titre:hover, .foot h2 a.foot-titre:focus-visible { color: #ffc487; text-decoration: none; }
+
+.cats-liste { list-style: none; margin: 24px 0; padding: 0; text-align: left; }
+.cats-liste li { padding: 14px 0; border-top: 1px solid #e3ece7; }
+.cats-liste li:first-child { border-top: 0; }
+.cats-liste h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 6px; font-size: 1.15rem; }
+.cats-liste h2 .ico-cat { flex: none; color: var(--accent); }
+.cats-liste h2 span { font-weight: 400; font-size: .9rem; color: var(--gris); }
+.cats-liste p { margin: 0; line-height: 1.8; color: #4d5a54; }
