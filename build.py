@@ -403,6 +403,8 @@ def page(titre, description, chemin, corps, extra_head="", noindex=False, classe
 <link rel="icon" href="{url('/favicon.svg')}" type="image/svg+xml">
 <link rel="icon" href="{url('/favicon-192.png')}" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="{url('/apple-touch-icon.png')}">
+<link rel="manifest" href="{url('/manifest.webmanifest')}">
+<meta name="theme-color" content="#21724e">
 <link rel="stylesheet" href="{url('/style.css')}?v={ASSET_V}">
 {extra_head}
 </head>
@@ -462,6 +464,8 @@ b.addEventListener('click',function(){{var o=h.classList.toggle('menu-ouvert');b
     <p class="foot-bar">© {date.today().year} {esc(SITE_NAME)} · Édité par <a href="{esc(CFG["legal"]["editeur_url"])}" rel="nofollow noopener">{esc(CFG["legal"]["editeur"])}</a> · <a class="foot-fb" href="https://www.facebook.com/AnnuaireProLuxembourg/" rel="me noopener" target="_blank"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>Suivez-nous sur Facebook</a></p>
   </div>
 </footer>
+<script>window.SW_URL = "{url('/sw.js')}";</script>
+<script src="{url('/pwa.js')}?v={ASSET_V}" defer></script>
 </body>
 </html>
 """
@@ -769,7 +773,7 @@ ANNONCES = charger_annonces()
 def _version_assets():
     import hashlib
     h = hashlib.md5()
-    for f in ("style.css", "search.js", "recherche-entete.js", "contact.js"):
+    for f in ("style.css", "search.js", "recherche-entete.js", "contact.js", "pwa.js"):
         p = os.path.join(ROOT, "assets", f)
         if os.path.isfile(p):
             h.update(open(p, "rb").read())
@@ -922,6 +926,40 @@ def build():
         with open(os.path.join(OUT, "CNAME"), "w") as f:
             f.write(CFG["domaine_perso"] + "\n")
     open(os.path.join(OUT, ".nojekyll"), "w").close()
+    # PWA : manifest, service worker, icônes, page hors ligne
+    pwa_src = os.path.join(ROOT, "assets", "pwa")
+    shutil.copy(os.path.join(ROOT, "assets", "pwa.js"), os.path.join(OUT, "pwa.js"))
+    for f in ("icon-192.png", "icon-512.png", "icon-maskable-512.png"):
+        shutil.copy(os.path.join(pwa_src, f), os.path.join(OUT, f))
+    shutil.copy(os.path.join(pwa_src, "apple-touch-icon.png"), os.path.join(OUT, "apple-touch-icon.png"))
+    manifest = {
+        "name": SITE_NAME,
+        "short_name": "Annuaire Pro LU",
+        "description": "L'annuaire gratuit des entreprises et des professionnels au Luxembourg.",
+        "lang": "fr",
+        "start_url": url("/") + "?source=pwa",
+        "scope": url("/"),
+        "id": url("/"),
+        "display": "standalone",
+        "background_color": "#ffffff",
+        "theme_color": "#21724e",
+        "icons": [
+            {"src": url("/icon-192.png"), "sizes": "192x192", "type": "image/png", "purpose": "any"},
+            {"src": url("/icon-512.png"), "sizes": "512x512", "type": "image/png", "purpose": "any"},
+            {"src": url("/icon-maskable-512.png"), "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+        ],
+    }
+    with open(os.path.join(OUT, "manifest.webmanifest"), "w", encoding="utf-8") as f:
+        json.dump(manifest, f, ensure_ascii=False, indent=2)
+    with open(os.path.join(ROOT, "assets", "sw.js"), encoding="utf-8") as f:
+        sw = f.read().replace("__V__", ASSET_V).replace("__BASE__", BASE_PATH)
+    with open(os.path.join(OUT, "sw.js"), "w", encoding="utf-8") as f:
+        f.write(sw)
+    ecrire("/offline/", page(
+        f"Hors connexion – {SITE_NAME}", "Vous êtes hors connexion.", "/offline/",
+        '<main class="wrap"><h1>Vous êtes hors connexion</h1>'
+        '<p>Cette page n\'a pas encore été ouverte sur cet appareil. Reconnectez-vous à Internet, puis <a href="' + url("/") + '">retournez à l\'accueil</a>.</p></main>',
+        noindex=True))
 
     index = [
         {
