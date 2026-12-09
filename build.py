@@ -692,6 +692,21 @@ def bas_ville(vs):
             f'ou parcourez <a href="{url("/categorie/")}">toutes les catégories</a>.</p></section>')
 
 
+def intro_communes():
+    n_loc = len(PAR_VILLE)
+    n = sum(len(v) for v in PAR_VILLE.values())
+    ex = "bereldange" if "bereldange" in PAR_VILLE else max(PAR_VILLE, key=lambda v: len(PAR_VILLE[v]))
+    top, _ = _top_metiers(PAR_VILLE[ex], 4)
+    mets = _liste_fr([esc(GROUPES[k[0]]["metiers"][k[1]].lower()) for k, c in top])
+    lien_ex = f'<a href="{url("/ville/" + ex + "/")}">{esc(VILLES[ex])}</a>' if ex in PAGES_VILLE else esc(VILLES[ex])
+    return (f'<p class="intro">Voici la liste des {n_loc} localités du Luxembourg qui ont au moins une entreprise dans l\'annuaire. '
+            f'Le petit chiffre à côté du nom indique le nombre de fiches inscrites dans la localité. '
+            f'Cliquez sur votre commune ou sur votre village pour voir toutes les entreprises qui y sont installées, du plombier à l\'électricien en passant par le restaurant du coin. '
+            f'Par exemple, {lien_ex} compte {_pl(len(PAR_VILLE[ex]), "fiche", "fiches")}, notamment {mets}.</p>'
+            f'<p class="intro">Vous cherchez plutôt par métier ? Voyez <a href="{url("/categorie/")}">toutes les catégories</a>. '
+            f'Votre localité manque, ou votre entreprise n\'y figure pas ? <a href="{url("/ajouter/")}">Ajoutez-la gratuitement</a>.</p>')
+
+
 def liste(entreprises):
     if not entreprises:
         return "<p>Aucune entreprise pour le moment.</p>"
@@ -1133,7 +1148,8 @@ def build():
     urls.append("/communes/")
     ecrire("/communes/", page(f"Toutes les localités – {SITE_NAME}",
                               "Liste des localités du Luxembourg ayant des entreprises référencées.",
-                              "/communes/", f'<h1>Toutes les localités</h1><ul class="plain">{toutes}</ul>'))
+                              "/communes/", f'<p class="crumbs"><a href="{url("/")}">Accueil</a> › Localités</p><h1>Toutes les localités</h1>' + intro_communes() +
+                              f'<ul class="plain">{toutes}</ul>'))
 
     # Fiches
     for e in ENTREPRISES:
