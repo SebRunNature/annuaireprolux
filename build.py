@@ -308,19 +308,25 @@ LIENS_ALIMENTATION = [
 ]
 
 
-def rel_moinscher(cle):
-    """Un lien moinscher.lu sur trois en dofollow, deux sur trois en nofollow (répartition fixe selon la clé de la fiche)."""
-    return "noopener" if sum(map(ord, cle)) % 3 == 0 else "nofollow noopener"
+def rel_moinscher(e):
+    """Un tiers des fiches « Liens utiles » (une sur trois dans l'ordre alphabétique) donne un lien moinscher.lu en dofollow, les autres en nofollow."""
+    global _DOFOLLOW_MS
+    if _DOFOLLOW_MS is None:
+        fiches = sorted((x for x in ENTREPRISES if x.get("liens_utiles")), key=lambda x: (x["nom"].lower(), x["ville"], x.get("adresse", "")))
+        _DOFOLLOW_MS = {id(x) for k, x in enumerate(fiches) if k % 3 == 0}
+    return "noopener" if id(e) in _DOFOLLOW_MS else "nofollow noopener"
+
+
+_DOFOLLOW_MS = None
 
 
 def liens_utiles(e):
     """Encart « Liens utiles » des enseignes alimentaires (champ `liens_utiles: true`) : moinscher.lu et ULC."""
     if not e.get("liens_utiles"):
         return ""
-    cle = e.get("slug") or e["nom"]
     lis = ""
     for n, u, t, k in LIENS_ALIMENTATION:
-        rel = rel_moinscher(cle) if k == "moinscher" else "nofollow noopener"
+        rel = rel_moinscher(e) if k == "moinscher" else "nofollow noopener"
         lis += f'<li><a href="{u}" rel="{rel}" target="_blank">{n}</a><span>{t}</span></li>'
     return ('<hr class="sep-liens"><aside class="liens-sante liens-utiles" aria-labelledby="lu-t"><h2 id="lu-t">Liens utiles</h2>'
             f'<ul>{lis}</ul></aside>')
