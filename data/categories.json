@@ -14,7 +14,8 @@
       "laboratoire": "Laboratoires d'analyses",
       "clinique": "Cliniques et centres médicaux",
       "psychotherapeute": "Psychothérapeutes",
-      "autre-sante": "Autres professionnels de santé", "bien-etre": "Bien-être et soins alternatifs",
+      "autre-sante": "Autres professionnels de santé",
+      "bien-etre": "Bien-être et soins alternatifs",
       "prevention-outils": "Prévention et outils santé"
     }
   },
@@ -31,7 +32,8 @@
       "vitrier": "Vitriers",
       "platrier": "Plâtriers et façadiers",
       "construction": "Entreprises de construction",
-      "amenagement-interieur": "Aménagement d'intérieur"
+      "amenagement-interieur": "Aménagement d'intérieur",
+      "jardinier-paysagiste": "Jardiniers et paysagistes"
     }
   },
   "restauration": {
@@ -85,7 +87,8 @@
       "agence-web": "Agences web",
       "hebergement-cloud": "Hébergement et cloud",
       "services-informatiques": "Services informatiques",
-      "telecom": "Télécoms et réseaux", "applications-logiciels": "Applications et logiciels"
+      "telecom": "Télécoms et réseaux",
+      "applications-logiciels": "Applications et logiciels"
     }
   },
   "auto-transport": {
