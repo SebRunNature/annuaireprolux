@@ -1007,7 +1007,7 @@ def build():
         # six catégories parmi les plus recherchées (choix éditorial) ; les 12 sont liées dans le texte « à propos »
         for g in ("restauration", "sante", "batiment", "auto-transport", "beaute-loisirs", "immobilier")
     )
-    autres_cats = "".join(f'<a class="pastille" href="{url("/categorie/" + g + "/")}">{esc(GROUPES[g]["nom"])}</a>'
+    autres_cats = "".join(f'<li><a href="{url("/categorie/" + g + "/")}">{esc(GROUPES[g]["nom"])}</a></li>'
                           for g in ("commerces", "droit-finance", "informatique-web", "services-entreprises", "education", "industrie") if PAR_GROUPE.get(g))
     top_villes = sorted(PAR_VILLE, key=lambda v: (-len(PAR_VILLE[v]), VILLES[v]))[:10]
     par_ville = "".join(lien_ville(v, False) for v in sorted(top_villes, key=lambda v: VILLES[v]))
@@ -1041,8 +1041,8 @@ def build():
 </section>
 <section class="categories-picto" aria-label="Catégories"><ul class="picto-grid">{pictos}</ul></section>
 {banniere_accueil()}{bloc_nouveaux}<section class="parcourir parcourir-2">
-  <div class="boite"><h2>Parcourir par catégorie</h2><p class="pastilles">{autres_cats}<a class="pastille toutes" href="{url('/categorie/')}">Toutes les catégories →</a></p></div>
-  <div class="boite"><h2>Parcourir par localité</h2><ul class="villes-ligne">{par_ville}<li class="toutes"><a href="{url('/communes/')}">Toutes les localités →</a></li></ul></div>
+  <div class="boite"><h2>Parcourir par catégorie</h2><ul class="villes-ligne">{autres_cats}</ul><p><a class="btn-toutes" href="{url('/categorie/')}">Toutes les catégories →</a></p></div>
+  <div class="boite"><h2>Parcourir par localité</h2><ul class="villes-ligne">{par_ville}</ul><p><a class="btn-toutes" href="{url('/communes/')}">Toutes les localités →</a></p></div>
 </section>
 <section class="about">
   <h2>L'annuaire des entreprises et des professionnels au Luxembourg</h2>
