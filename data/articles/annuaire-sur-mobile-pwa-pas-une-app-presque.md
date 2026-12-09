@@ -47,7 +47,7 @@ Le bouton « Qui m'a contacté ? » du menu garde sa place. Depuis un téléphon
 
 Ce n'est pas une application développée à part. Nous n'avons pas activé de notifications, et l'annuaire n'a pas accès aux contacts ni à d'autres fonctions du téléphone : il fonctionne comme le site, avec les mêmes fiches et la même recherche.
 
-D'autres annuaires passent par les magasins d'applications. Editus.lu, par exemple, propose [une application gratuite sur l'App Store](https://apps.apple.com/lu/app/editus-lu/id464143974). C'est un autre choix technique. Nous avons préféré garder un seul site, sans seconde application à maintenir.
+D'autres annuaires passent par les magasins d'applications. Editus.lu, par exemple, propose une application gratuite sur l'[App Store](https://apps.apple.com/lu/app/editus-lu/id464143974) comme sur [Google Play](https://play.google.com/store/apps/details?id=lu.pragma.editus). C'est un autre choix technique. Nous avons préféré garder un seul site, sans seconde application à maintenir.
 
 Le comparateur de promotions moinscher.lu, présenté dans [un autre article du blog](/blog/moinscher-lu-comparateur-promotions-luxembourg/), fonctionne déjà de cette façon.
 
@@ -59,3 +59,4 @@ Si vous cherchez un professionnel depuis votre téléphone, l'icône est là pou
 
 - MDN, [Applications web progressives](https://developer.mozilla.org/fr/docs/Web/Progressive_web_apps).
 - Apple, [Editus.lu sur l'App Store](https://apps.apple.com/lu/app/editus-lu/id464143974).
+- Google, [Editus.lu sur Google Play](https://play.google.com/store/apps/details?id=lu.pragma.editus).
