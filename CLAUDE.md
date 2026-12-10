@@ -57,6 +57,10 @@ Site : https://annuaireproluxembourg.eu (GitHub Pages, branche main, dossier /do
 - **Style unique des images du blog** (règle du 4 déc. 2026, à respecter pour toutes les nouvelles images) : fond plein vert #21724e ; bandeau bas vert foncé #14472f (y=470, hauteur 160) ; au centre, une illustration simple et plate en blanc (#FFFFFF, détails secondaires en #C9D6CF ou #6FA58A, accents en #21724e), sans dégradé ni ombre ; titre court (2 à 4 mots) centré dans le bandeau, en Georgia gras 64 px blanc (x=600, y=555), souligné d'un trait blanc à 70 % d'opacité (x=440, y=585, 320×5, rx=2.5). Modèle : `assets/blog/community-management-ce-que-fait-une-agence.svg`. Pas d'autre fond, pas d'autre police.
 - La page /blog/ est en noindex et hors sitemap tant qu'il n'y a aucun article ; elle devient indexable dès le premier article.
 
+## Image de partage sur les réseaux (10 déc. 2026)
+- Toutes les pages portent les balises Open Graph et Twitter (`balises_partage()` dans build.py, appliquées par `page()`) avec une image PNG ou JPG 1200×630.
+- Sans image propre : `assets/partage/defaut.png` (source `defaut.svg`, à reconvertir avec `rsvg-convert -w 1200 -h 630`). Articles du blog : leur PNG. Fiche : champ facultatif `image_partage` (fichier dans assets/partage/) et `image_partage_alt`.
+
 ## Rédaction (voix de Sébastien)
 - Avant d'écrire tout texte (descriptions de fiches, intros de pages, blog, X, e-mails), lire `REDACTION.md` et l'appliquer. Aucune donnée, statistique, avis ou opinion inventés ; hashtags : 4 minimum sur X ; vouvoiement sur le site.
 

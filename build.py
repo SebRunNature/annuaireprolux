@@ -416,8 +416,38 @@ r.textContent='';l.slice(0,5).forEach(function(e){var a=document.createElement('
 }).catch(function(){base=null;r.textContent='La recherche est indisponible pour le moment.';});});})();</script>"""
 
 
-def page(titre, description, chemin, corps, extra_head="", noindex=False, classe_body=""):
+IMAGE_PARTAGE = "/partage/defaut.png"  # source : assets/partage/defaut.svg
+
+
+def partage_fiche(e):
+    """Image propre à une fiche (champ facultatif `image_partage` : PNG ou JPG 1200×630 dans assets/partage/)."""
+    nom = e.get("image_partage")
+    if not nom:
+        return None
+    if not os.path.isfile(os.path.join(ROOT, "assets", "partage", nom)):
+        raise SystemExit(f"Image de partage introuvable : assets/partage/{nom} ({e['nom']})")
+    return {"image": f"/partage/{nom}", "image_alt": e.get("image_partage_alt") or e["nom"]}
+
+
+def balises_partage(titre, description, canon, image=None, image_alt=None, type_og="website"):
+    """Aperçu affiché quand une page est partagée (Facebook, LinkedIn, X, WhatsApp…).
+    `image` : chemin sur le site d'un PNG ou JPG 1200×630 ; sans image propre, celle de l'annuaire."""
+    img = f"{SITE_URL}{image or IMAGE_PARTAGE}"
+    alt = image_alt or (titre if image else SITE_NAME)
+    balises = [("property", "og:type", type_og), ("property", "og:site_name", SITE_NAME),
+               ("property", "og:locale", "fr_LU"), ("property", "og:title", titre),
+               ("property", "og:description", description), ("property", "og:url", canon),
+               ("property", "og:image", img), ("property", "og:image:width", "1200"),
+               ("property", "og:image:height", "630"), ("property", "og:image:alt", alt),
+               ("name", "twitter:card", "summary_large_image"), ("name", "twitter:title", titre),
+               ("name", "twitter:description", description), ("name", "twitter:image", img),
+               ("name", "twitter:image:alt", alt)]
+    return "\n".join(f'<meta {attr}="{nom}" content="{esc(val)}">' for attr, nom, val in balises)
+
+
+def page(titre, description, chemin, corps, extra_head="", noindex=False, classe_body="", partage=None):
     canon = f"{SITE_URL}{chemin}"
+    meta_partage = balises_partage(**{"titre": titre, "description": description, "canon": canon, **(partage or {})})
     recherche_entete = "" if chemin == "/" else (
         f'<form class="hsearch" role="search" action="{url("/")}" method="get" autocomplete="off">'
         f'<input type="search" name="q" placeholder="Un métier, une ville…" aria-label="Rechercher une entreprise, un métier ou une ville">'
@@ -439,6 +469,7 @@ def page(titre, description, chemin, corps, extra_head="", noindex=False, classe
 <title>{esc(titre)}</title>
 <meta name="description" content="{esc(description)}">
 <link rel="canonical" href="{esc(canon)}">
+{meta_partage}
 {robots}
 <link rel="icon" href="{url('/favicon.ico')}" sizes="any">
 <link rel="icon" href="{url('/favicon-192.png')}" type="image/png" sizes="192x192">
@@ -963,6 +994,7 @@ def build():
     blog_src = os.path.join(ROOT, "assets", "blog")
     if os.path.isdir(blog_src):
         shutil.copytree(blog_src, os.path.join(OUT, "blog-img"))
+    shutil.copytree(os.path.join(ROOT, "assets", "partage"), os.path.join(OUT, "partage"))
     if CFG.get("domaine_perso"):
         with open(os.path.join(OUT, "CNAME"), "w") as f:
             f.write(CFG["domaine_perso"] + "\n")
@@ -1344,7 +1376,7 @@ def build():
         ecrire(ch, page(e.get("titre_seo") or f"{e['nom']} – {e['metier_nom']} à {e['ville']}",
                         e.get("desc_seo") or f"{e['nom']} : {e['metier_nom'].lower()} à {e['ville']}. Adresse, téléphone et site web.",
                         ch, corps, extra_head=extra, noindex=not e["indexable"],
-                        classe_body="avec-actions" if actions else ""))
+                        classe_body="avec-actions" if actions else "", partage=partage_fiche(e)))
 
     # Ajouter
     options_cat = '<option value="">Choisissez une catégorie…</option>' + "".join(
@@ -1739,7 +1771,7 @@ d.addEventListener('change',maj);p.addEventListener('change',maj);maj();}})();
               "publisher": {"@type": "Organization", "name": SITE_NAME}}
         if a.get("auteur"):
             ld["author"] = {"@type": "Person", "name": a["auteur"]}
-        img_html, img_head = "", ""
+        img_html, partage = "", {"titre": a["titre"], "type_og": "article"}
         if a.get("image"):
             if not os.path.isfile(os.path.join(ROOT, "assets", "blog", a["image"])):
                 raise SystemExit(f"Image introuvable : assets/blog/{a['image']} ({a['titre']})")
@@ -1749,7 +1781,7 @@ d.addEventListener('change',maj);p.addEventListener('change',maj);maj();}})();
             ld["image"] = img_url
             alt = esc(a.get("image_alt", a["titre"]))
             img_html = f'<p><img class="art-img" src="{url("/blog-img/" + a["image"])}" alt="{alt}" width="1200" height="630"></p>'
-            img_head = f'<meta property="og:image" content="{esc(img_url)}">\n<meta property="og:title" content="{esc(a["titre"])}">\n<meta name="twitter:card" content="summary_large_image">\n'
+            partage.update(image=f"/blog-img/{og}", image_alt=a.get("image_alt", a["titre"]))
         proches = articles_proches(a)
         lire_aussi = (f'<section class="a-lire-aussi"><h2>À lire aussi</h2>{liste_cartes(proches, True)}</section>' if proches else "")
         corps = f"""
@@ -1769,7 +1801,7 @@ d.addEventListener('change',maj);p.addEventListener('change',maj);maj();}})();
             corps = f'<div class="mise-en-page"><div class="col-liste">{corps}</div>{annonces_html()}</div>'
         ecrire(ch, page(f"{a['titre']} – {SITE_NAME}", a["resume"], ch, corps,
                         classe_body="" if a["sponsorise"] else "liste",
-                        extra_head=img_head + '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>"))
+                        extra_head='<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>", partage=partage))
         urls.append(ch)
         a["_ch"] = ch
         a["_auteur_txt"] = a.get("auteur", "")
