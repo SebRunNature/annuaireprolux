@@ -57,6 +57,9 @@ Site : https://annuaireproluxembourg.eu (GitHub Pages, branche main, dossier /do
 - **Style unique des images du blog** (règle du 4 déc. 2026, à respecter pour toutes les nouvelles images) : fond plein vert #21724e ; bandeau bas vert foncé #14472f (y=470, hauteur 160) ; au centre, une illustration simple et plate en blanc (#FFFFFF, détails secondaires en #C9D6CF ou #6FA58A, accents en #21724e), sans dégradé ni ombre ; titre court (2 à 4 mots) centré dans le bandeau, en Georgia gras 64 px blanc (x=600, y=555), souligné d'un trait blanc à 70 % d'opacité (x=440, y=585, 320×5, rx=2.5). Modèle : `assets/blog/community-management-ce-que-fait-une-agence.svg`. Pas d'autre fond, pas d'autre police.
 - La page /blog/ est en noindex et hors sitemap tant qu'il n'y a aucun article ; elle devient indexable dès le premier article.
 
+## Box Facebook (11 déc. 2026)
+- `assets/box-facebook.js` (chargé par `page()` dans build.py) : box « Aimer la page » (facebook.com/AnnuaireProLuxembourg) en bas à droite sur ordinateur, bandeau compact en bas sur mobile (au-dessus de la barre d'actions des fiches). Apparaît après 8 s ou 30 % de défilement. Fermeture mémorisée 30 jours en `localStorage` (clé `apl_box_fb_ferme`), aucun cookie, simple lien vers Facebook (pas de plugin ni de script Facebook, donc pas de consentement). Absente des pages d'action et techniques : `BOX_FB_EXCLUS` dans build.py (/ajouter/, /annonce/, /visibilite/, /contact/, /404/, /offline/).
+
 ## Image de partage sur les réseaux (10 déc. 2026)
 - Toutes les pages portent les balises Open Graph et Twitter (`balises_partage()` dans build.py, appliquées par `page()`) avec une image PNG ou JPG 1200×630.
 - Sans image propre : `assets/partage/defaut.png` (source `defaut.svg`, à reconvertir avec `rsvg-convert -w 1200 -h 630`). Articles du blog : leur PNG. Fiche : champ facultatif `image_partage` (fichier dans assets/partage/) et `image_partage_alt`.

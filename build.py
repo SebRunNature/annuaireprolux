@@ -445,6 +445,9 @@ def balises_partage(titre, description, canon, image=None, image_alt=None, type_
     return "\n".join(f'<meta {attr}="{nom}" content="{esc(val)}">' for attr, nom, val in balises)
 
 
+BOX_FB_EXCLUS = ("/ajouter/", "/annonce/", "/visibilite/", "/contact/", "/404/", "/offline/")
+
+
 def page(titre, description, chemin, corps, extra_head="", noindex=False, classe_body="", partage=None):
     canon = f"{SITE_URL}{chemin}"
     meta_partage = balises_partage(**{"titre": titre, "description": description, "canon": canon, **(partage or {})})
@@ -455,6 +458,8 @@ def page(titre, description, chemin, corps, extra_head="", noindex=False, classe
     script_entete = "" if chemin == "/" else (
         f'<script>window.SITE_SEARCH = "{url("/search.json")}";</script>\n<script src="{url("/recherche-entete.js")}?v={ASSET_V}" defer></script>\n')
     robots = '<meta name="robots" content="noindex,follow">' if noindex else ""
+    # Box « Aimer notre page Facebook » : partout sauf sur les pages où le visiteur doit agir (inscription, annonce, Premium, contact) et les pages techniques.
+    box_fb = "" if chemin.startswith(BOX_FB_EXCLUS) else f'<script src="{url("/box-facebook.js")}?v={ASSET_V}" defer></script>\n'
     foot_cats = "".join(
         f'<li><a href="{url("/categorie/" + g + "/")}">{esc(GROUPES[g]["nom"])}</a></li>'
         for g in sorted(GROUPES, key=lambda g: (-len(PAR_GROUPE.get(g, [])), GROUPES[g]["nom"]))[:7])
@@ -538,7 +543,7 @@ b.addEventListener('click',function(){{var o=h.classList.toggle('menu-ouvert');b
 </footer>
 <script>window.SW_URL = "{url('/sw.js')}";</script>
 <script src="{url('/pwa.js')}?v={ASSET_V}" defer></script>
-</body>
+{box_fb}</body>
 </html>
 """
 
@@ -845,7 +850,7 @@ ANNONCES = charger_annonces()
 def _version_assets():
     import hashlib
     h = hashlib.md5()
-    for f in ("style.css", "search.js", "recherche-entete.js", "contact.js", "pwa.js"):
+    for f in ("style.css", "search.js", "recherche-entete.js", "contact.js", "pwa.js", "box-facebook.js"):
         p = os.path.join(ROOT, "assets", f)
         if os.path.isfile(p):
             h.update(open(p, "rb").read())
@@ -977,6 +982,7 @@ def build():
     shutil.copy(os.path.join(ROOT, "assets", "logo-annuaire-pro-luxembourg.png"), os.path.join(OUT, "logo-annuaire-pro-luxembourg.png"))
     shutil.copy(os.path.join(ROOT, "assets", "search.js"), os.path.join(OUT, "search.js"))
     shutil.copy(os.path.join(ROOT, "assets", "contact.js"), os.path.join(OUT, "contact.js"))
+    shutil.copy(os.path.join(ROOT, "assets", "box-facebook.js"), os.path.join(OUT, "box-facebook.js"))
     shutil.copy(os.path.join(ROOT, "assets", "recherche-entete.js"), os.path.join(OUT, "recherche-entete.js"))
     fav_src = os.path.join(ROOT, "assets", "favicon")
     if os.path.isdir(fav_src):
