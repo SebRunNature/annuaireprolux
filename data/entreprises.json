@@ -39383,5 +39383,140 @@
     "source": "Rédaction",
     "ajout": "2026-12-12",
     "email": "blanjean.melanie@alk.lu"
+  },
+  {
+    "nom": "D'Schlässerei",
+    "groupe": "industrie",
+    "metier": "fabrication",
+    "ville": "Berbourg",
+    "adresse": "7A Neie Wee",
+    "code_postal": "L-6830",
+    "telephone": "+352 71 07 04",
+    "email": "info@schlaesserei.lu",
+    "site": "https://schlaesserei.lu/",
+    "description": "Construction métallique sur mesure à Berbourg : balustrades, escaliers, portails, revêtements de façade et autres ouvrages en acier et inox.",
+    "source": "Rédaction",
+    "ajout": "2026-12-12"
+  },
+  {
+    "nom": "Menuiserie Kersch",
+    "groupe": "batiment",
+    "metier": "menuisier",
+    "ville": "Berbourg",
+    "adresse": "6 Weekerstrooss",
+    "code_postal": "L-6830",
+    "telephone": "+352 71 01 93",
+    "description": "Menuiserie à Berbourg transmise de génération en génération depuis plus de 75 ans : fabrication de meubles, pose de parquets et de revêtements de sol, travaux de menuiserie générale.",
+    "source": "Rédaction",
+    "ajout": "2026-12-12"
+  },
+  {
+    "nom": "fabri",
+    "groupe": "batiment",
+    "metier": "construction",
+    "ville": "Berbourg",
+    "adresse": "2 Weekerstrooss",
+    "code_postal": "L-6830",
+    "telephone": "+352 26 74 04 920",
+    "site": "https://fabri.lu/",
+    "description": "Entreprise de construction et de rénovation à Berbourg : rénovations complètes, combles, salles de bains et terrasses.",
+    "source": "Rédaction",
+    "ajout": "2026-12-12"
+  },
+  {
+    "nom": "Scholtes Carrelages",
+    "groupe": "batiment",
+    "metier": "carreleur",
+    "ville": "Berbourg",
+    "adresse": "2 Weekerstrooss",
+    "code_postal": "L-6830",
+    "telephone": "+352 71 96 91",
+    "description": "Carreleur établi à Berbourg : carrelage, grands formats, pierre naturelle et aménagement de salles de bains.",
+    "source": "Rédaction",
+    "ajout": "2026-12-12"
+  },
+  {
+    "nom": "B.M. Heiztechnik",
+    "groupe": "batiment",
+    "metier": "chauffagiste",
+    "ville": "Berbourg",
+    "adresse": "28 Duerfstrooss",
+    "code_postal": "L-6830",
+    "telephone": "+352 71 95 45",
+    "description": "Chauffage et installations techniques du bâtiment à Berbourg.",
+    "source": "Rédaction",
+    "ajout": "2026-12-12"
+  },
+  {
+    "nom": "Luxcolor",
+    "groupe": "batiment",
+    "metier": "peintre",
+    "ville": "Berchem",
+    "adresse": "37-39 Rue de Bettembourg",
+    "code_postal": "L-3320",
+    "telephone": "+352 26 36 20 81",
+    "gsm": "+352 671 041 010",
+    "email": "luxcolor.lu@gmail.com",
+    "site": "https://www.luxcolor.lu/",
+    "description": "Entreprise de peinture à Berchem : peinture intérieure et extérieure, façades, résine époxy, béton ciré, hydrographie et isolation thermique par l'extérieur.",
+    "source": "Rédaction",
+    "ajout": "2026-12-12"
+  },
+  {
+    "nom": "Um Haeffchen Berchem",
+    "groupe": "restauration",
+    "metier": "restaurant",
+    "ville": "Berchem",
+    "adresse": "17 Rue de Méckenheck",
+    "code_postal": "L-3321",
+    "telephone": "+352 36 51 31",
+    "email": "berchem@um-haeffchen.lu",
+    "site": "https://um-haeffchen.lu/contact-berchem/",
+    "horaires": "Lun-Jeu 11:30-14:00, 18:30-22:00 ; Ven 11:30-14:00, 18:30-22:30 ; Sam 18:30-22:30 ; Dim 11:30-14:00, 18:00-22:00",
+    "description": "Restaurant de cuisine savoyarde à Berchem : fondues, raclette et grillades au charbon de bois.",
+    "source": "Rédaction",
+    "ajout": "2026-12-12"
+  },
+  {
+    "nom": "Nouvelle Fiduciaire Réiserbann",
+    "groupe": "droit-finance",
+    "metier": "fiduciaire",
+    "ville": "Berchem",
+    "adresse": "32A Rue de Méckenheck",
+    "code_postal": "L-3321",
+    "telephone": "+352 36 61 88",
+    "description": "Fiduciaire à Berchem depuis 2007 : comptabilité, déclarations fiscales et accompagnement administratif des entreprises.",
+    "source": "Rédaction",
+    "ajout": "2026-12-12"
+  },
+  {
+    "nom": "SM Polissage",
+    "groupe": "batiment",
+    "metier": "construction",
+    "ville": "Berchem",
+    "adresse": "64 Rue Hans Adam",
+    "code_postal": "L-3321",
+    "telephone": "+352 26 36 12 36",
+    "description": "Polissage et traitement des sols et surfaces en marbre, en pierre naturelle et en béton, depuis Berchem.",
+    "source": "Rédaction",
+    "ajout": "2026-12-12"
+  },
+  {
+    "nom": "BK Group",
+    "groupe": "batiment",
+    "metier": "construction",
+    "ville": "Berchem",
+    "adresse": "32 Rue de Méckenheck",
+    "code_postal": "L-3321",
+    "gsm": "+352 671 101 640",
+    "categories_sup": [
+      [
+        "batiment",
+        "amenagement-interieur"
+      ]
+    ],
+    "description": "Entreprise générale à Berchem : rénovation et aménagement intérieur.",
+    "source": "Rédaction",
+    "ajout": "2026-12-12"
   }
 ]
