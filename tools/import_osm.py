@@ -285,6 +285,10 @@ def lire(el):
 with open(SRC, encoding="utf-8") as f:
     brut = json.load(f)
 items = [x for x in (lire(e) for e in brut["elements"]) if x]
+# fiches retirées à la demande de l'éditeur : ne jamais les réimporter
+with open(os.path.join(ROOT, "data", "osm_exclus.json"), encoding="utf-8") as f:
+    exclus = set(json.load(f))
+items = [x for x in items if x["osm"] not in exclus]
 
 # --- fusion : d'abord les éléments avec commune (clés limitées à la commune)
 parent = list(range(len(items)))

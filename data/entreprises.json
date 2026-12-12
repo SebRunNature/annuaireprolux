@@ -30994,17 +30994,6 @@
     "description": "Restaurant à Luxembourg."
   },
   {
-    "nom": "Snack Shop Beim Marcel",
-    "groupe": "commerces",
-    "metier": "alimentation",
-    "ville": "Allerborn",
-    "adresse": "7 Op der Féitsch",
-    "code_postal": "L-9631",
-    "description": "Commerce d'alimentation à Allerborn.",
-    "source": "OpenStreetMap",
-    "osm": "way/844519992"
-  },
-  {
     "nom": "Snack Yasha",
     "groupe": "restauration",
     "metier": "restaurant",
@@ -39275,7 +39264,7 @@
     "ajout": "2026-12-12"
   },
   {
-    "nom": "Ross Troine Autocars",
+    "nom": "Sales-Lentz (Ross Troine Autocars)",
     "groupe": "auto-transport",
     "metier": "location-vehicules",
     "ville": "Allerborn",
@@ -39283,7 +39272,7 @@
     "code_postal": "L-9631",
     "telephone": "+352 26 65 11",
     "site": "https://www.sales-lentz.lu/",
-    "description": "Société d'autocars du groupe Sales-Lentz à Allerborn : transport de voyageurs en autocar et en autobus.",
+    "description": "Sales-Lentz à Allerborn, sous la société Ross Troine Autocars : transport de voyageurs en autocar et en autobus.",
     "source": "Rédaction",
     "ajout": "2026-12-12"
   },
@@ -39379,6 +39368,18 @@
     "code_postal": "L-6225",
     "telephone": "+352 26 74 73 89",
     "description": "Crèche à Altrier pour l'accueil des jeunes enfants.",
+    "source": "Rédaction",
+    "ajout": "2026-12-12"
+  },
+  {
+    "nom": "Cabinet de Kinésithérapie Braux-Blanjean",
+    "groupe": "sante",
+    "metier": "kinesitherapeute",
+    "ville": "Allerborn",
+    "adresse": "8 Op der Féitsch",
+    "code_postal": "L-9631",
+    "telephone": "+352 26 91 40 51",
+    "description": "Cabinet à Allerborn réunissant quatre kinésithérapeutes et une ostéopathe.",
     "source": "Rédaction",
     "ajout": "2026-12-12"
   }
