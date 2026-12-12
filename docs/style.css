@@ -487,3 +487,10 @@ main .e404 p, main .e404 .lead { text-align: center; hyphens: none; }
 .inv-res:not(:empty) { background: #f1f7f4; border-radius: 14px; padding: 4px 20px; margin-bottom: 12px; font-weight: 600; }
 .inv-res .small { font-weight: 400; }
 @media (max-width: 480px) { .inv-form { flex-direction: column; } }
+.inv-encart { margin: 22px 0 30px; padding: 22px 24px 16px; background: #e8f3ed; border: 2px solid #21724e; border-radius: 18px; box-shadow: 0 10px 28px rgba(18, 55, 42, .14); }
+.inverse .inv-encart h2 { margin: 0; font-size: 1.25rem; color: #12372a; text-align: center; }
+.inv-encart .inv-form { margin: 14px 0 12px; }
+.inv-encart .inv-form input { background: #fff; }
+.inv-encart .inv-res:not(:empty) { background: #fff; }
+.inv-encart > .small { margin: 0; color: #3f5a4f; text-align: center; }
+@media (max-width: 480px) { .inv-encart { padding: 18px 14px 14px; } }

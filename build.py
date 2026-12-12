@@ -431,6 +431,8 @@ def corps_inverse(nb):
 <div class="inverse">
 <h1>Annuaire inversé Luxembourg : qui m'a appelé ?</h1>
 <p class="lead">Saisissez le numéro reçu. S'il figure sur une fiche de l'annuaire, vous voyez le nom du professionnel ou de l'entreprise et sa localité.</p>
+<section class="inv-encart" aria-labelledby="inv-titre">
+<h2 id="inv-titre">Quel numéro vous a contacté ?</h2>
 <form id="inv-form" class="inv-form" role="search">
   <input id="inv-num" type="tel" inputmode="tel" placeholder="Exemple : +352 …" aria-label="Numéro de téléphone reçu" required>
   <button type="submit">Chercher</button>
@@ -438,6 +440,7 @@ def corps_inverse(nb):
 <div id="inv-res" class="inv-res" role="status"></div>
 <noscript><p>La recherche par numéro a besoin de JavaScript.</p></noscript>
 <p class="small">La recherche porte sur {nb_txt} numéros de professionnels référencés, pas sur les particuliers. Elle se fait dans votre navigateur : le numéro saisi ne nous est pas envoyé.</p>
+</section>
 
 <h2>Comment fonctionne un annuaire inversé</h2>
 <p>Un annuaire classique part d'un nom pour donner un numéro. Un annuaire inversé fait le chemin contraire : il part du numéro pour retrouver le nom. Il ne devine rien. Il compare le numéro saisi à ceux qu'il connaît déjà, et ne peut donc répondre que pour les numéros présents dans sa base.</p>
