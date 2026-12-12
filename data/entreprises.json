@@ -39433,19 +39433,23 @@
     "telephone": "+352 71 96 91",
     "description": "Carreleur établi à Berbourg : carrelage, grands formats, pierre naturelle et aménagement de salles de bains.",
     "source": "Rédaction",
-    "ajout": "2026-12-12"
+    "ajout": "2026-12-12",
+    "email": "info@scholtes-carrelages.lu"
   },
   {
-    "nom": "B.M. Heiztechnik",
+    "nom": "B.M. Heiztechnik (BM Project)",
     "groupe": "batiment",
     "metier": "chauffagiste",
-    "ville": "Berbourg",
-    "adresse": "28 Duerfstrooss",
-    "code_postal": "L-6830",
-    "telephone": "+352 71 95 45",
-    "description": "Chauffage et installations techniques du bâtiment à Berbourg.",
+    "ville": "Remich",
+    "adresse": "9 Rue Enz",
+    "code_postal": "L-5532",
+    "telephone": "+352 26 66 05 78",
+    "description": "BM Project à Remich : installation et entretien de chauffage, climatisation, ventilation et rénovation de salles de bains.",
     "source": "Rédaction",
-    "ajout": "2026-12-12"
+    "ajout": "2026-12-12",
+    "email": "info@bmproject.lu",
+    "site": "https://www.bmproject.lu/",
+    "horaires": "Lun-Ven 09:00-18:00"
   },
   {
     "nom": "Luxcolor",
