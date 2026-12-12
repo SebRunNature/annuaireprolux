@@ -7,7 +7,7 @@ theme: Digital
 resume: L'annuaire s'installe sur l'écran d'accueil de votre téléphone, sans magasin d'applications. Ce que cela change, et ce que cela ne change pas.
 image: annuaire-sur-mobile-pwa.svg
 image_alt: Fenêtre de navigateur et téléphone stylisés en blanc sur fond vert, reliés par une flèche, avec une icône d'application en évidence, sous le titre Presque une app
-articles_lies: moinscher-lu-comparateur-promotions-luxembourg, inscrire-son-entreprise-annuaire-professionnel-luxembourg
+articles_lies: moinscher-lu-comparateur-promotions-luxembourg, inscrire-son-entreprise-annuaire-professionnel-luxembourg, numero-inconnu-luxembourg-qui-appelle
 sponsorise: non
 liens_externes: nofollow
 bio: Une icône sur l'écran d'accueil, quelques petits fichiers derrière : la magie est plus modeste qu'elle n'en a l'air.

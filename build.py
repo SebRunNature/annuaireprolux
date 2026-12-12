@@ -402,21 +402,88 @@ def ico(nom):
 SCRIPT_PLX = """<script>(function(){var l=document.querySelectorAll('.plx-l');if(!l.length||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;var t=false;function m(){t=false;var y=window.scrollY||0;for(var i=0;i<l.length;i++){l[i].style.transform='translate3d(0,'+(y*l[i].getAttribute('data-vitesse')).toFixed(1)+'px,0)';}}window.addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(m);}},{passive:true});})();</script>"""
 
 
-SCRIPT_APPEL = """<script>(function(){var b=document.getElementById('appel-btn'),p=document.getElementById('appel-pan'),f=document.getElementById('appel-form'),n=document.getElementById('appel-num'),r=document.getElementById('appel-res'),base;
-if(!b)return;function ouvrir(o){p.hidden=!o;b.setAttribute('aria-expanded',o);if(o)n.focus();}
-b.addEventListener('click',function(){ouvrir(p.hidden);});
-document.addEventListener('click',function(e){if(!p.hidden&&!e.target.closest('.appel-zone'))ouvrir(false);});
-document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!p.hidden){ouvrir(false);b.focus();}});
+
+# Page /annuaire-inverse/ : même logique que la petite recherche de l'en-tête, résultat affiché en grand.
+SCRIPT_INVERSE = """<script>(function(){var f=document.getElementById('inv-form'),n=document.getElementById('inv-num'),r=document.getElementById('inv-res'),base;
+if(!f)return;
+function dire(t){r.textContent='';var p=document.createElement('p');p.textContent=t;r.appendChild(p);}
 f.addEventListener('submit',function(ev){ev.preventDefault();
 var v=n.value.replace('(0)','').replace(/[^0-9+]/g,''),c=v.replace(/^([+]|00)352/,'').replace(/[^0-9]/g,'');
 if(c.length>8&&c.indexOf('352')===0)c=c.slice(3);
-if(c.length<5){r.textContent='Ce numéro est trop court.';return;}
+if(c.length<5){dire('Ce numéro est trop court.');return;}
 base=base||fetch('__JSON__').then(function(x){if(!x.ok)throw 0;return x.json();});
 Promise.all([base,crypto.subtle.digest('SHA-256',new TextEncoder().encode(c))]).then(function(t){
 var h=Array.prototype.map.call(new Uint8Array(t[1]),function(o){return ('0'+o.toString(16)).slice(-2);}).join(''),l=t[0][h];
-if(!l){r.textContent="Ce numéro ne figure sur aucune fiche de l'annuaire.";return;}
-r.textContent='';l.slice(0,5).forEach(function(e){var a=document.createElement('a');a.href=e[2];a.textContent=e[0]+' · '+e[1];r.appendChild(a);});
-}).catch(function(){base=null;r.textContent='La recherche est indisponible pour le moment.';});});})();</script>"""
+if(!l){dire("Ce numéro ne figure sur aucune fiche de l'annuaire. Voyez plus bas que faire.");return;}
+dire(l.length>1?'Ce numéro figure sur plusieurs fiches :':'Ce numéro figure sur la fiche de :');
+var u=document.createElement('ul');l.slice(0,10).forEach(function(e){var li=document.createElement('li'),a=document.createElement('a');a.href=e[2];a.textContent=e[0]+' · '+e[1];li.appendChild(a);u.appendChild(li);});r.appendChild(u);
+var p=document.createElement('p');p.className='small';p.textContent="Un numéro affiché peut être usurpé : au moindre doute, rappelez au numéro que vous connaissez déjà.";r.appendChild(p);
+}).catch(function(){base=null;dire('La recherche est indisponible pour le moment.');});});})();</script>"""
+
+
+def corps_inverse(nb):
+    """Page outil « annuaire inversé » : recherche + explication. `nb` = numéros distincts, compté au build."""
+    nb_txt = f"{nb:,}".replace(",", "\u202f")
+    art = next((a for a in ARTICLES if a["_ch"].endswith("/numero-inconnu-luxembourg-qui-appelle/")), None)
+    lien_art = (f'<p>Pour aller plus loin : <a href="{url(art["_ch"])}">numéro inconnu au Luxembourg, comment savoir qui appelle</a>.</p>' if art else "")
+    ext = 'rel="nofollow noopener" target="_blank"'
+    return f"""
+<div class="inverse">
+<h1>Annuaire inversé Luxembourg : qui m'a appelé ?</h1>
+<p class="lead">Saisissez le numéro reçu. S'il figure sur une fiche de l'annuaire, vous voyez le nom du professionnel ou de l'entreprise et sa localité.</p>
+<form id="inv-form" class="inv-form" role="search">
+  <input id="inv-num" type="tel" inputmode="tel" placeholder="Exemple : +352 …" aria-label="Numéro de téléphone reçu" required>
+  <button type="submit">Chercher</button>
+</form>
+<div id="inv-res" class="inv-res" role="status"></div>
+<noscript><p>La recherche par numéro a besoin de JavaScript.</p></noscript>
+<p class="small">La recherche porte sur {nb_txt} numéros de professionnels référencés, pas sur les particuliers. Elle se fait dans votre navigateur : le numéro saisi ne nous est pas envoyé.</p>
+
+<h2>Comment fonctionne un annuaire inversé</h2>
+<p>Un annuaire classique part d'un nom pour donner un numéro. Un annuaire inversé fait le chemin contraire : il part du numéro pour retrouver le nom. Il ne devine rien. Il compare le numéro saisi à ceux qu'il connaît déjà, et ne peut donc répondre que pour les numéros présents dans sa base.</p>
+<ol>
+  <li>Copiez le numéro depuis le journal d'appels. Les espaces et l'indicatif +352 ou 00352 sont acceptés.</li>
+  <li>Lancez la recherche.</li>
+  <li>Ouvrez la fiche pour vérifier l'activité et l'adresse avant de rappeler.</li>
+</ol>
+
+<h2>Reconnaître un numéro luxembourgeois</h2>
+<p>L'indicatif du Luxembourg est le <strong>+352</strong>. Il n'y a ni indicatif régional à composer ni zéro à retirer.</p>
+<ul>
+  <li><strong>Commence par 6, neuf chiffres :</strong> mobile (GSM), par exemple 621, 661 ou 691.</li>
+  <li><strong>800 :</strong> numéro gratuit.</li>
+  <li><strong>801 :</strong> numéro à coûts partagés.</li>
+  <li><strong>900, 901, 905 :</strong> numéro à revenus partagés, c'est-à-dire surtaxé. À ne pas rappeler sans savoir pourquoi.</li>
+</ul>
+
+<h2>Ce que la recherche ne dit pas</h2>
+<ul>
+  <li>Une absence de résultat ne rend pas un numéro suspect. Une ligne directe, un particulier ou une entreprise non référencée n'apparaissent pas.</li>
+  <li>Un résultat ne prouve pas que cette entreprise vous a appelé. Des fraudeurs affichent parfois un numéro qui n'est pas le leur (<em>spoofing</em>).</li>
+  <li>Une fiche peut être ancienne. Si un numéro n'est plus le bon, <a href="{url('/contact/')}">signalez-le nous</a>.</li>
+</ul>
+
+<h2>Aucun résultat : que faire ?</h2>
+<ul>
+  <li>Tapez le numéro entre guillemets dans un moteur de recherche : il figure peut-être sur le site de l'appelant.</li>
+  <li>Essayez l'<a href="https://www.editus.lu/fr/annuaire-inverse" {ext}>annuaire inversé d'Editus</a>, qui cherche aussi parmi les lignes de particuliers non inscrites sur liste rouge.</li>
+  <li>Laissez la messagerie répondre. Un appelant qui a une vraie raison de vous joindre laisse en général un message.</li>
+  <li>Si l'appel vous presse d'agir ou demande des données, raccrochez. La <a href="https://police.public.lu/fr/prevention/arnaques/faux-appels.html" {ext}>Police grand-ducale</a> explique les faux appels les plus courants.</li>
+</ul>
+
+<h2>Professionnels : soyez reconnu quand vous appelez</h2>
+<p>Si votre numéro figure sur votre fiche, la personne qui a manqué votre appel peut vous retrouver ici. L'inscription est gratuite et chaque fiche est validée par un humain.</p>
+<p><a class="btn" href="{url('/ajouter/')}">Référencer mon entreprise</a></p>
+
+<h2>Questions fréquentes</h2>
+<details><summary>La recherche est-elle gratuite ?</summary><p>Oui, sans compte ni inscription.</p></details>
+<details><summary>Puis-je retrouver un particulier ?</summary><p>Pas ici. L'annuaire ne recense que des professionnels et des organisations.</p></details>
+<details><summary>Fonctionne-t-elle avec un mobile ?</summary><p>Oui, si ce numéro de GSM figure sur une fiche.</p></details>
+<details><summary>Comment faire retirer ou corriger un numéro ?</summary><p><a href="{url('/contact/')}">Écrivez-nous</a> en indiquant la fiche concernée.</p></details>
+{lien_art}
+</div>
+{SCRIPT_INVERSE.replace("__JSON__", url("/appel.json"))}
+"""
 
 
 IMAGE_PARTAGE = "/partage/defaut.png"  # source : assets/partage/defaut.svg
@@ -448,7 +515,7 @@ def balises_partage(titre, description, canon, image=None, image_alt=None, type_
     return "\n".join(f'<meta {attr}="{nom}" content="{esc(val)}">' for attr, nom, val in balises)
 
 
-BOX_FB_EXCLUS = ("/ajouter/", "/annonce/", "/visibilite/", "/contact/", "/404/", "/offline/")
+BOX_FB_EXCLUS = ("/annuaire-inverse/", "/ajouter/", "/annonce/", "/visibilite/", "/contact/", "/404/", "/offline/")
 
 
 def page(titre, description, chemin, corps, extra_head="", noindex=False, classe_body="", partage=None):
@@ -495,13 +562,7 @@ def page(titre, description, chemin, corps, extra_head="", noindex=False, classe
     {recherche_entete}
     <nav id="menu-principal">
       <a href="{url('/blog/')}" class="blog">{ico("blog")}Blog</a>
-      <div class="appel-zone">
-        <button type="button" id="appel-btn" aria-expanded="false" aria-controls="appel-pan">{ico("tel")}Qui m'a contacté ?</button>
-        <div id="appel-pan" hidden>
-          <form id="appel-form"><input id="appel-num" type="tel" inputmode="tel" placeholder="Numéro reçu" aria-label="Numéro de téléphone" required><button type="submit">OK</button></form>
-          <div id="appel-res" role="status"></div>
-        </div>
-      </div>
+      <a href="{url('/annuaire-inverse/')}" id="appel-btn">{ico("tel")}Qui m'a contacté ?</a>
       <a href="{url('/annonce/')}" class="o">{ico("annonce")}Ajouter mon annonce</a>
       <a href="{url('/ajouter/')}" class="cta">{ico("plus")}Référencer mon entreprise</a>
     </nav>
@@ -509,7 +570,6 @@ def page(titre, description, chemin, corps, extra_head="", noindex=False, classe
 </header>
 <script>(function(){{var b=document.querySelector('.burger'),h=document.querySelector('.top');if(!b)return;
 b.addEventListener('click',function(){{var o=h.classList.toggle('menu-ouvert');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu');}});}})();</script>
-{SCRIPT_APPEL.replace("__JSON__", url("/appel.json"))}
 <main class="wrap">
 {corps}
 </main>
@@ -1150,6 +1210,10 @@ def build():
                     liste.append(fiche)
     with open(os.path.join(OUT, "appel.json"), "w", encoding="utf-8") as f:
         json.dump(appels, f, ensure_ascii=False, separators=(",", ":"))
+    urls.append("/annuaire-inverse/")
+    ecrire("/annuaire-inverse/", page("Annuaire inversé Luxembourg : qui m'a appelé ?",
+                                      "Retrouvez le professionnel derrière un numéro luxembourgeois (+352). Recherche inversée gratuite, sans compte, avec les limites expliquées clairement.",
+                                      "/annuaire-inverse/", corps_inverse(len(appels))))
     pictos = "".join(
         f'<li><a href="{url("/categorie/" + g + "/")}"><span class="ico"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONES_GROUPES.get(g, "")}</svg></span>'
         f'<span class="lab">{esc(GROUPES[g]["nom"])}</span></a></li>'

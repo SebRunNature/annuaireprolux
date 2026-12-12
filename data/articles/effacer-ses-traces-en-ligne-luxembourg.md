@@ -6,6 +6,7 @@ theme: Digital
 resume: Historique, cookies, navigation privée, VPN, droit à l'effacement : comment limiter vos traces en ligne au Luxembourg, pour indépendants et entreprises.
 image: effacer-ses-traces-en-ligne.svg
 image_alt: Fenêtre de navigateur stylisée avec une gomme qui efface des lignes, et le titre Effacer ses traces en ligne
+articles_lies: numero-inconnu-luxembourg-qui-appelle
 sponsorise: non
 liens_externes: nofollow
 bio: En éditant des sites web, nous voyons de près ce que le web garde de nous : d'où ce guide pour reprendre la main sur ses données.

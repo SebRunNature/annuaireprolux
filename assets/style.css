@@ -371,18 +371,9 @@ main .e404 p, main .e404 .lead { text-align: center; hyphens: none; }
 .top .wrap { max-width: 1240px; }
 .top nav a.blog { background: #e3f1e9; font-weight: 700; padding: 9px 16px; }
 .top nav a.blog:hover { background: #cde6d9; }
-.appel-zone { position: relative; }
-#appel-btn { display: inline-flex; align-items: center; gap: 6px; background: none; color: #12372a; border: 0; border-radius: 999px; padding: 9px 12px; font-size: .92rem; font-weight: 600; white-space: nowrap; }
-#appel-btn:hover, #appel-btn[aria-expanded="true"] { background: #eef6f1; }
-#appel-pan { position: absolute; top: calc(100% + 12px); left: 0; z-index: 120; width: 280px; padding: 12px; background: #fff; border: 1px solid var(--bord); border-radius: 14px; box-shadow: 0 10px 30px rgba(15, 23, 42, .16); }
-#appel-pan[hidden] { display: none; }
-#appel-form { display: flex; gap: 6px; }
-#appel-num { flex: 1; min-width: 0; padding: 8px 14px; font: inherit; border: 1px solid #cfe3d8; border-radius: 999px; }
-#appel-form button { border-radius: 999px; background: #12372a; padding: 8px 14px; }
-#appel-res { margin-top: 8px; font-size: .9rem; font-weight: 600; }
-#appel-res:empty { display: none; }
-#appel-res a { display: block; padding: 3px 0; }
-@media (max-width: 1179px) { .top nav a.blog { margin: 6px 0; justify-content: center; border-top: 0; } .appel-zone { text-align: center; } #appel-pan { position: static; width: auto; margin: 6px 0; box-shadow: none; text-align: left; } }
+#appel-btn { display: inline-flex; align-items: center; gap: 6px; background: none; color: #12372a; border: 0; border-radius: 999px; padding: 9px 12px; font-size: .92rem; font-weight: 600; white-space: nowrap; text-decoration: none; }
+#appel-btn:hover { background: #eef6f1; color: #12372a; text-decoration: none; }
+@media (max-width: 1179px) { .top nav a.blog { margin: 6px 0; justify-content: center; border-top: 0; } .top nav #appel-btn { display: flex; justify-content: center; } }
 /* Accueil : photo teintée de vert et skyline blanche */
 .hero.hero-plx { background: #0b2a1e; border-radius: 14px 14px 0 0; padding-bottom: 150px; color: #fff; }
 .hero-plx .plx { border-radius: 0; }
@@ -487,3 +478,12 @@ main .e404 p, main .e404 .lead { text-align: center; hyphens: none; }
 .aj-conditions ul.refus { margin: 6px 0 0; padding-left: 1.1em; font-size: .92rem; }
 .aj-conditions ul.refus li { margin: 3px 0; }
 .aj-conditions, .aj-conditions li, .aj-conditions ul { text-align: left; -webkit-hyphens: manual; hyphens: manual; }
+
+/* Page annuaire inversé */
+.inverse { max-width: 760px; margin: 0 auto; }
+.inv-form { display: flex; gap: 8px; margin: 20px 0 10px; }
+.inv-form input { flex: 1; min-width: 0; padding: 14px 20px; font: inherit; font-size: 1.1rem; border: 2px solid var(--accent, #21724e); border-radius: 999px; }
+.inv-form button { border-radius: 999px; padding: 14px 24px; }
+.inv-res:not(:empty) { background: #f1f7f4; border-radius: 14px; padding: 4px 20px; margin-bottom: 12px; font-weight: 600; }
+.inv-res .small { font-weight: 400; }
+@media (max-width: 480px) { .inv-form { flex-direction: column; } }
