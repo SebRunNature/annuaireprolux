@@ -39245,5 +39245,141 @@
     "description": "Bureau d'architecture à Keispelt, créé en 2013 : architecture résidentielle et publique, hôtellerie et aménagement intérieur.",
     "source": "Rédaction",
     "ajout": "2026-12-12"
+  },
+  {
+    "nom": "Agri-Center",
+    "groupe": "industrie",
+    "metier": "agriculture",
+    "ville": "Allerborn",
+    "adresse": "5 Aktivitéitszon",
+    "code_postal": "L-9631",
+    "telephone": "+352 23 63 75 00",
+    "email": "info@wowey.eu",
+    "site": "https://www.agri-center.lu/",
+    "description": "Vente, entretien et réparation de machines agricoles à Allerborn, pour les agriculteurs, les entrepreneurs agricoles, les communes et les entreprises forestières. Société du groupe Wolff-Weyland.",
+    "source": "Rédaction",
+    "ajout": "2026-12-12"
+  },
+  {
+    "nom": "Esso Allerborn",
+    "groupe": "commerces",
+    "metier": "alimentation",
+    "ville": "Allerborn",
+    "adresse": "7 Op der Féitsch",
+    "code_postal": "L-9631",
+    "telephone": "+352 94 91 03",
+    "email": "contact@essoallerborn.lu",
+    "site": "https://essoallerborn.lu/",
+    "description": "Station-service Esso à Allerborn : carburants, boutique et restauration rapide.",
+    "source": "Rédaction",
+    "ajout": "2026-12-12"
+  },
+  {
+    "nom": "Ross Troine Autocars",
+    "groupe": "auto-transport",
+    "metier": "location-vehicules",
+    "ville": "Allerborn",
+    "adresse": "7 Aktivitéitszon",
+    "code_postal": "L-9631",
+    "telephone": "+352 26 65 11",
+    "site": "https://www.sales-lentz.lu/",
+    "description": "Société d'autocars du groupe Sales-Lentz à Allerborn : transport de voyageurs en autocar et en autobus.",
+    "source": "Rédaction",
+    "ajout": "2026-12-12"
+  },
+  {
+    "nom": "Laborne David",
+    "groupe": "sante",
+    "metier": "kinesitherapeute",
+    "ville": "Allerborn",
+    "adresse": "10A Duerefstrooss",
+    "code_postal": "L-9631",
+    "telephone": "+352 26 91 47 41",
+    "description": "Cabinet de kinésithérapie et de thérapie manuelle à Allerborn.",
+    "source": "Rédaction",
+    "ajout": "2026-12-12"
+  },
+  {
+    "nom": "Fenster Mersch",
+    "groupe": "batiment",
+    "metier": "menuisier",
+    "ville": "Brachtenbach",
+    "adresse": "5 Om Bierig",
+    "code_postal": "L-9641",
+    "telephone": "+352 99 40 67 1",
+    "email": "info@fenstermersch.lu",
+    "site": "https://www.fenstermersch.lu/",
+    "description": "Menuiserie fondée en 1949 à Brachtenbach : fabrication et pose de fenêtres et de portes extérieures en bois et en bois-aluminium.",
+    "source": "Rédaction",
+    "ajout": "2026-12-12"
+  },
+  {
+    "nom": "Éclairages Jos Ries",
+    "groupe": "batiment",
+    "metier": "electricien",
+    "ville": "Altrier",
+    "adresse": "10 Op der Rausch",
+    "code_postal": "L-6225",
+    "telephone": "+352 79 91 37",
+    "site": "https://ejr-ries.lu/",
+    "description": "Entreprise d'installation électrique à Altrier, fondée en 1976 : électricité et solutions d'éclairage.",
+    "source": "Rédaction",
+    "ajout": "2026-12-12"
+  },
+  {
+    "nom": "Demuth",
+    "groupe": "batiment",
+    "metier": "construction",
+    "ville": "Altrier",
+    "adresse": "25 Op der Schanz",
+    "code_postal": "L-6225",
+    "telephone": "+352 28 99 10 88",
+    "site": "https://demuth-travaux.lu/",
+    "categories_sup": [
+      [
+        "batiment",
+        "jardinier-paysagiste"
+      ]
+    ],
+    "description": "Entreprise familiale à Altrier : terrassement, démolition, génie civil, aménagement extérieur et travaux forestiers.",
+    "source": "Rédaction",
+    "ajout": "2026-12-12"
+  },
+  {
+    "nom": "Joule",
+    "groupe": "batiment",
+    "metier": "electricien",
+    "ville": "Junglinster",
+    "adresse": "13 Route d'Echternach",
+    "code_postal": "L-6114",
+    "telephone": "+352 26 64 46 1",
+    "description": "Installation électrique et énergies renouvelables à Junglinster, avec du conseil pour les projets photovoltaïques.",
+    "source": "Rédaction",
+    "ajout": "2026-12-12"
+  },
+  {
+    "nom": "Tréleidir.lu – Arborist Tom Aakrann",
+    "groupe": "batiment",
+    "metier": "jardinier-paysagiste",
+    "ville": "Altrier",
+    "adresse": "54 Op der Schanz",
+    "code_postal": "L-6225",
+    "gsm": "+352 621 981 363",
+    "site": "https://treleidir.lu/",
+    "description": "Arboriste à Altrier, intervenant dans tout le Luxembourg : soins aux arbres et aux fruitiers, contrôle des arbres, grimpe sur cordes ou nacelle.",
+    "source": "Rédaction",
+    "ajout": "2026-12-12"
+  },
+  {
+    "nom": "Crèche Little Kids Garden",
+    "groupe": "education",
+    "metier": "creche",
+    "ville": "Altrier",
+    "adresse": "27 Op der Schanz",
+    "code_postal": "L-6225",
+    "telephone": "+352 26 74 73 89",
+    "description": "Crèche à Altrier pour l'accueil des jeunes enfants.",
+    "source": "Rédaction",
+    "ajout": "2026-12-12"
   }
 ]
