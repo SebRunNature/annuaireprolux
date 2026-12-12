@@ -37803,7 +37803,7 @@
   {
     "nom": "Tomislav Jung, atelier d'architecture",
     "groupe": "batiment",
-    "metier": "construction",
+    "metier": "architecte",
     "ville": "Brandenbourg",
     "adresse": "26C Haaptstrooss",
     "code_postal": "L-9360",
@@ -38144,7 +38144,7 @@
   {
     "nom": "R. Scharll Architecture Sàrl-S",
     "groupe": "batiment",
-    "metier": "construction",
+    "metier": "architecte",
     "ville": "Lellingen",
     "adresse": "3 Op Héisbrich",
     "code_postal": "L-9760",
@@ -39235,7 +39235,7 @@
   {
     "nom": "AF Architecture",
     "groupe": "batiment",
-    "metier": "construction",
+    "metier": "architecte",
     "ville": "Keispelt",
     "adresse": "13 Rue de Kehlen",
     "code_postal": "L-8295",

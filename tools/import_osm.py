@@ -32,12 +32,13 @@ CRAFT = {
     "glaziery": ("batiment", "vitrier"),
     "plasterer": ("batiment", "platrier"),
     "builder": ("batiment", "construction"),
+    "architect": ("batiment", "architecte"),
 }
 SINGULIER = {
     "plombier": "Plombier", "electricien": "Électricien", "chauffagiste": "Chauffagiste",
     "peintre": "Peintre", "menuisier": "Menuisier", "couvreur": "Couvreur",
     "carreleur": "Carreleur", "vitrier": "Vitrier", "platrier": "Plâtrier",
-    "construction": "Entreprise de construction",
+    "construction": "Entreprise de construction", "architecte": "Bureau d'architecture",
     "medecin-generaliste": "Médecin généraliste", "medecin-specialiste": "Médecin spécialiste",
     "medecin": "Médecin", "ophtalmologue": "Ophtalmologue", "dentiste": "Dentiste",
     "kinesitherapeute": "Kinésithérapeute", "pharmacie": "Pharmacie", "opticien": "Opticien",
@@ -88,6 +89,8 @@ EXCLUS = {"enovos", "metro", "van marcke", "viessmann", "societe electrique de l
 
 def classer(t):
     """Retourne (groupe, métier) ou None."""
+    if t.get("office") == "architect":
+        return ("batiment", "architecte")
     if t.get("craft") in CRAFT:
         return CRAFT[t["craft"]]
     hc, am, shop = t.get("healthcare", ""), t.get("amenity", ""), t.get("shop", "")

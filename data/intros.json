@@ -7,5 +7,14 @@
       "Vous cherchez des légumes locaux ? TERRA propose un panier hebdomadaire sur abonnement, d'avril à novembre. À Lellingen, la ferme de Roland Scharll est conduite en agriculture biologique depuis 2010.",
       "Vous possédez une forêt ? Au-delà de 40 m³ de bois, une coupe doit en principe être notifiée au préalable à l'Administration de la nature et des forêts. Guichet.lu présente la démarche, ainsi que les aides destinées aux propriétaires forestiers."
     ]
+  },
+  "batiment/architecte": {
+    "titre": "Architectes au Luxembourg",
+    "desc": "Bureaux et ateliers d'architecture au Luxembourg : construction, transformation, rénovation et aménagement intérieur.",
+    "paragraphes": [
+      "Cette page réunit des bureaux et ateliers d'architecture établis au Luxembourg. La liste est encore courte et grandit au fil des ajouts.",
+      "Construire, transformer, assainir ou restaurer un bâtiment ancien : tous les bureaux ne font pas tout à fait le même travail. Chaque fiche indique les spécialités connues, avec les coordonnées pour poser la question directement.",
+      "L'OAI est l'Ordre des architectes et des ingénieurs-conseils. Son site permet de vérifier si un bureau en est membre."
+    ]
   }
 }

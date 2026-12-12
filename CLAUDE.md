@@ -5,6 +5,7 @@ Site : https://annuaireproluxembourg.eu (GitHub Pages, branche main, dossier /do
 ## Décisions validées
 - 12 groupes de catégories (data/categories.json), métiers à l'intérieur. Ne pas en ajouter sans accord.
 - Métier « Vétérinaires et soins animaliers » (`commerces` / `veterinaire`, validé le 8 déc. 2026) : vétérinaires, ostéopathie animale, éducation canine. Hors groupe Santé (pas d'encart « Liens utiles santé »).
+- Métier « Architectes » (`batiment` / `architecte`, validé le 12 déc. 2026) : bureaux et ateliers d'architecture.
 - Métier « Agriculture et sylviculture » (`industrie` / `agriculture`, validé le 8 déc. 2026) : fermes, exploitation forestière.
 - Catégories secondaires (4 déc. 2026) : champ facultatif `categories_sup: [["groupe", "metier"], …]` sur une fiche. Une seule page de fiche, mais elle apparaît aussi dans ces listes (compte pour le seuil des pages métier). (Même texte sur les deux listes.)
 - Deux fiches pour une même entreprise (4 déc. 2026) : quand une entreprise mérite un texte différent par catégorie, créer deux fiches distinctes, chacune avec sa description propre (angle différent, jamais un copier-coller) et sa propre ancre ; la seconde reçoit un champ `slug` pour éviter le doublon d'adresse. (Essayé puis abandonné pour l'agence le 4 déc. 2026 : elle n'a plus qu'une fiche.)
