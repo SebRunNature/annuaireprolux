@@ -3491,8 +3491,10 @@
     "adresse": "42 Grand-Rue",
     "code_postal": "L-9530",
     "telephone": "+352 27 74 67 26",
+    "gsm": "+352 621 716 289",
+    "horaires": "Lun-Dim 10:00-14:00, 17:00-23:00",
     "site": "https://www.facebook.com/bella.pizza.2025/",
-    "description": "Pizzeria à Wiltz proposant pizzas, pâtes, salades et plats italiens, ainsi que des tacos et des plats libanais. Sur place, à emporter ou en livraison, notamment via Wolt.",
+    "description": "Pizzeria à Wiltz proposant pizzas, pâtes, salades et plats italiens, ainsi que des tacos et des plats libanais. Cuisine halal. Sur place, à emporter ou en livraison, notamment via Wolt. Offre livraison le lundi et le mardi : 2 pizzas achetées, 1 margherita offerte.",
     "source": "Rédaction",
     "osm": "node/14340412922"
   },

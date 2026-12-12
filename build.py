@@ -41,7 +41,9 @@ ICO_ITIN = ('<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" 
 def bouton_contact(genre, valeur, nom):
     """Bouton « Voir le numéro » / « Voir l'e-mail » : la valeur n'est pas écrite en clair dans la page (inversée puis encodée en base64), contact.js l'affiche au clic."""
     code = base64.b64encode(valeur[::-1].encode("utf-8")).decode()
-    if genre == "t":
+    if genre == "g":  # GSM : même affichage que le fixe
+        ico, libelle, aria = ICO_TEL, "Voir le GSM", f"Voir le numéro de GSM de {nom}"
+    elif genre == "t":
         ico, libelle, aria = ICO_TEL, "Voir le numéro", f"Voir le numéro de téléphone de {nom}"
     else:
         ico, libelle, aria = ICO_MAIL, "Voir l'e-mail", f"Voir l'adresse e-mail de {nom}"
@@ -99,7 +101,8 @@ def est_indexable(e):
         return bool(e["index"])
     if e["premium"]:
         return True
-    score = sum(1 for k in ("telephone", "email", "site", "horaires") if e.get(k))
+    score = sum(1 for k in ("email", "site", "horaires") if e.get(k))
+    score += 1 if e.get("telephone") or e.get("gsm") else 0
     score += 1 if len(e.get("description", "")) > 60 else 0
     return score >= SEUIL_INDEX
 
@@ -592,7 +595,7 @@ def _pl(n, un, plus):
 def _contacts(liste_e):
     """Compte réel des coordonnées disponibles dans une liste de fiches."""
     return (sum(1 for e in liste_e if e.get("site")),
-            sum(1 for e in liste_e if e.get("telephone")),
+            sum(1 for e in liste_e if e.get("telephone") or e.get("gsm")),
             sum(1 for e in liste_e if e.get("email")))
 
 
@@ -1043,7 +1046,7 @@ def build():
     index = [
         {
             "n": e["nom"], "c": f"{e['groupe_nom']} · {e['metier_nom']}", "v": e["ville"],
-            "w": bool(e.get("site")), "m": bool(e.get("email")), "t": bool(e.get("telephone")),
+            "w": bool(e.get("site")), "m": bool(e.get("email")), "t": bool(e.get("telephone") or e.get("gsm")),
             "p": e["premium"], "u": url(f"/entreprise/{e['slug']}/"),
             **({"k": e["mots_cles"]} if e.get("mots_cles") else {}),
         }
@@ -1137,7 +1140,7 @@ def build():
     # Qui m'a appelé ? Les numéros ne sont pas écrits en clair : le fichier ne contient que leurs empreintes SHA-256
     appels = {}
     for e in ENTREPRISES:
-        for num in re.split(r"[;,/]", e.get("telephone") or ""):
+        for num in re.split(r"[;,/]", ";".join(x for x in (e.get("telephone"), e.get("gsm")) if x)):
             c = re.sub(r"\D", "", num.replace("(0)", ""))
             c = re.sub(r"^(00352|352)", "", c) if num.strip().startswith(("+352", "00352")) else c
             if len(c) >= 5:
@@ -1291,8 +1294,8 @@ def build():
         desc_brute = e.get("description") or ""
         if e.get("email") and e["email"].lower() in desc_brute.lower():
             raise SystemExit(f"E-mail recopié dans la description : {e['nom']} (il s'affiche déjà via « Voir l'e-mail »)")
-        chiffres = re.sub(r"\D", "", e.get("telephone") or "")
-        if len(chiffres) >= 8 and chiffres in re.sub(r"\D", "", desc_brute):
+        numeros = [re.sub(r"\D", "", e.get(k) or "") for k in ("telephone", "gsm")]
+        if any(len(c) >= 8 and c in re.sub(r"\D", "", desc_brute) for c in numeros):
             raise SystemExit(f"Téléphone recopié dans la description : {e['nom']} (il s'affiche déjà via « Voir le numéro »)")
         lignes = []
         adr = ", ".join(x for x in [e.get("adresse"), f"{e.get('code_postal', '')} {e['ville']}".strip()] if x)
@@ -1306,7 +1309,10 @@ def build():
         if e.get("horaires"):
             lignes.append(f"<dt>Horaires</dt><dd>{esc(e['horaires'])}</dd>")
         if e.get("telephone"):
-            lignes.append(f'<dt>Téléphone</dt><dd>{bouton_contact("t", e["telephone"], e["nom"])}</dd>')
+            libelle_tel = "Téléphone fixe" if e.get("gsm") else "Téléphone"
+            lignes.append(f'<dt>{libelle_tel}</dt><dd>{bouton_contact("t", e["telephone"], e["nom"])}</dd>')
+        if e.get("gsm"):
+            lignes.append(f'<dt>GSM</dt><dd>{bouton_contact("g", e["gsm"], e["nom"])}</dd>')
         if e.get("email"):
             lignes.append(f'<dt>E-mail</dt><dd>{bouton_contact("m", e["email"], e["nom"])}</dd>')
         if e.get("site"):
@@ -1323,7 +1329,7 @@ def build():
         if e.get("site"):
             ld["url"] = e["site"]
         extra = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'
-        if e.get("telephone") or e.get("email"):
+        if e.get("telephone") or e.get("gsm") or e.get("email"):
             extra += f'\n<script src="{url("/contact.js")}?v={ASSET_V}" defer></script>'
         ville_crumb = (f'<a href="{url("/ville/" + e["ville_slug"] + "/")}">{esc(e["ville"])}</a>'
                        if e["ville_slug"] in PAGES_VILLE else esc(e["ville"]))
@@ -1333,8 +1339,9 @@ def build():
         if e.get("adresse"):
             q_dir = urlquote(f"{adr}, Luxembourg")
             actions.append(f'<a class="btn-act btn-itin" href="https://www.google.com/maps/dir/?api=1&destination={q_dir}" rel="nofollow noopener" target="_blank">{ICO_ITIN}<span>Itinéraire</span></a>')
-        if e.get("telephone"):
-            code_tel = base64.b64encode(e["telephone"][::-1].encode("utf-8")).decode()
+        numero_appel = e.get("telephone") or e.get("gsm")  # le fixe en priorité
+        if numero_appel:
+            code_tel = base64.b64encode(numero_appel[::-1].encode("utf-8")).decode()
             actions.append(f'<button type="button" class="btn-act btn-appel reveal-appel" data-v="{code_tel}" aria-label="Appeler {esc(e["nom"])}">{ICO_TEL}<span>Appeler</span></button>')
         barre_actions = (f'<nav class="actions-mobile" aria-label="Actions rapides">{"".join(actions)}</nav>' if actions else "")
         banniere = ""
@@ -1410,7 +1417,8 @@ def build():
   <label>Catégorie <select name="categorie" required>{options_cat}</select></label>
   <label>Adresse <input name="adresse" required></label>
   <label>Code postal et ville <input name="ville" required></label>
-  <label>Téléphone <input name="telephone"></label>
+  <label>Téléphone fixe <input name="telephone" type="tel"></label>
+  <label>GSM <input name="gsm" type="tel"></label>
   <label>E-mail <input name="email" type="email" required></label>
   <label>Site web <input name="site" type="url" placeholder="https://"></label>
   <label>Description <span class="aide">(2 phrases ; 100 à 115 mots en Premium)</span> <textarea name="description" rows="4"></textarea></label>

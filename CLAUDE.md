@@ -68,6 +68,7 @@ Site : https://annuaireproluxembourg.eu (GitHub Pages, branche main, dossier /do
 - Avant d'écrire tout texte (descriptions de fiches, intros de pages, blog, X, e-mails), lire `REDACTION.md` et l'appliquer. Aucune donnée, statistique, avis ou opinion inventés ; hashtags : 4 minimum sur X ; vouvoiement sur le site.
 
 ## Fiches Premium (logo et ancre)
+- Numéros (12 déc. 2026) : `telephone` = fixe, champ facultatif `gsm` = portable (au Luxembourg on dit « GSM »). Avec les deux, la fiche affiche « Téléphone fixe » et « GSM » ; le bouton « Appeler » compose le fixe en priorité.
 - **Coordonnées masquées sur toutes les fiches** (règle définitive, 3 déc. 2026) : téléphone et e-mail ne s'affichent qu'au clic (« Voir le numéro », « Voir l'e-mail »), Premium comprises. Seule l'adresse du site reste visible en clair.
 - Les fiches Premium passent en tête de leur liste, sur fond orangé léger (#fff4e8), badge « Premium ».
 - Champs : `premium: true`, `logo` facultatif (fichier dans assets/logos/, préparé avec `tools/logo.py`), `ancre` (texte du lien), `banniere` optionnelle.
