@@ -1534,7 +1534,7 @@ def build():
     ) + '<optgroup label="Autre"><option value="Autre (précisé dans la description)">Autre (précisez dans la description)</option></optgroup>'
     corps = f"""
 <h1>Référencer mon entreprise</h1>
-<p>L'inscription est <strong>gratuite</strong>. Chaque fiche est vérifiée manuellement avant publication, pour garantir des informations fiables et un annuaire de qualité.</p>
+<p>L'inscription est <strong>gratuite</strong>. Chaque fiche est vérifiée manuellement avant publication, pour garantir des informations fiables et un annuaire de qualité. La validation prend 48 h maximum.</p>
 <div class="aj-grid">
 <div class="aj-form">
 <form action="{esc(FORM_ACTION)}" method="POST" class="form">
