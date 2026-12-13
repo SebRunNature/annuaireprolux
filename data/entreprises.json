@@ -39698,8 +39698,8 @@
   },
   {
     "nom": "Gesondheetskees (CNS)",
-    "groupe": "droit-finance",
-    "metier": "assurance",
+    "groupe": "organismes-publics",
+    "metier": "organisme-public",
     "ville": "Luxembourg",
     "adresse": "4 Rue Mercier",
     "code_postal": "L-2144",
@@ -39991,7 +39991,8 @@
     "description": "Chaussures, sacs, petite maroquinerie, foulards et accessoires de marques européennes, avenue de la Porte-Neuve à Luxembourg.",
     "source": "Rédaction",
     "osm": "way/1286565468",
-    "ajout": "2026-12-13"
+    "ajout": "2026-12-13",
+    "horaires": "Lun 12:00-18:00 ; Mar-Sam 09:30-18:00 ; Dim fermé"
   },
   {
     "nom": "Mireille Hames",

@@ -799,6 +799,9 @@ def _top_metiers(fiches, k):
 def intro_groupe(g):
     fiches = PAR_GROUPE[g]
     nom = esc(GROUPES[g]["nom"])
+    if g == "organismes-publics":
+        return ('<h2>Les organismes publics au Luxembourg</h2>'
+                '<p class="intro">Cette catégorie réunit les organismes publics présents dans l\'annuaire, avec leurs coordonnées et leur site officiel.</p>')
     top, nm = _top_metiers(fiches, 3)
     top_txt = _liste_fr([
         (f'<a href="{url("/categorie/" + k[0] + "/" + k[1] + "/")}">{esc(GROUPES[k[0]]["metiers"][k[1]].lower())}</a>' if k in PAGES_METIER
@@ -814,6 +817,10 @@ def bas_groupe(g):
     fiches = PAR_GROUPE[g]
     nom = esc(GROUPES[g]["nom"]).lower()
     metiers = [f'<a href="{url("/categorie/" + g + "/" + m + "/")}">{esc(lib.lower())}</a>' for m, lib in GROUPES[g]["metiers"].items() if (g, m) in PAGES_METIER]
+    if g == "organismes-publics":
+        return (f'<section class="bas-page"><h2>Avant de vous déplacer</h2>'
+                f'<p>L\'annuaire n\'est pas un site officiel : vérifiez les horaires et les démarches sur le site de l\'organisme. '
+                f'Voir aussi <a href="{url("/categorie/")}">toutes les catégories</a>.</p></section>'), ""
     qs = [FAQ_PLOMBIER, FAQ_ELECTRICIEN] if g == "batiment" else []
     faq, ld = faq_bloc(qs)
     liste_m = f" Vous y trouverez notamment : {_liste_fr(metiers)}." if metiers else ""
@@ -938,6 +945,7 @@ ICONES_GROUPES = {
     "education": '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/><path d="M22 9v6"/>',
     "beaute-loisirs": '<circle cx="6" cy="7" r="3"/><circle cx="6" cy="17" r="3"/><path d="M8.5 8.5L20 18"/><path d="M8.5 15.5L20 6"/>',
     "industrie": '<path d="M3 20V10l6 4v-4l6 4V5h3v15H3z"/>',
+    "organismes-publics": '<path d="M3 9l9-5 9 5z"/><path d="M6 12v6M10 12v6M14 12v6M18 12v6"/><path d="M3 21h18"/>',
 }
 
 
@@ -1224,7 +1232,7 @@ def build():
         for g in ("restauration", "sante", "batiment", "auto-transport", "beaute-loisirs", "immobilier")
     )
     autres_cats = "".join(f'<li><a href="{url("/categorie/" + g + "/")}">{esc(GROUPES[g]["nom"])}</a></li>'
-                          for g in ("commerces", "droit-finance", "informatique-web", "services-entreprises", "education", "industrie") if PAR_GROUPE.get(g))
+                          for g in ("commerces", "droit-finance", "informatique-web", "services-entreprises", "education", "industrie", "organismes-publics") if PAR_GROUPE.get(g))
     top_villes = sorted(PAR_VILLE, key=lambda v: (-len(PAR_VILLE[v]), VILLES[v]))[:10]
     par_ville = "".join(lien_ville(v, False) for v in sorted(top_villes, key=lambda v: VILLES[v]))
     with open(os.path.join(ROOT, "assets", "skyline.svg"), encoding="utf-8") as f:
@@ -1264,7 +1272,7 @@ def build():
   <h2>L'annuaire des entreprises et des professionnels au Luxembourg</h2>
   <p>{esc(SITE_NAME)} est un annuaire gratuit qui permet de trouver rapidement une entreprise, un artisan ou un prestataire de services au Luxembourg. Chaque fiche rassemble les informations utiles : adresse, numéro de téléphone, adresse e-mail et site web.</p>
   <p>Chaque fiche est relue et validée par un humain. Oui, oui, il en reste, derrière un écran.</p>
-  <p>Utilisez la barre de recherche ou parcourez les catégories : <a href="{url('/categorie/sante/')}">santé et bien-être</a>, <a href="{url('/categorie/batiment/')}">bâtiment et artisans</a> (plombiers, électriciens, chauffagistes), <a href="{url('/categorie/restauration/')}">restauration et hôtellerie</a>, <a href="{url('/categorie/droit-finance/')}">droit, comptabilité et finance</a> (avocats, comptables, fiduciaires), <a href="{url('/categorie/immobilier/')}">immobilier</a>, <a href="{url('/categorie/informatique-web/')}">informatique et web</a>, <a href="{url('/categorie/auto-transport/')}">auto et transport</a>, <a href="{url('/categorie/commerces/')}">commerces et magasins</a>, <a href="{url('/categorie/beaute-loisirs/')}">beauté, mode et loisirs</a>, <a href="{url('/categorie/services-entreprises/')}">services aux entreprises</a>, <a href="{url('/categorie/education/')}">éducation et enfance</a> et <a href="{url('/categorie/industrie/')}">industrie</a>. Vous pouvez aussi filtrer par localité, ou ne garder que les entreprises qui ont un site web, un e-mail ou un téléphone.</p>
+  <p>Utilisez la barre de recherche ou parcourez les catégories : <a href="{url('/categorie/sante/')}">santé et bien-être</a>, <a href="{url('/categorie/batiment/')}">bâtiment et artisans</a> (plombiers, électriciens, chauffagistes), <a href="{url('/categorie/restauration/')}">restauration et hôtellerie</a>, <a href="{url('/categorie/droit-finance/')}">droit, comptabilité et finance</a> (avocats, comptables, fiduciaires), <a href="{url('/categorie/immobilier/')}">immobilier</a>, <a href="{url('/categorie/informatique-web/')}">informatique et web</a>, <a href="{url('/categorie/auto-transport/')}">auto et transport</a>, <a href="{url('/categorie/commerces/')}">commerces et magasins</a>, <a href="{url('/categorie/beaute-loisirs/')}">beauté, mode et loisirs</a>, <a href="{url('/categorie/services-entreprises/')}">services aux entreprises</a>, <a href="{url('/categorie/education/')}">éducation et enfance</a>, <a href="{url('/categorie/industrie/')}">industrie</a> et <a href="{url('/categorie/organismes-publics/')}">organismes publics</a>. Vous pouvez aussi filtrer par localité, ou ne garder que les entreprises qui ont un site web, un e-mail ou un téléphone.</p>
   <p>Vous dirigez une entreprise au Luxembourg ? <a href="{url('/ajouter/')}">L'inscription est 100 % gratuite</a>. Pour gagner en visibilité auprès des clients du Luxembourg, de la France et de la Belgique, découvrez la <a href="{url('/visibilite/')}">fiche Premium et les articles sponsorisés</a>.</p>
 </section>
 <script>window.SITE_SEARCH = "{url('/search.json')}";</script>
@@ -1292,7 +1300,7 @@ def build():
                                f'<p class="crumbs"><a href="{url("/")}">Accueil</a> › Catégories</p><h1>Toutes les catégories</h1>' + intro_categories() +
                                f'<ul class="cats-liste">{items_cat}</ul>'))
 
-    # Groupes (12 catégories principales)
+    # Groupes (catégories principales)
     for g, info in GROUPES.items():
         ch = f"/categorie/{g}/"
         items = PAR_GROUPE.get(g, [])

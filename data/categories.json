@@ -145,5 +145,11 @@
       "viticulture": "Vignerons et caves",
       "brasserie": "Brasseries et distilleries"
     }
+  },
+  "organismes-publics": {
+    "nom": "Organismes publics",
+    "metiers": {
+      "organisme-public": "Administrations et établissements publics"
+    }
   }
 }
