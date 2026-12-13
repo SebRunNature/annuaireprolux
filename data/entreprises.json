@@ -32863,8 +32863,8 @@
     "telephone": "+352 26 26 22 50",
     "email": "reservations@torino.lu",
     "site": "https://torino.lu/",
-    "horaires": "Mar-Ven 12:00-22:00 ; Lun fermé ; Sam-Dim 11:00-22:00",
-    "description": "Restaurant à Luxembourg.",
+    "horaires": "Lun fermé ; Mar-Ven : restaurant 12:00-14:00 et 19:00-21:00, brasserie 12:00-22:00 ; Sam-Dim 11:00-22:00",
+    "description": "Restaurant et brasserie italienne installés dans le bâtiment de la Badanstalt, à Luxembourg-ville.",
     "source": "OpenStreetMap",
     "osm": "node/2331054827"
   },
@@ -34876,13 +34876,13 @@
     "telephone": "+352 26 17 56 79",
     "email": "avafoetz@ava.be",
     "site": "https://www.ava.be/fr/shop/ava-foetz-luxembourg-/1987",
-    "horaires": "Lun-Ven 09:00-18:30 ; Sam 09:00-18:00",
+    "horaires": "Lun-Ven 09:30-18:30 ; Sam 09:30-18:00 ; Dim fermé",
     "source": "OpenStreetMap",
     "osm": "node/5801268667",
     "ville": "Foetz",
-    "adresse": "18-22 Rue du Brill",
+    "adresse": "24 Rue du Brill",
     "code_postal": "L-3898",
-    "description": "Librairie, papeterie ou cadeaux à Foetz."
+    "description": "Papeterie à Foetz : fournitures de bureau, articles de fête et loisirs créatifs."
   },
   {
     "nom": "AVA",
@@ -34891,19 +34891,19 @@
     "telephone": "+352 40 06 79",
     "email": "bettembourg@ava.be",
     "site": "https://www.ava.be/fr/shop/ava-bettembourg-luxembourg-/1948",
-    "horaires": "Lun-Ven 09:30-18:30 ; Sam 09:30-18:00",
+    "horaires": "Lun-Ven 09:30-18:30 ; Sam 09:30-18:00 ; Dim fermé",
     "source": "OpenStreetMap",
     "osm": "node/7233766701",
     "ville": "Bettembourg",
     "adresse": "255 Route de Luxembourg",
     "code_postal": "L-3254",
-    "description": "Librairie, papeterie ou cadeaux à Bettembourg."
+    "description": "Magasin AVA de la route de Luxembourg, à Bettembourg : papeterie, fournitures de bureau, fête et loisirs créatifs."
   },
   {
     "nom": "Brasserie Côté Cour",
     "groupe": "restauration",
     "metier": "restaurant",
-    "telephone": "+352 787878",
+    "telephone": "+352 78 78 78 1",
     "email": "restaurants@bourglinster.lu",
     "site": "https://www.bourglinster.lu/restaurants/brasserie-cote-cour",
     "horaires": "Mer-Sam 18:00-24:00 ; Dim 11:00-14:00 ; Lun,Mar fermé",
@@ -34912,7 +34912,7 @@
     "ville": "Bourglinster",
     "adresse": "8 Rue du Château",
     "code_postal": "L-6162",
-    "description": "Restaurant à Bourglinster."
+    "description": "Brasserie installée au château de Bourglinster, 8 rue du Château. Fermée le lundi et le mardi."
   },
   {
     "nom": "Breitling",
@@ -34920,13 +34920,14 @@
     "metier": "mode",
     "email": "luxembourg@breitling.com",
     "site": "https://www.breitling.com/lu-en/stores/breitling-boutiques/lu/breitling-boutique-luxembourg/",
-    "horaires": "Lun-Dim 10:00-18:00",
+    "horaires": "Lun-Sam 10:00-18:00 ; Dim fermé",
     "source": "OpenStreetMap",
     "osm": "way/168584405",
     "ville": "Luxembourg",
     "adresse": "2 Avenue de la Porte-Neuve",
     "code_postal": "L-2227",
-    "description": "Magasin de mode à Luxembourg."
+    "description": "Boutique de montres de luxe Breitling, avenue de la Porte-Neuve, à Luxembourg-ville.",
+    "telephone": "+352 26 51 44"
   },
   {
     "nom": "Calteux",
@@ -34935,13 +34936,13 @@
     "telephone": "+352 26 29 68 08",
     "email": "info@calteux.lu",
     "site": "https://calteux.lu/",
-    "horaires": "Lun-Dim Sur rendez-vous ; 8:30-12:00, 13:30-18:00 ; jours fériés fermé",
+    "horaires": "Lun-Ven 08:30-12:00, 13:30-18:00 ; sur rendez-vous",
     "source": "OpenStreetMap",
     "osm": "way/1286565461",
     "ville": "Luxembourg",
     "adresse": "17 Rue des Bains",
     "code_postal": "L-1212",
-    "description": "Agence immobilière à Luxembourg."
+    "description": "Société immobilière au 17 rue des Bains, à Luxembourg : vente, location et promotion."
   },
   {
     "nom": "Chez Zhou",
@@ -39522,5 +39523,23 @@
     "description": "Entreprise générale à Berchem : rénovation et aménagement intérieur.",
     "source": "Rédaction",
     "ajout": "2026-12-12"
+  },
+  {
+    "nom": "Barnes",
+    "groupe": "immobilier",
+    "metier": "agence-immobiliere",
+    "ville": "Luxembourg",
+    "adresse": "1 Rue des Dahlias",
+    "code_postal": "L-1411",
+    "telephone": "+352 28 99 24 94",
+    "gsm": "+352 661 766 007",
+    "email": "luxembourg@barnes-international.com",
+    "site": "https://www.barnes-luxembourg.com/",
+    "horaires": "Lun-Ven 09:00-18:00 ; Sam sur rendez-vous",
+    "description": "Agence immobilière à Luxembourg : vente, achat, location et gestion de biens, avec une spécialité dans l'immobilier de prestige.",
+    "source": "Rédaction",
+    "osm": "way/1286685556",
+    "ajout": "2026-12-13",
+    "vignette": "barnes-luxembourg.svg"
   }
 ]

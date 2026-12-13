@@ -26586,17 +26586,6 @@
     "osm": "way/203080273"
   },
   {
-    "nom": "Barnes",
-    "groupe": "immobilier",
-    "metier": "agence-immobiliere",
-    "telephone": "+352 28 99 24 94",
-    "email": "luxembourg@barnes-international.com",
-    "site": "https://www.barnes-luxembourg.com/",
-    "horaires": "Lun-Ven 09:00-18:00, Sam Sur Rendez-Vous ; jours fériés fermé",
-    "source": "OpenStreetMap",
-    "osm": "way/1286685556"
-  },
-  {
     "nom": "Aral",
     "groupe": "auto-transport",
     "metier": "lavage-auto",
