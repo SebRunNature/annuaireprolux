@@ -4815,17 +4815,6 @@
     "osm": "node/3006532190"
   },
   {
-    "nom": "La Dolce Italia",
-    "groupe": "commerces",
-    "metier": "alimentation",
-    "telephone": "+352 26 37 88 94",
-    "email": "info@ladolceitalia.lu",
-    "site": "http://www.ladolceitalia.lu/",
-    "horaires": "Mar-Sam 07:00-18:00 ; Dim 07:00-12:00 ; Lun fermé",
-    "source": "OpenStreetMap",
-    "osm": "node/3029205816"
-  },
-  {
     "nom": "Couture Guisch",
     "groupe": "commerces",
     "metier": "mode",
@@ -6574,17 +6563,6 @@
     "horaires": "Lun-Ven 07:00-20:00 ; Sam 09:00-18:00",
     "source": "OpenStreetMap",
     "osm": "node/7369698245"
-  },
-  {
-    "nom": "Meyrishaff - Epicerie um Haff",
-    "groupe": "commerces",
-    "metier": "alimentation",
-    "telephone": "+352 260024",
-    "email": "info@meyrishaff.lu",
-    "site": "https://meyrishaff.lu/",
-    "horaires": "Mar-Ven 09:00-12:00, 13:00-18:30 ; Sam 09:00-12:00, 13:00-17:00 ; Lun,jours fériés fermé",
-    "source": "OpenStreetMap",
-    "osm": "node/7389176860"
   },
   {
     "nom": "Naturata",
@@ -8343,17 +8321,6 @@
     "osm": "node/13278526944"
   },
   {
-    "nom": "Goeres",
-    "groupe": "commerces",
-    "metier": "mode",
-    "telephone": "+352444354",
-    "email": "patek@goeres.lu",
-    "site": "https://goeres.lu/",
-    "horaires": "Lun-Sam 09:30-18:30",
-    "source": "OpenStreetMap",
-    "osm": "node/13278526999"
-  },
-  {
     "nom": "Sandro",
     "groupe": "commerces",
     "metier": "mode",
@@ -9148,17 +9115,6 @@
     "osm": "way/169658028"
   },
   {
-    "nom": "Léa",
-    "groupe": "commerces",
-    "metier": "mode",
-    "telephone": "+352 26 10 37 30",
-    "email": "contact@bylea.com",
-    "site": "https://bylea.com/",
-    "horaires": "Lun-Sam 10:00-18:00 ; jours fériés fermé",
-    "source": "OpenStreetMap",
-    "osm": "way/170042247"
-  },
-  {
     "nom": "Rossi",
     "groupe": "commerces",
     "metier": "alimentation",
@@ -9698,17 +9654,6 @@
     "osm": "way/1286133730"
   },
   {
-    "nom": "Mim'z",
-    "groupe": "commerces",
-    "metier": "mode",
-    "telephone": "+352 27 40 81 55",
-    "email": "info@mimz.lu",
-    "site": "https://mimz.lu/",
-    "horaires": "Lun 12:00-18:00, Mar-Sam 09:30-18:00 ; jours fériés fermé",
-    "source": "OpenStreetMap",
-    "osm": "way/1286565468"
-  },
-  {
     "nom": "O' Bijoux",
     "groupe": "commerces",
     "metier": "mode",
@@ -9800,17 +9745,6 @@
     "metier": "alimentation",
     "source": "OpenStreetMap",
     "osm": "way/1296334339"
-  },
-  {
-    "nom": "Gulf",
-    "groupe": "commerces",
-    "metier": "alimentation",
-    "telephone": "+352 27 58 56 00",
-    "email": "differdange@gulf.lu",
-    "site": "https://www.gulf.lu/",
-    "horaires": "Lun-Dim 05:30-23:00",
-    "source": "OpenStreetMap",
-    "osm": "way/1325268724"
   },
   {
     "nom": "Cactus Shoppi",
@@ -11723,17 +11657,6 @@
     "site": "http://www.institutdebeaute-lecolisee.lu/",
     "source": "OpenStreetMap",
     "osm": "node/5907839485"
-  },
-  {
-    "nom": "Leela Thai Massage",
-    "groupe": "beaute-loisirs",
-    "metier": "institut-beaute",
-    "telephone": "+352 621 416 796",
-    "email": "LeelaThai.Luxembourg@gmail.com",
-    "site": "https://www.leelathaimassage.lu",
-    "horaires": "Lun-Dim 10:00-20:00",
-    "source": "OpenStreetMap",
-    "osm": "node/5991730973"
   },
   {
     "nom": "Haarmonie",
@@ -13923,17 +13846,6 @@
     "horaires": "Mar-Ven 09:00-18:00, Sam 08:30-17:00 ; jours fériés fermé",
     "source": "OpenStreetMap",
     "osm": "way/1286773295"
-  },
-  {
-    "nom": "My Beauty Clinic",
-    "groupe": "beaute-loisirs",
-    "metier": "institut-beaute",
-    "telephone": "+352 27 76 74 44",
-    "email": "info@mybeautyclinic.lu",
-    "site": "https://www.mybeautyclinic.lu/",
-    "horaires": "Mar-Sam 10:00-18:30 ; jours fériés fermé",
-    "source": "OpenStreetMap",
-    "osm": "way/1286773303"
   },
   {
     "nom": "LuxGlamour",
@@ -17156,17 +17068,6 @@
     "osm": "node/2196231599"
   },
   {
-    "nom": "Hitch",
-    "groupe": "restauration",
-    "metier": "restaurant",
-    "telephone": "+35227402125",
-    "email": "hello@hitch.lu",
-    "site": "https://www.hitch.lu/",
-    "horaires": "Lun, Mar 12:00-00:00 ; Mer, Jeu 12:00-01:00 ; Ven, Sam 12:00-03:00",
-    "source": "OpenStreetMap",
-    "osm": "node/2196231601"
-  },
-  {
     "nom": "Siegfried",
     "groupe": "restauration",
     "metier": "restaurant",
@@ -17511,16 +17412,6 @@
     "metier": "restaurant",
     "source": "OpenStreetMap",
     "osm": "node/2301075308"
-  },
-  {
-    "nom": "Holy Ghost Garden",
-    "groupe": "restauration",
-    "metier": "cafe",
-    "adresse": "8 Boulevard Franklin D. Roosevelt",
-    "telephone": "+352 20 22 17 17",
-    "horaires": "Mar-Ven 08:00-19:00 ; Sam 10:00-19:00",
-    "source": "OpenStreetMap",
-    "osm": "node/2305504274"
   },
   {
     "nom": "Théiwesbur",
@@ -18882,17 +18773,6 @@
     "site": "https://www.auchan.lu/",
     "source": "OpenStreetMap",
     "osm": "node/5329788403"
-  },
-  {
-    "nom": "Jay Nepal",
-    "groupe": "restauration",
-    "metier": "restaurant",
-    "telephone": "+35227990109",
-    "email": "info@jaynepal.lu",
-    "site": "https://jaynepal.lu",
-    "horaires": "Lun-Sam 11:45-14:00, 18:00-22:30",
-    "source": "OpenStreetMap",
-    "osm": "node/5337967621"
   },
   {
     "nom": "Le Mouton Noir",
@@ -20437,17 +20317,6 @@
     "osm": "node/9540399117"
   },
   {
-    "nom": "Konsdreffer Millen",
-    "groupe": "restauration",
-    "metier": "restaurant",
-    "telephone": "+352 26 78 48 68",
-    "email": "info@echternacher-brauerei.lu",
-    "site": "https://www.echternacher-brauerei.lu/konsdreffer-millen",
-    "horaires": "Jeu-Dim 11:00-25:00",
-    "source": "OpenStreetMap",
-    "osm": "node/9573638622"
-  },
-  {
     "nom": "Beirão",
     "groupe": "restauration",
     "metier": "restaurant",
@@ -21498,17 +21367,6 @@
     "osm": "node/11208521468"
   },
   {
-    "nom": "My Caffé",
-    "groupe": "restauration",
-    "metier": "cafe",
-    "telephone": "+352 27 70 07 95",
-    "email": "info@mycaffe.lu",
-    "site": "https://mycaffe.lu/",
-    "horaires": "Lun-Ven 06:30-18:00 ; Sam 07:00-14:00 ; jours fériés fermé",
-    "source": "OpenStreetMap",
-    "osm": "node/11238493937"
-  },
-  {
     "nom": "Le Central",
     "groupe": "restauration",
     "metier": "restaurant",
@@ -21758,17 +21616,6 @@
     "horaires": "Lun-Ven 07:45-16:00 ; Sam 10:00-16:00",
     "source": "OpenStreetMap",
     "osm": "node/12047967407"
-  },
-  {
-    "nom": "Kaell",
-    "groupe": "restauration",
-    "metier": "cafe",
-    "telephone": "+352 27 40 18 18",
-    "email": "info@kaell.lu",
-    "site": "https://kaell.lu/",
-    "horaires": "Mar-Jeu 11:00-24:00, Ven,Sam 11:00-01:00, Dim 11:00-15:00",
-    "source": "OpenStreetMap",
-    "osm": "node/12064968871"
   },
   {
     "nom": "Le Dago",
@@ -23493,28 +23340,6 @@
     "osm": "way/1286056145"
   },
   {
-    "nom": "Il Riccio",
-    "groupe": "restauration",
-    "metier": "restaurant",
-    "telephone": "+352 22 40 82",
-    "email": "contact@ilriccio.lu",
-    "site": "https://ilriccio.lu/",
-    "horaires": "Mar-Sam 12:00-15:00, 18:30-23:30 ; jours fériés fermé",
-    "source": "OpenStreetMap",
-    "osm": "way/1286121235"
-  },
-  {
-    "nom": "Luigi's",
-    "groupe": "restauration",
-    "metier": "restaurant",
-    "telephone": "+352 27 56 32 58",
-    "email": "luigisitafood@gmail.com",
-    "site": "https://www.luigis.lu/",
-    "horaires": "Lun-Sam 11:30-15:00 ; jours fériés fermé",
-    "source": "OpenStreetMap",
-    "osm": "way/1286773299"
-  },
-  {
     "nom": "Termeh",
     "groupe": "restauration",
     "metier": "restaurant",
@@ -24470,17 +24295,6 @@
     "osm": "node/2873001079"
   },
   {
-    "nom": "Gesondheetskees",
-    "groupe": "droit-finance",
-    "metier": "assurance",
-    "telephone": "+352 58 80 04",
-    "email": "cns@secu.lu",
-    "site": "http://www.cns.lu/",
-    "horaires": "Lun-Ven 08:30-11:30, 13:00-16:00",
-    "source": "OpenStreetMap",
-    "osm": "node/3020376620"
-  },
-  {
     "nom": "BGL BNP Paribas",
     "groupe": "droit-finance",
     "metier": "banque",
@@ -24792,14 +24606,6 @@
     "osm": "node/8599715275"
   },
   {
-    "nom": "CNS",
-    "groupe": "droit-finance",
-    "metier": "assurance",
-    "telephone": "+352 27 57 1",
-    "source": "OpenStreetMap",
-    "osm": "node/8614421421"
-  },
-  {
     "nom": "Banque Popularie",
     "groupe": "droit-finance",
     "metier": "conseil-financier",
@@ -24840,27 +24646,6 @@
     "metier": "banque",
     "source": "OpenStreetMap",
     "osm": "node/8638462445"
-  },
-  {
-    "nom": "Lecuit Marc",
-    "groupe": "droit-finance",
-    "metier": "notaire",
-    "adresse": "Rue Wenzel",
-    "telephone": "+352 32020201",
-    "email": "lecuitm@pt.lu",
-    "source": "OpenStreetMap",
-    "osm": "node/8950895288"
-  },
-  {
-    "nom": "Mirielle Hames",
-    "groupe": "droit-finance",
-    "metier": "notaire",
-    "telephone": "+352 329817-1",
-    "email": "contact@notairehames.lu",
-    "site": "https://notairehames.lu/",
-    "horaires": "Lun-Ven 08:00-17:00",
-    "source": "OpenStreetMap",
-    "osm": "node/8950895289"
   },
   {
     "nom": "Banque Raiffeisen",
@@ -25107,17 +24892,6 @@
     "metier": "assurance",
     "source": "OpenStreetMap",
     "osm": "node/13531975327"
-  },
-  {
-    "nom": "HB Fiduciaire",
-    "groupe": "droit-finance",
-    "metier": "comptable",
-    "telephone": "(+352) 26 97 68 07",
-    "email": "hello@hbgf.lu",
-    "site": "https://www.hbgf.lu/",
-    "horaires": "Lun-Ven 08:30-12:00, 13:00-16:30",
-    "source": "OpenStreetMap",
-    "osm": "node/13898202066"
   },
   {
     "nom": "Baloise - Assur Omnium SA",
