@@ -422,15 +422,8 @@ LIENS_ALIMENTATION = [
 
 
 def rel_moinscher(e):
-    """Un tiers des fiches « Liens utiles » (une sur trois dans l'ordre alphabétique) donne un lien moinscher.lu en dofollow, les autres en nofollow."""
-    global _DOFOLLOW_MS
-    if _DOFOLLOW_MS is None:
-        fiches = sorted((x for x in ENTREPRISES if x.get("liens_utiles")), key=lambda x: (x["nom"].lower(), x["ville"], x.get("adresse", "")))
-        _DOFOLLOW_MS = {id(x) for k, x in enumerate(fiches) if k % 3 == 0}
-    return "noopener" if id(e) in _DOFOLLOW_MS else "nofollow noopener"
-
-
-_DOFOLLOW_MS = None
+    """Lien moinscher.lu des encarts « Liens utiles » : toujours en nofollow (13 déc. 2026)."""
+    return "nofollow noopener"
 
 
 def liens_utiles(e):
