@@ -4,7 +4,7 @@
   var pubs = {
     mc: ["https://moinscher.lu/", '<span class="logo">moins<u>cher</u>.lu</span>', "Le même produit.<em>Pas le même prix.</em>", "Chaque jeudi : 7 supermarchés comparés", "Je compare →"],
     rp: ["https://agence-r-p-visibility.eu/", '<span class="logo"><img src="' + dossier + 'pub-agence.png" alt="Agence R-P Visibility" width="520" height="136"></span>', "Être trouvé sur Google, <i>sans jargon</i>", "Référencement SEO et textes clairs, au Luxembourg", "Découvrir →"],
-    mv: ["https://montre-de-vie.com/", '<span class="logo"><img src="' + dossier + 'pub-montre.png" alt="" width="64" height="64"><span>Montre<br>de Vie</span></span>', "Combien de temps <i>vous reste-t-il ?</i>", "Âge biologique et espérance de vie. Gratuit, sans inscription.", "Calculer →"]
+    mv: ["https://montre-de-vie.com/", '<span class="logo"><img src="' + dossier + 'pub-montre.png" alt="" width="64" height="64"><span>Montre<br>de Vie</span></span>', "Quel est réellement <i>votre âge biologique ?</i>", "Calculez-le gratuitement, sans inscription.", "Calculer mon âge →"]
   };
   Array.prototype.forEach.call(document.querySelectorAll(".pub-maison"), function (zone) {
     var cles = Object.keys(pubs).filter(function (c) { return c !== zone.getAttribute("data-sans"); });
