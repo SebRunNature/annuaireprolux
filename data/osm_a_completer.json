@@ -23410,16 +23410,6 @@
     "osm": "relation/2339438"
   },
   {
-    "nom": "BCEE",
-    "groupe": "droit-finance",
-    "metier": "banque",
-    "telephone": "+35240157250",
-    "site": "https://www.spuerkeess.lu/fr/particuliers/outils/notre-reseau-dagence/",
-    "horaires": "Lun-Ven 09:00-13:00",
-    "source": "OpenStreetMap",
-    "osm": "node/280667424"
-  },
-  {
     "nom": "BGL BNP Paribas",
     "groupe": "droit-finance",
     "metier": "banque",
@@ -23430,25 +23420,11 @@
     "osm": "node/301505475"
   },
   {
-    "nom": "BCEE",
-    "groupe": "droit-finance",
-    "metier": "banque",
-    "source": "OpenStreetMap",
-    "osm": "node/305758470"
-  },
-  {
     "nom": "BIL",
     "groupe": "droit-finance",
     "metier": "banque",
     "source": "OpenStreetMap",
     "osm": "node/320931073"
-  },
-  {
-    "nom": "BCEE",
-    "groupe": "droit-finance",
-    "metier": "banque",
-    "source": "OpenStreetMap",
-    "osm": "node/327394411"
   },
   {
     "nom": "Banque Raiffeisen",
@@ -23465,48 +23441,11 @@
     "osm": "node/359078814"
   },
   {
-    "nom": "BCEE",
-    "groupe": "droit-finance",
-    "metier": "banque",
-    "source": "OpenStreetMap",
-    "osm": "node/391968266"
-  },
-  {
-    "nom": "BCEE",
-    "groupe": "droit-finance",
-    "metier": "banque",
-    "horaires": "Lun-Ven 07:00-19:00",
-    "source": "OpenStreetMap",
-    "osm": "node/462687624"
-  },
-  {
-    "nom": "BCEE",
-    "groupe": "droit-finance",
-    "metier": "banque",
-    "source": "OpenStreetMap",
-    "osm": "node/571734142"
-  },
-  {
-    "nom": "BCEE",
-    "groupe": "droit-finance",
-    "metier": "banque",
-    "source": "OpenStreetMap",
-    "osm": "node/717403939"
-  },
-  {
     "nom": "Raiffeisen",
     "groupe": "droit-finance",
     "metier": "banque",
     "source": "OpenStreetMap",
     "osm": "node/892728445"
-  },
-  {
-    "nom": "BCEE",
-    "groupe": "droit-finance",
-    "metier": "banque",
-    "horaires": "nach Vereinbarung",
-    "source": "OpenStreetMap",
-    "osm": "node/1012470022"
   },
   {
     "nom": "Raiffeisen Wasserbillig",
@@ -23541,13 +23480,6 @@
     "osm": "node/1442394847"
   },
   {
-    "nom": "BCEE",
-    "groupe": "droit-finance",
-    "metier": "banque",
-    "source": "OpenStreetMap",
-    "osm": "node/1487684933"
-  },
-  {
     "nom": "Caisse Raiffeisen",
     "groupe": "droit-finance",
     "metier": "banque",
@@ -23562,22 +23494,6 @@
     "osm": "node/1495311572"
   },
   {
-    "nom": "BCEE",
-    "groupe": "droit-finance",
-    "metier": "banque",
-    "horaires": "Lun-Ven 09:00-17:00",
-    "source": "OpenStreetMap",
-    "osm": "node/1495316673"
-  },
-  {
-    "nom": "BCEE",
-    "groupe": "droit-finance",
-    "metier": "banque",
-    "horaires": "Lun-Ven 08:45-17:00",
-    "source": "OpenStreetMap",
-    "osm": "node/1622620713"
-  },
-  {
     "nom": "BIL",
     "groupe": "droit-finance",
     "metier": "banque",
@@ -23585,33 +23501,11 @@
     "osm": "node/1662672882"
   },
   {
-    "nom": "BCEE",
-    "groupe": "droit-finance",
-    "metier": "banque",
-    "source": "OpenStreetMap",
-    "osm": "node/1662739062"
-  },
-  {
     "nom": "Raiffeisen",
     "groupe": "droit-finance",
     "metier": "banque",
     "source": "OpenStreetMap",
     "osm": "node/1699702299"
-  },
-  {
-    "nom": "BCEE",
-    "groupe": "droit-finance",
-    "metier": "banque",
-    "source": "OpenStreetMap",
-    "osm": "node/1727795127"
-  },
-  {
-    "nom": "BCEE",
-    "groupe": "droit-finance",
-    "metier": "banque",
-    "horaires": "Lun-Ven 10:00-20:00 ; Sam 09:00-19:00",
-    "source": "OpenStreetMap",
-    "osm": "node/1760783202"
   },
   {
     "nom": "Fortrust",
@@ -23691,13 +23585,6 @@
     "osm": "node/1984329773"
   },
   {
-    "nom": "BCEE",
-    "groupe": "droit-finance",
-    "metier": "banque",
-    "source": "OpenStreetMap",
-    "osm": "node/2022240642"
-  },
-  {
     "nom": "Bonn Steichen & Partners",
     "groupe": "droit-finance",
     "metier": "avocat",
@@ -23762,25 +23649,11 @@
     "osm": "node/2056803064"
   },
   {
-    "nom": "BCEE",
-    "groupe": "droit-finance",
-    "metier": "banque",
-    "source": "OpenStreetMap",
-    "osm": "node/2056856614"
-  },
-  {
     "nom": "Lalux Da Silva & Tavares",
     "groupe": "droit-finance",
     "metier": "assurance",
     "source": "OpenStreetMap",
     "osm": "node/2056856641"
-  },
-  {
-    "nom": "BCEE",
-    "groupe": "droit-finance",
-    "metier": "banque",
-    "source": "OpenStreetMap",
-    "osm": "node/2060843214"
   },
   {
     "nom": "ERI",
@@ -23795,13 +23668,6 @@
     "metier": "banque",
     "source": "OpenStreetMap",
     "osm": "node/2068366326"
-  },
-  {
-    "nom": "BCEE",
-    "groupe": "droit-finance",
-    "metier": "banque",
-    "source": "OpenStreetMap",
-    "osm": "node/2070940869"
   },
   {
     "nom": "Banque Delen",
@@ -24322,14 +24188,6 @@
     "osm": "node/3642132008"
   },
   {
-    "nom": "BCEE",
-    "groupe": "droit-finance",
-    "metier": "banque",
-    "horaires": "Lun-Ven 08:45-17:00",
-    "source": "OpenStreetMap",
-    "osm": "node/3701575583"
-  },
-  {
     "nom": "ING",
     "groupe": "droit-finance",
     "metier": "banque",
@@ -24531,25 +24389,6 @@
     "osm": "node/8075171280"
   },
   {
-    "nom": "BCEE",
-    "groupe": "droit-finance",
-    "metier": "banque",
-    "telephone": "4015-9200",
-    "horaires": "Lun-Ven 09:00-13:00",
-    "source": "OpenStreetMap",
-    "osm": "node/8078313789"
-  },
-  {
-    "nom": "BCEE",
-    "groupe": "droit-finance",
-    "metier": "banque",
-    "telephone": "+352 40 15 91 90",
-    "site": "https://www.spuerkeess.lu/en/private-customers/tools/our-branch-network/",
-    "horaires": "Lun-Ven 09:00-13:00",
-    "source": "OpenStreetMap",
-    "osm": "node/8083757186"
-  },
-  {
     "nom": "Foyer Pettinger & Savic",
     "groupe": "droit-finance",
     "metier": "assurance",
@@ -24562,13 +24401,6 @@
     "metier": "assurance",
     "source": "OpenStreetMap",
     "osm": "node/8329024119"
-  },
-  {
-    "nom": "BCEE",
-    "groupe": "droit-finance",
-    "metier": "banque",
-    "source": "OpenStreetMap",
-    "osm": "node/8544118689"
   },
   {
     "nom": "Banques Raiffeisen",
@@ -24590,13 +24422,6 @@
     "metier": "banque",
     "source": "OpenStreetMap",
     "osm": "node/8593269992"
-  },
-  {
-    "nom": "BCEE",
-    "groupe": "droit-finance",
-    "metier": "banque",
-    "source": "OpenStreetMap",
-    "osm": "node/8594842445"
   },
   {
     "nom": "GSLP",
@@ -24742,13 +24567,6 @@
     "osm": "node/10292030535"
   },
   {
-    "nom": "BCEE",
-    "groupe": "droit-finance",
-    "metier": "banque",
-    "source": "OpenStreetMap",
-    "osm": "node/10746597801"
-  },
-  {
     "nom": "Engel Guy",
     "groupe": "droit-finance",
     "metier": "avocat",
@@ -24878,15 +24696,6 @@
     "osm": "node/12985194189"
   },
   {
-    "nom": "Agence eSanté",
-    "groupe": "droit-finance",
-    "metier": "assurance",
-    "telephone": "+352 2712501833",
-    "site": "https://www.esante.lu/portal/",
-    "source": "OpenStreetMap",
-    "osm": "node/13266883462"
-  },
-  {
     "nom": "Ewers",
     "groupe": "droit-finance",
     "metier": "assurance",
@@ -25005,16 +24814,6 @@
     "metier": "banque",
     "source": "OpenStreetMap",
     "osm": "way/94661933"
-  },
-  {
-    "nom": "BCEE",
-    "groupe": "droit-finance",
-    "metier": "banque",
-    "telephone": "+352 40 15 91 20",
-    "email": "age.mbl@spuerkeess.lu",
-    "horaires": "Lun-Ven 09:00-17:00 ; Sam-Dim fermé",
-    "source": "OpenStreetMap",
-    "osm": "way/95511908"
   },
   {
     "nom": "Quilvest Banque Privée",
@@ -25171,13 +24970,6 @@
     "metier": "conseil-financier",
     "source": "OpenStreetMap",
     "osm": "way/172348293"
-  },
-  {
-    "nom": "BCEE",
-    "groupe": "droit-finance",
-    "metier": "banque",
-    "source": "OpenStreetMap",
-    "osm": "way/173161174"
   },
   {
     "nom": "BIL",
@@ -27595,14 +27387,6 @@
     "osm": "node/2408327625"
   },
   {
-    "nom": "ADEM",
-    "groupe": "services-entreprises",
-    "metier": "ressources-humaines",
-    "horaires": "Lun-Ven 08:00-18:00",
-    "source": "OpenStreetMap",
-    "osm": "node/3007697633"
-  },
-  {
     "nom": "Morgan",
     "groupe": "services-entreprises",
     "metier": "ressources-humaines",
@@ -27683,14 +27467,6 @@
     "metier": "conseil",
     "source": "OpenStreetMap",
     "osm": "node/13946185567"
-  },
-  {
-    "nom": "ADEM",
-    "groupe": "services-entreprises",
-    "metier": "ressources-humaines",
-    "horaires": "Lun-Ven 08:00-12:00, 13:00-17:00",
-    "source": "OpenStreetMap",
-    "osm": "node/14078631542"
   },
   {
     "nom": "KPMG",

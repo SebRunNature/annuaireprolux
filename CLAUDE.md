@@ -4,7 +4,7 @@ Site : https://annuaireproluxembourg.eu (GitHub Pages, branche main, dossier /do
 
 ## Décisions validées
 - 13 groupes de catégories (data/categories.json), métiers à l'intérieur. Ne pas en ajouter sans accord.
-- Groupe « Organismes publics » (`organismes-publics` / `organisme-public`, demandé le 13 déc. 2026) : administrations et établissements publics (CNS en premier). Un seul métier, sans détail ; textes propres dans `intro_groupe()` et `bas_groupe()`.
+- Groupe « Organismes publics » (`organismes-publics` / `organisme-public`, demandé le 13 déc. 2026) : administrations et établissements publics (CNS en premier). Un seul métier, sans détail ; textes propres dans `intro_groupe()` et `bas_groupe()`. Fiches saisies à la main (13 déc. 2026) : coordonnées du siège seulement, `index: true`, pas d'e-mail ni de téléphone devinés ; hôpitaux, université et Spuerkeess restent dans leur métier avec `categories_sup`. Exclus de « Nouveaux sur l'annuaire » (vitrine réservée aux entreprises).
 - Métier « Vétérinaires et soins animaliers » (`commerces` / `veterinaire`, validé le 8 déc. 2026) : vétérinaires, ostéopathie animale, éducation canine. Hors groupe Santé (pas d'encart « Liens utiles santé »).
 - Métier « Architectes » (`batiment` / `architecte`, validé le 12 déc. 2026) : bureaux et ateliers d'architecture.
 - Métier « Agriculture et sylviculture » (`industrie` / `agriculture`, validé le 8 déc. 2026) : fermes, exploitation forestière.

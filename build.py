@@ -1184,7 +1184,9 @@ def build():
             'var a=l[n],g=function(i){return document.getElementById(i)};g("ba-img").src=a.i;g("ba-titre").textContent=a.t;'
             'g("ba-etq").textContent=a.s?"Article sponsorisé":"À lire sur le blog";g("ba-lien").href=a.u;})();</script>\n')
     # Nouveaux sur l'annuaire : fiches avec `ajout` (AAAA-MM-JJ), les plus récentes d'abord, une localité différente tant que possible
-    recents = sorted((e for e in ENTREPRISES if e.get("ajout")), key=lambda e: e["ajout"], reverse=True)
+    # les organismes publics ne sont pas mis en avant ici : la vitrine est réservée aux entreprises
+    recents = sorted((e for e in ENTREPRISES if e.get("ajout") and e["groupe"] != "organismes-publics"),
+                     key=lambda e: e["ajout"], reverse=True)
     choix, villes_vues = [], set()
     for e in recents:
         if e["ville"] not in villes_vues:
