@@ -44,14 +44,6 @@
     "osm": "way/863501738"
   },
   {
-    "nom": "Charpente Therres",
-    "groupe": "batiment",
-    "metier": "couvreur",
-    "site": "https://www.charpente.lu/",
-    "source": "OpenStreetMap",
-    "osm": "node/9786594046"
-  },
-  {
     "nom": "Chauffage Haas",
     "groupe": "batiment",
     "metier": "chauffagiste",
@@ -2008,14 +2000,6 @@
     "site": "https://www.grandoptical.com/opticien/luxembourg/302",
     "source": "OpenStreetMap",
     "osm": "way/1293030348"
-  },
-  {
-    "nom": "Charpente & Toiture Garry Therres",
-    "groupe": "batiment",
-    "metier": "couvreur",
-    "site": "https://www.charpente.lu/",
-    "source": "OpenStreetMap",
-    "osm": "node/13878615238"
   },
   {
     "nom": "ALDI",

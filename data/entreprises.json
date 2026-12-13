@@ -41462,5 +41462,22 @@
     "ajout": "2026-12-13",
     "index": true,
     "liens_utiles": true
+  },
+  {
+    "nom": "Charpente Therres Garry S.à r.l.",
+    "groupe": "batiment",
+    "metier": "couvreur",
+    "ville": "Dahl",
+    "adresse": "5 Duerfstross",
+    "code_postal": "L-9644",
+    "telephone": "+352 28 84 99 1",
+    "fax": "+352 89 94 09",
+    "email": "info@charpente.lu",
+    "site": "https://www.charpente.lu/",
+    "description": "Entreprise de charpente et toiture à Dahl : charpentes, couvertures en ardoise, tuile ou métal, toits plats, maisons à ossature bois, extensions, carports, terrasses et isolation. Elle indique travailler le bois depuis plus de 60 ans.",
+    "source": "Rédaction",
+    "osm": "node/13878615238",
+    "ajout": "2026-12-13",
+    "vignette": "charpente-therres-garry.svg"
   }
 ]
