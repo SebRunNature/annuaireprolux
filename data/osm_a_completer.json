@@ -3300,17 +3300,6 @@
     "osm": "node/2022240649"
   },
   {
-    "nom": "Ernster",
-    "groupe": "commerces",
-    "metier": "librairie-cadeaux",
-    "telephone": "+352 22 50 77 500",
-    "email": "concorde@ernster.com",
-    "site": "http://www.ernster.com/",
-    "horaires": "Lun-Ven 09:00-20:00 ; Sam 09:00-19:00 ; Dim fermé",
-    "source": "OpenStreetMap",
-    "osm": "node/2022240650"
-  },
-  {
     "nom": "Feeling",
     "groupe": "commerces",
     "metier": "mode",
@@ -4872,17 +4861,6 @@
     "horaires": "Lun-Jeu 09:00-20:00 ; Ven 09:00-21:00 ; Sam 08:00-18:00",
     "source": "OpenStreetMap",
     "osm": "node/3174630127"
-  },
-  {
-    "nom": "Ernster Topaze",
-    "groupe": "commerces",
-    "metier": "librairie-cadeaux",
-    "telephone": "+352 225077950",
-    "email": "topaze@ernster.com",
-    "site": "https://www.ernster.com",
-    "horaires": "Lun-Sam 09:00-19:00",
-    "source": "OpenStreetMap",
-    "osm": "node/3206775161"
   },
   {
     "nom": "s.Oliver",
@@ -6587,17 +6565,6 @@
     "email": "julia.petras@blueart.lu",
     "source": "OpenStreetMap",
     "osm": "node/7361999883"
-  },
-  {
-    "nom": "Ernster Cloche d'Or",
-    "groupe": "commerces",
-    "metier": "librairie-cadeaux",
-    "telephone": "+352 22 50 77 800",
-    "email": "clochedor@ernster.com",
-    "site": "https://www.ernster.com/lu/home",
-    "horaires": "Lun-Ven 09:00-20:00 ; Sam 09:00-19:00 ; Dim fermé",
-    "source": "OpenStreetMap",
-    "osm": "node/7362398483"
   },
   {
     "nom": "Proxy Delhaize",
@@ -9712,17 +9679,6 @@
     "osm": "way/1283752126"
   },
   {
-    "nom": "Galerie Schortgen",
-    "groupe": "commerces",
-    "metier": "sport-loisirs",
-    "telephone": "+352 26 20 15 10",
-    "email": "galerie@schortgen.lu",
-    "site": "https://www.galerie-schortgen.lu/",
-    "horaires": "Mar-Sam 10:30-12:30, 13:30-18:00",
-    "source": "OpenStreetMap",
-    "osm": "way/1285571474"
-  },
-  {
     "nom": "Allitalì",
     "groupe": "commerces",
     "metier": "alimentation",
@@ -9733,17 +9689,6 @@
     "osm": "way/1286133723"
   },
   {
-    "nom": "Galli & Galli",
-    "groupe": "commerces",
-    "metier": "alimentation",
-    "telephone": "+352 26 20 10 21",
-    "email": "info@galli-galli.lu",
-    "site": "https://www.galli-galli.lu/",
-    "horaires": "Mar-Sam 10:00-18:00 ; jours fériés fermé",
-    "source": "OpenStreetMap",
-    "osm": "way/1286133728"
-  },
-  {
     "nom": "The Summer Edition",
     "groupe": "commerces",
     "metier": "mode",
@@ -9751,17 +9696,6 @@
     "horaires": "Lun-Sam 10:00-18:00, Dim 14:00-18:00",
     "source": "OpenStreetMap",
     "osm": "way/1286133730"
-  },
-  {
-    "nom": "FeFè Napoli",
-    "groupe": "commerces",
-    "metier": "mode",
-    "telephone": "+390810607050",
-    "email": "info@fefeglamour.it",
-    "site": "https://fefenapoli.com/",
-    "horaires": "Mar-Sam 11:00-18:30 ; jours fériés fermé",
-    "source": "OpenStreetMap",
-    "osm": "way/1286565462"
   },
   {
     "nom": "Mim'z",
@@ -17950,17 +17884,6 @@
     "osm": "node/3007697638"
   },
   {
-    "nom": "Gaïa",
-    "groupe": "restauration",
-    "metier": "restaurant",
-    "telephone": "+352 266 840 31",
-    "email": "info@gaialuxembourg.lu",
-    "site": "https://gaialuxembourg.lu/",
-    "horaires": "Mar-Sam 12:00-14:00, 18:00-22:00 ; Dim 12:00-14:00 ; jours fériés fermé",
-    "source": "OpenStreetMap",
-    "osm": "node/3011050318"
-  },
-  {
     "nom": "Little Saigon",
     "groupe": "restauration",
     "metier": "restaurant",
@@ -23536,16 +23459,6 @@
     "osm": "way/1188316532"
   },
   {
-    "nom": "Floater",
-    "groupe": "restauration",
-    "metier": "hotel",
-    "adresse": "1 Rue du Centenaire",
-    "telephone": "+352691775514",
-    "site": "https://simpleviu.lodgify.com/en/floater-dudelange",
-    "source": "OpenStreetMap",
-    "osm": "way/1213268735"
-  },
-  {
     "nom": "Pavillon K",
     "groupe": "restauration",
     "metier": "cafe",
@@ -28254,17 +28167,6 @@
     "site": "https://www.crechepetronille.lu/",
     "source": "OpenStreetMap",
     "osm": "node/6609095820"
-  },
-  {
-    "nom": "eMa music school",
-    "groupe": "education",
-    "metier": "ecole-formation",
-    "telephone": "+352 691 992 862",
-    "email": "contactemusic@gmail.com",
-    "site": "https://www.emamusicschool.com/",
-    "horaires": "08:30-12:30, 15:30-20:00 ; Lun-Ven 13:00-20:00 ; Sam 09:00-19:00",
-    "source": "OpenStreetMap",
-    "osm": "node/6918758147"
   },
   {
     "nom": "ACTinBlack",
