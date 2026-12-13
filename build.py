@@ -1127,7 +1127,7 @@ def build():
     shutil.copy(os.path.join(ROOT, "assets", "search.js"), os.path.join(OUT, "search.js"))
     shutil.copy(os.path.join(ROOT, "assets", "contact.js"), os.path.join(OUT, "contact.js"))
     shutil.copy(os.path.join(ROOT, "assets", "box-facebook.js"), os.path.join(OUT, "box-facebook.js"))
-    for f in ("pub.js", "pub-agence.png", "pub-montre.png"):
+    for f in ("pub.js", "pub-moinscher.png", "pub-agence.png", "pub-montre.png"):
         shutil.copy(os.path.join(ROOT, "assets", f), os.path.join(OUT, f))
     shutil.copy(os.path.join(ROOT, "assets", "recherche-entete.js"), os.path.join(OUT, "recherche-entete.js"))
     fav_src = os.path.join(ROOT, "assets", "favicon")

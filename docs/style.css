@@ -519,8 +519,6 @@ main .e404 p, main .e404 .lead { text-align: center; hyphens: none; }
 .pub-maison .txt span{display:block;font-size:14px;margin-top:6px;opacity:.9}
 .pub-maison .cta{flex:none;font-weight:700;padding:12px 22px;border-radius:14px;white-space:nowrap}
 .pub-maison .mc{background:#0f2438;color:#fff}
-.pub-maison .mc .logo{background:#fff;color:#0f2438;padding:14px 0 12px;border-radius:6px;border-bottom:8px solid;border-image:linear-gradient(90deg,#ed2939 50%,#00a1de 50%) 1}
-.pub-maison .mc u{text-decoration:none;color:#d6452c}
 .pub-maison .mc em{display:block;font-style:normal;color:#ff8a70}
 .pub-maison .mc .cta{background:#ff6b4a;color:#0f2438}
 .pub-maison .rp{background:#3d2350;color:#f6f0f9}
