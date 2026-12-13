@@ -5,10 +5,14 @@
     "metier": "restaurant",
     "ville": "Soleuvre",
     "adresse": "1 Rue de Differdange",
-    "code_postal": "L-4437",
-    "description": "Restaurant à Soleuvre.",
-    "source": "OpenStreetMap",
-    "osm": "node/12397427661"
+    "code_postal": "L-4415",
+    "description": "Restaurant à Soleuvre, 100 Raisons propose une cuisine généreuse aux saveurs variées, avec une touche portugaise, des cocktails et une grande terrasse.",
+    "source": "Rédaction",
+    "osm": "node/12397427661",
+    "telephone": "+352 26 77 53 69",
+    "email": "100raisons2024@gmail.com",
+    "site": "https://www.100raisons.lu/",
+    "horaires": "Lun-Jeu 11:00-15:00, 18:00-23:00 ; Ven-Sam 11:00-15:00, 18:00-00:00 ; Dim 11:00-23:00"
   },
   {
     "nom": "24 brunch&cocktails",
