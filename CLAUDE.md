@@ -25,6 +25,7 @@ Site : https://annuaireproluxembourg.eu (GitHub Pages, branche main, dossier /do
 ## Bas des fiches et publicités maison (13 déc. 2026, validé)
 - Sous chaque fiche : carte du pays avec la localité et bouton Itinéraire (`carte_fiche()`, seulement si la fiche a une adresse ; dessin SVG sans cookies, `data/carte.json` + `data/geo.json`, nouvelles localités : `tools/geo.py`), puis 3 fiches du même métier les plus proches, style sobre sans dessin (`suggestions_fiche()`), puis une publicité.
 - **Jamais de suggestions de concurrents sur une fiche Premium.**
+- Accueil (13 déc. 2026) : l'emplacement « Annonce · contenu sponsorisé » sous les catégories est supprimé, remplacé par la publicité maison ; les annonces payantes ne s'affichent plus sur l'accueil (listes et blog seulement).
 - Publicités maison (`assets/pub.js`, accueil et fiches) : moinscher.lu, Agence R-P Visibility, Montre de Vie ; une au hasard à chaque affichage (pas de carrousel), mention « Publicité », liens nofollow. Montre de Vie exclue des fiches de santé.
 
 ## Conditions d'acceptation (9 déc. 2026)

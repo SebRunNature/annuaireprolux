@@ -1066,21 +1066,6 @@ def banniere_modele(e):
             f'{logo}{ligne(e["nom"], 62, 42, 800)}{ligne(sous, 94, 22, 400)}</svg>')
 
 
-def banniere_accueil():
-    """Accueil : UNE annonce en bannière cliquable (image fixée dans le code, défile avec la page).
-    Prend la première annonce active qui a une `banniere` (fichier de assets/bannieres/) ; sinon un emplacement libre."""
-    for a in ANNONCES:
-        if a.get("banniere"):
-            if not os.path.isfile(os.path.join(ROOT, "assets", "bannieres", a["banniere"])):
-                raise SystemExit(f"Bannière d'annonce introuvable : assets/bannieres/{a['banniere']}")
-            alt = a.get("banniere_alt") or a["titre"]
-            return (f'<section class="annonce-accueil" aria-label="Annonce sponsorisée"><p class="spons">Annonce · contenu sponsorisé</p>'
-                    f'<a href="{esc(a["url"])}" rel="sponsored noopener" target="_blank">'
-                    f'<img src="{url("/bannieres/" + a["banniere"])}" alt="{esc(alt)}" width="1200" height="200"></a></section>\n')
-    return (f'<section class="annonce-accueil libre" aria-label="Annonce sponsorisée"><p class="spons">Annonce · contenu sponsorisé</p>'
-            f'<p class="libre">Cet emplacement est disponible pour votre entreprise. <a href="{url("/annonce/")}">Affichez votre annonce ici »</a></p></section>\n')
-
-
 def ecrire_liste(ch, items, titre, description, crumbs, h1, intro, noindex=False, bas="", extra_head=""):
     """Écrit une page de liste, découpée en pages de PAR_PAGE fiches (/…/page/2/, etc.).
     Mise en page : colonne de liste (fil d'Ariane, titre, nombre d'entreprises) + colonne « Annonces ».
@@ -1331,8 +1316,8 @@ def build():
   <p class="inscrire">Votre entreprise n'y est pas ? <a href="{url('/ajouter/')}">Inscription gratuite</a>.</p>
 </section>
 <section class="categories-picto" aria-label="Catégories"><ul class="picto-grid">{pictos}</ul></section>
-{banniere_accueil()}{bloc_nouveaux}<div class="pub-maison"></div>
-<section class="parcourir parcourir-2">
+<div class="pub-maison"></div>
+{bloc_nouveaux}<section class="parcourir parcourir-2">
   <div class="boite"><h2>Parcourir par catégorie</h2><ul class="villes-ligne">{autres_cats}</ul><p><a class="btn-toutes" href="{url('/categorie/')}">Toutes les catégories →</a></p></div>
   <div class="boite"><h2>Parcourir par localité</h2><ul class="villes-ligne">{par_ville}</ul><p><a class="btn-toutes" href="{url('/communes/')}">Toutes les localités →</a></p></div>
 </section>
@@ -1771,8 +1756,8 @@ def build():
 <h2>Nos offres</h2>
 <ul class="list">{offres}</ul>
 
-<h2>Annonce sur les listes, le blog et l'accueil</h2>
-<p>L'annonce s'affiche dans l'encart « Annonces » des pages de listes, du blog et des articles non sponsorisés, et sur la page d'accueil. Elle coûte à partir de {durees[0]["prix"]} € pour {_lib(durees[0]["mois"])}. Les emplacements, les tarifs et le formulaire de réservation sont sur la page <a href="{url('/annonce/')}">Ajouter mon annonce</a>.</p>
+<h2>Annonce sur les listes et le blog</h2>
+<p>L'annonce s'affiche dans l'encart « Annonces » des pages de listes, du blog et des articles non sponsorisés. Elle coûte à partir de {durees[0]["prix"]} € pour {_lib(durees[0]["mois"])}. Les emplacements, les tarifs et le formulaire de réservation sont sur la page <a href="{url('/annonce/')}">Ajouter mon annonce</a>.</p>
 <p>Pour comprendre comment ces offres s'inscrivent dans une démarche de visibilité en ligne, lisez notre article <a href="{url('/blog/agence-referencement-luxembourg-a-quoi-ca-sert/')}">Agence de référencement au Luxembourg : à quoi ça sert ?</a>.</p>
 
 <h2>Transparence sur les liens</h2>
@@ -1811,7 +1796,7 @@ def build():
 <p class="lead">Une annonce affiche votre entreprise dans l'encart « Annonces » du site, avec un titre, deux lignes de texte et un lien vers votre site. Elle est signalée comme annonce et son lien est balisé <code>rel="sponsored"</code>.</p>
 
 <h2>Où s'affiche l'annonce et combien elle coûte</h2>
-<p>Votre annonce s'affiche dans l'encart « Annonces » des pages de listes (groupes, métiers et localités), de la page Blog, des articles non sponsorisés, et, sur la page d'accueil, sous forme d'une bannière cliquable (une seule place). Trois annonces sont affichées en même temps sur les listes et le blog. Elle contient un titre, deux lignes de texte et un lien vers votre site. Elle est signalée comme annonce, et son lien est balisé <code>rel="sponsored"</code>.</p>
+<p>Votre annonce s'affiche dans l'encart « Annonces » des pages de listes (groupes, métiers et localités), de la page Blog et des articles non sponsorisés. Trois annonces sont affichées en même temps sur les listes et le blog. Elle contient un titre, deux lignes de texte et un lien vers votre site. Elle est signalée comme annonce, et son lien est balisé <code>rel="sponsored"</code>.</p>
 <ul class="check">
 {lignes_prix}
 </ul>
