@@ -5,6 +5,7 @@ Aucune dépendance : Python 3 suffit.
   python3 build.py
 Lit data/*.json et écrit le site statique dans docs/ (servi par GitHub Pages).
 """
+import math
 import base64
 import hashlib
 import html
@@ -335,6 +336,74 @@ LIENS_SANTE = [
 ]
 
 
+def _lire_json(nom):
+    with open(os.path.join(ROOT, "data", nom), encoding="utf-8") as f:
+        return json.load(f)
+
+
+GEO = _lire_json("geo.json")      # position de chaque localité (GeoNames), voir tools/geo.py
+CARTE = _lire_json("carte.json")  # contour du Luxembourg (Natural Earth)
+
+
+def _point(lat, lon):
+    return (round(40 + (lon - CARTE["lon0"]) * CARTE["kx"], 1), round(12 + (CARTE["lat1"] - lat) * CARTE["ky"], 1))
+
+
+def _distance(a, b):
+    """Distance approchée en km entre deux localités ; 999 si l'une est inconnue."""
+    if a == b:
+        return 0.0
+    if a not in GEO or b not in GEO:
+        return 999.0
+    return round(111 * math.hypot(GEO[a][0] - GEO[b][0], (GEO[a][1] - GEO[b][1]) * 0.646), 1)
+
+
+def carte_fiche(e, adr):
+    """Carte du pays avec la localité et bouton Itinéraire, seulement si la fiche a une adresse."""
+    if not e.get("adresse") or e["ville"] not in GEO:
+        return ""
+    x, y = _point(*GEO[e["ville"]])
+    repere = ""
+    if _distance(e["ville"], "Luxembourg") > 3:
+        lx, ly = _point(49.611, 6.130)
+        repere = f'<circle cx="{lx}" cy="{ly}" r="4" fill="#9bb5a8"/><text x="{lx + 10}" y="{ly + 12}" font-size="12" fill="#5b7468">Luxembourg-Ville</text>'
+    itin = f"https://www.google.com/maps/dir/?api=1&destination={urlquote(adr + ', Luxembourg')}"
+    return (f'<div class="loc"><svg viewBox="30 0 230 250" role="img" aria-label="Carte du Luxembourg : {esc(e["ville"])}">'
+            f'<path d="{CARTE["path"]}" fill="#fff" stroke="#21724e" stroke-width="2" stroke-linejoin="round"/>{repere}'
+            f'<circle cx="{x}" cy="{y}" r="14" fill="#21724e" opacity=".18"/><circle cx="{x}" cy="{y}" r="6" fill="#21724e" stroke="#fff" stroke-width="2"/></svg>'
+            f'<div><strong>{esc(e["ville"])}</strong><span>{esc(adr)}</span>'
+            f'<a href="{itin}" rel="nofollow noopener" target="_blank">Itinéraire →</a></div></div>')
+
+
+def suggestions_fiche(e, par_metier):
+    """Trois fiches du même métier, les plus proches. Jamais sur une fiche Premium (pas de concurrents chez un client)."""
+    if e["premium"]:
+        return ""
+    autres = [a for a in par_metier[(e["groupe"], e["metier"])] if a["slug"] != e["slug"] and a["nom"] != e["nom"]]
+    # même localité d'abord ; à distance égale : Premium, fiches indexables, puis un ordre qui varie d'une fiche à l'autre
+    autres.sort(key=lambda a: (_distance(e["ville"], a["ville"]), not a["premium"], not a["indexable"], not a.get("adresse"),
+                               hashlib.md5((e["slug"] + a["slug"]).encode()).hexdigest()))
+    cartes, noms = [], set()
+    for a in autres:
+        if a["nom"] in noms:
+            continue
+        noms.add(a["nom"])
+        adresse = f'<span>{esc(a["adresse"])}</span>' if a.get("adresse") else ""
+        cartes.append(f'<li><a href="{url("/entreprise/" + a["slug"] + "/")}"><b>{esc(a["nom"])}</b>'
+                      f'<span>{esc(a["metier_nom"])} · {esc(a["ville"])}</span>{adresse}<em>Voir la fiche →</em></a></li>')
+        if len(cartes) == 3:
+            break
+    if not cartes:
+        return ""
+    return f'<section class="sug"><h2>D\'autres adresses qui pourraient vous intéresser</h2><ul>{"".join(cartes)}</ul></section>'
+
+
+def pub_fiche(e):
+    """Emplacement d'une publicité maison (assets/pub.js). Montre de Vie n’apparaît pas sur les fiches de santé."""
+    sans = ' data-sans="mv"' if e["groupe"] == "sante" else ""
+    return f'<div class="pub-maison"{sans}></div>'
+
+
 def liens_sante(e):
     """Encart « Liens utiles » sous les fiches des métiers de santé seulement (médical et paramédical)."""
     if e.get("groupe") != "sante" or e.get("metier") in ("association-sante", "bien-etre"):
@@ -532,6 +601,7 @@ def page(titre, description, chemin, corps, extra_head="", noindex=False, classe
         f'<script>window.SITE_SEARCH = "{url("/search.json")}";</script>\n<script src="{url("/recherche-entete.js")}?v={ASSET_V}" defer></script>\n')
     robots = '<meta name="robots" content="noindex,follow">' if noindex else ""
     # Box « Aimer notre page Facebook » : partout sauf sur les pages où le visiteur doit agir (inscription, annonce, Premium, contact) et les pages techniques.
+    pub_js = f'<script src="{url("/pub.js")}?v={ASSET_V}" defer></script>\n' if 'class="pub-maison"' in corps else ""
     box_fb = "" if chemin.startswith(BOX_FB_EXCLUS) else f'<script src="{url("/box-facebook.js")}?v={ASSET_V}" defer></script>\n'
     foot_cats = "".join(
         f'<li><a href="{url("/categorie/" + g + "/")}">{esc(GROUPES[g]["nom"])}</a></li>'
@@ -609,7 +679,7 @@ b.addEventListener('click',function(){{var o=h.classList.toggle('menu-ouvert');b
 </footer>
 <script>window.SW_URL = "{url('/sw.js')}";</script>
 <script src="{url('/pwa.js')}?v={ASSET_V}" defer></script>
-{box_fb}</body>
+{pub_js}{box_fb}</body>
 </html>
 """
 
@@ -923,7 +993,7 @@ ANNONCES = charger_annonces()
 def _version_assets():
     import hashlib
     h = hashlib.md5()
-    for f in ("style.css", "search.js", "recherche-entete.js", "contact.js", "pwa.js", "box-facebook.js"):
+    for f in ("style.css", "search.js", "recherche-entete.js", "contact.js", "pwa.js", "box-facebook.js", "pub.js"):
         p = os.path.join(ROOT, "assets", f)
         if os.path.isfile(p):
             h.update(open(p, "rb").read())
@@ -1057,6 +1127,8 @@ def build():
     shutil.copy(os.path.join(ROOT, "assets", "search.js"), os.path.join(OUT, "search.js"))
     shutil.copy(os.path.join(ROOT, "assets", "contact.js"), os.path.join(OUT, "contact.js"))
     shutil.copy(os.path.join(ROOT, "assets", "box-facebook.js"), os.path.join(OUT, "box-facebook.js"))
+    for f in ("pub.js", "pub-agence.png", "pub-montre.png"):
+        shutil.copy(os.path.join(ROOT, "assets", f), os.path.join(OUT, f))
     shutil.copy(os.path.join(ROOT, "assets", "recherche-entete.js"), os.path.join(OUT, "recherche-entete.js"))
     fav_src = os.path.join(ROOT, "assets", "favicon")
     if os.path.isdir(fav_src):
@@ -1266,7 +1338,8 @@ def build():
   <p class="inscrire">Votre entreprise n'y est pas ? <a href="{url('/ajouter/')}">Inscription gratuite</a>.</p>
 </section>
 <section class="categories-picto" aria-label="Catégories"><ul class="picto-grid">{pictos}</ul></section>
-{banniere_accueil()}{bloc_nouveaux}<section class="parcourir parcourir-2">
+{banniere_accueil()}{bloc_nouveaux}<div class="pub-maison"></div>
+<section class="parcourir parcourir-2">
   <div class="boite"><h2>Parcourir par catégorie</h2><ul class="villes-ligne">{autres_cats}</ul><p><a class="btn-toutes" href="{url('/categorie/')}">Toutes les catégories →</a></p></div>
   <div class="boite"><h2>Parcourir par localité</h2><ul class="villes-ligne">{par_ville}</ul><p><a class="btn-toutes" href="{url('/communes/')}">Toutes les localités →</a></p></div>
 </section>
@@ -1360,6 +1433,9 @@ def build():
                               f'<ul class="plain">{toutes}</ul>'))
 
     # Fiches
+    par_metier = {}
+    for a in ENTREPRISES:
+        par_metier.setdefault((a["groupe"], a["metier"]), []).append(a)
     for e in ENTREPRISES:
         ch = f"/entreprise/{e['slug']}/"
         if e["indexable"]:
@@ -1461,6 +1537,9 @@ def build():
 {article_fiche(e)}<p class="small">Une information est incorrecte ? <a href="{url('/ajouter/')}">Écrivez-nous</a> pour la corriger ou la supprimer.</p>
 {liens_sante(e)}{liens_utiles(e)}
 </div>
+{carte_fiche(e, adr)}
+{suggestions_fiche(e, par_metier)}
+{pub_fiche(e)}
 {barre_actions}
 """
         ecrire(ch, page(e.get("titre_seo") or f"{e['nom']} – {e['metier_nom']} à {e['ville']}",
@@ -1815,6 +1894,7 @@ d.addEventListener('change',maj);p.addEventListener('change',maj);maj();}})();
 <h2>4. Exactitude des informations</h2>
 <p>Les fiches reprennent des informations professionnelles publiques (nom, adresse, téléphone, e-mail, site web) fournies par les entreprises ou collectées dans des sources publiques. L'éditeur s'efforce de les tenir à jour mais ne garantit ni leur exactitude ni leur exhaustivité. Une information erronée peut être corrigée ou supprimée sur simple demande à {mail}.</p>
 <p>Certaines données des fiches proviennent d'OpenStreetMap : © <a href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank">contributeurs OpenStreetMap</a>, publiées sous licence ODbL.</p>
+<p>Position des localités sur la carte des fiches : <a href="https://www.geonames.org/" rel="nofollow noopener" target="_blank">GeoNames</a>, licence CC BY 4.0. Contour du pays : Natural Earth.</p>
 <h2>5. Propriété intellectuelle</h2>
 <p>La structure du site, ses textes et ses éléments graphiques appartiennent à l'éditeur, sauf mention contraire. Les noms, marques et coordonnées des entreprises référencées restent la propriété de leurs titulaires. Toute reproduction non autorisée est interdite ; une courte citation accompagnée d'un lien vers la page d'origine est tolérée.</p>
 <h2>6. Données personnelles et cookies</h2>

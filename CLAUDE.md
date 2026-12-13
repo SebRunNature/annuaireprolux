@@ -22,6 +22,11 @@ Site : https://annuaireproluxembourg.eu (GitHub Pages, branche main, dossier /do
 - Navigation par catégorie (9 déc. 2026) : page /categorie/ « Toutes les catégories » (texte d'introduction puis simple liste : pictogramme, catégorie, nombre de fiches et métiers en liens texte séparés par « · », sans cartes ni boutons, dans le sitemap) ; sur l'accueil, deux encadrés à fond vert clair (#f1f7f4, sans filet), pleine largeur, l'un au-dessus de l'autre, avec des liens texte verts et un petit bouton blanc à contour vert (`.btn-toutes`) : « Parcourir par catégorie » (les 6 catégories absentes des 6 ronds : Commerces, Droit-finance, Informatique et web, Services aux entreprises, Éducation, Industrie, Organismes publics, plus « Toutes les catégories → ») et « Parcourir par localité ». Pages catégorie et localité : titre + texte d'introduction (compté, pas estimé) avant la liste, encart « Ce que vous trouverez… » après la liste. FAQ (données structurées FAQPage, texte identique au JSON-LD) seulement sur la page Bâtiment et sur les pages Plombiers et Électriciens (`FAQ_PLOMBIER`, `FAQ_ELECTRICIEN` dans build.py) : ne pas dupliquer la FAQ ailleurs.
 - Beggen (9 déc. 2026) : localité propre (Mabro, IMMODEL, LuxLiving, Aedes) ; les autres fiches du quartier restent à « Luxembourg » sauf si leur ville est Beggen.
 
+## Bas des fiches et publicités maison (13 déc. 2026, validé)
+- Sous chaque fiche : carte du pays avec la localité et bouton Itinéraire (`carte_fiche()`, seulement si la fiche a une adresse ; dessin SVG sans cookies, `data/carte.json` + `data/geo.json`, nouvelles localités : `tools/geo.py`), puis 3 fiches du même métier les plus proches, style sobre sans dessin (`suggestions_fiche()`), puis une publicité.
+- **Jamais de suggestions de concurrents sur une fiche Premium.**
+- Publicités maison (`assets/pub.js`, accueil et fiches) : moinscher.lu, Agence R-P Visibility, Montre de Vie ; une au hasard à chaque affichage (pas de carrousel), mention « Publicité », liens nofollow. Montre de Vie exclue des fiches de santé.
+
 ## Conditions d'acceptation (9 déc. 2026)
 - Annuaire : uniquement des entreprises établies au Luxembourg ; toute demande d'une entreprise d'un autre pays est supprimée.
 - Articles invités : Luxembourg, Belgique et France seulement ; tout autre pays est refusé.
