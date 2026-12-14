@@ -44,6 +44,9 @@
     data = d;
     var pre = new URLSearchParams(location.search).get("q");
     if (pre) { q.value = pre; render(); }
-    [q, fw, fm, ft].forEach(function (el) { el.addEventListener("input", render); el.addEventListener("change", render); });
+    // Pas de « change » sur le champ texte : il se déclenche quand on quitte le champ, donc au moment du clic
+    // sur un résultat, et redessiner la liste à cet instant fait perdre le clic.
+    q.addEventListener("input", render);
+    [fw, fm, ft].forEach(function (el) { el.addEventListener("change", render); });
   });
 })();
