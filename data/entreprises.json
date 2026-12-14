@@ -42204,5 +42204,47 @@
     "description": "Fleuriste route de Grevenmacher.",
     "source": "Rédaction",
     "ajout": "2026-12-14"
+  },
+  {
+    "nom": "èggo Bereldange",
+    "groupe": "commerces",
+    "metier": "maison",
+    "ville": "Bereldange",
+    "adresse": "111 Route de Luxembourg",
+    "code_postal": "L-7241",
+    "telephone": "+352 26 33 15 82",
+    "email": "bereldange@eggo.lu",
+    "site": "https://www.eggo.lu/fr/nos-showrooms/eggo-bereldange/",
+    "horaires": "Lun-Ven 10:00-19:00 ; Sam 09:00-18:00",
+    "description": "Sur la route de Luxembourg à Bereldange, le showroom èggo accueille les projets de cuisines et de meubles de rangement, avec un accompagnement sur rendez-vous.",
+    "categories_sup": [
+      [
+        "batiment",
+        "amenagement-interieur"
+      ]
+    ],
+    "source": "Rédaction",
+    "ajout": "2026-12-14"
+  },
+  {
+    "nom": "èggo Foetz",
+    "groupe": "commerces",
+    "metier": "maison",
+    "ville": "Foetz",
+    "adresse": "12 Rue du Brill",
+    "code_postal": "L-3898",
+    "telephone": "+352 24 51 48 41",
+    "email": "foetz@eggo.lu",
+    "site": "https://www.eggo.lu/fr/nos-showrooms/eggo-foetz/",
+    "horaires": "Lun-Ven 10:00-19:00 ; Sam 09:00-18:00",
+    "description": "èggo, enseigne belge de cuisines et d'aménagement intérieur active depuis 2007, a un showroom rue du Brill à Foetz. On y trouve aussi des cuisines d'exposition vendues à prix réduit.",
+    "categories_sup": [
+      [
+        "batiment",
+        "amenagement-interieur"
+      ]
+    ],
+    "source": "Rédaction",
+    "ajout": "2026-12-14"
   }
 ]
