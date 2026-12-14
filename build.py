@@ -583,6 +583,41 @@ def balises_partage(titre, description, canon, image=None, image_alt=None, type_
 BOX_FB_EXCLUS = ("/annuaire-inverse/", "/ajouter/", "/annonce/", "/visibilite/", "/contact/", "/404/", "/offline/")
 
 
+def encart_completer(e):
+    """Sous les fiches gratuites : invite l'entreprise à compléter sa fiche (14 déc. 2026).
+    Les fiches Premium et les organismes publics gardent la simple ligne de correction."""
+    if e["premium"] or e["groupe"] == "organismes-publics":
+        return (f'<p class="small">Une information est incorrecte ? <a href="{url("/ajouter/")}">Écrivez-nous</a> '
+                'pour la corriger ou la supprimer.</p>')
+    categorie = f"{e['groupe_nom']} – {e['metier_nom']}"
+    return (f'<aside class="completer"><div><h2>C\'est votre entreprise ?</h2>'
+            '<p>Complétez ou corrigez gratuitement votre fiche : description, horaires, coordonnées. '
+            f'Pour la supprimer, <a href="{url("/contact/")}">écrivez-nous</a>.</p></div>'
+            f'<a class="btn-completer" href="{url("/ajouter/")}?fiche={esc(e["slug"])}" data-nom="{esc(e["nom"])}" '
+            f'data-adresse="{esc(e.get("adresse") or "")}" data-ville="{esc((e.get("code_postal", "") + " " + e["ville"]).strip())}" data-categorie="{esc(categorie)}" '
+            "onclick=\"try{sessionStorage.setItem('apl_fiche',JSON.stringify(this.dataset))}catch(e){}\">"
+            'Compléter ma fiche</a></aside>')
+
+
+# Sur /ajouter/?fiche=… : mode « mise à jour », champs déjà connus préremplis.
+SCRIPT_COMPLETER = """<script>(function(){
+var slug = new URLSearchParams(location.search).get("fiche");
+var f = document.querySelector(".aj-form form");
+if (!slug || !f) return;
+var d = null;
+try { d = JSON.parse(sessionStorage.getItem("apl_fiche")); } catch (e) {}
+function cache(nom, valeur) {
+  var i = document.createElement("input"); i.type = "hidden"; i.name = nom; i.value = valeur; f.appendChild(i);
+}
+cache("fiche_a_completer", slug);
+cache("_subject", "Mise à jour de fiche : " + ((d && d.nom) || slug));
+document.querySelector("h1").textContent = "Compléter ma fiche";
+if (!d) return;
+["nom", "adresse", "ville", "categorie"].forEach(function (k) { if (d[k] && f.elements[k]) f.elements[k].value = d[k]; });
+})();</script>
+"""
+
+
 def page(titre, description, chemin, corps, extra_head="", noindex=False, classe_body="", partage=None):
     canon = f"{SITE_URL}{chemin}"
     meta_partage = balises_partage(**{"titre": titre, "description": description, "canon": canon, **(partage or {})})
@@ -1515,7 +1550,7 @@ def build():
 <p>{description_html(e, rel)}</p>
 {galerie}
 <dl class="infos">{''.join(lignes)}</dl>
-{article_fiche(e)}<p class="small">Une information est incorrecte ? <a href="{url('/ajouter/')}">Écrivez-nous</a> pour la corriger ou la supprimer.</p>
+{article_fiche(e)}{encart_completer(e)}
 {liens_sante(e)}{liens_utiles(e)}
 </div>
 {carte_fiche(e, adr)}
@@ -1558,6 +1593,7 @@ def build():
   <label>GSM <input name="gsm" type="tel"></label>
   <label>E-mail <input name="email" type="email" required></label>
   <label>Site web <input name="site" type="url" placeholder="https://"></label>
+  <label>Horaires <span class="aide">(facultatif)</span> <input name="horaires" placeholder="Exemple : lundi au vendredi, 8 h à 18 h"></label>
   <label>Description <span class="aide">(2 phrases ; 100 à 115 mots en Premium)</span> <textarea name="description" rows="4"></textarea></label>
   <div class="champs-premium">
     <h2>Votre fiche Premium</h2>
@@ -1634,7 +1670,7 @@ def build():
     urls.append("/ajouter/")
     ecrire("/ajouter/", page(f"Référencer mon entreprise – {SITE_NAME}",
                              "Inscrivez gratuitement votre entreprise dans l'annuaire des professionnels au Luxembourg.",
-                             "/ajouter/", corps))
+                             "/ajouter/", corps + SCRIPT_COMPLETER))
 
     # Contact (page fun, formulaire Formspree ; ?sujet=article présélectionne l'article invité)
     corps = f"""

@@ -543,3 +543,11 @@ main .e404 p, main .e404 .lead { text-align: center; hyphens: none; }
 .bandeau-art { transition: box-shadow .2s ease, transform .2s ease; }
 .bandeau-art:hover, .bandeau-art:focus-within { box-shadow: 0 12px 30px rgba(15, 23, 42, .18); transform: translateY(-2px); }
 @media (prefers-reduced-motion: reduce) { .bandeau-art { transition: none; } .bandeau-art:hover, .bandeau-art:focus-within { transform: none; } }
+/* Encart « Compléter ma fiche » sous les fiches gratuites (14 déc. 2026). */
+.completer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin: 28px 0 8px; padding: 18px 20px; border: 1px solid #cfe3d9; border-radius: 12px; }
+.completer div { flex: 1 1 280px; }
+.completer h2 { margin: 0 0 4px; font-size: 1.15rem; }
+.completer p { margin: 0; text-align: left; hyphens: manual; }
+.btn-completer { flex: none; background: var(--accent); color: #fff; font-weight: 600; padding: 11px 22px; border-radius: 999px; }
+.btn-completer:hover { background: #12372a; color: #fff; text-decoration: none; }
+@media (max-width: 640px) { .btn-completer { flex: 1 1 100%; text-align: center; } }
