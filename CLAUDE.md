@@ -28,6 +28,14 @@ Site : https://annuaireproluxembourg.eu (GitHub Pages, branche main, dossier /do
 - Accueil (13 déc. 2026) : l'emplacement « Annonce · contenu sponsorisé » sous les catégories est supprimé, remplacé par la publicité maison ; les annonces payantes ne s'affichent plus sur l'accueil (listes et blog seulement).
 - Publicités maison (`assets/pub.js`, accueil et fiches) : moinscher.lu, Agence R-P Visibility, Montre de Vie ; une au hasard à chaque affichage (pas de carrousel), mention « Publicité », liens nofollow. Montre de Vie exclue des fiches de santé.
 
+## Recherche, fiches et accueil (14 déc. 2026, validé)
+- Recherche (accueil et en-tête) : règle unique dans `assets/recherche-commune.js`, ajoutée en tête de `search.js` et `recherche-entete.js` par build.py. Tous les mots doivent être trouvés, dans n'importe quel ordre (début de mot d'abord, puis partie de mot) ; la localité demandée passe devant, les Premium restent en tête. Accueil : nombre de résultats, message « Aucun résultat » sur fond blanc, texte du champ « Métier, nom ou ville… », marges de 16 px sur mobile.
+- Encart d'article de l'accueil : ombre renforcée au survol. Il reste au-dessus de la recherche (emplacement publicitaire : ne pas le déplacer sans accord).
+- « Compléter ma fiche » (`encart_completer()`) : sous les fiches gratuites ; pas sur les fiches Premium ni les organismes publics (simple ligne de correction). Le bouton ouvre /ajouter/?fiche=<slug> avec nom, catégorie, adresse et ville préremplis (`SCRIPT_COMPLETER`, sessionStorage) ; objet « Mise à jour de fiche : … ». Champ « Horaires » facultatif dans le formulaire.
+- Badge « Ouvert / Fermé » : `horaires.py` lit les horaires (« Lun-Ven 08:00-18:00 ; Sam … ») et ne renvoie rien au moindre élément douteux ; `assets/ouvert.js` calcule à l'heure de Luxembourg, avec « selon les horaires indiqués ». Rien les jours fériés légaux ni les 24 et 31 déc.
+- Liens croisés sous les listes : non ajoutés (les pages métier et localité en ont déjà).
+- « Où ? » séparé : écarté (un seul champ suffit). « Autour de moi » : proposé, pas encore validé.
+
 ## Conditions d'acceptation (9 déc. 2026)
 - Annuaire : uniquement des entreprises établies au Luxembourg ; toute demande d'une entreprise d'un autre pays est supprimée.
 - Articles invités : Luxembourg, Belgique et France seulement ; tout autre pays est refusé.
