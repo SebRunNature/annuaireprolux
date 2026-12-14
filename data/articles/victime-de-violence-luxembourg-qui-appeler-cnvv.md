@@ -67,6 +67,10 @@ Le premier appel n'est qu'une étape. Pour un suivi médical ou psychologique à
 
 **Et si je suis seulement témoin ou inquiet pour un proche ?** Vous pouvez appeler le même numéro : la ligne est ouverte aux personnes confrontées à des violences et à leurs proches.
 
+## Une très belle initiative, portée à plusieurs
+
+Le CNVV, c'est vraiment un beau projet. Il a été lancé sous l'impulsion du ministère de l'Égalité des genres et de la Diversité, et la ministre Yuriko Backes l'a inauguré le 28 avril 2025. Et ce n'est pas l'affaire d'un seul ministère : la Justice (Elisabeth Margue), la Santé et la Sécurité sociale (Martine Deprez), l'Éducation nationale, l'Enfance et la Jeunesse (Claude Meisch) et les Affaires intérieures (Léon Gloden) y ont aussi pris part. Sans oublier la police et les acteurs de terrain, qui ont aidé à le mettre en place, et la Croix-Rouge luxembourgeoise, qui le fait vivre au quotidien. Donc voilà, une belle initiative qui méritait d'être saluée.
+
 ## Pour aller plus loin
 
 Le site [violence.lu](https://violence.lu), cité par la Croix-Rouge, rassemble des informations sur les violences et sur les aides disponibles au Luxembourg. La page de la Croix-Rouge sur le [centre national pour victimes de violences](https://www.croix-rouge.lu/en/service/national-centre-for-victims-of-violence/) donne les coordonnées à jour. Le centre a aussi sa [fiche dans l'annuaire](/entreprise/centre-national-pour-victimes-de-violences-cnvv-luxembourg/).
