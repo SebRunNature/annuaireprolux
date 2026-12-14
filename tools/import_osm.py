@@ -18,7 +18,6 @@ from urllib.parse import urlparse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from enseignes import regrouper  # noqa: E402  (une seule fiche par enseigne à succursales)
 SRC = sys.argv[1]
 
 CRAFT = {
@@ -301,6 +300,13 @@ def find(i):
     return i
 
 
+def adresses_compatibles(i, j):
+    """Une fiche par magasin : deux adresses différentes ne sont jamais fusionnées."""
+    a = {norm(items[k]["adresse"]) for k in range(len(items)) if find(k) == find(i)} - {""}
+    b = {norm(items[k]["adresse"]) for k in range(len(items)) if find(k) == find(j)} - {""}
+    return not a or not b or a == b
+
+
 vus = {}
 for i, it in enumerate(items):
     if not it["ville"]:
@@ -311,10 +317,12 @@ for i, it in enumerate(items):
     if it["caclr"]:
         cles.append(("c", it["caclr"], it["ville"]))
     for c in cles:
-        if c in vus:
-            parent[find(i)] = find(vus[c])
+        for j in vus.get(c, []):
+            if adresses_compatibles(i, j):
+                parent[find(i)] = find(j)
+                break
         else:
-            vus[c] = i
+            vus.setdefault(c, []).append(i)
 
 # --- puis ceux sans commune : fusionnés seulement si une seule fiche correspond (même nom ou même site)
 par_nom, par_dom = {}, {}
@@ -359,15 +367,34 @@ for membres in groupes.values():
 chemin = os.path.join(ROOT, "data", "entreprises.json")
 with open(chemin, encoding="utf-8") as f:
     existantes = json.load(f)
-existantes = [e for e in existantes if "EXEMPLE" not in e.get("description", "").upper()]
-deja = {(norm(e["nom"]), norm(e["ville"])): e for e in existantes}
+existantes = [e for e in existantes if "EXEMPLE" not in e.get("description", "")]
+par_ville = {}
+for e in existantes:
+    par_ville.setdefault(norm(e["ville"]), []).append(e)
+
+
+def fiche_existante(f_):
+    """Même commerce déjà présent : même nom et adresses compatibles, ou même adresse et même enseigne."""
+    n, a = norm(f_["nom"]), norm(f_.get("adresse", ""))
+    for e in par_ville.get(norm(f_["ville"]), []):
+        en, ea = norm(e["nom"]), norm(e.get("adresse", ""))
+        if a and a == ea and n.split()[:1] == en.split()[:1]:
+            return e
+        # la fiche générale d'une enseigne (sans adresse) n'est pas un magasin
+        if n == en and not (e.get("enseigne") and not ea) and (not a or not ea or a == ea):
+            return e
+    return None
+
+
+nouvelles = []
 for f_ in fiches:
-    e_ = deja.get((norm(f_["nom"]), norm(f_["ville"])))
-    if e_ and e_.get("source") == "OpenStreetMap":
+    e_ = fiche_existante(f_)
+    if e_ is None:
+        nouvelles.append(f_)
+    elif e_.get("source") == "OpenStreetMap":
         for k_, v_ in f_.items():
             if k_ not in e_ and k_ != "description":
                 e_[k_] = v_
-nouvelles = [f for f in fiches if (norm(f["nom"]), norm(f["ville"])) not in deja]
 nouvelles.sort(key=lambda f: f["nom"].lower())
 
 chemin_ac = os.path.join(ROOT, "data", "osm_a_completer.json")
@@ -375,11 +402,9 @@ ac_exist = json.load(open(chemin_ac, encoding="utf-8")) if os.path.exists(chemin
 osm_deja = {x.get("osm") for x in ac_exist}
 ac_exist += [x for x in a_completer if x.get("osm") not in osm_deja]
 
-avant_regroupement = len(existantes) + len(nouvelles)
-toutes = regrouper(existantes + nouvelles)
+toutes = existantes + nouvelles
 with open(chemin, "w", encoding="utf-8") as f:
     json.dump(toutes, f, ensure_ascii=False, indent=2)
-nouvelles = nouvelles[: max(0, len(nouvelles) - (avant_regroupement - len(toutes)))]
 with open(chemin_ac, "w", encoding="utf-8") as f:
     json.dump(ac_exist, f, ensure_ascii=False, indent=2)
 
