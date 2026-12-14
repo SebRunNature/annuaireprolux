@@ -535,3 +535,11 @@ main .e404 p, main .e404 .lead { text-align: center; hyphens: none; }
 .pub-maison,.pub-maison .pub{min-height:270px}
 .pub-maison .pub{flex-direction:column;justify-content:center;text-align:center;gap:12px;padding:28px 16px 18px}
 }
+
+/* Recherche de l'accueil : message et nombre de résultats lisibles sur la photo ; marges sur mobile (14 déc. 2026). */
+.hero.hero-plx .list .res-info { text-align: center; font-weight: 600; padding-top: 10px; padding-bottom: 10px; }
+@media (max-width: 640px) { .hero.hero-plx { padding-left: 16px; padding-right: 16px; } }
+/* Ombre renforcée au survol de l'encart d'article de l'accueil (14 déc. 2026). */
+.bandeau-art { transition: box-shadow .2s ease, transform .2s ease; }
+.bandeau-art:hover, .bandeau-art:focus-within { box-shadow: 0 12px 30px rgba(15, 23, 42, .18); transform: translateY(-2px); }
+@media (prefers-reduced-motion: reduce) { .bandeau-art { transition: none; } .bandeau-art:hover, .bandeau-art:focus-within { transform: none; } }

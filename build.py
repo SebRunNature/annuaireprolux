@@ -986,7 +986,7 @@ ANNONCES = charger_annonces()
 def _version_assets():
     import hashlib
     h = hashlib.md5()
-    for f in ("style.css", "search.js", "recherche-entete.js", "contact.js", "pwa.js", "box-facebook.js", "pub.js"):
+    for f in ("style.css", "recherche-commune.js", "search.js", "recherche-entete.js", "contact.js", "pwa.js", "box-facebook.js", "pub.js"):
         p = os.path.join(ROOT, "assets", f)
         if os.path.isfile(p):
             h.update(open(p, "rb").read())
@@ -1102,12 +1102,15 @@ def build():
     shutil.copy(os.path.join(ROOT, "assets", "style.css"), os.path.join(OUT, "style.css"))
     shutil.copy(os.path.join(ROOT, "assets", "hero-pont-adolphe.webp"), os.path.join(OUT, "hero-pont-adolphe.webp"))
     shutil.copy(os.path.join(ROOT, "assets", "logo-annuaire-pro-luxembourg.png"), os.path.join(OUT, "logo-annuaire-pro-luxembourg.png"))
-    shutil.copy(os.path.join(ROOT, "assets", "search.js"), os.path.join(OUT, "search.js"))
+    # Les deux recherches partagent la même règle de correspondance (assets/recherche-commune.js).
+    commune = open(os.path.join(ROOT, "assets", "recherche-commune.js"), encoding="utf-8").read()
+    for f in ("search.js", "recherche-entete.js"):
+        with open(os.path.join(ROOT, "assets", f), encoding="utf-8") as src, open(os.path.join(OUT, f), "w", encoding="utf-8") as dst:
+            dst.write(commune + src.read())
     shutil.copy(os.path.join(ROOT, "assets", "contact.js"), os.path.join(OUT, "contact.js"))
     shutil.copy(os.path.join(ROOT, "assets", "box-facebook.js"), os.path.join(OUT, "box-facebook.js"))
     for f in ("pub.js", "pub-moinscher.png", "pub-agence.png", "pub-montre.png"):
         shutil.copy(os.path.join(ROOT, "assets", f), os.path.join(OUT, f))
-    shutil.copy(os.path.join(ROOT, "assets", "recherche-entete.js"), os.path.join(OUT, "recherche-entete.js"))
     fav_src = os.path.join(ROOT, "assets", "favicon")
     if os.path.isdir(fav_src):
         for f in os.listdir(fav_src):
@@ -1305,7 +1308,7 @@ def build():
   <div class="searchbox">
     <span class="fleche" aria-hidden="true"><span class="fl-txt">Un métier,<br>une ville…</span><svg viewBox="0 0 150 110" width="150" height="110" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M92 6C128 18 144 48 124 76C108 98 68 100 22 88"/><path d="M44 72C36 78 28 84 20 88C30 92 38 98 44 106"/></svg></span>
     <svg class="loupe" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-    <input id="q" type="search" placeholder="Je cherche… un plombier, un restaurant, une ville" aria-label="Rechercher une entreprise, un métier ou une ville" autocomplete="off">
+    <input id="q" type="search" placeholder="Métier, nom ou ville…" aria-label="Rechercher une entreprise, un métier ou une ville" autocomplete="off">
   </div>
   <div class="filters">
     <label><input id="f-web" type="checkbox"> Avec site web</label>

@@ -7,8 +7,6 @@
   var list = form.querySelector(".hs-list");
   var data = null, loading = false, actif = -1;
 
-  function norm(s) { return (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
-
   function charger(cb) {
     if (data) { cb(); return; }
     if (loading) return;
@@ -19,9 +17,8 @@
   function fermer() { list.hidden = true; list.innerHTML = ""; actif = -1; }
 
   function afficher() {
-    var term = norm(q.value.trim());
-    if (term.length < 2) { fermer(); return; }
-    var tous = data.filter(function (e) { return norm(e.n + " " + e.c + " " + e.v + " " + (e.k || "")).indexOf(term) !== -1; });
+    if (q.value.trim().length < 2) { fermer(); return; }
+    var tous = RECHERCHE.chercher(data, q.value);
     list.innerHTML = "";
     tous.slice(0, 6).forEach(function (e) {
       var li = document.createElement("li");

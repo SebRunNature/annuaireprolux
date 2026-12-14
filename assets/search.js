@@ -8,20 +8,26 @@
   if (!q || !out) return;
   var data = [];
 
-  function norm(s) {
-    return (s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  function message(texte) {
+    var li = document.createElement("li");
+    li.className = "card res-info";
+    li.textContent = texte;
+    return li.outerHTML;
   }
 
   function render() {
-    var term = norm(q.value.trim());
-    if (!term && !fw.checked && !fm.checked && !ft.checked) { out.innerHTML = ""; return; }
-    var res = data.filter(function (e) {
-      if (fw.checked && !e.w) return false;
-      if (fm.checked && !e.m) return false;
-      if (ft.checked && !e.t) return false;
-      return !term || norm(e.n + " " + e.c + " " + e.v + " " + (e.k || "")).indexOf(term) !== -1;
-    }).slice(0, 50);
-    out.innerHTML = res.length ? res.map(function (e) {
+    var saisie = q.value.trim();
+    if (!saisie && !fw.checked && !fm.checked && !ft.checked) { out.innerHTML = ""; return; }
+    var res = RECHERCHE.chercher(data, saisie).filter(function (e) {
+      return !(fw.checked && !e.w) && !(fm.checked && !e.m) && !(ft.checked && !e.t);
+    });
+    if (!res.length) {
+      out.innerHTML = message("Aucun résultat. Essayez avec moins de mots ou une localité voisine.");
+      return;
+    }
+    var total = res.length > 50 ? message(res.length + " résultats, les 50 premiers sont affichés. Ajoutez un mot pour affiner.")
+      : message(res.length + (res.length > 1 ? " résultats" : " résultat"));
+    out.innerHTML = total + res.slice(0, 50).map(function (e) {
       var li = document.createElement("li");
       li.className = "card";
       var h = document.createElement("h3");
@@ -31,7 +37,7 @@
       p.className = "meta"; p.textContent = e.c + " · " + e.v;
       li.appendChild(h); li.appendChild(p);
       return li.outerHTML;
-    }).join("") : "<li>Aucun résultat.</li>";
+    }).join("");
   }
 
   fetch(window.SITE_SEARCH).then(function (r) { return r.json(); }).then(function (d) {
