@@ -14246,7 +14246,7 @@
     "source": "Rédaction",
     "enseigne_magasin": "foot-locker",
     "osm": "node/636026428",
-    "index": false
+    "index": true
   },
   {
     "nom": "Foot Locker Pommerloch",
@@ -14262,7 +14262,7 @@
     "description": "Magasin Foot Locker du Knauf Center de Pommerloch, dans le nord-ouest du pays, pratique pour les clients venant de Belgique. Ouvert tous les jours de 10 h à 19 h.",
     "source": "Rédaction",
     "enseigne_magasin": "foot-locker",
-    "index": false
+    "index": true
   },
   {
     "nom": "Foot Locker Cloche d'Or",
@@ -14277,7 +14277,7 @@
     "description": "Magasin Foot Locker du centre commercial Cloche d'Or, à Gasperich. Parmi les marques citées sur la page du magasin : Nike, Jordan, adidas, On, Hoka, UGG, Salomon et Vans.",
     "source": "Rédaction",
     "enseigne_magasin": "foot-locker",
-    "index": false
+    "index": true
   },
   {
     "nom": "Foot Locker Belval",
@@ -14292,7 +14292,7 @@
     "description": "Magasin Foot Locker de Belval, à Esch-sur-Alzette, avenue du Rock'n'Roll. Il ouvre à 10 h en semaine et à 9 h le samedi, et reste fermé le dimanche.",
     "source": "Rédaction",
     "enseigne_magasin": "foot-locker",
-    "index": false
+    "index": true
   },
   {
     "nom": "Ford Autopolis",
