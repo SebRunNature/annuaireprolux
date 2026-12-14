@@ -5,6 +5,7 @@ Aucune dépendance : Python 3 suffit.
   python3 build.py
 Lit data/*.json et écrit le site statique dans docs/ (servi par GitHub Pages).
 """
+import horaires
 import math
 import base64
 import hashlib
@@ -583,6 +584,16 @@ def balises_partage(titre, description, canon, image=None, image_alt=None, type_
 BOX_FB_EXCLUS = ("/annuaire-inverse/", "/ajouter/", "/annonce/", "/visibilite/", "/contact/", "/404/", "/offline/")
 
 
+def badge_ouvert(e):
+    """« Ouvert / Fermé » calculé dans le navigateur ; rien si les horaires ne sont pas lisibles à coup sûr."""
+    h = horaires.semaine(e.get("horaires"))
+    if not h:
+        return ""
+    return (f'<p id="ouvert" class="ouvert" data-h="{esc(json.dumps(h, separators=(",", ":")))}" hidden>'
+            f'<strong></strong> <span>selon les horaires indiqués</span></p>'
+            f'<script src="{url("/ouvert.js")}?v={ASSET_V}" defer></script>')
+
+
 def encart_completer(e):
     """Sous les fiches gratuites : invite l'entreprise à compléter sa fiche (14 déc. 2026).
     Les fiches Premium et les organismes publics gardent la simple ligne de correction."""
@@ -1021,7 +1032,7 @@ ANNONCES = charger_annonces()
 def _version_assets():
     import hashlib
     h = hashlib.md5()
-    for f in ("style.css", "recherche-commune.js", "search.js", "recherche-entete.js", "contact.js", "pwa.js", "box-facebook.js", "pub.js"):
+    for f in ("style.css", "recherche-commune.js", "search.js", "recherche-entete.js", "contact.js", "pwa.js", "box-facebook.js", "pub.js", "ouvert.js"):
         p = os.path.join(ROOT, "assets", f)
         if os.path.isfile(p):
             h.update(open(p, "rb").read())
@@ -1144,7 +1155,7 @@ def build():
             dst.write(commune + src.read())
     shutil.copy(os.path.join(ROOT, "assets", "contact.js"), os.path.join(OUT, "contact.js"))
     shutil.copy(os.path.join(ROOT, "assets", "box-facebook.js"), os.path.join(OUT, "box-facebook.js"))
-    for f in ("pub.js", "pub-moinscher.png", "pub-agence.png", "pub-montre.png"):
+    for f in ("ouvert.js", "pub.js", "pub-moinscher.png", "pub-agence.png", "pub-montre.png"):
         shutil.copy(os.path.join(ROOT, "assets", f), os.path.join(OUT, f))
     fav_src = os.path.join(ROOT, "assets", "favicon")
     if os.path.isdir(fav_src):
@@ -1544,6 +1555,7 @@ def build():
 <div class="entete">{logo_html(e, "logo-box")}<div>
 <h1>{esc(e['nom'])}{' <span class="badge">Premium</span>' if e['premium'] else ''}</h1>
 <p class="meta">{esc(e['metier_nom'])} · {esc(e['ville'])}</p>
+{badge_ouvert(e)}
 </div></div>
 {banniere}
 <div class="fiche-bloc">

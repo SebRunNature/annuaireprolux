@@ -551,3 +551,10 @@ main .e404 p, main .e404 .lead { text-align: center; hyphens: none; }
 .btn-completer { flex: none; background: var(--accent); color: #fff; font-weight: 600; padding: 11px 22px; border-radius: 999px; }
 .btn-completer:hover { background: #12372a; color: #fff; text-decoration: none; }
 @media (max-width: 640px) { .btn-completer { flex: 1 1 100%; text-align: center; } }
+/* Badge « Ouvert / Fermé » des fiches (14 déc. 2026). */
+.ouvert { margin: 6px 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.ouvert[hidden] { display: none; }
+.ouvert strong { padding: 3px 12px; border-radius: 999px; font-size: .9rem; }
+.ouvert.oui strong { background: #e3f3ea; color: #14603f; }
+.ouvert.non strong { background: #f3eeea; color: #7a3b14; }
+.ouvert span { font-size: .8rem; color: var(--gris); }
