@@ -462,6 +462,8 @@ def ico(nom):
             f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{_ICO[nom]}</svg>')
 
 
+# Repli des apparitions au défilement de l'accueil pour les navigateurs sans animation-timeline (Safari, Firefox)
+SCRIPT_SCROLL = """<script>(function(){if(!window.IntersectionObserver||(window.CSS&&CSS.supports&&CSS.supports('animation-timeline','view()'))||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');o.unobserve(e.target);}});},{rootMargin:'0px 0px -12% 0px'});document.querySelectorAll('.categories-picto,.nouveaux').forEach(function(s){var r=s.getBoundingClientRect();if(r.top<innerHeight*.88)return;s.classList.add('sd-io');o.observe(s);});})();</script>"""
 SCRIPT_PLX = """<script>(function(){var l=document.querySelectorAll('.plx-l');if(!l.length||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;var t=false;function m(){t=false;var y=window.scrollY||0;for(var i=0;i<l.length;i++){l[i].style.transform='translate3d(0,'+(y*l[i].getAttribute('data-vitesse')).toFixed(1)+'px,0)';}}window.addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(m);}},{passive:true});})();</script>"""
 
 
@@ -1327,10 +1329,10 @@ def build():
                                       "Retrouvez le professionnel derrière un numéro luxembourgeois (+352). Recherche inversée gratuite, sans compte, avec les limites expliquées clairement.",
                                       "/annuaire-inverse/", corps_inverse(len(appels))))
     pictos = "".join(
-        f'<li><a href="{url("/categorie/" + g + "/")}"><span class="ico"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONES_GROUPES.get(g, "")}</svg></span>'
+        f'<li style="--i:{i}"><a href="{url("/categorie/" + g + "/")}"><span class="ico"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONES_GROUPES.get(g, "")}</svg></span>'
         f'<span class="lab">{esc(GROUPES[g]["nom"])}</span></a></li>'
         # six catégories parmi les plus recherchées (choix éditorial) ; les 12 sont liées dans le texte « à propos »
-        for g in ("restauration", "sante", "batiment", "auto-transport", "beaute-loisirs", "immobilier")
+        for i, g in enumerate(("restauration", "sante", "batiment", "auto-transport", "beaute-loisirs", "immobilier"))
     )
     autres_cats = "".join(f'<li><a href="{url("/categorie/" + g + "/")}">{esc(GROUPES[g]["nom"])}</a></li>'
                           for g in ("commerces", "droit-finance", "informatique-web", "services-entreprises", "education", "industrie", "organismes-publics") if PAR_GROUPE.get(g))
@@ -1380,6 +1382,7 @@ def build():
 <script>window.SITE_SEARCH = "{url('/search.json')}";</script>
 <script src="{url('/search.js')}?v={ASSET_V}" defer></script>
 {SCRIPT_PLX}
+{SCRIPT_SCROLL}
 """
     ecrire("/", page(f"{SITE_NAME} – L'annuaire des professionnels au Luxembourg",
                      "Trouvez une entreprise au Luxembourg par métier ou par localité : coordonnées, site web et e-mail.",

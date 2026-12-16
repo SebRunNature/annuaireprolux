@@ -68,7 +68,8 @@ button, .btn { background: var(--accent); color: #fff; border: 0; padding: 10px 
 .filters { margin: 44px 0 26px; color: var(--gris); font-size: .95rem; }
 .filters label { margin: 0 12px; }
 .chips { margin: 22px 0; }
-.about { max-width: 780px; margin: 48px auto 0; padding-top: 24px; border-top: 1px solid var(--bord); color: #334155; font-size: .97rem; }
+.about { max-width: 780px; margin: 48px auto 0; padding: 28px 32px; border: 1px solid #e3ece7; border-radius: 16px; background: #fff; box-shadow: 0 2px 6px rgba(15, 23, 42, .04), 0 14px 34px rgba(18, 55, 42, .10); color: #334155; font-size: .97rem; }
+@media (max-width: 640px) { .about { padding: 22px 18px; margin-top: 36px; } }
 .about h2 { font-size: 1.2rem; color: #0f172a; margin-top: 0; }
 .lead { font-size: 1.08rem; color: #334155; }
 ul.check { list-style: none; padding: 0; margin: 10px 0; }
@@ -558,3 +559,34 @@ main .e404 p, main .e404 .lead { text-align: center; hyphens: none; }
 .ouvert.oui strong { background: #e3f3ea; color: #14603f; }
 .ouvert.non strong { background: #f3eeea; color: #7a3b14; }
 .ouvert span { font-size: .8rem; color: var(--gris); }
+
+/* Accueil : apparitions au défilement (16 déc. 2026). Animation pilotée par le scroll en CSS
+   (animation-timeline: view()) ; repli IntersectionObserver (classes .sd-io / .vu, script SCRIPT_SCROLL) ;
+   rien de tout cela si l'utilisateur a demandé moins d'animations. */
+@keyframes sd-fondu { from { opacity: 0; transform: translateY(18px) scale(.92); } to { opacity: 1; transform: none; } }
+@keyframes sd-gauche { from { opacity: 0; transform: translateX(-70px); } to { opacity: 1; transform: none; } }
+@keyframes sd-droite { from { opacity: 0; transform: translateX(70px); } to { opacity: 1; transform: none; } }
+@keyframes sd-bas { from { opacity: 0; transform: translateY(60px); } to { opacity: 1; transform: none; } }
+body { overflow-x: clip; } /* les cartes qui glissent depuis les côtés ne créent pas de défilement horizontal */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .picto-grid { view-timeline: --sd-cats block; }
+    .picto-grid li { animation: sd-fondu linear both; animation-timeline: --sd-cats; animation-range: cover calc(var(--i, 0) * 4%) cover calc(12% + var(--i, 0) * 4%); }
+    .nouveaux ul { view-timeline: --sd-nouv block; }
+    .nouveaux li { animation: sd-bas linear both; animation-timeline: --sd-nouv; animation-range: entry 0% cover 35%; }
+    .nouveaux li:nth-child(1) { animation-name: sd-gauche; }
+    .nouveaux li:nth-child(3) { animation-name: sd-droite; }
+  }
+  .sd-io .picto-grid li, .sd-io.nouveaux li { opacity: 0; transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1); }
+  .sd-io .picto-grid li { transform: translateY(18px) scale(.92); transition-delay: calc(var(--i, 0) * 140ms); }
+  .sd-io.nouveaux li { transform: translateY(60px); }
+  .sd-io.nouveaux li:nth-child(1) { transform: translateX(-70px); }
+  .sd-io.nouveaux li:nth-child(3) { transform: translateX(70px); }
+  .sd-io.nouveaux li:nth-child(2) { transition-delay: 120ms; }
+  .sd-io.nouveaux li:nth-child(3) { transition-delay: 240ms; }
+  .sd-io.vu .picto-grid li, .sd-io.nouveaux.vu li { opacity: 1; transform: none; }
+}
+@media (max-width: 760px) {
+  @keyframes sd-gauche { from { opacity: 0; transform: translateX(-40px); } to { opacity: 1; transform: none; } }
+  @keyframes sd-droite { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: none; } }
+}
