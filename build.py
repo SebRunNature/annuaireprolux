@@ -1709,7 +1709,7 @@ def build():
   <label>Votre message <textarea name="message" rows="6" required></textarea></label>
   <button type="submit">Envoyer</button>
 </form>
-<script>(function(){{try{{var q=new URLSearchParams(location.search).get("sujet");if(q==="article"){{document.getElementById("sujet-contact").value="Proposition d'article invité";}}}}catch(e){{}}}})();</script>
+<script>(function(){{try{{var q=new URLSearchParams(location.search).get("sujet");if(q==="article"){{document.getElementById("sujet-contact").value="Proposition d'article invité";}}var o=new URLSearchParams(location.search).get("offre");if(o){{document.getElementById("sujet-contact").value="Offres de visibilité";var t=document.querySelector("#form-contact textarea");if(t&&!t.value){{t.value="Bonjour, je souhaite commander : "+o.slice(0,80)+".\\n\\n";}}}}}}catch(e){{}}}})();</script>
 </div>
 <aside class="aj-fun">
   <div class="aj-svg"><svg viewBox="0 0 680 380" role="img" aria-labelledby="ct-t ct-d"><title id="ct-t">Une boîte aux lettres qui attend votre message</title><desc id="ct-d">Une boîte aux lettres verte au visage souriant, un drapeau orange levé, et une enveloppe qui s'envole vers elle avec une petite horloge.</desc>
@@ -1775,8 +1775,8 @@ def build():
     contact = CFG["legal"]["contact"]
 
     def cta(nom):
-        sujet = quote(f"Commande - {nom}")
-        return f'<a class="btn" href="mailto:{esc(contact)}?subject={sujet}">Commander</a>'
+        # Formulaire de contact prérempli (un lien mailto ne fait rien sans logiciel de messagerie)
+        return f'<a class="btn" href="{url("/contact/")}?offre={quote(nom)}">Commander</a>'
 
     durees = CFG["annonce"]["durees"]
     def _lib(m):
