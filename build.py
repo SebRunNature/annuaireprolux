@@ -463,6 +463,8 @@ def ico(nom):
 
 
 # Repli des apparitions au défilement de l'accueil pour les navigateurs sans animation-timeline (Safari, Firefox)
+# Ligne du copyright : apparaît 1 s après l'arrivée en bas de page (sans JS ou avec moins d'animations : visible tout de suite)
+SCRIPT_FOOT = """<script>(function(){var b=document.querySelector('.foot-bar');if(!b||!window.IntersectionObserver||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;b.classList.add('fb-att');var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){b.classList.add('vu');o.disconnect();}},{threshold:1});o.observe(b);})();</script>"""
 SCRIPT_SCROLL = """<script>(function(){if(!window.IntersectionObserver||(window.CSS&&CSS.supports&&CSS.supports('animation-timeline','view()'))||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');o.unobserve(e.target);}});},{rootMargin:'0px 0px -12% 0px'});document.querySelectorAll('.categories-picto,.nouveaux').forEach(function(s){var r=s.getBoundingClientRect();if(r.top<innerHeight*.88)return;s.classList.add('sd-io');o.observe(s);});})();</script>"""
 SCRIPT_PLX = """<script>(function(){var l=document.querySelectorAll('.plx-l');if(!l.length||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;var t=false;function m(){t=false;var y=window.scrollY||0;for(var i=0;i<l.length;i++){l[i].style.transform='translate3d(0,'+(y*l[i].getAttribute('data-vitesse')).toFixed(1)+'px,0)';}}window.addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(m);}},{passive:true});})();</script>"""
 
@@ -718,6 +720,7 @@ b.addEventListener('click',function(){{var o=h.classList.toggle('menu-ouvert');b
     <p class="foot-bar">© {date.today().year} {esc(SITE_NAME)} · Édité par <a href="{esc(CFG["legal"]["editeur_url"])}" rel="nofollow noopener">{esc(CFG["legal"]["editeur"])}</a> · <a class="foot-fb" href="https://www.facebook.com/AnnuaireProLuxembourg/" rel="me noopener" target="_blank"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>Suivez-nous sur Facebook</a></p>
   </div>
 </footer>
+{SCRIPT_FOOT}
 <script>window.SW_URL = "{url('/sw.js')}";</script>
 <script src="{url('/pwa.js')}?v={ASSET_V}" defer></script>
 {pub_js}{box_fb}</body>

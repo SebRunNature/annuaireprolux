@@ -52,6 +52,9 @@ button, .btn { background: var(--accent); color: #fff; border: 0; padding: 10px 
 .foot-fb svg { flex: none; }
 .foot-promesse { margin: 18px 0 0; color: #cfe0d6; font-size: .9rem; text-align: center; }
 .foot-promesse + .foot-bar { margin-top: 10px; }
+/* Ligne du copyright : arrive 1 s après l'arrivée en bas de page (script en fin de footer dans build.py) */
+.foot-bar.fb-att { opacity: 0; transform: translateY(8px); transition: opacity .8s ease 1s, transform .8s ease 1s; }
+.foot-bar.fb-att.vu { opacity: 1; transform: none; }
 .foot-bar { margin: 22px 0 0; padding: 14px 0; border-top: 1px solid #2c5a47; color: #8fb3a1; font-size: .8rem; text-align: center; }
 @media (max-width: 760px) { .foot-cols { grid-template-columns: repeat(2, 1fr); } }
 .band strong { color: var(--accent); }
