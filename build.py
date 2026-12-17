@@ -2147,18 +2147,13 @@ def build():
     corps = f"""
 <h1>Blog : actualités et conseils pour les professionnels au Luxembourg</h1>
 <p>Articles sur la vie des entreprises, le référencement local et la visibilité en ligne au Luxembourg, la Belgique et la France.</p>
-<aside class="encart" id="publier">
+<div class="v2"><aside class="encart-invite sd sd-b" id="publier">
+<p class="of-num">Blog invité</p>
 <h2>Publier un article invité</h2>
 <p>Vous êtes une entreprise, une agence ou un indépendant et souhaitez publier un article sur {esc(SITE_NAME)} ? Nous acceptons des articles utiles pour nos lecteurs, sur des sujets en lien avec les entreprises, les métiers et les services au Luxembourg.</p>
-<ul class="plain">
-<li><strong>Article original</strong> : texte inédit, rédigé en français, de 600 mots minimum, sans contenu copié.</li>
-<li><strong>Lien sponsorisé</strong> : les articles proposés par des annonceurs sont signalés comme sponsorisés et le lien vers l'annonceur porte l'attribut rel="sponsored", conformément aux recommandations de Google.</li>
-<li><strong>Pays acceptés</strong> : Luxembourg, Belgique et France. Un article lié à un autre pays est supprimé.</li>
-<li><strong>Sujets refusés</strong> (liste non exhaustive) : {activites_refusees()}.</li>
-<li><strong>Validation éditoriale</strong> : nous relisons chaque article et nous réservons le droit de le refuser ou de demander des modifications.</li>
-</ul>
-<p><a class="btn" href="{url('/contact/?sujet=article')}">Proposer un article</a> · <a href="{url('/visibilite/')}">Voir les offres de visibilité</a></p>
-</aside>
+<p class="invite-pays"><strong>Pays acceptés</strong> : Luxembourg, Belgique et France.</p>
+<p><a class="btn-of plein" href="{url('/visibilite/')}#article">Proposer un article</a></p>
+</aside></div>
 <h2>Trois blogs, un par pays</h2>
 <ul class="tiles pays-tiles">{tuiles_pays}</ul>
 <h2>Derniers articles</h2>
