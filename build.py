@@ -465,6 +465,7 @@ _ICO = {
     "plus": '<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
     "blog": '<path d="M4 4h16v16H4zM8 9h8M8 13h8M8 17h5"/>',
     "tel": '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+    "maison": '<path d="M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10"/>',
     "visi": '<path d="M3 17l6-6 4 4 8-8M14 7h7v7"/>',
 }
 
@@ -565,6 +566,7 @@ def corps_inverse(nb):
 {lien_art}
 </div>
 {SCRIPT_INVERSE.replace("__JSON__", url("/appel.json"))}
+<script>(function(){{var q=new URLSearchParams(location.search).get("n"),n=document.getElementById("inv-num"),f=document.getElementById("inv-form");if(q&&n&&f){{n.value=q;setTimeout(function(){{f.requestSubmit?f.requestSubmit():f.dispatchEvent(new Event("submit",{{cancelable:true}}));}},300);}}}})();</script>
 """
 
 
@@ -740,19 +742,23 @@ def page(titre, description, chemin, corps, extra_head="", noindex=False, classe
 {extra_head}
 </head>
 <body{(f' class="{classe_body}"' if classe_body else "")}>
-<header class="top">
+<header class="top{' top-accueil' if chemin == '/' else ''}">
   <div class="wrap">
     <a class="brand" href="{url('/')}"><img src="{url('/logo-annuaire-pro-luxembourg.png')}" alt="Annuaire Pro Luxembourg, annuaire des entreprises et des professionnels" width="265" height="52"></a>
-    <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-principal"><span></span><span></span><span></span></button>
     {recherche_entete}
+    <a href="{url('/visibilite/')}" class="cta-top">{ico("plus")}<span>Référencer <span class="cta-long">mon entreprise</span></span></a>
+    <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-principal"><span></span><span></span><span></span></button>
     <nav id="menu-principal">
+      <a href="{url('/')}" class="nav-acc">{ico("maison")}Accueil</a>
       <a href="{url('/blog/')}" class="blog">{ico("blog")}Blog</a>
-      <a href="{url('/annuaire-inverse/')}" id="appel-btn">{ico("tel")}Qui m'a contacté ?</a>
-      <a href="{url('/visibilite/')}#publicite" class="o">{ico("annonce")}Ajouter mon annonce</a>
-      <a href="{url('/ajouter/')}" class="cta">{ico("plus")}Référencer mon entreprise</a>
+      <a href="https://agence-r-p-visibility.eu/" rel="nofollow noopener" target="_blank" class="nav-boost">{ico("visi")}Booster mon business</a>
+      <form class="hinv" action="{url('/annuaire-inverse/')}" method="get" role="search">
+        <label for="hinv-n">{ico("tel")}Qui m'a contacté ?</label>
+        <input id="hinv-n" name="n" type="tel" inputmode="tel" placeholder="Entrer un numéro" required>
+        <button type="submit" aria-label="Chercher ce numéro">→</button>
+      </form>
     </nav>
-  </div>
-</header>
+  </header>
 <script>(function(){{var b=document.querySelector('.burger'),h=document.querySelector('.top');if(!b)return;
 b.addEventListener('click',function(){{var o=h.classList.toggle('menu-ouvert');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu');}});}})();</script>
 <main class="wrap">

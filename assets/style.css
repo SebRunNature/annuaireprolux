@@ -759,3 +759,43 @@ body { overflow-x: clip; } /* les cartes qui glissent depuis les côtés ne cré
 @media (max-width:860px){.of-sommaire{grid-template-columns:1fr 1fr}.of-duo,.of-pas{grid-template-columns:1fr}.of-podium{grid-template-columns:1fr}.of-podium .of-or{order:0}.of-podium .of-argent{order:1}}
 @media (max-width:480px){.of-tarifs{grid-template-columns:1fr 1fr}.of-premium::after{top:12px;right:12px}}
 .of-nobadge::after{display:none}
+
+/* En-tête en deux rangées (croquis du 17 déc. 2026) : 1 logo | recherche | 2 bouton ; 3 Accueil, 4 Blog, 5 Booster, 6 Qui m'a contacté + case */
+.top .wrap{flex-wrap:wrap;row-gap:6px;padding-bottom:8px}
+.top .hsearch{flex:1 1 260px;max-width:460px;margin:0 auto}
+.cta-top{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:8px;margin-left:auto;padding:12px 22px;border-radius:999px;background:linear-gradient(135deg,#2a8a5f 0%,#21724e 45%,#12372a 100%);color:#fff;font-weight:700;font-size:.98rem;white-space:nowrap;box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 10px 22px -10px rgba(18,55,42,.75),0 2px 4px rgba(18,55,42,.15);transition:transform .25s ease,box-shadow .25s ease}
+.cta-top .ico-nav{color:#f2a65a}
+.cta-top::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);pointer-events:none}
+.cta-top:hover{color:#fff;text-decoration:none;transform:translateY(-2px);box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 16px 28px -12px rgba(18,55,42,.85),0 2px 4px rgba(18,55,42,.15)}
+.cta-top:hover::after{animation:cta-reflet .9s ease}
+.cta-top:focus-visible{outline:3px solid #f2a65a;outline-offset:3px}
+@keyframes cta-arrivee{0%{opacity:0;transform:translateY(-14px) scale(.85)}60%{opacity:1;transform:translateY(3px) scale(1.06)}100%{transform:none}}
+@keyframes cta-souffle{0%,100%{transform:scale(1)}50%{transform:scale(1.06);box-shadow:0 0 0 6px rgba(242,166,90,.28),0 14px 26px -10px rgba(18,55,42,.8)}}
+@keyframes cta-reflet{from{left:-60%}to{left:130%}}
+@media (prefers-reduced-motion:no-preference){
+  .top-accueil .cta-top{animation:cta-arrivee .8s cubic-bezier(.2,.9,.3,1.2) .25s both,cta-souffle 1.4s ease-in-out 1.3s 2}
+  .top-accueil .cta-top::after{animation:cta-reflet 1.1s ease 1s 1}
+}
+.top nav{order:5;flex:1 1 100%;display:flex;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:6px;margin:0;padding-top:6px;border-top:1px solid var(--bord)}
+.top nav a{padding:7px 14px}
+.top nav a.blog{padding:7px 14px}
+.top nav .nav-boost .ico-nav{color:#b45309}
+.hinv{display:flex;align-items:center;gap:8px;margin-left:auto}
+.hinv label{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:.92rem;color:#12372a;white-space:nowrap}
+.hinv input{width:170px;height:36px;padding:0 12px;border:1.5px solid var(--bord);border-radius:999px;background:#f1f5f4;font:inherit;font-size:.9rem}
+.hinv input:focus{outline:none;background:#fff;border-color:var(--accent);box-shadow:0 0 0 3px rgba(33,114,78,.2)}
+.hinv button{height:36px;width:36px;border:0;border-radius:50%;background:var(--accent);color:#fff;font-size:1.05rem;cursor:pointer}
+.hinv button:hover{background:#12372a}
+@media (max-width:1179px){
+  .top .wrap{flex-wrap:wrap}
+  .burger{display:block;margin-left:8px}
+  .cta-top{margin-left:auto}
+  .top .hsearch{order:4;flex:1 1 100%;max-width:none;margin:0}
+  .top nav{display:none;flex-direction:column;align-items:stretch;border-top:0;padding-top:0}
+  .top.menu-ouvert nav{display:flex}
+  .top nav a{padding:12px 4px;border-radius:0;border-top:1px solid var(--bord);justify-content:flex-start}
+  .top nav a.blog{margin:0;justify-content:flex-start;background:none}
+  .hinv{margin:8px 0 4px;flex-wrap:wrap}
+  .hinv input{flex:1 1 160px;width:auto}
+}
+@media (max-width:560px){.cta-long{display:none}.cta-top{padding:9px 14px;font-size:.9rem;gap:6px}.brand img{height:30px;width:auto}.burger{margin-left:2px;padding:6px}.top .wrap{column-gap:6px}.cta-top .ico-nav{display:none}}
