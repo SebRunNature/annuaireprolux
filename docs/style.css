@@ -698,3 +698,64 @@ body { overflow-x: clip; } /* les cartes qui glissent depuis les côtés ne cré
   .v2-bas.sans-sug .v2-comp{flex-direction:row;align-items:center}
   .v2-bas.sans-sug .v2-comp .btn-completer{width:220px}
 }
+
+/* Page Offres et tarifs (/visibilite/, 17 déc. 2026) : étapes, cartes en relief, apparitions au défilement */
+.offres{--ombre:0 1px 2px rgba(15,23,42,.06),0 14px 30px -14px rgba(18,55,42,.35)}
+.offres .lead{font-size:1.08rem;color:#334155;max-width:720px}
+.of-tete{padding:8px 0 4px}
+.of-sommaire{list-style:none;padding:0;margin:22px 0 8px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.of-sommaire a{display:flex;flex-direction:column;gap:2px;height:100%;padding:14px 16px;border-radius:14px;background:#fff;border:1px solid var(--bord);box-shadow:var(--ombre);color:#0f172a;transition:transform .25s ease,box-shadow .25s ease}
+.of-sommaire a:hover{text-decoration:none;transform:translateY(-4px);box-shadow:0 2px 4px rgba(15,23,42,.06),0 22px 38px -16px rgba(18,55,42,.45)}
+.of-sommaire span{font:700 .8rem/1 Georgia,serif;color:var(--accent);letter-spacing:.08em}
+.of-sommaire em{font-style:normal;color:var(--gris);font-size:.88rem}
+.of-etape{margin:46px 0 0;padding-top:8px;scroll-margin-top:90px}
+.of-etape>h2{font-size:1.55rem;margin:2px 0 8px}
+.of-num{margin:0;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#e8710a}
+.of-duo{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:18px;align-items:stretch}
+.of-duo-texte{align-items:center}
+.of-carte{position:relative;display:flex;flex-direction:column;padding:22px 22px 20px;border-radius:16px;background:#fff;border:1px solid var(--bord);box-shadow:var(--ombre);transition:transform .3s ease,box-shadow .3s ease}
+.of-carte:hover{transform:translateY(-5px);box-shadow:0 2px 4px rgba(15,23,42,.06),0 26px 44px -18px rgba(18,55,42,.5)}
+.of-carte h3{margin:0 0 4px;font-size:1.25rem}
+.of-carte>p{margin:6px 0}
+.of-etiq{margin:0 0 6px!important;font-size:.74rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gris)}
+.of-prix{font:700 2.1rem/1.1 Georgia,serif;color:#12372a;margin:6px 0 0!important}
+.of-prix small{font:400 .95rem system-ui,sans-serif;color:var(--gris)}
+.of-sous{font-size:.86rem;color:var(--gris);margin:2px 0 10px!important}
+.of-liste{list-style:none;padding:0;margin:8px 0 14px;flex:1}
+.of-liste li{position:relative;padding:7px 0 7px 26px;border-top:1px solid #eef2f0;font-size:.95rem}
+.of-liste li:first-child{border-top:0}
+.of-liste li::before{content:"";position:absolute;left:2px;top:12px;width:12px;height:7px;border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg)}
+.of-cta{margin-top:auto!important}
+.btn-of,.offres .btn{display:inline-block;padding:10px 20px;border-radius:999px;border:1.5px solid var(--accent);background:#fff;color:var(--accent);font-weight:600;transition:background .2s,color .2s,box-shadow .2s}
+.btn-of:hover,.offres .btn:hover{background:var(--accent);color:#fff;text-decoration:none}
+.btn-of.plein{background:var(--accent);color:#fff;box-shadow:0 8px 18px -8px rgba(33,114,78,.7)}
+.btn-of.plein:hover{background:#12372a}
+.of-premium{border:1.5px solid #f2a65a;background:linear-gradient(180deg,#fff8f0 0,#fff 46%)}
+.of-premium::after{content:"Premium";position:absolute;top:18px;right:18px;font-size:.72rem;font-weight:700;color:#fff;background:#e8710a;padding:3px 10px;border-radius:999px}
+.of-premium .of-etiq{color:#e8710a}
+.of-premium .of-liste li::before{border-color:#e8710a}
+.of-premium .btn-of.plein{background:#e8710a;border-color:#e8710a;box-shadow:0 8px 18px -8px rgba(232,113,10,.7)}
+.of-premium .btn-of.plein:hover{background:#b9560a}
+.of-note{margin:20px 0 0;padding:14px 18px;border-radius:12px;background:#f1f7f4;box-shadow:var(--ombre)}
+.of-note .btn{margin-left:6px;padding:6px 14px;font-size:.9rem}
+.of-tarifs{list-style:none;padding:0;margin:12px 0 2px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.of-tarifs li{display:flex;flex-direction:column;align-items:center;padding:8px 4px;border-radius:10px;background:#f8fafc;border:1px solid var(--bord);font-size:.8rem;color:var(--gris);text-align:center}
+.of-tarifs strong{font:700 1.15rem Georgia,serif;color:#12372a}
+.of-podium{display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:18px;margin-top:22px;align-items:end}
+.of-podium .of-carte{text-align:center;align-items:center}
+.of-podium .of-or{order:2;padding-top:30px;border-color:#d4a53c;background:linear-gradient(180deg,#fdf6e3 0,#fff 55%)}
+.of-podium .of-argent{order:1}
+.of-podium .of-bronze{order:3}
+.of-medaille{width:44px;height:44px;border-radius:50%;margin:0 auto 10px!important;box-shadow:inset 0 -3px 0 rgba(0,0,0,.15),0 6px 14px -6px rgba(0,0,0,.4)}
+.of-or .of-medaille{background:radial-gradient(circle at 35% 30%,#fbe7a6,#d4a53c 60%,#a87b1f)}
+.of-argent .of-medaille{background:radial-gradient(circle at 35% 30%,#f4f6f8,#b9c0c7 60%,#7d868f)}
+.of-bronze .of-medaille{background:radial-gradient(circle at 35% 30%,#f3c9a1,#c07b43 60%,#87512a)}
+.of-pas{list-style:none;counter-reset:p;padding:0;margin:14px 0 18px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.of-pas li{counter-increment:p;position:relative;padding:44px 16px 16px;border-radius:14px;background:#fff;border:1px solid var(--bord);box-shadow:var(--ombre)}
+.of-pas li::before{content:counter(p);position:absolute;top:12px;left:16px;font:700 1.3rem Georgia,serif;color:var(--accent)}
+.of-fin details{border-bottom:1px solid var(--bord);padding:10px 0}
+.of-fin summary{cursor:pointer;font-weight:600}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){.offres .sd-h{animation-range:entry 0% cover 20%}}}
+@media (max-width:860px){.of-sommaire{grid-template-columns:1fr 1fr}.of-duo,.of-pas{grid-template-columns:1fr}.of-podium{grid-template-columns:1fr}.of-podium .of-or{order:0}.of-podium .of-argent{order:1}}
+@media (max-width:480px){.of-tarifs{grid-template-columns:1fr 1fr}.of-premium::after{top:12px;right:12px}}
+.of-nobadge::after{display:none}

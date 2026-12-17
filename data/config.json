@@ -16,20 +16,20 @@
         "Bannière en haut de votre fiche et jusqu'à 4 images",
         "Description étendue de 100 à 115 mots",
         "Lien vers votre site dans la description (intitulé de votre choix) et adresse complète du site, balisés rel=\"sponsored\"",
-        "Une modification de la fiche par an, sur demande"
+        "Modification de la fiche à tout moment, sur demande"
       ],
       "prix_simple": 25,
       "prix_crypto": 20
     },
     {
       "nom": "Article sponsorisé",
-      "prix": "50 € (40 € en BTC ou USDC)",
+      "prix": "10 € écrit par vous, 25 € écrit par nous (8 € ou 20 € en BTC ou USDC)",
       "public": "Entreprises, agences, indépendants",
       "detail": "Un article ou une liste thématique qui présente votre entreprise ou celle de votre client.",
       "inclus": [
-        "Article publié sur le site, signalé « Contenu sponsorisé »",
-        "Un ou deux liens balisés rel=\"sponsored\"",
-        "Texte rédigé ou relu avant publication"
+        "Article publié sur le site, signalé « Article sponsorisé »",
+        "2 ancres optimisées : un lien en nofollow et un lien en dofollow",
+        "Texte rédigé par nous ou relu avant publication"
       ],
       "prix_simple": 50,
       "prix_crypto": 40
@@ -59,23 +59,23 @@
     "durees": [
       {
         "mois": 1,
-        "prix": 30,
-        "crypto": 24
+        "prix": 10,
+        "crypto": 8
       },
       {
         "mois": 3,
-        "prix": 85,
-        "crypto": 68
+        "prix": 15,
+        "crypto": 12
       },
       {
         "mois": 6,
-        "prix": 160,
-        "crypto": 128
+        "prix": 25,
+        "crypto": 20
       },
       {
         "mois": 12,
-        "prix": 300,
-        "crypto": 240
+        "prix": 45,
+        "crypto": 36
       }
     ]
   },
@@ -84,23 +84,23 @@
     "durees": [
       {
         "mois": 1,
-        "prix": 60,
-        "crypto": 48
+        "prix": 11,
+        "crypto": 9
       },
       {
         "mois": 3,
-        "prix": 160,
-        "crypto": 128
+        "prix": 17,
+        "crypto": 14
       },
       {
         "mois": 6,
-        "prix": 300,
-        "crypto": 240
+        "prix": 28,
+        "crypto": 22
       },
       {
         "mois": 12,
-        "prix": 560,
-        "crypto": 448
+        "prix": 50,
+        "crypto": 40
       }
     ]
   },
@@ -110,20 +110,30 @@
         "cle": "or",
         "nom": "Or",
         "prix": 40,
-        "ou": "Votre encart en haut de la page de la catégorie, juste sous le titre, au-dessus de toutes les fiches."
+        "ou": "En haut de la page de la catégorie, visible dès l'arrivée, au-dessus de toutes les fiches."
       },
       {
         "cle": "argent",
         "nom": "Argent",
         "prix": 25,
-        "ou": "Votre encart en bas de la page de la catégorie, juste après la liste des fiches."
+        "ou": "Au milieu de la liste des fiches de la catégorie."
       },
       {
         "cle": "bronze",
         "nom": "Bronze",
         "prix": 15,
-        "ou": "Votre annonce en première place de la colonne « Annonces » de la catégorie."
+        "ou": "En bas de la page de la catégorie, juste au-dessus du pied de page."
       }
     ]
+  },
+  "article": {
+    "vous": {
+      "prix": 10,
+      "crypto": 8
+    },
+    "nous": {
+      "prix": 25,
+      "crypto": 20
+    }
   }
 }

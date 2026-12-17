@@ -758,3 +758,4 @@ body { overflow-x: clip; } /* les cartes qui glissent depuis les côtés ne cré
 @supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){.offres .sd-h{animation-range:entry 0% cover 20%}}}
 @media (max-width:860px){.of-sommaire{grid-template-columns:1fr 1fr}.of-duo,.of-pas{grid-template-columns:1fr}.of-podium{grid-template-columns:1fr}.of-podium .of-or{order:0}.of-podium .of-argent{order:1}}
 @media (max-width:480px){.of-tarifs{grid-template-columns:1fr 1fr}.of-premium::after{top:12px;right:12px}}
+.of-nobadge::after{display:none}

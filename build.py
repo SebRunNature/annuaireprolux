@@ -199,6 +199,18 @@ def rel_lien(href, rel, annonceur=None, rel_autres="noopener"):
     return rel_autres
 
 
+def liens_formule(h, a):
+    """Offre article (17 déc. 2026) : `liens_annonceur: dofollow` dans l'en-tête -> le 1er lien vers l'annonceur en dofollow,
+    les suivants en nofollow (au lieu de sponsored)."""
+    if not a.get("sponsorise") or a.get("liens_annonceur", "").lower() != "dofollow":
+        return h
+    n = [0]
+    def f(m):
+        n[0] += 1
+        return 'rel="noopener"' if n[0] == 1 else 'rel="nofollow noopener"'
+    return re.sub(r'rel="sponsored noopener"', f, h)
+
+
 def md_html(texte, rel, annonceur=None, rel_autres="noopener"):
     """Mini-Markdown : ## titres, - listes, **gras**, [texte](url), ![alt](fichier) seul dans son paragraphe. Les liens externes reçoivent `rel`
     (ou, si `annonceur` est donné, seuls les liens vers l'annonceur : les autres reçoivent `rel_autres`)."""
@@ -637,6 +649,8 @@ if (!d) return;
 # Croquis du user : 1 infos | 2 carte, 3 liens utiles, 4 suggestions (x3) | 5 « C'est votre entreprise ? », 6 publicité.
 # Validée sur Lidl Pétange puis appliquée à toutes les fiches le 17 déc. 2026.
 
+# Plusieurs fiches Premium dans une même liste : elles se partagent la tête, dans un ordre tiré au sort à chaque visite.
+SCRIPT_PREMIUM = """<script>(function(){document.querySelectorAll('ul.list').forEach(function(u){var p=[],c=u.firstElementChild;while(c&&c.classList.contains('premium')){p.push(c);c=c.nextElementSibling;}if(p.length<2)return;for(var i=p.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=p[i];p[i]=p[j];p[j]=t;}p.forEach(function(x){u.insertBefore(x,c);});});})();</script>"""
 SCRIPT_V2 = """<script>(function(){var r=document.querySelectorAll('.v2 .sd');if(!r.length)return;if(window.CSS&&CSS.supports&&CSS.supports('animation-timeline','view()'))return;if(!window.IntersectionObserver||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){return;}document.documentElement.classList.add('v2-io');var o=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('vu');o.unobserve(x.target);}});},{rootMargin:'0px 0px -10% 0px'});r.forEach(function(x){o.observe(x);});})();</script>"""
 
 
@@ -684,6 +698,7 @@ def corps_fiche_v2(e, rel, lignes, adr, retour, ville_crumb, banniere, galerie, 
 </div>
 {barre_actions}
 {SCRIPT_V2}
+{SCRIPT_PREMIUM}
 """
 
 
@@ -733,7 +748,7 @@ def page(titre, description, chemin, corps, extra_head="", noindex=False, classe
     <nav id="menu-principal">
       <a href="{url('/blog/')}" class="blog">{ico("blog")}Blog</a>
       <a href="{url('/annuaire-inverse/')}" id="appel-btn">{ico("tel")}Qui m'a contacté ?</a>
-      <a href="{url('/annonce/')}" class="o">{ico("annonce")}Ajouter mon annonce</a>
+      <a href="{url('/visibilite/')}#publicite" class="o">{ico("annonce")}Ajouter mon annonce</a>
       <a href="{url('/ajouter/')}" class="cta">{ico("plus")}Référencer mon entreprise</a>
     </nav>
   </div>
@@ -753,7 +768,7 @@ b.addEventListener('click',function(){{var o=h.classList.toggle('menu-ouvert');b
     <div class="foot-cols">
       <div><h2>L'annuaire</h2><ul>
         <li><a href="{url('/ajouter/')}">Référencer mon entreprise</a></li>
-        <li><a href="{url('/annonce/')}">Ajouter mon annonce</a></li>
+        <li><a href="{url('/visibilite/')}#publicite">Ajouter mon annonce</a></li>
         <li><a href="{url('/visibilite/')}">Boostez votre visibilité</a></li>
         <li><a href="{url('/contact/')}">Contact</a></li>
         <li><a href="{url('/blog/')}">Blog</a></li>
@@ -803,7 +818,13 @@ def description_html(e, rel):
         if ancre and e.get("site"):
             if esc(ancre) not in texte:
                 raise SystemExit(f"L'ancre « {ancre} » doit figurer dans la description de {e['nom']}")
-            texte = texte.replace(esc(ancre), f'<a href="{esc(e["site"])}" rel="{rel}" target="_blank">{esc(ancre)}</a>', 1)
+            r1 = rel if (e.get("dofollow") or not e["premium"]) else "noopener"  # offre Premium (17 déc. 2026) : ancre 1 en dofollow
+            texte = texte.replace(esc(ancre), f'<a href="{esc(e["site"])}" rel="{r1}" target="_blank">{esc(ancre)}</a>', 1)
+        ancre2 = e.get("ancre2", "")
+        if ancre2 and e.get("site"):
+            if esc(ancre2) not in texte:
+                raise SystemExit(f"L'ancre2 « {ancre2} » doit figurer dans la description de {e['nom']}")
+            texte = texte.replace(esc(ancre2), f'<a href="{esc(e["site"])}" rel="nofollow noopener" target="_blank">{esc(ancre2)}</a>', 1)
     return texte
 
 
@@ -1133,7 +1154,7 @@ def annonces_html(items=None, bandeau=False):
                       f'{lignes}<a class="u" href="{esc(a["url"])}" rel="sponsored noopener" target="_blank">{esc(site)}</a></div>')
         else:
             blocs += (f'<div class="annonce libre-place"><p class="libre">Cet emplacement est disponible pour votre entreprise.</p>'
-                      f'<a class="plus-place" href="{url("/annonce/")}">Affichez votre annonce ici »</a></div>')
+                      f'<a class="plus-place" href="{url("/visibilite/")}#publicite">Affichez votre annonce ici »</a></div>')
     classe = "annonces annonces-bandeau" if bandeau else "annonces"
     return (f'<aside class="{classe}" aria-label="Annonces sponsorisées"><h2>Annonces</h2><p class="spons">Contenus sponsorisés</p>'
             f'<div class="places">{blocs}</div></aside>')
@@ -1528,7 +1549,7 @@ def build():
         if e["indexable"]:
             urls.append(ch)
         # `dofollow: true` : lien normal (sites édités par Agence R-P Visibility, rien de payé) ; sinon sponsored (Premium) ou nofollow
-        rel = "noopener" if e.get("dofollow") else ("sponsored noopener" if e["premium"] else "nofollow noopener")
+        rel = "noopener" if e.get("dofollow") else "nofollow noopener"
         # Toutes les fiches (Premium comprises) : le téléphone et l'e-mail ne s'affichent qu'au clic ;
         # ils ne doivent pas être recopiés dans la description. Seule l'adresse du site reste visible.
         desc_brute = e.get("description") or ""
@@ -1791,7 +1812,7 @@ def build():
 </svg></div>
   <p class="aj-cit">« Pas de robot, pas de répondeur : juste quelqu'un qui lit votre message. »</p>
   <ul class="aj-etapes">
-    <li><strong>Articles invités :</strong> texte original, 600 mots minimum, pour le Luxembourg, la Belgique ou la France. Lien d'annonceur signalé comme sponsorisé.</li>
+    <li><strong>Articles invités :</strong> texte original, 600 mots minimum, pour le Luxembourg, la Belgique ou la France. Article signalé comme sponsorisé, avec 2 ancres vers votre site (un lien en nofollow, un lien en dofollow). 10 € écrit par vous, 25 € écrit par nous.</li>
     <li><strong>Fiche à corriger ?</strong> Indiquez le nom de l'entreprise et ce qui doit changer.</li>
     <li><strong>Délai :</strong> nous répondons dès que possible.</li>
   </ul>
@@ -1840,7 +1861,7 @@ def build():
 
     durees = CFG["annonce"]["durees"]
     def _lib(m):
-        return "1 mois" if m == 1 else f"{m} mois" + (" (2 mois offerts)" if m == 12 else "")
+        return "1 mois" if m == 1 else f"{m} mois"
     lignes_prix = "\n".join(
         f'<li><strong>{_lib(d["mois"])} :</strong> {d["prix"]} € <span class="meta">({d["crypto"]} € en BTC ou USDC)</span></li>' for d in durees)
     options_duree = "".join(
@@ -1850,6 +1871,7 @@ def build():
     # Page unique des offres (17 déc. 2026) : 1 fiche, 2 publicité, 3 sponsor de catégorie, 4 article, pack agences.
     prem = CFG["offres"][0]
     art = CFG["offres"][1]
+    art_vous, art_nous = CFG["article"]["vous"], CFG["article"]["nous"]
     pack = CFG["offres"][2]
     pa = CFG["pub_accueil"]
     sp = CFG["sponsor_categorie"]
@@ -1879,7 +1901,7 @@ def build():
   <li class="sd sd-h"><a href="#fiche"><span>1</span><strong>Votre fiche</strong><em>0 € ou {esc(str(prem["prix_simple"]))} € une fois</em></a></li>
   <li class="sd sd-h"><a href="#publicite"><span>2</span><strong>Publicité</strong><em>dès {durees[0]["prix"]} € par mois</em></a></li>
   <li class="sd sd-h"><a href="#sponsor"><span>3</span><strong>Sponsor de catégorie</strong><em>or, argent, bronze</em></a></li>
-  <li class="sd sd-h"><a href="#article"><span>4</span><strong>Article sur le blog</strong><em>{esc(str(art["prix_simple"]))} € l'article</em></a></li>
+  <li class="sd sd-h"><a href="#article"><span>4</span><strong>Article sur le blog</strong><em>{art_vous["prix"]} € ou {art_nous["prix"]} € l'article</em></a></li>
 </ol>
 </header>
 
@@ -1896,7 +1918,7 @@ def build():
 ], f'<a class="btn-of" href="{url("/ajouter/")}">Référencer mon entreprise</a>')}
 {carte("of-premium", "sd-d", "Le plus complet", "Fiche Premium", f'{esc(str(prem["prix_simple"]))} €', f'payé une seule fois, pour toute la durée de vie de l\'annuaire ({esc(str(prem["prix_crypto"]))} € en BTC ou USDC)', [
     "<strong>Traitée en priorité</strong>, avant les fiches gratuites",
-    "<strong>En tête des listes</strong> de votre catégorie et de votre localité, avec le badge Premium",
+    "<strong>En tête des listes</strong> de votre catégorie et de votre localité, avec le badge Premium. S'il y a plusieurs fiches Premium, elles se partagent la tête de liste, dans un ordre tiré au sort à chaque visite",
     "<strong>Votre logo</strong> sur la fiche et dans les listes",
     "<strong>Une bannière à vos couleurs</strong>, avec la couleur de votre marque et votre phrase",
     "<strong>Jusqu'à 4 images</strong> de votre entreprise",
@@ -1904,7 +1926,7 @@ def build():
     "<strong>2 ancres optimisées</strong> dans votre description : deux liens vers votre site, avec l'intitulé de votre choix",
     "<strong>Un lien en nofollow et un lien en dofollow</strong> vers votre site",
     "<strong>Aucun concurrent suggéré</strong> sous votre fiche",
-    "Une modification de la fiche par an, sur demande",
+    "<strong>Modifiable à tout moment</strong> : écrivez-nous, nous mettons votre fiche à jour",
 ], f'<a class="btn-of plein" href="{url("/ajouter/")}?formule=premium">Passer en Premium</a>')}
 </div>
 <p class="of-note sd sd-b"><strong>Vous gérez plusieurs entreprises ?</strong> Agences, freelances, solopreneurs : {esc(pack["prix"])}. Un seul interlocuteur, et la liste des pages publiées à la livraison. {cta(pack["nom"])}</p>
@@ -1936,12 +1958,22 @@ def build():
 <section id="article" class="of-etape">
 <p class="of-num">Étape 4</p>
 <h2>Article sur le blog</h2>
-<div class="of-duo of-duo-texte">
-<div class="sd sd-g">
-<p>Un article qui présente votre entreprise, votre métier ou celui de votre client. Vous l'écrivez, ou nous l'écrivons avec vous, puis nous le relisons avant publication. Il est signalé « Article sponsorisé ».</p>
-<p>Sujets acceptés : entreprises du Luxembourg, de Belgique et de France.</p>
-</div>
-{carte("of-article", "sd-d", "Article invité ou sponsorisé", art["nom"], f'{esc(str(art["prix_simple"]))} €', f'par article ({esc(str(art["prix_crypto"]))} € en BTC ou USDC)', [esc(x) for x in art["inclus"]], f'<a class="btn-of plein" href="{url("/contact/")}?sujet=article">Proposer un article</a>')}
+<p>Un article qui présente votre entreprise, votre métier ou celui de votre client, signalé « Article sponsorisé ». Vous l'écrivez, ou nous l'écrivons pour vous. Sujets acceptés : entreprises du Luxembourg, de Belgique et de France.</p>
+<div class="of-duo">
+{carte("of-gratuit", "sd-g", "Vous avez déjà le texte", "Article écrit par vous", f'{art_vous["prix"]} €', f'par article ({art_vous["crypto"]} € en BTC ou USDC)', [
+    "Votre texte original, 600 mots minimum",
+    "Relu et mis en page par nos soins avant publication",
+    "<strong>2 ancres optimisées</strong> vers votre site, avec l'intitulé de votre choix",
+    "<strong>Un lien en nofollow et un lien en dofollow</strong>",
+    "Une image d'illustration fournie par nous",
+], f'<a class="btn-of" href="{url("/contact/")}?sujet=article">Proposer mon article</a>')}
+{carte("of-premium of-nobadge", "sd-d", "Nous écrivons pour vous", "Article écrit par nous", f'{art_nous["prix"]} €', f'par article ({art_nous["crypto"]} € en BTC ou USDC)', [
+    "Rédigé par notre équipe à partir de vos informations, sans rien inventer",
+    "Vous relisez et validez avant publication",
+    "<strong>2 ancres optimisées</strong> vers votre site, avec l'intitulé de votre choix",
+    "<strong>Un lien en nofollow et un lien en dofollow</strong>",
+    "Une image d'illustration créée pour l'article",
+], f'<a class="btn-of plein" href="{url("/contact/")}?offre={quote("Article écrit par nous")}">Commander mon article</a>')}
 </div>
 </section>
 
@@ -1956,6 +1988,7 @@ def build():
 
 <h2>Questions fréquentes</h2>
 <details><summary>L'inscription est-elle vraiment gratuite ?</summary><p>Oui. Toutes les offres de cette page sont facultatives : <a href="{url('/ajouter/')}">ajoutez votre entreprise</a> gratuitement.</p></details>
+<details><summary>Plusieurs fiches Premium dans la même catégorie : qui passe devant ?</summary><p>Personne en particulier. Les fiches Premium se partagent la tête de la liste et leur ordre est tiré au sort à chaque visite : chacune a la même chance d'être vue la première.</p></details>
 <details><summary>Quels liens contient la fiche Premium ?</summary><p>Deux liens vers votre site, placés dans votre description sur des intitulés que vous choisissez (courts, descriptifs, jamais une simple liste de mots-clés) : l'un en nofollow, l'autre en dofollow. L'adresse complète de votre site reste affichée dans vos coordonnées.</p></details>
 <details><summary>Cela améliore-t-il mon classement sur Google ?</summary><p>Nous ne promettons aucun classement. Vous achetez de la visibilité sur l'annuaire, des visiteurs qui cherchent votre métier et une citation de votre entreprise sur un site luxembourgeois.</p></details>
 <details><summary>Quelles entreprises acceptez-vous ?</summary><p>Des entreprises réelles, établies au Luxembourg (Luxembourg, Belgique et France pour les articles). Nous refusons, de façon non exhaustive : {activites_refusees()}.</p></details>
@@ -1964,63 +1997,11 @@ def build():
 </section>
 </div>
 """
-    corps_annonce = f"""
-<h1>Ajouter mon annonce</h1>
-<p class="lead">Une annonce affiche votre entreprise dans l'encart « Annonces » du site, avec un titre, deux lignes de texte et un lien vers votre site. Elle est signalée comme annonce et son lien est balisé <code>rel="sponsored"</code>.</p>
-
-<h2>Où s'affiche l'annonce et combien elle coûte</h2>
-<p>Votre annonce s'affiche dans l'encart « Annonces » des pages de listes (groupes, métiers et localités), de la page Blog et des articles non sponsorisés. Trois annonces sont affichées en même temps sur les listes et le blog. Elle contient un titre, deux lignes de texte et un lien vers votre site. Elle est signalée comme annonce, et son lien est balisé <code>rel="sponsored"</code>.</p>
-<ul class="check">
-{lignes_prix}
-</ul>
-<p class="small">Prix nets, TVA non applicable. Nous ne communiquons aucun chiffre de visites : une annonce achète de la visibilité, pas un nombre de clics garanti. Nous refusons les annonces trompeuses, illégales ou sans rapport avec l'activité de l'entreprise, ainsi que, de façon non exhaustive : {activites_refusees()}.</p>
-
-<h2 id="reserver">Réserver une annonce</h2>
-<form action="{esc(FORM_ACTION_ANNONCES)}" method="POST" class="form" id="form-annonce">
-  <input type="hidden" name="_subject" value="Réservation d'annonce">
-  <label>Nom ou société <input name="nom" required></label>
-  <label>E-mail <input name="email" type="email" required></label>
-  <label>Titre de l'annonce <input name="titre" maxlength="60" required></label>
-  <label>Texte, ligne 1 (facultatif) <input name="ligne1" maxlength="90"></label>
-  <label>Texte, ligne 2 (facultatif) <input name="ligne2" maxlength="90"></label>
-  <label>Adresse du site (lien de l'annonce) <input name="url" type="url" placeholder="https://" required></label>
-  <label>Durée <select name="duree" id="duree" required>{options_duree}</select></label>
-  <label>Moyen de paiement <select name="paiement" id="paiement" required>
-    <option value="Wero">Wero</option>
-    <option value="Bitcoin (BTC)">Bitcoin (BTC), 20 % de remise</option>
-    <option value="USDC">USDC, 20 % de remise</option>
-    <option value="Virement (IBAN sur demande)">Virement bancaire (IBAN sur demande)</option>
-  </select></label>
-  <p class="small" id="recap" aria-live="polite"></p>
-  <button type="submit">Réserver mon annonce</button>
-  <p class="small">Après votre réservation, nous vous écrivons avec les informations de paiement. L'annonce est publiée à réception du paiement. Pour une cryptomonnaie, le montant est calculé à l'équivalent en euros le jour de notre réponse, et respecter le réseau indiqué est indispensable : un envoi sur un mauvais réseau est perdu.</p>
-</form>
-<script>
-(function(){{var d=document.getElementById('duree'),p=document.getElementById('paiement'),r=document.getElementById('recap');
-if(!d||!p||!r)return;
-function maj(){{var o=d.options[d.selectedIndex];if(!o||!o.dataset.prix){{r.textContent='';return;}}
-var c=p.value.indexOf('Bitcoin')===0||p.value==='USDC';
-r.textContent='Total : '+(c?o.dataset.crypto:o.dataset.prix)+' €'+(c?' (équivalent en '+p.value.split(' ')[0]+')':'')+', prix nets.';}}
-d.addEventListener('change',maj);p.addEventListener('change',maj);maj();}})();
-</script>
-
-<h2>Comment ça marche</h2>
-<ol>
-  <li>Vous remplissez le formulaire ci-dessus avec le texte de votre annonce, la durée et le moyen de paiement.</li>
-  <li>Nous vous écrivons avec les informations de paiement.</li>
-  <li>À réception du paiement, nous publions l'annonce pour la durée choisie.</li>
-</ol>
-
-<h2>Moyens de paiement</h2>
-<p>Les prix sont en euros, nets : TVA non applicable. Vous pouvez payer par <strong>Wero</strong>, par <strong>virement bancaire</strong> (l'IBAN est fourni sur demande), ou en cryptomonnaie, <strong>Bitcoin (BTC)</strong> ou <strong>USDC</strong>, avec <strong>20 % de remise</strong>.</p>
-
-<h2>Autres offres</h2>
-<p>Vous cherchez plutôt une fiche Premium, un article sponsorisé ou le pack agences ? Découvrez la page <a href="{url('/visibilite/')}">Boostez votre visibilité</a>.</p>
-"""
-    urls.append("/annonce/")
-    ecrire("/annonce/", page(f"Ajouter mon annonce – {SITE_NAME}",
-                             "Affichez votre annonce dans l'annuaire des professionnels du Luxembourg : emplacements, tarifs de 1 à 12 mois et formulaire de réservation.",
-                             "/annonce/", corps_annonce))
+    # /annonce/ fusionnée dans /visibilite/ (17 déc. 2026) : simple redirection, hors sitemap
+    ecrire("/annonce/", f'<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Offres et tarifs</title>'
+           f'<meta name="robots" content="noindex"><link rel="canonical" href="{SITE_URL}/visibilite/">'
+           f'<meta http-equiv="refresh" content="0; url={url("/visibilite/")}#publicite"></head>'
+           f'<body><p><a href="{url("/visibilite/")}#publicite">Offres et tarifs</a></p></body></html>')
 
     urls.append("/visibilite/")
     ecrire("/visibilite/", page(f"Offres et tarifs : fiche Premium, publicité, sponsor, article – {SITE_NAME}",
@@ -2041,7 +2022,7 @@ d.addEventListener('change',maj);p.addEventListener('change',maj);maj();}})();
 <p>Le site est hébergé par GitHub Pages (GitHub, Inc., San Francisco, États-Unis). Le nom de domaine est enregistré chez EuroDNS.</p>
 <h2>3. Objet du site</h2>
 <p>{esc(SITE_NAME)} est un annuaire gratuit d'entreprises et de professionnels installés au Luxembourg. Il permet de les trouver par catégorie ou par localité et d'accéder à leurs coordonnées professionnelles.</p>
-<p>L'inscription d'une entreprise est gratuite. Des options payantes (fiche Premium, article sponsorisé) existent : les liens correspondants portent l'attribut <code>rel="sponsored"</code> et la fiche ou l'article est signalé comme tel. Un contenu sponsorisé n'est pas une recommandation de l'éditeur.</p>
+<p>L'inscription d'une entreprise est gratuite. Des options payantes (fiche Premium, publicité, sponsor de catégorie, article sponsorisé) existent : la fiche, la publicité ou l'article est signalé comme tel. Un contenu sponsorisé n'est pas une recommandation de l'éditeur.</p>
 <h2>4. Exactitude des informations</h2>
 <p>Les fiches reprennent des informations professionnelles publiques (nom, adresse, téléphone, e-mail, site web) fournies par les entreprises ou collectées dans des sources publiques. L'éditeur s'efforce de les tenir à jour mais ne garantit ni leur exactitude ni leur exhaustivité. Une information erronée peut être corrigée ou supprimée sur simple demande à {mail}.</p>
 <p>Certaines données des fiches proviennent d'OpenStreetMap : © <a href="https://www.openstreetmap.org/copyright" rel="noopener" target="_blank">contributeurs OpenStreetMap</a>, publiées sous licence ODbL.</p>
@@ -2113,7 +2094,7 @@ d.addEventListener('change',maj);p.addEventListener('change',maj);maj();}})();
 <h1>{esc(a['titre'])}</h1>
 <p class="meta"><a href="{url('/blog/' + a['pays_slug'] + '/' + a['theme_slug'] + '/')}">{esc(THEME_PAR_SLUG[a['theme_slug']]['nom'])}</a>{(' · Par ' + auteur) if auteur else ''}</p>
 {img_html}
-{md_html(a['corps'], rel, a.get('annonceur') if a['sponsorise'] else None, 'nofollow noopener' if a.get('liens_externes','').lower()=='nofollow' else 'noopener')}
+{liens_formule(md_html(a['corps'], rel, a.get('annonceur') if a['sponsorise'] else None, 'nofollow noopener' if a.get('liens_externes','').lower()=='nofollow' else 'noopener'), a)}
 </article>
 {bio_auteur(a.get('bio'), a.get('auteur'))}
 {lire_aussi}
