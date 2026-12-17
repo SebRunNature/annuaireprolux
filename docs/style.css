@@ -632,6 +632,7 @@ body { overflow-x: clip; } /* les cartes qui glissent depuis les côtés ne cré
 
 .v2-bas{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:20px;align-items:stretch;margin-bottom:28px}
 .v2-bas.sans-sug{grid-template-columns:1fr}
+.v2-haut.sans-carte{grid-template-columns:1fr}
 .v2-sug{padding:22px 24px;border-radius:18px;background:#fff;border:1px solid #e3ebe7;box-shadow:var(--v2-ombre)}
 .v2-sug ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;list-style:none;margin:0;padding:0}
 .v2-sug li a{display:flex;flex-direction:column;gap:4px;height:100%;box-sizing:border-box;padding:14px;border:1px solid #e3ebe7;border-radius:12px;background:#fafcfb;color:#3d5348;text-decoration:none;transition:border-color .2s,transform .2s,background .2s}
@@ -689,4 +690,11 @@ body { overflow-x: clip; } /* les cartes qui glissent depuis les côtés ne cré
 @media (max-width:560px){
   .v2-info{padding:18px}
   .v2-liens ul,.v2-liens ul.n5,.v2-sug ul{grid-template-columns:1fr}
+}
+.v2-bas.sans-comp{grid-template-columns:1fr}
+.v2-info .small{text-align:left;margin:14px 0 0}
+.v2 .v2-liens li,.v2 .v2-sug li,.v2 .v2-sug b{text-align:left;hyphens:manual}
+@media (min-width:861px){
+  .v2-bas.sans-sug .v2-comp{flex-direction:row;align-items:center}
+  .v2-bas.sans-sug .v2-comp .btn-completer{width:220px}
 }

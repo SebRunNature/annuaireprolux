@@ -635,8 +635,7 @@ if (!d) return;
 
 # ---------------------------------------------------------------- fiche, nouvelle mise en page (essai du 17 déc. 2026)
 # Croquis du user : 1 infos | 2 carte, 3 liens utiles, 4 suggestions (x3) | 5 « C'est votre entreprise ? », 6 publicité.
-# Pour l'instant sur la seule fiche test ; à généraliser après validation.
-FICHES_V2 = {"lidl-petange-petange"}
+# Validée sur Lidl Pétange puis appliquée à toutes les fiches le 17 déc. 2026.
 
 SCRIPT_V2 = """<script>(function(){var r=document.querySelectorAll('.v2 .sd');if(!r.length)return;if(window.CSS&&CSS.supports&&CSS.supports('animation-timeline','view()'))return;if(!window.IntersectionObserver||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){return;}document.documentElement.classList.add('v2-io');var o=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('vu');o.unobserve(x.target);}});},{rootMargin:'0px 0px -10% 0px'});r.forEach(function(x){o.observe(x);});})();</script>"""
 
@@ -656,13 +655,14 @@ def corps_fiche_v2(e, rel, lignes, adr, retour, ville_crumb, banniere, galerie, 
     if not e["premium"] and e["groupe"] != "organismes-publics":
         comp = encart_completer(e).replace('<aside class="completer">', '<aside class="v2-comp sd sd-d">').replace(
             '>Compléter ma fiche</a>', '><span class="q">C\'est la vôtre ?</span><span class="r">Compléter ma fiche →</span></a>')
-    else:
-        comp = encart_completer(e)
-    bas = f'<div class="v2-bas{" sans-sug" if not sug else ""}">{sug}{comp}</div>' if (sug or comp) else ""
+    ligne = "" if comp else encart_completer(e)  # Premium et organismes publics : simple ligne de correction
+    carte = carte_fiche(e, adr)
+    classes = (" sans-sug" if not sug else "") + (" sans-comp" if not comp else "")
+    bas = f'<div class="v2-bas{classes}">{sug}{comp}</div>' if (sug or comp) else ""
     return f"""
 <div class="v2">
 <p class="retour v2-retour">{retour}</p>
-<div class="v2-haut">
+<div class="v2-haut{'' if carte else ' sans-carte'}">
 <section class="v2-info">
 <p class="crumbs"><a href="{url('/')}">Accueil</a> › <a href="{url('/categorie/' + e['groupe'] + '/')}">{esc(e['groupe_nom'])}</a> › {ville_crumb}</p>
 <div class="entete">{logo_html(e, "logo-box")}<div>
@@ -674,9 +674,9 @@ def corps_fiche_v2(e, rel, lignes, adr, retour, ville_crumb, banniere, galerie, 
 <p class="v2-desc">{description_html(e, rel)}</p>
 {galerie}
 <dl class="infos">{''.join(lignes)}</dl>
-{article_fiche(e)}
+{article_fiche(e)}{ligne}
 </section>
-<div class="v2-carte">{carte_fiche(e, adr)}</div>
+{f'<div class="v2-carte">{carte}</div>' if carte else ''}
 </div>
 {liens}
 {bas}
@@ -1630,7 +1630,7 @@ def build():
 {pub_fiche(e)}
 {barre_actions}
 """
-        if e["slug"] in FICHES_V2:
+        if True:  # nouvelle mise en page sur toutes les fiches (17 déc. 2026)
             corps = corps_fiche_v2(e, rel, lignes, adr, retour, ville_crumb, banniere, galerie, par_metier, barre_actions)
         ecrire(ch, page(e.get("titre_seo") or f"{e['nom']} – {e['metier_nom']} à {e['ville']}",
                         e.get("desc_seo") or f"{e['nom']} : {e['metier_nom'].lower()} à {e['ville']}. Adresse, téléphone et site web.",
