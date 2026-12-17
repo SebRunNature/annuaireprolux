@@ -24,6 +24,7 @@ Site : https://annuaireproluxembourg.eu (GitHub Pages, branche main, dossier /do
 - Beggen (9 déc. 2026) : localité propre (Mabro, IMMODEL, LuxLiving, Aedes) ; les autres fiches du quartier restent à « Luxembourg » sauf si leur ville est Beggen.
 
 ## Bas des fiches et publicités maison (13 déc. 2026, validé)
+- **Mise en page des fiches (17 déc. 2026, validée, `corps_fiche_v2()` + CSS `.v2`)** : 1 infos | 2 carte Itinéraire ; 3 liens utiles en cartes animées au défilement (gauche, haut, bas, droite) ; 4 suggestions (3 cartes) | 5 « C'est votre entreprise ? » orange arrivant par la droite, bouton « C'est la vôtre ? » → « Compléter ma fiche → » ; 6 publicité en légère 3D avec halo vert. Animations au défilement de vitesse moyenne (repli IntersectionObserver). En-tête et pied de page inchangés.
 - Sous chaque fiche : carte du pays avec la localité et bouton Itinéraire (`carte_fiche()`, seulement si la fiche a une adresse ; dessin SVG sans cookies, `data/carte.json` + `data/geo.json`, nouvelles localités : `tools/geo.py`), puis 3 fiches du même métier les plus proches, style sobre sans dessin (`suggestions_fiche()`), puis une publicité.
 - **Jamais de suggestions de concurrents sur une fiche Premium.**
 - Accueil (13 déc. 2026) : l'emplacement « Annonce · contenu sponsorisé » sous les catégories est supprimé, remplacé par la publicité maison ; les annonces payantes ne s'affichent plus sur l'accueil (listes et blog seulement).
