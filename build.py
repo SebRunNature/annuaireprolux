@@ -633,6 +633,60 @@ if (!d) return;
 """
 
 
+# ---------------------------------------------------------------- fiche, nouvelle mise en page (essai du 17 déc. 2026)
+# Croquis du user : 1 infos | 2 carte, 3 liens utiles, 4 suggestions (x3) | 5 « C'est votre entreprise ? », 6 publicité.
+# Pour l'instant sur la seule fiche test ; à généraliser après validation.
+FICHES_V2 = {"lidl-petange-petange"}
+
+SCRIPT_V2 = """<script>(function(){var r=document.querySelectorAll('.v2 .sd');if(!r.length)return;if(window.CSS&&CSS.supports&&CSS.supports('animation-timeline','view()'))return;if(!window.IntersectionObserver||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){return;}document.documentElement.classList.add('v2-io');var o=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('vu');o.unobserve(x.target);}});},{rootMargin:'0px 0px -10% 0px'});r.forEach(function(x){o.observe(x);});})();</script>"""
+
+
+def corps_fiche_v2(e, rel, lignes, adr, retour, ville_crumb, banniere, galerie, par_metier, barre_actions):
+    sens = ["g", "h", "b", "d", "d"]
+    liens = ""
+    source = LIENS_SANTE if liens_sante(e) else ([(n, u, t) for n, u, t, k in LIENS_ALIMENTATION] if e.get("liens_utiles") else [])
+    if source:
+        lis = "".join(f'<li class="sd sd-{sens[i] if len(source) == 4 else ("g" if i == 0 else "d" if i == len(source) - 1 else "h" if i % 2 else "b")}">'
+                      f'<a href="{u}" rel="nofollow noopener" target="_blank"><b>{esc(n)}</b><span>{esc(t)}</span><i aria-hidden="true">↗</i></a></li>'
+                      for i, (n, u, t) in enumerate(source))
+        titre = "Liens utiles santé" if liens_sante(e) else "Liens utiles"
+        liens = f'<section class="v2-liens" aria-labelledby="v2-lu"><h2 id="v2-lu">{titre}</h2><ul class="n{len(source)}">{lis}</ul></section>'
+    sug = suggestions_fiche(e, par_metier).replace('<section class="sug">', '<section class="v2-sug">')
+    comp = ""
+    if not e["premium"] and e["groupe"] != "organismes-publics":
+        comp = encart_completer(e).replace('<aside class="completer">', '<aside class="v2-comp sd sd-d">').replace(
+            '>Compléter ma fiche</a>', '><span class="q">C\'est la vôtre ?</span><span class="r">Compléter ma fiche →</span></a>')
+    else:
+        comp = encart_completer(e)
+    bas = f'<div class="v2-bas{" sans-sug" if not sug else ""}">{sug}{comp}</div>' if (sug or comp) else ""
+    return f"""
+<div class="v2">
+<p class="retour v2-retour">{retour}</p>
+<div class="v2-haut">
+<section class="v2-info">
+<p class="crumbs"><a href="{url('/')}">Accueil</a> › <a href="{url('/categorie/' + e['groupe'] + '/')}">{esc(e['groupe_nom'])}</a> › {ville_crumb}</p>
+<div class="entete">{logo_html(e, "logo-box")}<div>
+<h1>{esc(e['nom'])}{' <span class="badge">Premium</span>' if e['premium'] else ''}</h1>
+<p class="meta">{esc(e['metier_nom'])} · {esc(e['ville'])}</p>
+{badge_ouvert(e)}
+</div></div>
+{banniere}
+<p class="v2-desc">{description_html(e, rel)}</p>
+{galerie}
+<dl class="infos">{''.join(lignes)}</dl>
+{article_fiche(e)}
+</section>
+<div class="v2-carte">{carte_fiche(e, adr)}</div>
+</div>
+{liens}
+{bas}
+<div class="v2-pub sd">{pub_fiche(e)}</div>
+</div>
+{barre_actions}
+{SCRIPT_V2}
+"""
+
+
 def page(titre, description, chemin, corps, extra_head="", noindex=False, classe_body="", partage=None):
     canon = f"{SITE_URL}{chemin}"
     meta_partage = balises_partage(**{"titre": titre, "description": description, "canon": canon, **(partage or {})})
@@ -1576,6 +1630,8 @@ def build():
 {pub_fiche(e)}
 {barre_actions}
 """
+        if e["slug"] in FICHES_V2:
+            corps = corps_fiche_v2(e, rel, lignes, adr, retour, ville_crumb, banniere, galerie, par_metier, barre_actions)
         ecrire(ch, page(e.get("titre_seo") or f"{e['nom']} – {e['metier_nom']} à {e['ville']}",
                         e.get("desc_seo") or f"{e['nom']} : {e['metier_nom'].lower()} à {e['ville']}. Adresse, téléphone et site web.",
                         ch, corps, extra_head=extra, noindex=not e["indexable"],
