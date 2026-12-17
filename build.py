@@ -1657,7 +1657,7 @@ def build():
       <span class="det">Fiche vérifiée à la main, classée par ordre alphabétique.</span></label>
     <label class="formule premium-choix"><input type="radio" name="formule" value="Premium">
       <strong>Premium</strong> <span class="prix">{esc(CFG["offres"][0]["prix"])}, une seule fois</span>
-      <span class="det">Traitée en priorité, en tête des listes avec badge, logo, bannière, 4 images et description de 100 à 115 mots.</span></label>
+      <span class="det">Traitée en priorité, en tête des listes de votre catégorie et de votre localité avec le badge Premium. Votre logo, une bannière à vos couleurs et jusqu'à 4 images. Une description étendue de 100 à 115 mots avec 2 ancres optimisées vers votre site : un lien en nofollow et un lien en dofollow. Aucun concurrent suggéré sous votre fiche. <a href="{url('/visibilite/')}#fiche">Tout le détail</a></span></label>
   </fieldset>
   <label>Nom de l'entreprise <input name="nom" required></label>
   <label>Catégorie <select name="categorie" required>{options_cat}</select></label>
@@ -1673,6 +1673,9 @@ def build():
     <h2>Votre fiche Premium</h2>
     <label>Couleur de votre marque (facultatif) <input name="couleur" placeholder="Exemple : bleu foncé ou #1d3a8a"></label>
     <label>Phrase pour la bannière (facultatif) <input name="phrase_banniere" maxlength="60"></label>
+    <label>Ancre optimisée n° 1, lien en dofollow <span class="aide">(intitulé du lien, par exemple « plombier à Esch-sur-Alzette »)</span> <input name="ancre_1" maxlength="60"></label>
+    <label>Ancre optimisée n° 2, lien en nofollow <input name="ancre_2" maxlength="60"></label>
+    <p class="aide">Vos deux ancres seront placées dans votre description, chacune avec un lien vers votre site. Court et descriptif : nous pouvons refuser un intitulé trompeur ou fait uniquement de mots-clés.</p>
     <fieldset class="images-choix">
       <legend>Logo et images</legend>
       <label><input type="radio" name="images" value="J'envoie mon logo et mes images"> J'envoie mon logo et mes images (4 maximum)</label>
@@ -1741,6 +1744,7 @@ def build():
 </aside>
 </div>
 """
+    corps += """<script>if(/[?&]formule=premium/i.test(location.search)){var r=document.querySelector('input[name=formule][value=Premium]');if(r){r.checked=true;}}</script>"""
     urls.append("/ajouter/")
     ecrire("/ajouter/", page(f"Référencer mon entreprise – {SITE_NAME}",
                              "Inscrivez gratuitement votre entreprise dans l'annuaire des professionnels au Luxembourg.",
@@ -1843,66 +1847,122 @@ def build():
         f'<option value="{_lib(d["mois"])}" data-prix="{d["prix"]}" data-crypto="{d["crypto"]}">{_lib(d["mois"])} : {d["prix"]} € ({d["crypto"]} € en BTC ou USDC)</option>'
         for d in durees)
 
-    offres = "".join(
-        f'<li class="card"><h3>{esc(o["nom"])}</h3>'
-        f'<p class="meta">{esc(o["public"])} · {esc(o["prix"])}</p>'
-        f'<p>{esc(o["detail"])}</p>'
-        '<ul class="check">' + "".join(f"<li>{esc(x)}</li>" for x in o["inclus"]) + "</ul>"
-        f"<p>{cta(o['nom'])}</p></li>"
-        for o in CFG["offres"]
-    )
+    # Page unique des offres (17 déc. 2026) : 1 fiche, 2 publicité, 3 sponsor de catégorie, 4 article, pack agences.
+    prem = CFG["offres"][0]
+    art = CFG["offres"][1]
+    pack = CFG["offres"][2]
+    pa = CFG["pub_accueil"]
+    sp = CFG["sponsor_categorie"]
+
+    def lis(items):
+        return '<ul class="of-liste">' + "".join(f"<li>{x}</li>" for x in items) + "</ul>"
+
+    def carte(classe, sd, etiquette, titre, prix, sous_prix, items, bouton):
+        return (f'<article class="of-carte {classe} sd {sd}"><p class="of-etiq">{etiquette}</p><h3>{titre}</h3>'
+                f'<p class="of-prix">{prix}</p><p class="of-sous">{sous_prix}</p>{lis(items)}<p class="of-cta">{bouton}</p></article>')
+
+    lignes_annonce = "".join(f'<li><span>{_lib(d["mois"])}</span><strong>{d["prix"]} €</strong></li>' for d in durees)
+    lignes_pa = "".join(f'<li><span>{_lib(d["mois"])}</span><strong>{d["prix"]} €</strong></li>' for d in pa["durees"])
+
+    podium = "".join(
+        f'<article class="of-carte of-{t["cle"]} sd {sd}"><p class="of-medaille" aria-hidden="true"></p>'
+        f'<h3>{esc(t["nom"])}</h3><p class="of-prix">{t["prix"]} €<small> / mois</small></p>'
+        f'<p class="of-sous">{esc(t["ou"])}</p><p class="of-cta">{cta("Sponsor de catégorie " + t["nom"])}</p></article>'
+        for t, sd in zip(sp["niveaux"], ("sd-g", "sd-b", "sd-d")))
+
     corps = f"""
-<h1>Gagner en visibilité au Luxembourg : fiche Premium, article sponsorisé et annonce</h1>
-<p class="lead">Pour être plus visible auprès des clients qui cherchent un professionnel au Luxembourg, l'annuaire propose trois offres payantes : une <strong>fiche Premium</strong> (paiement unique), un <strong>article sponsorisé</strong> sur le blog et une <strong>annonce</strong> affichée sur les pages du site. Elles s'adressent aux entreprises, aux agences SEO, aux freelances et aux solopreneurs, et complètent l'inscription gratuite.</p>
-<p>Chaque offre répond à un besoin différent : être présent en tête de sa catégorie et de sa localité (fiche Premium), être présenté dans un contenu rédigé (article sponsorisé), ou apparaître sur plusieurs pages pendant une durée choisie (annonce). Vous n'êtes pas encore dans l'annuaire ? <a href="{url('/ajouter/')}">Ajoutez gratuitement votre entreprise</a>. Pour comprendre l'intérêt d'une présence en ligne, lisez notre article <a href="{url('/blog/faut-il-inscrire-son-entreprise-sur-un-annuaire-en-ligne/')}">Faut-il inscrire son entreprise sur un annuaire en ligne ?</a>.</p>
-
-<h2>Ce que vous obtenez</h2>
-<ul class="check">
-  <li><strong>De la visibilité locale :</strong> votre entreprise apparaît en tête de sa catégorie et de sa localité.</li>
-  <li><strong>Des visiteurs qualifiés :</strong> des internautes qui cherchent justement votre métier et peuvent cliquer vers votre site.</li>
-  <li><strong>Une citation d'entreprise :</strong> vos coordonnées (nom, adresse, téléphone) publiées de façon cohérente sur un annuaire luxembourgeois.</li>
-  <li><strong>Votre logo :</strong> avec la fiche Premium, votre logo s'affiche en tête de votre fiche et dans les listes, quelle que soit sa taille ou sa forme.</li>
-  <li><strong>Un lien dans le texte de votre fiche :</strong> la description Premium (100 à 115 mots) contient un lien vers votre site avec l'intitulé que vous choisissez, en plus de l'adresse complète de votre site. Les deux liens sont balisés <code>rel="sponsored"</code>.</li>
-  <li><strong>Une mention de marque :</strong> votre nom associé à un site spécialisé sur les professionnels du Luxembourg.</li>
-</ul>
-
-<h2>Nos offres</h2>
-<ul class="list">{offres}</ul>
-
-<h2>Annonce sur les listes et le blog</h2>
-<p>L'annonce s'affiche dans l'encart « Annonces » des pages de listes, du blog et des articles non sponsorisés. Elle coûte à partir de {durees[0]["prix"]} € pour {_lib(durees[0]["mois"])}. Les emplacements, les tarifs et le formulaire de réservation sont sur la page <a href="{url('/annonce/')}">Ajouter mon annonce</a>.</p>
-<p>Pour comprendre comment ces offres s'inscrivent dans une démarche de visibilité en ligne, lisez notre article <a href="{url('/blog/agence-referencement-luxembourg-a-quoi-ca-sert/')}">Agence de référencement au Luxembourg : à quoi ça sert ?</a>.</p>
-
-<h2>Transparence sur les liens</h2>
-<p>Les liens des fiches Premium et des articles sponsorisés sont balisés <code>rel="sponsored"</code>, conformément aux consignes de Google, et les contenus concernés sont signalés comme tels. Nous ne vendons pas de liens cachés et nous ne garantissons aucun classement dans les moteurs de recherche : ce que vous achetez, c'est de la visibilité et de l'audience.</p>
-
-<h2>Comment ça marche</h2>
-<ol>
-  <li>Vous nous écrivez en indiquant l'offre qui vous intéresse.</li>
-  <li>Nous confirmons le contenu et le prix, puis nous vous envoyons les coordonnées de paiement.</li>
-  <li>Après réception du paiement, nous publions la fiche ou l'article et nous vous envoyons le lien de la page en ligne.</li>
+<div class="v2 offres">
+<header class="of-tete">
+<h1>Offres et tarifs : qui paie quoi ?</h1>
+<p class="lead">Figurer dans l'annuaire est <strong>gratuit</strong>, et le restera. Tout le reste est facultatif et tient en quatre familles, présentées ici dans l'ordre : votre fiche, la publicité, le sponsoring d'une catégorie et l'article sur le blog. Vous prenez ce qui vous sert, rien de plus.</p>
+<ol class="of-sommaire">
+  <li class="sd sd-h"><a href="#fiche"><span>1</span><strong>Votre fiche</strong><em>0 € ou {esc(str(prem["prix_simple"]))} € une fois</em></a></li>
+  <li class="sd sd-h"><a href="#publicite"><span>2</span><strong>Publicité</strong><em>dès {durees[0]["prix"]} € par mois</em></a></li>
+  <li class="sd sd-h"><a href="#sponsor"><span>3</span><strong>Sponsor de catégorie</strong><em>or, argent, bronze</em></a></li>
+  <li class="sd sd-h"><a href="#article"><span>4</span><strong>Article sur le blog</strong><em>{esc(str(art["prix_simple"]))} € l'article</em></a></li>
 </ol>
+</header>
 
-<h2>Moyens de paiement</h2>
-<p>Les prix sont en euros, nets : TVA non applicable. Vous pouvez payer par <strong>Wero</strong>, par <strong>virement bancaire</strong> (l'IBAN est fourni sur demande), ou en cryptomonnaie, <strong>Bitcoin (BTC)</strong> ou <strong>USDC</strong>, avec <strong>20 % de remise</strong>.</p>
-<p>Pour une cryptomonnaie, le montant est calculé à l'équivalent en euros le jour où nous confirmons votre commande, et nous vous l'indiquons avant le paiement. Respectez le réseau indiqué dans notre message : un envoi sur un mauvais réseau est perdu. Pour Wero, écrivez-nous : nous vous envoyons la demande de paiement.</p>
-<p>Le paiement d'une fiche Premium est unique et vaut pour toute la durée de vie de l'annuaire.</p>
+<section id="fiche" class="of-etape">
+<p class="of-num">Étape 1</p>
+<h2>Votre fiche entreprise</h2>
+<p>C'est la base : votre entreprise, ses coordonnées et un lien vers votre site. La fiche gratuite suffit pour exister. La fiche Premium sert à passer devant, avec une vraie vitrine.</p>
+<div class="of-duo">
+{carte("of-gratuit", "sd-g", "Pour tout le monde", "Fiche gratuite", "0 €", "Gratuite, sans engagement", [
+    "Fiche vérifiée à la main, en ligne sous 48 h maximum",
+    "Nom, adresse, téléphone, e-mail, horaires et carte",
+    "Lien vers votre site (en nofollow)",
+    "Classement par ordre alphabétique dans les listes",
+], f'<a class="btn-of" href="{url("/ajouter/")}">Référencer mon entreprise</a>')}
+{carte("of-premium", "sd-d", "Le plus complet", "Fiche Premium", f'{esc(str(prem["prix_simple"]))} €', f'payé une seule fois, pour toute la durée de vie de l\'annuaire ({esc(str(prem["prix_crypto"]))} € en BTC ou USDC)', [
+    "<strong>Traitée en priorité</strong>, avant les fiches gratuites",
+    "<strong>En tête des listes</strong> de votre catégorie et de votre localité, avec le badge Premium",
+    "<strong>Votre logo</strong> sur la fiche et dans les listes",
+    "<strong>Une bannière à vos couleurs</strong>, avec la couleur de votre marque et votre phrase",
+    "<strong>Jusqu'à 4 images</strong> de votre entreprise",
+    "<strong>Description étendue</strong> de 100 à 115 mots, rédigée ou relue par nos soins",
+    "<strong>2 ancres optimisées</strong> dans votre description : deux liens vers votre site, avec l'intitulé de votre choix",
+    "<strong>Un lien en nofollow et un lien en dofollow</strong> vers votre site",
+    "<strong>Aucun concurrent suggéré</strong> sous votre fiche",
+    "Une modification de la fiche par an, sur demande",
+], f'<a class="btn-of plein" href="{url("/ajouter/")}?formule=premium">Passer en Premium</a>')}
+</div>
+<p class="of-note sd sd-b"><strong>Vous gérez plusieurs entreprises ?</strong> Agences, freelances, solopreneurs : {esc(pack["prix"])}. Un seul interlocuteur, et la liste des pages publiées à la livraison. {cta(pack["nom"])}</p>
+</section>
+
+<section id="publicite" class="of-etape">
+<p class="of-num">Étape 2</p>
+<h2>Publicité sur le site</h2>
+<p>Vous voulez être vu ailleurs que sur votre fiche ? Deux emplacements, signalés comme publicité, avec un lien vers votre site.</p>
+<div class="of-duo">
+<article class="of-carte sd sd-g"><p class="of-etiq">Colonne de droite</p><h3>Annonce « Annonces »</h3>
+<p>Votre annonce (un titre, deux lignes de texte et votre site) dans la colonne de droite des pages de catégories, de métiers, de localités et du blog. Trois annonces au plus en même temps.</p>
+<ul class="of-tarifs">{lignes_annonce}</ul><p class="of-sous">−20 % en BTC ou USDC</p>
+<p class="of-cta">{cta("Annonce colonne de droite")}</p></article>
+<article class="of-carte sd sd-d"><p class="of-etiq">Un seul annonceur à la fois</p><h3>Publicité en page d'accueil</h3>
+<p>Le grand encart illustré de la page d'accueil, sous les catégories, à votre image : votre logo, votre phrase et un bouton vers votre site. Aujourd'hui, il affiche nos propres sites : le premier annonceur prend leur place.</p>
+<ul class="of-tarifs">{lignes_pa}</ul><p class="of-sous">−20 % en BTC ou USDC</p>
+<p class="of-cta">{cta("Publicité page d'accueil")}</p></article>
+</div>
+</section>
+
+<section id="sponsor" class="of-etape">
+<p class="of-num">Étape 3</p>
+<h2>Sponsor de catégorie : or, argent, bronze</h2>
+<p>Vous voulez être le premier nom que l'on voit en ouvrant « Plombiers », « Restaurants » ou « Agences web » ? Chaque catégorie a trois places de sponsor, une par niveau, et une seule entreprise par place.</p>
+<div class="of-podium">{podium}</div>
+</section>
+
+<section id="article" class="of-etape">
+<p class="of-num">Étape 4</p>
+<h2>Article sur le blog</h2>
+<div class="of-duo of-duo-texte">
+<div class="sd sd-g">
+<p>Un article qui présente votre entreprise, votre métier ou celui de votre client. Vous l'écrivez, ou nous l'écrivons avec vous, puis nous le relisons avant publication. Il est signalé « Article sponsorisé ».</p>
+<p>Sujets acceptés : entreprises du Luxembourg, de Belgique et de France.</p>
+</div>
+{carte("of-article", "sd-d", "Article invité ou sponsorisé", art["nom"], f'{esc(str(art["prix_simple"]))} €', f'par article ({esc(str(art["prix_crypto"]))} € en BTC ou USDC)', [esc(x) for x in art["inclus"]], f'<a class="btn-of plein" href="{url("/contact/")}?sujet=article">Proposer un article</a>')}
+</div>
+</section>
+
+<section class="of-etape of-fin">
+<h2>Comment ça marche</h2>
+<ol class="of-pas">
+  <li class="sd sd-b"><strong>Vous choisissez</strong> une offre et vous nous écrivez (bouton de l'offre).</li>
+  <li class="sd sd-b"><strong>Nous confirmons</strong> le contenu et le prix, puis nous envoyons les informations de paiement.</li>
+  <li class="sd sd-b"><strong>C'est en ligne</strong> à réception du paiement, et vous recevez le lien.</li>
+</ol>
+<p>Prix en euros, nets : TVA non applicable. Paiement par <strong>Wero</strong>, <strong>virement</strong> (IBAN fourni sur demande), <strong>Bitcoin</strong> ou <strong>USDC</strong> avec 20 % de remise. Pour une cryptomonnaie, le montant est calculé le jour de notre confirmation ; respectez le réseau indiqué, un envoi sur un mauvais réseau est perdu.</p>
 
 <h2>Questions fréquentes</h2>
-<details><summary>Les liens sont-ils « dofollow » ?</summary><p>Non. Les liens payants portent l'attribut <code>rel="sponsored"</code>. C'est ce que demande Google pour les liens sponsorisés.</p></details>
-<details><summary>Cela améliore-t-il mon classement sur Google ?</summary><p>Nous ne promettons aucun classement. Une fiche ou un article sponsorisé apporte de la visibilité, des visiteurs et une citation locale, qui complètent un travail de référencement.</p></details>
-<details><summary>Quelles entreprises acceptez-vous ?</summary><p>Des entreprises et des professionnels réels, établis au Luxembourg, avec un contenu légal et pertinent pour l'annuaire. Nous refusons les contenus trompeurs, illégaux ou sans rapport avec l'activité de l'entreprise, ainsi que, de façon non exhaustive : {activites_refusees()}.</p></details>
-<details><summary>Je suis une agence ou un indépendant, puis-je commander pour mes clients ?</summary><p>Oui, le pack agences et indépendants est prévu pour cela. Écrivez-nous avec le nombre de clients ou de projets concernés.</p></details>
-<details><summary>Quel logo dois-je envoyer ?</summary><p>Le logo que vous avez, en PNG, SVG, WebP ou JPG, de préférence avec un fond transparent et d'au moins 300 pixels de large. Nous l'adaptons à la fiche, quelles que soient ses proportions. Il est affiché sans déformation.</p></details>
-<details><summary>Puis-je choisir le texte du lien vers mon site ?</summary><p>Oui, avec la fiche Premium. Votre description (100 à 115 mots) contient un lien dont vous choisissez l'intitulé : court, descriptif, en rapport avec votre activité. L'adresse complète de votre site reste affichée dans vos informations. Nous pouvons refuser un intitulé trompeur ou composé uniquement de mots-clés.</p></details>
-<details><summary>Quelle est la différence entre une fiche Premium, un article sponsorisé et une annonce ?</summary><p>La fiche Premium met votre entreprise en avant dans sa catégorie et sa localité, avec un paiement unique. L'article sponsorisé présente votre entreprise dans un texte publié sur le blog. L'annonce s'affiche dans l'encart « Annonces » des pages du site pendant 1 à 12 mois. Vous pouvez en combiner plusieurs.</p></details>
-<details><summary>L'inscription dans l'annuaire est-elle gratuite ?</summary><p>Oui, l'inscription d'une fiche standard est gratuite : <a href="{url('/ajouter/')}">ajoutez votre entreprise</a>. Les offres de cette page sont facultatives.</p></details>
-<details><summary>Où trouver les tarifs et réserver une annonce ?</summary><p>Sur la page <a href="{url('/annonce/')}">Ajouter mon annonce</a>, qui contient les tarifs de 1 à 12 mois et le formulaire de réservation.</p></details>
-<details><summary>L'annuaire couvre-t-il uniquement le Luxembourg ?</summary><p>Il se concentre sur les professionnels du Luxembourg. Le blog traite aussi de la Belgique et de la France.</p></details>
-<details><summary>Quels sont les tarifs ?</summary><p>Ils sont indiqués sur chaque offre ci-dessus. Pour un volume plus important ou un besoin particulier, écrivez-nous : <a href="mailto:{esc(contact)}">{esc(contact)}</a>.</p></details>
-<details><summary>Comment puis-je payer ?</summary><p>Par Wero, virement bancaire (IBAN fourni sur demande), Bitcoin ou USDC, avec 20 % de remise pour les deux cryptomonnaies. Nous vous envoyons les informations de paiement par e-mail après confirmation de la commande, et la page est publiée à réception du paiement.</p></details>
-
-<p style="margin-top:28px">{cta("Fiche Premium ou article sponsorisé")}</p>
+<details><summary>L'inscription est-elle vraiment gratuite ?</summary><p>Oui. Toutes les offres de cette page sont facultatives : <a href="{url('/ajouter/')}">ajoutez votre entreprise</a> gratuitement.</p></details>
+<details><summary>Quels liens contient la fiche Premium ?</summary><p>Deux liens vers votre site, placés dans votre description sur des intitulés que vous choisissez (courts, descriptifs, jamais une simple liste de mots-clés) : l'un en nofollow, l'autre en dofollow. L'adresse complète de votre site reste affichée dans vos coordonnées.</p></details>
+<details><summary>Cela améliore-t-il mon classement sur Google ?</summary><p>Nous ne promettons aucun classement. Vous achetez de la visibilité sur l'annuaire, des visiteurs qui cherchent votre métier et une citation de votre entreprise sur un site luxembourgeois.</p></details>
+<details><summary>Quelles entreprises acceptez-vous ?</summary><p>Des entreprises réelles, établies au Luxembourg (Luxembourg, Belgique et France pour les articles). Nous refusons, de façon non exhaustive : {activites_refusees()}.</p></details>
+<details><summary>Quel logo et quelles images envoyer ?</summary><p>Votre logo en PNG, SVG, WebP ou JPG, au moins 300 pixels de large, fond transparent de préférence. Pour les images, envoyez-en jusqu'à 4, ou demandez-nous de les préparer à partir de votre site.</p></details>
+<details><summary>Puis-je combiner plusieurs offres ?</summary><p>Oui. Une fiche Premium et une place de sponsor de catégorie, par exemple, se complètent : l'une vous met en tête de la liste, l'autre au-dessus.</p></details>
+</section>
+</div>
 """
     corps_annonce = f"""
 <h1>Ajouter mon annonce</h1>
@@ -1963,8 +2023,8 @@ d.addEventListener('change',maj);p.addEventListener('change',maj);maj();}})();
                              "/annonce/", corps_annonce))
 
     urls.append("/visibilite/")
-    ecrire("/visibilite/", page(f"Visibilité au Luxembourg : fiche Premium, article, annonce – {SITE_NAME}",
-                                "Fiche Premium, article sponsorisé et annonce : gagnez en visibilité locale auprès des clients du Luxembourg, de la France et de la Belgique.",
+    ecrire("/visibilite/", page(f"Offres et tarifs : fiche Premium, publicité, sponsor, article – {SITE_NAME}",
+                                "Qui paie quoi ? Fiche gratuite ou Premium, publicité, sponsor de catégorie or, argent, bronze et article sur le blog : toutes les offres sur une seule page.",
                                 "/visibilite/", corps))
 
     # Pages légales

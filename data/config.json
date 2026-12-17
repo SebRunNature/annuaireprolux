@@ -17,7 +17,9 @@
         "Description étendue de 100 à 115 mots",
         "Lien vers votre site dans la description (intitulé de votre choix) et adresse complète du site, balisés rel=\"sponsored\"",
         "Une modification de la fiche par an, sur demande"
-      ]
+      ],
+      "prix_simple": 25,
+      "prix_crypto": 20
     },
     {
       "nom": "Article sponsorisé",
@@ -28,7 +30,9 @@
         "Article publié sur le site, signalé « Contenu sponsorisé »",
         "Un ou deux liens balisés rel=\"sponsored\"",
         "Texte rédigé ou relu avant publication"
-      ]
+      ],
+      "prix_simple": 50,
+      "prix_crypto": 40
     },
     {
       "nom": "Pack agences et indépendants",
@@ -75,5 +79,51 @@
       }
     ]
   },
-  "formulaire_annonces_action": "https://formspree.io/f/mnpdybwz"
+  "formulaire_annonces_action": "https://formspree.io/f/mnpdybwz",
+  "pub_accueil": {
+    "durees": [
+      {
+        "mois": 1,
+        "prix": 60,
+        "crypto": 48
+      },
+      {
+        "mois": 3,
+        "prix": 160,
+        "crypto": 128
+      },
+      {
+        "mois": 6,
+        "prix": 300,
+        "crypto": 240
+      },
+      {
+        "mois": 12,
+        "prix": 560,
+        "crypto": 448
+      }
+    ]
+  },
+  "sponsor_categorie": {
+    "niveaux": [
+      {
+        "cle": "or",
+        "nom": "Or",
+        "prix": 40,
+        "ou": "Votre encart en haut de la page de la catégorie, juste sous le titre, au-dessus de toutes les fiches."
+      },
+      {
+        "cle": "argent",
+        "nom": "Argent",
+        "prix": 25,
+        "ou": "Votre encart en bas de la page de la catégorie, juste après la liste des fiches."
+      },
+      {
+        "cle": "bronze",
+        "nom": "Bronze",
+        "prix": 15,
+        "ou": "Votre annonce en première place de la colonne « Annonces » de la catégorie."
+      }
+    ]
+  }
 }
