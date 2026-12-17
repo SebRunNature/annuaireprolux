@@ -106,6 +106,8 @@ def est_indexable(e):
     score = sum(1 for k in ("email", "site", "horaires") if e.get(k))
     score += 1 if e.get("telephone") or e.get("gsm") else 0
     score += 1 if len(e.get("description", "")) > 60 else 0
+    if e.get("enseigne_magasin") and e.get("adresse"):  # fiches magasin : l'adresse compte (17 déc. 2026)
+        score += 1
     return score >= SEUIL_INDEX
 
 
