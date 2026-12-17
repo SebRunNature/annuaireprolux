@@ -799,3 +799,10 @@ body { overflow-x: clip; } /* les cartes qui glissent depuis les côtés ne cré
   .hinv input{flex:1 1 160px;width:auto}
 }
 @media (max-width:560px){.cta-long{display:none}.cta-top{padding:9px 14px;font-size:.9rem;gap:6px}.brand img{height:30px;width:auto}.burger{margin-left:2px;padding:6px}.top .wrap{column-gap:6px}.cta-top .ico-nav{display:none}}
+/* Case « Qui m'a contacté ? » : petite flèche discrète dans le champ (Entrée suffit ; la flèche sert sur mobile) */
+.hinv{position:relative}
+.hinv input{padding-right:34px}
+.hinv button{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:28px;height:28px;background:none;color:var(--accent);font-size:1rem;border-radius:50%}
+.hinv button:hover{background:#e3f1e9;color:#12372a}
+@media (max-width:1179px){.hinv button{top:auto;bottom:4px;transform:none}}
+.hinv button{display:flex;align-items:center;justify-content:center;line-height:1;padding:0}
