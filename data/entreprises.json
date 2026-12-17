@@ -42345,5 +42345,20 @@
     ],
     "source": "Rédaction",
     "ajout": "2026-12-14"
+  },
+  {
+    "adresse": "107-111 Route d'Arlon",
+    "ajout": "2026-12-17",
+    "code_postal": "L-8009",
+    "description": "Installée à Strassen, GH Pro Nettoyage accompagne les entreprises, commerces et professionnels dans l'entretien de leurs espaces de travail. L'entreprise intervient aussi bien pour le nettoyage des bureaux que pour l'entretien des locaux commerciaux et des parties communes d'immeubles. Les interventions peuvent être organisées ponctuellement ou selon un planning régulier, en fonction des besoins et des attentes de chaque client, à Strassen et dans les communes voisines.",
+    "email": "contact@nettoyage-luxembourg.lu",
+    "groupe": "services-entreprises",
+    "gsm": "+352 661 880 403",
+    "horaires": "Lun-Ven 08:00-18:00",
+    "metier": "nettoyage",
+    "nom": "GH Pro Nettoyage",
+    "site": "http://nettoyage-luxembourg.lu",
+    "source": "Rédaction",
+    "ville": "Strassen"
   }
 ]
