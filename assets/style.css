@@ -641,14 +641,14 @@ body { overflow-x: clip; } /* les cartes qui glissent depuis les côtés ne cré
 .v2-sug span{font-size:.86rem;text-align:left}
 .v2-sug em{margin-top:auto;padding-top:8px;color:#21724e;font-style:normal;font-weight:700;font-size:.86rem}
 
-.v2-comp{display:flex;flex-direction:column;justify-content:space-between;gap:14px;margin:0;padding:22px 20px;border-radius:18px;background:linear-gradient(160deg,#fff4e8,#ffe3c4);border:1px solid #f5c992;box-shadow:0 14px 30px -18px rgba(194,101,14,.55)}
+.v2-comp{display:flex;flex-direction:column;justify-content:space-between;gap:14px;margin:0;padding:22px 20px;border-radius:18px;background:linear-gradient(160deg,#fffaf2,#fff0da);border:1px solid #f6dcb0;box-shadow:0 14px 30px -20px rgba(194,120,14,.4)}
 .v2-comp h2{color:#8a3f00;margin-bottom:6px}
 .v2-comp p{margin:0;font-size:.9rem;line-height:1.5;text-align:left;hyphens:manual;color:#5c3a1a}
 .v2-comp p a{color:#a14a00}
-.v2-comp .btn-completer{flex:none;position:relative;overflow:hidden;display:block;height:44px;padding:0;border-radius:999px;background:#e8730c;color:#fff;font-weight:700;text-align:center;box-shadow:0 6px 14px -6px rgba(232,115,12,.8);transition:background .2s}
+.v2-comp .btn-completer{flex:none;position:relative;overflow:hidden;display:block;height:44px;padding:0;border-radius:999px;background:#efad34;color:#3d2500;font-weight:700;text-align:center;box-shadow:0 6px 14px -6px rgba(239,173,52,.9);transition:background .2s}
 .v2-comp .btn-completer span{position:absolute;inset:0;display:grid;place-items:center;transition:transform .35s cubic-bezier(.5,1.6,.4,1),opacity .25s}
 .v2-comp .btn-completer .r{transform:translateY(110%);opacity:0}
-.v2-comp .btn-completer:hover,.v2-comp .btn-completer:focus-visible{background:#c95f04;text-decoration:none}
+.v2-comp .btn-completer:hover,.v2-comp .btn-completer:focus-visible{background:#e39d1f;color:#3d2500;text-decoration:none}
 .v2-comp .btn-completer:hover .q,.v2-comp .btn-completer:focus-visible .q{transform:translateY(-110%);opacity:0}
 .v2-comp .btn-completer:hover .r,.v2-comp .btn-completer:focus-visible .r{transform:none;opacity:1}
 
