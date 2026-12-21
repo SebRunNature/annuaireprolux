@@ -166,12 +166,14 @@
     "ville": "Belvaux",
     "adresse": "7 Avenue du Swing",
     "code_postal": "L-4367",
-    "telephone": "621 312 755",
+    "telephone": "+352 621 312 755",
     "site": "https://shop.qzdian.com/Amicla/m/index.php",
-    "horaires": "Lun-Ven 09:00-18:00 ; Sam 10:00-18:00",
-    "description": "Commerce d'alimentation à Belvaux.",
-    "source": "OpenStreetMap",
-    "osm": "node/11733818669"
+    "horaires": "Lun-Jeu 09:00-19:00 ; Ven 09:00-21:00 ; Sam 09:00-19:00 ; Dim 10:00-17:00",
+    "description": "A-Market est un supermarché asiatique au 7, avenue du Swing, à Belval, côté Belvaux. La gare Belval-Université est à environ 7 minutes à pied.\n\nOn y trouve des produits chinois, japonais, coréens et taïwanais : riz et nouilles en grands formats, sauces, légumes frais, tofu, ainsi que des raviolis, des bao et des mochi surgelés. Le magasin ouvre aussi le dimanche, de 10 h à 17 h.",
+    "source": "Rédaction",
+    "osm": "node/11733818669",
+    "titre_seo": "A-Market Belval : supermarché asiatique, horaires",
+    "desc_seo": "Supermarché asiatique A-Market, 7 avenue du Swing à Belval (Belvaux) : horaires, ouverture le dimanche, téléphone et itinéraire."
   },
   {
     "nom": "Aagaman",
@@ -1058,7 +1060,7 @@
     "osm": "way/168215999"
   },
   {
-    "nom": "Amouse  Bouche",
+    "nom": "Amuse-Bouche",
     "groupe": "commerces",
     "metier": "alimentation",
     "ville": "Soleuvre",
@@ -1068,9 +1070,12 @@
     "email": "info@amuse-bouche.lu",
     "site": "https://www.amuse-bouche.lu/",
     "horaires": "Lun-Sam 10:00-18:00",
-    "description": "Commerce d'alimentation à Soleuvre.",
-    "source": "OpenStreetMap",
-    "osm": "node/12292121872"
+    "description": "Amuse-Bouche est une maison familiale de vins et d'épicerie fine, au 195-197, rue de Differdange, à Soleuvre. Le magasin annonce 4 000 références.\n\nLes corbeilles cadeaux sont composées à la main, à retirer sur place ou livrées au Luxembourg. La maison propose aussi des chèques-cadeaux et des cadeaux d'entreprise. Elle est fermée le dimanche et les jours fériés.",
+    "source": "Rédaction",
+    "osm": "node/12292121872",
+    "slug": "amouse-bouche-soleuvre",
+    "titre_seo": "Amuse-Bouche Soleuvre : vins et épicerie fine",
+    "desc_seo": "Cave à vins et épicerie fine Amuse-Bouche, rue de Differdange à Soleuvre : horaires, téléphone, corbeilles cadeaux et itinéraire."
   },
   {
     "nom": "AMS Promotions",
@@ -1253,18 +1258,22 @@
     "osm": "node/2417900918"
   },
   {
-    "nom": "Anlge Vert Junglinster;Angle Vert",
+    "nom": "Angle Vert",
     "groupe": "commerces",
     "metier": "maison",
     "ville": "Junglinster",
     "adresse": "34 Rue Hiehl",
     "code_postal": "L-6131",
-    "telephone": "+352789830",
+    "telephone": "+352 78 98 30",
     "site": "https://anglevert.lu/",
     "horaires": "Mar-Sam 09:30-18:00",
-    "description": "Magasin maison et décoration à Junglinster.",
-    "source": "OpenStreetMap",
-    "osm": "way/37662913"
+    "description": "Angle Vert est un magasin indépendant de meubles et de décoration, fondé en 1993. Son showroom de 1 500 m² se trouve dans la zone artisanale et commerciale de Junglinster.\n\nOn y trouve du mobilier de salon, de salle à manger et de chambre, des luminaires, des rideaux, des arts de la table et du mobilier d'extérieur, avec des marques comme Ethnicraft, Fatboy ou Glatz. Le magasin ouvre du mardi au samedi et propose des cartes cadeaux.",
+    "source": "Rédaction",
+    "osm": "way/37662913",
+    "slug": "anlge-vert-junglinster-angle-vert-junglinster",
+    "email": "info@anglevert.lu",
+    "titre_seo": "Angle Vert Junglinster : meubles et décoration",
+    "desc_seo": "Magasin de meubles et de décoration Angle Vert à Junglinster, showroom de 1 500 m² : horaires, téléphone, e-mail et itinéraire."
   },
   {
     "nom": "Annapurna 2",
@@ -2281,10 +2290,12 @@
     "telephone": "+352 50 28 78 10",
     "email": "contact@auto-mecanique.lu",
     "site": "https://www.auto-mecanique.lu/",
-    "horaires": "Lun-Ven 08:00-12:00, 13:00-18:00, Sam 09:00-12:00",
-    "description": "Magasin de pièces auto à Niederkorn.",
-    "source": "OpenStreetMap",
-    "osm": "way/186030359"
+    "horaires": "Lun-Ven 08:00-12:00, 13:00-17:30 ; Sam-Dim fermé",
+    "description": "Auto-Mécanique vend des pièces détachées et des accessoires pour l'automobile et l'industrie depuis 1985. Le magasin se trouve dans la zone d'activités Hahneboesch II, à Niederkorn, dans la commune de Differdange. Il est ouvert du lundi au vendredi et fermé le samedi.",
+    "source": "Rédaction",
+    "osm": "way/186030359",
+    "titre_seo": "Auto-Mécanique Niederkorn : pièces auto, horaires",
+    "desc_seo": "Pièces détachées et accessoires auto à Niederkorn (Differdange), zone Hahneboesch : horaires, téléphone, e-mail et itinéraire."
   },
   {
     "nom": "Auto Thoma Sàrl",
@@ -2348,10 +2359,13 @@
     "code_postal": "L-4760",
     "email": "mathieu@permis.lu",
     "site": "https://permis.lu/",
-    "horaires": "Mar,Jeu 09:30-12:30, 13:30-18:30",
-    "description": "Auto-école à Pétange.",
-    "source": "OpenStreetMap",
-    "osm": "node/9651623889"
+    "horaires": "Mar,Jeu 09:00-12:00, 13:00-18:00",
+    "description": "L'Auto-Moto-École Mathieu Drive & Fun accueille ses élèves à Pétange, au 28, route de Luxembourg, le mardi et le jeudi. Elle a aussi des locaux à Bonnevoie, Junglinster, Grevenmacher, Steinsel et Redange-sur-Attert.\n\nElle prépare au permis voiture, en boîte manuelle ou automatique, au cyclomoteur et à la moto, ainsi qu'aux permis remorque, camion, bus et tracteur.",
+    "source": "Rédaction",
+    "osm": "node/9651623889",
+    "telephone": "+352 691 828 828",
+    "titre_seo": "Auto-école Mathieu Pétange : horaires et téléphone",
+    "desc_seo": "Auto-Moto-École Mathieu Drive & Fun, 28 route de Luxembourg à Pétange : horaires du local, téléphone, permis voiture, moto et camion."
   },
   {
     "nom": "Auto-Moto-École Pepe",
@@ -4577,9 +4591,11 @@
     "telephone": "+352 35 64 37",
     "site": "https://www.editus.lu/fr/boulangerie-peschong-munsbach-1356016",
     "horaires": "Mar-Ven 06:30-14:00, Sam 06:30-13:00, Dim 07:00-12:00",
-    "description": "Commerce d'alimentation à Munsbach.",
-    "source": "OpenStreetMap",
-    "osm": "node/13539136995"
+    "description": "La boulangerie Peschong de Munsbach se trouve au 174, rue Principale. C'est une boulangerie-pâtisserie artisanale, qui fait aussi de la chocolaterie, des viennoiseries et des sandwichs. La maison est installée à Biwer et compte trois boulangeries. Celle de Munsbach ouvre du mardi au dimanche, le matin et jusqu'en début d'après-midi en semaine.",
+    "source": "Rédaction",
+    "osm": "node/13539136995",
+    "titre_seo": "Boulangerie Peschong Munsbach : horaires, téléphone",
+    "desc_seo": "Boulangerie-pâtisserie Peschong, 174 rue Principale à Munsbach : horaires, ouverture le dimanche matin, téléphone et itinéraire."
   },
   {
     "nom": "Boulangerie Pâtisserie Pascal",
@@ -5867,10 +5883,12 @@
     "telephone": "+352 28225284 1",
     "email": "info@pneumo-glacis.lu",
     "site": "https://www.pneumo-glacis.lu/",
-    "description": "Médecin spécialiste à Luxembourg.",
-    "source": "OpenStreetMap",
+    "description": "Le Cabinet de Pneumologie du Glacis réunit trois pneumologues au 1, rue des Glacis, à Luxembourg : les Drs Marc Schlesser, Hélène de la Barrière et Kamal Abou Hamdan. La pneumologie est la spécialité des poumons et de la respiration.\n\nLe cabinet réalise sur place des mesures du souffle (spirométrie, pléthysmographie), des analyses des gaz du sang et des échographies du thorax. Les bronchoscopies et les examens du sommeil se font aux Hôpitaux Robert Schuman. Le Dr Abou Hamdan assure aussi des visites médicales aéronautiques. Rendez-vous par téléphone ou par e-mail.",
+    "source": "Rédaction",
     "osm": "node/7930349475",
-    "horaires": "Lun-Ven 09:00-12:30, 13:30-17:00 ; jours fériés fermé"
+    "horaires": "Lun-Ven 09:00-12:30, 13:30-17:00 ; jours fériés fermé",
+    "titre_seo": "Cabinet de Pneumologie du Glacis, Luxembourg",
+    "desc_seo": "Pneumologues au 1 rue des Glacis à Luxembourg : médecins, examens, horaires, téléphone, e-mail et prise de rendez-vous."
   },
   {
     "nom": "Cabinet Dentaire Alexandra Suciu",
@@ -5914,12 +5932,14 @@
     "ville": "Luxembourg",
     "adresse": "53 Rue de Clausen",
     "code_postal": "L-1342",
-    "telephone": "+352 691 161749",
-    "site": "https://clausencabinetdentaire.lu/",
-    "description": "Dentiste à Luxembourg.",
-    "source": "OpenStreetMap",
+    "telephone": "+352 691 181 740",
+    "site": "https://www.doctena.lu/en/practice/luxembourg/clausen-cabinet-dentaire-430118",
+    "description": "Le Cabinet dentaire Clausen a ouvert en janvier 2024 au 53, rue de Clausen, à Luxembourg. Quatre dentistes y consultent : Andrei Bourscheit, Erika Cristina Pereira, Simone Gomes et Leonardo Chaves Gomes.\n\nLe cabinet est au rez-de-chaussée, avec un parking public devant la porte et des transports en commun à proximité. Il ouvre aussi le samedi. Les rendez-vous se prennent en ligne ou par téléphone.",
+    "source": "Rédaction",
     "osm": "node/11434563769",
-    "horaires": "Lun-Ven 09:00-12:30, 14:00-19:00, Sam 09:00-12:00, 13:00-17:00 ; jours fériés fermé"
+    "horaires": "Lun-Ven 09:00-12:30, 14:00-19:00, Sam 09:00-12:00, 13:00-17:00 ; jours fériés fermé",
+    "titre_seo": "Cabinet dentaire Clausen, Luxembourg : horaires",
+    "desc_seo": "Cabinet dentaire au 53 rue de Clausen à Luxembourg : dentistes, horaires, ouverture le samedi, téléphone et rendez-vous en ligne."
   },
   {
     "nom": "Cabinet Dentaire du Parc",
@@ -6014,10 +6034,12 @@
     "telephone": "+352 51 13 82",
     "email": "info@cmbett.lu",
     "site": "https://cmbett.lu/",
-    "description": "Médecin généraliste à Bettembourg.",
-    "source": "OpenStreetMap",
+    "description": "Le Cabinet Médical de Bettembourg est un cabinet de médecine générale situé au 82, rue Fernand Mertens. Les Drs Deborah Petry et Isabelle Jung y sont médecins généralistes.\n\nLes consultations ont lieu du lundi au vendredi, sur rendez-vous sauf urgence, jusqu'à 17 h et jusqu'à 18 h 30 le jeudi. Le cabinet ouvre certains samedis selon les besoins. Le rendez-vous se prend en ligne, par téléphone ou par e-mail. Des visites à domicile sont possibles dans la commune de Bettembourg, selon les disponibilités.",
+    "source": "Rédaction",
     "osm": "node/11893694826",
-    "horaires": "Lun-Ven 07:45-12:00, 13:00-16:45"
+    "horaires": "Secrétariat : Lun-Ven 07:45-12:00, 13:00-16:30",
+    "titre_seo": "Cabinet Médical de Bettembourg : horaires et téléphone",
+    "desc_seo": "Médecine générale au 82 rue Fernand Mertens, Bettembourg : horaires du secrétariat et des consultations, téléphone, rendez-vous."
   },
   {
     "nom": "Cabinet médico-dentaire des Oliviers",
@@ -6028,10 +6050,13 @@
     "code_postal": "L-1940",
     "telephone": "+352 26 38 37 20",
     "email": "info@cmddesoliviers.lu",
-    "description": "Dentiste à Luxembourg.",
-    "source": "OpenStreetMap",
+    "description": "Le Cabinet médico-dentaire des Oliviers se trouve au 332, route de Longwy, dans le quartier de Merl, à Luxembourg. Les Drs Marion Regin, Audrey Hinkels et Sarah Vandeputte y sont dentistes.\n\nLe cabinet indique les soins conservateurs, l'endodontie, la parodontologie, les prothèses, l'implantologie, les soins esthétiques, la dentisterie pour enfants et la radiographie 3D. L'accueil se fait en français, en italien et en anglais. Le bâtiment a un ascenseur et un parking ; les rendez-vous se prennent aussi en ligne.",
+    "source": "Rédaction",
     "osm": "node/13302448121",
-    "horaires": "Lun-Mar 08:00-19:00 ; Mer 08:00-18:30 ; Jeu 08:00-19:00 ; Ven 08:00-17:00 ; jours fériés fermé"
+    "horaires": "Lun-Mar 08:00-19:00 ; Mer 08:00-18:30 ; Jeu 08:00-19:00 ; Ven 08:00-17:00 ; jours fériés fermé",
+    "site": "https://cmddesoliviers.lu/",
+    "titre_seo": "Cabinet dentaire des Oliviers, Luxembourg-Merl",
+    "desc_seo": "Cabinet médico-dentaire des Oliviers, 332 route de Longwy à Luxembourg-Merl : dentistes, soins, téléphone, e-mail et itinéraire."
   },
   {
     "nom": "CACEIS",
@@ -8614,10 +8639,13 @@
     "code_postal": "L-2531",
     "telephone": "+352 27 85 281",
     "site": "https://cmilux.lu/",
-    "description": "Clinique ou centre médical à Luxembourg.",
-    "source": "OpenStreetMap",
+    "description": "Le Centre Médical Limpertsberg est un cabinet de groupe de médecine générale, au 30, rue Frantz Seimetz, à Luxembourg. Quatre médecins y consultent : les Drs Amy Frankland, Séverine Scheefer, Susie Tunstall-Pedoe et Deborah Brannac.\n\nLe rendez-vous se prend par téléphone ou par e-mail. Si votre médecin n'est pas disponible, un autre médecin du cabinet peut vous recevoir. Quelques créneaux du jour sont en général gardés pour les cas urgents. Pendant les vacances scolaires, le centre ferme à 15 h au lieu de 18 h.",
+    "source": "Rédaction",
     "osm": "node/6697635702",
-    "horaires": "Lun-Ven 08:00-18:00"
+    "horaires": "Lun-Ven 08:00-18:00",
+    "email": "admin@cmilux.lu",
+    "titre_seo": "Centre Médical Limpertsberg : horaires et téléphone",
+    "desc_seo": "Cabinet de médecine générale au 30 rue Frantz Seimetz, Limpertsberg : horaires, téléphone, e-mail et rendez-vous."
   },
   {
     "nom": "Centre médical Luxembourg",
@@ -8664,7 +8692,7 @@
     "code_postal": "L-8508",
     "telephone": "+352 23 62421",
     "site": "https://www.cmred.lu",
-    "description": "Le Centre Médical Redange réunit des médecins au 18, rue de la Piscine, à Redange-sur-Attert. Consultations et visites se font sur rendez-vous, pris en ligne ou par téléphone ; les demandes urgentes passent par téléphone.\n\nLes patients déjà connus du centre peuvent demander un renouvellement d'ordonnance par e-mail ou avec le formulaire au bas de la page d'accueil du site. La demande est traitée en 1 à 2 jours ouvrables.",
+    "description": "Le Centre Médical Redange est un cabinet de groupe installé au 18, rue de la Piscine, à Redange-sur-Attert, dans l'ouest du Luxembourg. On y consulte en médecine générale et en médecine interne.\n\nLes consultations et les visites se font sur rendez-vous, pris en ligne ou par téléphone ; les demandes urgentes passent par téléphone. Le secrétariat répond du lundi au vendredi de 7 h à 18 h et le samedi de 7 h à 12 h.\n\nLes patients déjà connus du centre peuvent demander un renouvellement d'ordonnance par e-mail ou avec le formulaire au bas de la page d'accueil du site. La demande est traitée en 1 à 2 jours ouvrables.",
     "source": "Rédaction",
     "osm": "way/127880116",
     "titre_seo": "Centre Médical Redange : téléphone et horaires",
@@ -8756,10 +8784,13 @@
     "code_postal": "L-1750",
     "telephone": "+352 27 21 23",
     "site": "https://www.cog.lu/",
-    "description": "Ophtalmologue à Luxembourg.",
-    "source": "OpenStreetMap",
+    "description": "Le Centre Ophtalmologique du Glacis se trouve au 7, avenue Victor Hugo, au Limpertsberg, à Luxembourg. Cinq ophtalmologues y consultent : les Drs George Hayek, Cedric Matar, Dinara Demeure, Liria Yamamoto Rodriguez et Sara Layes.\n\nLe centre suit les adultes et les enfants, avec des consultations pour la cornée, la rétine, le glaucome, l'œil sec et la chirurgie des paupières. Les urgences oculaires sont reçues sans rendez-vous pendant les heures d'ouverture ; le samedi leur est réservé. Le centre ouvre aussi un dimanche par mois, date à demander au cabinet.",
+    "source": "Rédaction",
     "osm": "node/12735262035",
-    "horaires": "Lun 08:30-20:30 ; Mar 08:30-17:30 ; Mer 08:30-17:30 ; Jeu-Ven 08:30-17:30 ; Sam 08:30-20:30 ; jours fériés fermé"
+    "horaires": "Lun 08:30-20:00 ; Mar-Ven 08:30-17:30 ; Sam 09:00-17:30",
+    "email": "rdvglacis@gmail.com",
+    "titre_seo": "Centre Ophtalmologique du Glacis : horaires, urgences",
+    "desc_seo": "Ophtalmologues au 7 avenue Victor Hugo à Luxembourg : horaires, urgences oculaires sans rendez-vous, téléphone et e-mail."
   },
   {
     "nom": "Centre Ophtalmologique Luxembourg",
@@ -11206,9 +11237,11 @@
     "telephone": "+352 26 81 43 1",
     "email": "info@delta-it.lu",
     "site": "https://www.wiges.lu/",
-    "description": "Entreprise de services informatiques à Mamer.",
-    "source": "OpenStreetMap",
-    "osm": "node/6181125300"
+    "description": "Delta Information Technologies est l'entreprise luxembourgeoise qui propose Wiges, un logiciel de gestion intégré (ERP). Il réunit les contacts clients, les stocks, les achats et le planning du personnel.\n\nLe logiciel s'adresse aux entreprises et aux administrations publiques, avec des solutions pour les communes, le bâtiment, l'horeca et les ressources humaines. La société indique plus de 25 ans d'expérience et plus de 200 clients au Luxembourg et en Belgique.",
+    "source": "Rédaction",
+    "osm": "node/6181125300",
+    "titre_seo": "Delta Information Technologies (Wiges), Luxembourg",
+    "desc_seo": "Delta Information Technologies, éditeur du logiciel de gestion Wiges au Luxembourg : activité, téléphone, e-mail et site web."
   },
   {
     "nom": "DeLux Miwwel",
@@ -11658,10 +11691,12 @@
     "code_postal": "L-4071",
     "telephone": "+352 26 17 50 68",
     "site": "https://www.doctena.lu/fr/specialite/medecin-generaliste/camille-leveque-725703",
-    "description": "Médecin généraliste à Esch-sur-Alzette.",
-    "source": "OpenStreetMap",
+    "description": "Le Dr Camille Leveque est médecin généraliste au 42, rue Guillaume Capus, à Esch-sur-Alzette. Les rendez-vous se prennent en ligne ; le téléphone est réservé aux demandes urgentes quand aucun créneau n'est disponible.\n\nLe cabinet reçoit aussi de nouveaux patients. La page de réservation distingue la consultation courte (un seul motif urgent), la consultation longue (suivi ou plusieurs motifs), les vaccins des enfants de moins de 2 ans, les certificats et le dépistage du cancer du col de l'utérus. À partir de janvier 2027, les rendez-vous passeront par le site Ubiclic.",
+    "source": "Rédaction",
     "osm": "node/13440178858",
-    "horaires": "Lun-Jeu 08:00-17:00 ; Ven 08:00-12:00"
+    "horaires": "Lun 08:30-19:00 ; Mar 08:20-19:00 ; Mer-Jeu 08:30-19:00 ; Ven 08:20-13:00",
+    "titre_seo": "Dr Camille Leveque, généraliste à Esch-sur-Alzette",
+    "desc_seo": "Cabinet du Dr Camille Leveque, 42 rue Guillaume Capus à Esch-sur-Alzette : horaires, téléphone et prise de rendez-vous en ligne."
   },
   {
     "nom": "Dodo",
@@ -11925,18 +11960,19 @@
     "osm": "node/6112566816"
   },
   {
-    "nom": "Dr Ivantu Mihai",
+    "nom": "Dr Mihai Ivantu",
     "groupe": "sante",
     "metier": "medecin-specialiste",
-    "ville": "Junglinster",
-    "adresse": "14 Rue Hiehl",
-    "code_postal": "L-6131",
+    "ville": "Gonderange",
+    "adresse": "59 Rue de Wormeldange",
+    "code_postal": "L-6180",
     "telephone": "+352 26 78 01 32",
     "email": "info@dr-ivantu.lu",
-    "site": "https://cabinet-medical-dr-mihai-ivantu.business.site/",
-    "description": "Médecin spécialiste à Junglinster.",
-    "source": "OpenStreetMap",
-    "osm": "node/9163466325"
+    "description": "Le Dr Mihai Ivantu est médecin spécialiste en médecine interne et en cardiologie. Son cabinet se trouve au 59, rue de Wormeldange, à Gonderange, dans la commune de Junglinster. La cardiologie est la spécialité qui s'occupe du cœur et des vaisseaux ; la médecine interne suit les maladies de l'adulte dans leur ensemble. Le cabinet est joignable par téléphone et par e-mail.",
+    "source": "Rédaction",
+    "slug": "dr-ivantu-mihai-junglinster",
+    "titre_seo": "Dr Mihai Ivantu, cardiologue à Gonderange",
+    "desc_seo": "Cabinet du Dr Mihai Ivantu, médecine interne et cardiologie, 59 rue de Wormeldange à Gonderange, près de Junglinster : téléphone, e-mail."
   },
   {
     "nom": "Dr Lech",
@@ -20230,12 +20266,14 @@
     "ville": "Soleuvre",
     "adresse": "7A Um Woeller",
     "code_postal": "L-4410",
-    "telephone": "+352521045",
+    "telephone": "+352 52 10 45",
     "site": "https://laera.lu/",
-    "description": "Plombier à Soleuvre.",
-    "source": "OpenStreetMap",
+    "description": "LAERA est une entreprise de chauffage et de sanitaire fondée en 1996 et installée au 7A, Um Woeller, à Soleuvre. Ses activités : le chauffage central, le sanitaire, le carrelage et les énergies renouvelables. Elle est joignable par téléphone du lundi au vendredi.",
+    "source": "Rédaction",
     "osm": "way/247922476",
-    "horaires": "Lun-Ven 08:00-17:30"
+    "horaires": "Lun-Ven 08:00-17:30",
+    "titre_seo": "LAERA Soleuvre : chauffage, sanitaire, carrelage",
+    "desc_seo": "Entreprise de chauffage et de sanitaire à Soleuvre, zone Um Woeller : activités, horaires, téléphone, site web et itinéraire."
   },
   {
     "nom": "Laia Guinovart",
@@ -26486,10 +26524,12 @@
     "code_postal": "L-3781",
     "telephone": "+352 26 56 19 19",
     "site": "https://www.pharmacie.lu/pharmacie/pharmacie-de-kayl/",
-    "description": "Pharmacie à Tétange.",
-    "source": "OpenStreetMap",
+    "description": "La Pharmacie de Kayl se trouve à Tétange, au 31, rue Neuve, dans la commune de Kayl. Elle est ouverte du lundi au vendredi, avec une pause de 12 h à 14 h, et fermée le samedi. Le week-end et la nuit, la pharmacie de garde est indiquée sur pharmacie.lu.",
+    "source": "Rédaction",
     "osm": "node/5966423754",
-    "horaires": "Lun-Ven 08:30-12:00, 14:00-18:30"
+    "horaires": "Lun-Ven 08:30-12:00, 14:00-18:30 ; Sam-Dim fermé",
+    "titre_seo": "Pharmacie de Kayl à Tétange : horaires, téléphone",
+    "desc_seo": "La Pharmacie de Kayl se trouve au 31 rue Neuve à Tétange : horaires de la semaine, fermeture le samedi, téléphone et itinéraire."
   },
   {
     "nom": "Pharmacie de Kehlen",
@@ -26626,10 +26666,12 @@
     "code_postal": "L-3730",
     "telephone": "+352 56 51 15",
     "site": "https://www.pharmacie.lu/pharmacie/pharmacie-de-rumelange/",
-    "description": "Pharmacie à Rumelange.",
-    "source": "OpenStreetMap",
+    "description": "La Pharmacie de Rumelange se trouve au 33, Grand-Rue, dans le sud du Luxembourg. Elle ouvre du lundi au vendredi, ainsi que le samedi matin de 8 h 30 à 12 h 30. En dehors de ces heures, la pharmacie de garde est indiquée sur pharmacie.lu.",
+    "source": "Rédaction",
     "osm": "node/1480039320",
-    "horaires": "Lun-Ven 08:30-12:30, 13:30-18:30"
+    "horaires": "Lun-Ven 08:30-18:00 ; Sam 08:30-12:30",
+    "titre_seo": "Pharmacie de Rumelange : horaires et téléphone",
+    "desc_seo": "Pharmacie de Rumelange, 33 Grand-Rue : horaires en semaine et le samedi matin, téléphone et itinéraire."
   },
   {
     "nom": "Pharmacie de Steinfort",
@@ -33317,7 +33359,7 @@
     "osm": "way/827484375"
   },
   {
-    "nom": "Umani - Concious Concept Store",
+    "nom": "Umani – Conscious Concept Store",
     "groupe": "commerces",
     "metier": "mode",
     "ville": "Luxembourg",
@@ -33325,10 +33367,13 @@
     "code_postal": "L-1841",
     "telephone": "+352 26683779",
     "site": "https://www.umani.life/",
-    "horaires": "Dim-Lun 14:00-18:00 ; Mar-Sam 10:00-18:00",
-    "description": "Magasin de mode à Luxembourg.",
-    "source": "OpenStreetMap",
-    "osm": "node/14321942254"
+    "horaires": "Mar-Sam 09:30-18:00 ; Dim-Lun 14:00-18:00",
+    "description": "Umani est un concept store de Luxembourg-Ville, au 3, rue du Palais de Justice. La boutique vend des vêtements, des accessoires et des soins de marques engagées, souvent certifiées B Corp, ainsi que de la décoration, de la papeterie et de l'épicerie fine.\n\nElle a aussi un coffee shop, avec cafés de spécialité et jus artisanaux. Des ateliers y sont organisés, par exemple de méditation ou d'aromathérapie, et l'espace se loue pour des événements privés.",
+    "source": "Rédaction",
+    "osm": "node/14321942254",
+    "slug": "umani-concious-concept-store-luxembourg",
+    "titre_seo": "Umani Luxembourg : concept store et coffee shop",
+    "desc_seo": "Umani, 3 rue du Palais de Justice à Luxembourg-Ville : mode, soins, décoration et coffee shop. Horaires, téléphone et itinéraire."
   },
   {
     "nom": "UMI Bistro",
