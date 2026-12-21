@@ -323,5 +323,95 @@
       ]
     ],
     "verifie": "2026-12-21"
+  },
+  "bgl": {
+    "nom": "BGL BNP Paribas",
+    "lien": "Toutes les agences BGL BNP Paribas au Luxembourg",
+    "h2_magasins": "Les agences BGL BNP Paribas, ville par ville",
+    "intro_magasins": "Chaque nom ouvre la fiche de l'agence, avec l'adresse, la carte et l'itinéraire. Pour les horaires et les services, vérifiez sur bgl.lu avant de vous déplacer.",
+    "sections": [
+      {
+        "titre": "Pas d'agence BGL BNP Paribas dans votre localité ?",
+        "paragraphes": [
+          "Voici l'agence de cette liste la plus proche de quelques localités. Les distances sont à vol d'oiseau ; comptez un peu plus par la route."
+        ],
+        "proches": [
+          "Bereldange",
+          "Clervaux",
+          "Wasserbillig",
+          "Vianden",
+          "Larochette",
+          "Rumelange",
+          "Sandweiler"
+        ]
+      }
+    ],
+    "sources": [
+      [
+        "BGL BNP Paribas, localisateur d'agences",
+        "https://www.bgl.lu/fr/particuliers/contact/localisateur-agences.html"
+      ]
+    ],
+    "verifie": "2026-12-21"
+  },
+  "bil": {
+    "nom": "BIL",
+    "lien": "Toutes les agences BIL au Luxembourg",
+    "h2_magasins": "Les agences BIL, ville par ville",
+    "intro_magasins": "Chaque nom ouvre la fiche de l'agence, avec l'adresse, la carte et l'itinéraire. Pour les horaires et les services, vérifiez sur bil.com avant de vous déplacer.",
+    "sections": [
+      {
+        "titre": "Pas d'agence BIL dans votre localité ?",
+        "paragraphes": [
+          "Voici l'agence de cette liste la plus proche de quelques localités. Les distances sont à vol d'oiseau ; comptez un peu plus par la route."
+        ],
+        "proches": [
+          "Bereldange",
+          "Clervaux",
+          "Wasserbillig",
+          "Vianden",
+          "Larochette",
+          "Rumelange",
+          "Sandweiler"
+        ]
+      }
+    ],
+    "sources": [
+      [
+        "BIL, agences et distributeurs",
+        "https://www.bil.com/en/help-and-contact.html"
+      ]
+    ],
+    "verifie": "2026-12-21"
+  },
+  "raiffeisen": {
+    "nom": "Raiffeisen",
+    "lien": "Toutes les agences Raiffeisen au Luxembourg",
+    "h2_magasins": "Les agences Raiffeisen, ville par ville",
+    "intro_magasins": "Chaque nom ouvre la fiche de l'agence, avec l'adresse, la carte et l'itinéraire. Pour les horaires et les services, vérifiez sur raiffeisen.lu avant de vous déplacer.",
+    "sections": [
+      {
+        "titre": "Pas d'agence Raiffeisen dans votre localité ?",
+        "paragraphes": [
+          "Voici l'agence de cette liste la plus proche de quelques localités. Les distances sont à vol d'oiseau ; comptez un peu plus par la route."
+        ],
+        "proches": [
+          "Bereldange",
+          "Clervaux",
+          "Wasserbillig",
+          "Vianden",
+          "Larochette",
+          "Rumelange",
+          "Sandweiler"
+        ]
+      }
+    ],
+    "sources": [
+      [
+        "Raiffeisen, agences et distributeurs",
+        "https://www.raiffeisen.lu/en/services/branches-and-atms"
+      ]
+    ],
+    "verifie": "2026-12-21"
   }
 }
