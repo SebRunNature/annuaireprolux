@@ -275,5 +275,53 @@
       ]
     ],
     "verifie": "2026-12-21"
+  },
+  "axa": {
+    "nom": "AXA",
+    "lien": "Toutes les agences AXA au Luxembourg",
+    "h2_magasins": "Les agences AXA, ville par ville",
+    "intro_magasins": "Chaque nom ouvre la fiche de l'agence, avec l'adresse, la carte et l'itinéraire. Contactez l'agence avant de vous déplacer : les horaires et les rendez-vous varient.",
+    "sections": [
+      {
+        "titre": "Pas d'agence AXA dans votre localité ?",
+        "paragraphes": [
+          "Voici l'agence de cette liste la plus proche de quelques localités. Les distances sont à vol d'oiseau ; comptez un peu plus par la route."
+        ],
+        "proches": [
+          "Walferdange",
+          "Clervaux",
+          "Echternach",
+          "Remich",
+          "Vianden",
+          "Redange",
+          "Sandweiler"
+        ]
+      }
+    ],
+    "sources": [
+      [
+        "AXA Luxembourg, liste des agences",
+        "https://axa.lu/en/agents"
+      ],
+      [
+        "AXA, agence de Mersch",
+        "https://axa.lu/en/agency-mersch"
+      ]
+    ],
+    "verifie": "2026-12-21"
+  },
+  "foyer": {
+    "nom": "Foyer",
+    "lien": "Les agences Foyer de l'annuaire",
+    "h2_magasins": "Les agences Foyer de l'annuaire",
+    "intro_magasins": "Chaque nom ouvre la fiche de l'agence, avec l'adresse, la carte et l'itinéraire. Cette liste n'est pas le réseau complet : la recherche officielle se trouve sur foyer.lu.",
+    "sections": [],
+    "sources": [
+      [
+        "Foyer, trouver un agent",
+        "https://www.foyer.lu/fr/agents-assurance"
+      ]
+    ],
+    "verifie": "2026-12-21"
   }
 }
