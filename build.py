@@ -440,7 +440,7 @@ def lien_page_enseigne(e):
         return ""
     nom = ENSEIGNES[e["enseigne_magasin"]]["nom"]
     return (f'<p class="v2-enseigne"><a href="{url("/entreprise/" + p["slug"] + "/")}">'
-            f'Tous les magasins {esc(nom)} au Luxembourg →</a></p>')
+            f'{esc(ENSEIGNES[e["enseigne_magasin"]].get("lien") or f"Tous les magasins {nom} au Luxembourg")} →</a></p>')
 
 
 def texte_lien(p):

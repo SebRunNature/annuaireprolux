@@ -235,5 +235,45 @@
       ]
     ],
     "verifie": "2026-12-21"
+  },
+  "spuerkeess": {
+    "nom": "Spuerkeess",
+    "lien": "Toutes les agences Spuerkeess au Luxembourg",
+    "h2_magasins": "Les agences Spuerkeess, ville par ville",
+    "intro_magasins": "Chaque nom ouvre la fiche de l'agence, avec l'adresse, la carte et l'itinéraire. Pour les horaires, les services sur place et les rendez-vous, vérifiez sur spuerkeess.lu avant de vous déplacer.",
+    "sections": [
+      {
+        "titre": "Pas d'agence dans votre localité ?",
+        "paragraphes": [
+          "Voici l'agence de cette liste la plus proche de quelques localités. Les distances sont à vol d'oiseau ; comptez un peu plus par la route."
+        ],
+        "proches": [
+          "Bereldange",
+          "Clervaux",
+          "Remich",
+          "Wasserbillig",
+          "Vianden",
+          "Larochette",
+          "Rumelange"
+        ]
+      },
+      {
+        "titre": "Prendre rendez-vous",
+        "paragraphes": [
+          "La Spuerkeess propose un outil de prise de rendez-vous en ligne, dans lequel on choisit son agence. Certaines agences de la liste se trouvent dans une institution (B.E.I., Cour de Justice) ou sur un site comme celui de la NSPA à Capellen : renseignez-vous sur les conditions d'accès avant de vous y rendre."
+        ]
+      }
+    ],
+    "sources": [
+      [
+        "Spuerkeess, prise de rendez-vous",
+        "https://www.spuerkeess.lu/en/private-customers/tools/make-an-appointment/"
+      ],
+      [
+        "Spuerkeess, plan d'accès aux bâtiments",
+        "https://www.spuerkeess.lu/fileadmin/mediatheque/documents/Depliants/Localisation_09.2026.pdf"
+      ]
+    ],
+    "verifie": "2026-12-21"
   }
 }
