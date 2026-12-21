@@ -36,9 +36,9 @@ C'est l'argument qu'on entend le plus souvent, et c'est celui qu'il faut manier 
 - Privilégiez des plateformes connues et locales, plutôt que de multiplier les inscriptions partout.
 - Choisissez une catégorie précise, pas trop générale.
 - Vérifiez que les informations affichées sont correctes, puis revenez les contrôler de temps en temps.
-- Soignez la fiche : coordonnées complètes, courte description, horaires. Une fiche vide ne sert à personne.
+- Soignez la fiche : coordonnées complètes, courte description, horaires. Une fiche vide ne sert à personne. Pour le texte, voyez [ce qu'il faut mettre dans la description de votre entreprise](/blog/decrire-son-entreprise-dans-un-annuaire-que-mettre/).
 - Méfiez-vous des annuaires de faible qualité : ils ne servent pas votre image, et Google ne les apprécie pas.
 
 ## En résumé
 
-Une inscription est utile quand elle est soignée, locale et sur une plateforme sérieuse. Elle ne remplace pas un site ni une fiche Google, et elle ne garantit ni clients ni classement. Si vous voulez voir ce que cela donne, vous pouvez [ajouter votre entreprise gratuitement](/ajouter/) dans l'annuaire, ou lire comment fonctionne la [mise en avant d'une fiche](/visibilite/), qui est une offre payante.
+Une inscription est utile quand elle est soignée, locale et sur une plateforme sérieuse. Elle ne remplace pas un site ni une fiche Google, et elle ne garantit ni clients ni classement. Pour passer à la pratique, suivez [le mode d'emploi de l'inscription sur un annuaire professionnel au Luxembourg](/blog/inscrire-son-entreprise-annuaire-professionnel-luxembourg/). Si vous voulez voir ce que cela donne, vous pouvez [ajouter votre entreprise gratuitement](/ajouter/) dans l'annuaire, ou lire comment fonctionne la [mise en avant d'une fiche](/visibilite/), qui est une offre payante.

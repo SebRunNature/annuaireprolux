@@ -19,7 +19,7 @@ En France, tout constructeur professionnel doit souscrire une assurance de respo
 
 Sont visés les dommages qui compromettent la solidité de l'ouvrage ou le rendent impropre à son usage : un défaut d'étanchéité, une toiture qui se fissure de façon importante, un glissement de terrain. Ne pas être assuré est un délit, puni de six mois d'emprisonnement et/ou de 75 000 € d'amende selon la même source.
 
-C'est aussi un argument commercial. Un client qui voit une attestation d'assurance décennale à jour sait qu'en cas de malfaçon, quelqu'un paiera la réparation.
+C'est aussi un argument commercial. Un client qui voit une attestation d'assurance décennale à jour sait qu'en cas de malfaçon, quelqu'un paiera la réparation. C'est d'ailleurs l'un des points à vérifier avant de [rénover un appartement](/blog/renover-un-appartement-ce-qui-change/).
 
 ## Comparer plusieurs devis, pas un seul
 

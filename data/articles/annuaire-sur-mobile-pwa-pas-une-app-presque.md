@@ -49,7 +49,7 @@ Ce n'est pas une application développée à part. Nous n'avons pas activé de n
 
 D'autres annuaires passent par les magasins d'applications. Editus.lu, par exemple, propose une application gratuite sur l'[App Store](https://apps.apple.com/lu/app/editus-lu/id464143974) comme sur [Google Play](https://play.google.com/store/apps/details?id=lu.pragma.editus). C'est un autre choix technique. Nous avons préféré garder un seul site, sans seconde application à maintenir.
 
-Le comparateur de promotions moinscher.lu, présenté dans [un autre article du blog](/blog/moinscher-lu-comparateur-promotions-luxembourg/), fonctionne déjà de cette façon.
+Le comparateur de promotions moinscher.lu, présenté dans [notre article sur ce comparateur de promos](/blog/moinscher-lu-comparateur-promotions-luxembourg/), fonctionne déjà de cette façon.
 
 ## À essayer
 

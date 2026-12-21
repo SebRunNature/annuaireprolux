@@ -23,7 +23,8 @@
       {
         "titre": "Ce qu'on trouve en magasin",
         "paragraphes": [
-          "Lidl annonce 2 700 références, dont 360 propres au Luxembourg et une centaine de produits locaux (Luxlait, Cobolux, Grosbusch, Moulins de Kleinbettingen ou Panelux, par exemple). Le Scan & Go, qui permet de scanner ses articles avec son téléphone pendant les courses, fonctionne dans les 13 magasins depuis décembre 2026."
+          "Lidl annonce 2 700 références, dont 360 propres au Luxembourg et une centaine de produits locaux (Luxlait, Cobolux, Grosbusch, Moulins de Kleinbettingen ou Panelux, par exemple). Le Scan & Go, qui permet de scanner ses articles avec son téléphone pendant les courses, fonctionne dans les 13 magasins depuis décembre 2026.",
+          ["Lidl fait aussi partie des cinq enseignes suivies par moinscher.lu, un site édité, comme cet annuaire, par Agence R-P Visibility. Notre article explique ", "comment fonctionne ce comparateur de promotions", "/blog/moinscher-lu-comparateur-promotions-luxembourg/", "."]
         ]
       }
     ],

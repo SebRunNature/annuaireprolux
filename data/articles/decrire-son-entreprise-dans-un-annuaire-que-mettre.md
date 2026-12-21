@@ -62,4 +62,4 @@ Le texte peut varier d'un annuaire à l'autre, mais pas les informations : même
 
 **Dois-je indiquer mes prix ?** Seulement s'ils sont exacts et à jour. Sinon, laissez-les pour votre site ou pour le devis.
 
-Pour ajouter votre entreprise, c'est [ici](/ajouter/), gratuitement.
+Vous pouvez [ajouter votre entreprise à l'annuaire](/ajouter/), gratuitement.

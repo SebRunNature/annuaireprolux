@@ -39,7 +39,7 @@ Côté ordre, la logique est la même qu'ailleurs : les interventions les plus l
 
 ## Le devis et l'assurance
 
-Demandez plusieurs devis écrits et comparez ce qu'ils contiennent, pas seulement le total : travaux inclus, évacuation des gravats, protections des parties communes, délais. Vérifiez aussi que l'entreprise est assurée. Les travaux qui touchent à la solidité ou à l'usage du logement relèvent de la garantie décennale, d'une durée de dix ans après la réception des travaux, comme l'indique [Service-Public](https://www.service-public.gouv.fr/particuliers/vosdroits/F2034). Demandez l'attestation avant de signer.
+Demandez plusieurs devis écrits et comparez ce qu'ils contiennent, pas seulement le total : travaux inclus, évacuation des gravats, protections des parties communes, délais. Vérifiez aussi que l'entreprise est assurée. Les travaux qui touchent à la solidité ou à l'usage du logement relèvent de la garantie décennale, d'une durée de dix ans après la réception des travaux, comme l'indique [Service-Public](https://www.service-public.gouv.fr/particuliers/vosdroits/F2034). Demandez l'attestation avant de signer. Notre article sur [l'assurance décennale et ce qu'il faut regarder dans un devis](/blog/assurance-decennale-que-regarder-dans-un-devis/) explique le sujet côté artisan.
 
 Si vous cherchez des artisans côté Luxembourg, la catégorie [Bâtiment](/categorie/batiment/) de l'annuaire est là pour ça. Dans tous les cas, le prix ne doit pas être le seul critère : l'assurance et la clarté du devis comptent autant.
 

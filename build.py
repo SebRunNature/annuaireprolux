@@ -443,6 +443,20 @@ def lien_page_enseigne(e):
             f'Tous les magasins {esc(nom)} au Luxembourg →</a></p>')
 
 
+def texte_lien(p):
+    """Paragraphe : texte simple, ou [avant, texte du lien, adresse interne, après] pour y placer un lien interne."""
+    if isinstance(p, str):
+        return esc(p)
+    avant, texte, chemin, apres = p
+    return f'{esc(avant)}<a href="{url(chemin)}">{esc(texte)}</a>{esc(apres)}'
+
+
+# Article du blog à signaler sous la liste d'un métier (clé "groupe/metier") ; un article sponsorisé est annoncé comme tel
+ARTICLE_METIER = {
+    "sante/dentiste": ["À lire sur le blog : ", "urgence dentaire au Luxembourg, quand et qui appeler", "/blog/urgence-dentaire-luxembourg-quand-et-qui-appeler/", " (article sponsorisé)."],
+}
+
+
 def corps_enseigne(e):
     """Contenu propre à la page d'une enseigne : ses magasins, les ouvertures annoncées, puis les textes et leurs sources."""
     cle = e.get("page_enseigne")
@@ -463,7 +477,7 @@ def corps_enseigne(e):
             a = min(mags, key=lambda m: _distance(v, m.get("ville_carte") or m["ville"]))
             km = f'{_distance(v, a.get("ville_carte") or a["ville"]):.1f}'.replace(".", ",")
             proches += f"<li><b>{esc(v)}</b> : {lien(a, esc(a['nom']))}, à environ {km} km</li>"
-        blocs += (f'<section><h2>{esc(s["titre"])}</h2>' + "".join(f"<p>{esc(p)}</p>" for p in s["paragraphes"])
+        blocs += (f'<section><h2>{esc(s["titre"])}</h2>' + "".join(f"<p>{texte_lien(p)}</p>" for p in s["paragraphes"])
                   + (f'<ul class="ens-proches">{proches}</ul>' if proches else "") + "</section>")
     src = " · ".join(f'<a href="{esc(u)}" rel="nofollow noopener" target="_blank">{esc(n)}</a>' for n, u in t["sources"])
     return f'{h}<div class="ens-texte">{blocs}<p class="ens-src">Informations vérifiées le {date_fr(t["verifie"])}. Sources : {src}.</p></div>'
@@ -1572,6 +1586,8 @@ def build():
         ch = f"/categorie/{g}/{m}/"
         urls.append(ch)
         faq_m, ld_m = faq_bloc([{"plombier": FAQ_PLOMBIER, "electricien": FAQ_ELECTRICIEN}[m]] if g == "batiment" and m in ("plombier", "electricien") else [])
+        if f"{g}/{m}" in ARTICLE_METIER:
+            faq_m += f'<p>{texte_lien(ARTICLE_METIER[f"{g}/{m}"])}</p>'
         bas_m = f'<section class="bas-page">{faq_m}</section>' if faq_m else ""
         lib = GROUPES[g]["metiers"][m]
         perso = intros.get(f"{g}/{m}", {})

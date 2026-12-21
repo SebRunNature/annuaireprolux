@@ -27,7 +27,7 @@ Si votre site n'existe pas encore, c'est le bon moment d'y penser : la technique
 
 ## Le contenu et les liens
 
-Les textes comptent beaucoup. Ils doivent être clairs, utiles et écrits pour vos clients, dans les langues que vous utilisez avec eux. Les liens d'autres sites vers le vôtre jouent aussi un rôle, mais ils se gagnent par du contenu utile et des mentions réelles. Méfiez-vous de toute agence qui vous promet une position précise sur Google : personne ne peut la garantir.
+Les textes comptent beaucoup. Ils doivent être clairs, utiles et écrits pour vos clients, dans les langues que vous utilisez avec eux. Les liens d'autres sites vers le vôtre jouent aussi un rôle, mais ils se gagnent par du contenu utile et des mentions réelles. Méfiez-vous de toute agence qui vous promet une position précise sur Google : personne ne peut la garantir. Pour les délais, lisez [quand attendre les premiers effets du référencement](/blog/referencement-premiers-resultats-une-ou-deux-semaines/).
 
 ## Moteurs de recherche et IA : ce qui change, et ce qui ne change pas
 
