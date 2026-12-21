@@ -833,3 +833,25 @@ body { overflow-x: clip; } /* les cartes qui glissent depuis les côtés ne cré
 .ens-texte .ens-src{margin:22px 0 0;padding-top:14px;border-top:1px solid #edf2ef;font-size:.82rem;color:#5b7468;max-width:none}
 @media (max-width:860px){.ens-liste{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.ens-liste{grid-template-columns:1fr}.ens-proches{columns:1}}
+
+/* Menu en couleur (21 déc. 2026) : bande verte pleine largeur sous la rangée du logo, qui reste blanche ; même vert dans le menu replié */
+.top .wrap{padding-bottom:0;row-gap:10px}
+.top nav{padding:7px 0;border-top:0;background:#1b6144;box-shadow:0 0 0 100vmax #1b6144;clip-path:inset(0 -100vmax)}
+.top nav a,.hinv label{color:#fff}
+.top nav a:hover{background:rgba(255,255,255,.14);color:#fff}
+.top nav a.blog{background:rgba(255,255,255,.16);color:#fff}
+.top nav a.blog:hover{background:rgba(255,255,255,.26)}
+.top nav .nav-boost .ico-nav{color:#f6b878}
+.top nav a:focus-visible{outline-color:#f6b878;outline-offset:-2px}
+.hinv input{background:#fff;border-color:transparent;color:#0f172a}
+.hinv input::placeholder{color:#5b6b7d;opacity:1}
+.hinv input:focus{border-color:#f6b878;box-shadow:0 0 0 3px rgba(246,184,120,.4)}
+@media (max-width:1179px){
+  .top{border-bottom:4px solid #1b6144}
+  .top .wrap{padding-bottom:10px}
+  .top.menu-ouvert .wrap{padding-bottom:0}
+  .top nav a{padding:12px 8px;border-top:0;border-bottom:1px solid rgba(255,255,255,.18)}
+  .top nav a.blog{padding:12px 8px;background:none}
+  .hinv{margin:10px 0 8px;padding:0 8px}
+  .hinv button{right:12px}
+}
