@@ -813,3 +813,23 @@ body { overflow-x: clip; } /* les cartes qui glissent depuis les côtés ne cré
 .encart-invite .of-num{color:var(--accent)}
 .encart-invite .invite-pays{color:#334155}
 .encart-invite .btn-of{margin-top:6px}
+
+/* Page d'enseigne : liste des magasins et textes */
+.v2-enseigne{margin:14px 0 0;text-align:left}
+.v2-enseigne a{font-weight:700}
+.ens-mags,.ens-texte{margin:0 0 28px;padding:22px 24px;border-radius:18px;background:#fff;border:1px solid #e3ebe7;box-shadow:var(--v2-ombre)}
+.ens-mags p,.ens-texte p,.ens-mags li,.ens-texte li{text-align:left;hyphens:manual;line-height:1.6}
+.ens-mags p,.ens-texte p{margin:0 0 12px;max-width:75ch}
+.ens-mags h3{margin:20px 0 8px;font-size:1rem;color:#14472f}
+.ens-liste{list-style:none;margin:0;padding:0;display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.ens-liste a{display:flex;flex-direction:column;gap:3px;height:100%;box-sizing:border-box;padding:14px;border:1px solid #e3ebe7;border-radius:12px;background:#fafcfb;color:#3d5348;text-decoration:none;transition:border-color .2s,background .2s}
+.ens-liste a:hover{border-color:#21724e;background:#fff}
+.ens-liste b{color:#14472f}
+.ens-liste span{font-size:.9rem}
+.ens-liste small{font-size:.82rem;color:#5b7468}
+.ens-venir,.ens-proches{margin:0;padding-left:20px}
+.ens-proches{columns:2;column-gap:32px}
+.ens-texte section+section{margin-top:24px}
+.ens-texte .ens-src{margin:22px 0 0;padding-top:14px;border-top:1px solid #edf2ef;font-size:.82rem;color:#5b7468;max-width:none}
+@media (max-width:860px){.ens-liste{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.ens-liste{grid-template-columns:1fr}.ens-proches{columns:1}}

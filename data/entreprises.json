@@ -21143,15 +21143,20 @@
     "osm": "node/2888660479"
   },
   {
-    "nom": "Lidl",
+    "nom": "Lidl Luxembourg",
     "groupe": "commerces",
     "metier": "alimentation",
     "ville": "Luxembourg",
     "site": "https://www.lidl.lu/",
-    "description": "Commerce d'alimentation, enseigne présente dans plusieurs localités du Luxembourg.",
+    "description": "Lidl compte 13 magasins au Luxembourg, de Dudelange au sud jusqu'à Huldange, près de Troisvierges, au nord. Retrouvez ici l'adresse de chaque magasin, ce que l'on sait de sa taille et de son parking, et le Lidl le plus proche si votre localité n'en a pas.",
     "source": "OpenStreetMap",
     "enseigne": "e:lidl",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "slug": "lidl-luxembourg",
+    "page_enseigne": "lidl",
+    "index": true,
+    "titre_seo": "Lidl Luxembourg : tous les magasins et leurs adresses",
+    "desc_seo": "Où trouver un Lidl au Luxembourg ? Les magasins ville par ville : adresse, itinéraire, parking, page officielle, et les ouvertures annoncées pour 2027."
   },
   {
     "nom": "Lies & Iess",
@@ -35341,7 +35346,9 @@
     "index": true,
     "titre_seo": "Lidl Beggen : adresse du magasin, 182 rue de Beggen",
     "desc_seo": "Le Lidl de Luxembourg-Beggen, près de Bereldange et Walferdange : adresse, itinéraire, page officielle du magasin et comparateur de promos.",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "1 285 m² · ouvert en avril 2016",
+    "ville_carte": "Beggen"
   },
   {
     "nom": "Lidl Strassen",
@@ -35351,10 +35358,11 @@
     "adresse": "9 Route d'Arlon",
     "code_postal": "L-8030",
     "site": "https://www.lidl.lu/s/fr-LU/magasins/strassen/route-d-arlon-9/",
-    "description": "Supermarché Lidl situé route d'Arlon, à Strassen, à l'ouest de Luxembourg-Ville. Ses horaires d'ouverture sont indiqués sur la page du magasin, sur lidl.lu.",
+    "description": "Le Lidl de Strassen se trouve au 9, route d'Arlon, à l'ouest de Luxembourg-Ville. Ouvert le 17 février 2016, c'était le huitième magasin de l'enseigne au Luxembourg, deux mois avant celui de Beggen. La surface de vente, d'environ 1 000 m², est à l'étage. À l'ouverture, Lidl annonçait 70 places de parking, en partie sous le magasin. Les horaires d'ouverture sont indiqués sur la page du magasin, sur lidl.lu.",
     "source": "Rédaction",
     "enseigne_magasin": "lidl",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "1 000 m² · 70 places · ouvert en février 2016"
   },
   {
     "nom": "Lidl Bertrange",
@@ -35364,10 +35372,12 @@
     "adresse": "28 Rue de l'Industrie",
     "code_postal": "L-8069",
     "site": "https://www.lidl.lu/s/fr-LU/magasins/bertrange/rue-de-l-industrie-28/",
-    "description": "Supermarché Lidl de Bertrange, installé rue de l'Industrie. Ses horaires d'ouverture sont indiqués sur la page du magasin, sur lidl.lu.",
+    "description": "Supermarché Lidl de Bertrange, au 28, rue de l'Industrie. Il a ouvert en 2005, quatre ans après le premier Lidl du pays. Les horaires d'ouverture sont indiqués sur la page du magasin, sur lidl.lu.",
     "source": "Rédaction",
     "enseigne_magasin": "lidl",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "index": false,
+    "faits_magasin": "ouvert en 2005"
   },
   {
     "nom": "Lidl Windhof",
@@ -35377,10 +35387,11 @@
     "adresse": "7 Rue d'Arlon",
     "code_postal": "L-8399",
     "site": "https://www.lidl.lu/s/fr-LU/magasins/koerich/rue-d-arlon-7/",
-    "description": "Supermarché Lidl de Windhof (commune de Koerich), rue d'Arlon, près de la frontière belge. Ses horaires d'ouverture sont indiqués sur la page du magasin, sur lidl.lu.",
+    "description": "Le Lidl de Windhof (commune de Koerich) se trouve rue d'Arlon, en face du siège de Cactus et près de la frontière belge. Il a ouvert le 14 décembre 2022, une semaine après celui de Dudelange. À l'ouverture, Lidl annonçait 1 415 m² de surface de vente, 108 places de parking, deux bornes de recharge pour voitures et une pour vélos, avec environ 450 panneaux solaires prévus sur le toit. Les horaires d'ouverture sont indiqués sur la page du magasin, sur lidl.lu.",
     "source": "Rédaction",
     "enseigne_magasin": "lidl",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "1 415 m² · 108 places · ouvert en décembre 2022"
   },
   {
     "nom": "Lidl Mersch",
@@ -35390,10 +35401,11 @@
     "adresse": "6 Rue Edouard Kraus",
     "code_postal": "L-7525",
     "site": "https://www.lidl.lu/s/fr-LU/magasins/mersch/rue-edouard-kraus-6/",
-    "description": "Supermarché Lidl de Mersch, au centre du pays, rue Edouard Kraus. Ses horaires d'ouverture sont indiqués sur la page du magasin, sur lidl.lu.",
+    "description": "Le Lidl de Mersch, rue Edouard Kraus, dessert le centre du pays. L'enseigne est présente à Mersch depuis 2009 ; le magasin actuel, inauguré le 26 février 2025, est passé de 902 à environ 1 700 m² de surface de vente. Le parking compte 127 places (81 auparavant) et 17 bornes de recharge pour voitures électriques. Le magasin dispose de huit caisses automatiques. Les horaires d'ouverture sont indiqués sur la page du magasin, sur lidl.lu.",
     "source": "Rédaction",
     "enseigne_magasin": "lidl",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "1 700 m² · 127 places · 17 bornes de recharge"
   },
   {
     "nom": "Lidl Differdange",
@@ -35403,10 +35415,11 @@
     "adresse": "170 Rue de Soleuvre",
     "code_postal": "L-4670",
     "site": "https://www.lidl.lu/s/fr-LU/magasins/",
-    "description": "Supermarché Lidl de Differdange, dans le sud du pays, rue de Soleuvre. Ses horaires d'ouverture se trouvent dans la recherche de magasins de lidl.lu.",
+    "description": "C'est à Differdange, rue de Soleuvre, que Lidl a ouvert son tout premier magasin au Luxembourg, le 5 septembre 2001. Entièrement rénové, il a rouvert le 14 octobre 2020 : la surface de vente est passée de 650 à 1 428 m² et le parking de 75 à 141 places. Deux voitures électriques et six vélos peuvent s'y recharger, selon l'annonce de la réouverture. Les horaires d'ouverture se trouvent dans la recherche de magasins de lidl.lu.",
     "source": "Rédaction",
     "enseigne_magasin": "lidl",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "1 428 m² · 141 places · ouvert en 2001"
   },
   {
     "nom": "Lidl Dudelange",
@@ -35416,10 +35429,11 @@
     "adresse": "241 Route de Luxembourg",
     "code_postal": "L-3515",
     "site": "https://www.lidl.lu/s/fr-LU/magasins/dudelange/route-de-luxembourg-241/",
-    "description": "Supermarché Lidl situé route de Luxembourg, à Dudelange. Ses horaires d'ouverture sont indiqués sur la page du magasin, sur lidl.lu.",
+    "description": "Le Lidl de Dudelange est installé route de Luxembourg depuis le 7 décembre 2022. Le magasin occupe le rez-de-chaussée, sur 1 249 m², avec des bureaux à l'étage. À l'ouverture, l'enseigne annonçait 80 places de parking et deux bornes de recharge. Les horaires d'ouverture sont indiqués sur la page du magasin, sur lidl.lu.",
     "source": "Rédaction",
     "enseigne_magasin": "lidl",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "1 249 m² · 80 places · ouvert en décembre 2022"
   },
   {
     "nom": "Lidl Foetz",
@@ -35429,23 +35443,27 @@
     "adresse": "28 Rue du Brill",
     "code_postal": "L-3898",
     "site": "https://www.lidl.lu/s/fr-LU/magasins/mondercange/rue-du-brill-28/",
-    "description": "Supermarché Lidl de Foetz (commune de Mondercange), rue du Brill, dans la zone commerciale. Ses horaires d'ouverture sont indiqués sur la page du magasin, sur lidl.lu.",
+    "description": "Le Lidl de Foetz (commune de Mondercange) se trouve rue du Brill, à la place d'un ancien garage. Ouvert le 20 février 2019, c'était le dixième magasin de l'enseigne dans le pays. Il compte 1 704 m² de surface de vente, 149 places de parking et des bornes de recharge pour voitures et vélos. Il a été modernisé pendant l'été 2026 et a inauguré le nouveau concept de magasin de Lidl au Luxembourg. Les horaires d'ouverture sont indiqués sur la page du magasin, sur lidl.lu.",
     "source": "Rédaction",
     "enseigne_magasin": "lidl",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "1 704 m² · 149 places · ouvert en février 2019"
   },
   {
     "nom": "Lidl Pétange",
     "groupe": "commerces",
     "metier": "alimentation",
     "ville": "Pétange",
-    "adresse": "4 Rue Pierre Grégoire",
-    "code_postal": "L-4702",
+    "adresse": "1 Am Grond, Route de Longwy",
+    "code_postal": "L-4750",
     "site": "https://www.lidl.lu/s/fr-LU/magasins/",
-    "description": "Supermarché Lidl de Pétange, rue Pierre Grégoire, dans le sud-ouest du pays. Ses horaires d'ouverture se trouvent dans la recherche de magasins de lidl.lu.",
+    "description": "Le Lidl de Pétange a changé d'adresse : depuis le 2 décembre 2026, il se trouve route de Longwy, au lieu-dit Am Grond. La surface de vente passe de 799 à 1 787 m², ce qui en fait, selon Lidl, le plus grand magasin de l'enseigne au Luxembourg. Le parking compte 115 places et 13 bornes de recharge, et une aire de jeux est aménagée à l'arrière du bâtiment. Les horaires d'ouverture se trouvent dans la recherche de magasins de lidl.lu.",
     "source": "Rédaction",
     "enseigne_magasin": "lidl",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "1 787 m² · 115 places · 13 bornes · ouvert en décembre 2026",
+    "titre_seo": "Lidl Pétange : nouvelle adresse, route de Longwy",
+    "desc_seo": "Le Lidl de Pétange a déménagé le 2 décembre 2026 : nouvelle adresse route de Longwy (Am Grond), itinéraire, parking et bornes de recharge."
   },
   {
     "nom": "Lidl Diekirch",
@@ -35455,23 +35473,11 @@
     "adresse": "26 Route d'Ettelbruck",
     "code_postal": "L-9230",
     "site": "https://www.lidl.lu/s/fr-LU/magasins/diekirch/route-d-ettelbruck-26/",
-    "description": "Supermarché Lidl de Diekirch, route d'Ettelbruck, dans le nord du pays. Ses horaires d'ouverture sont indiqués sur la page du magasin, sur lidl.lu.",
+    "description": "Le Lidl de Diekirch, route d'Ettelbruck, a ouvert le 25 février 2026. Il remplace l'ancien magasin d'Ingeldorf, avec plus de 1 000 m² de surface de vente supplémentaires : 1 656 m² au total. Le parking compte 137 places, 16 bornes de recharge de 22 kW et 4 bornes rapides. Le magasin dispose de huit caisses automatiques et d'une boulangerie qui cuit sur place. Les horaires d'ouverture sont indiqués sur la page du magasin, sur lidl.lu.",
     "source": "Rédaction",
     "enseigne_magasin": "lidl",
-    "liens_utiles": true
-  },
-  {
-    "nom": "Lidl Ingeldorf",
-    "groupe": "commerces",
-    "metier": "alimentation",
-    "ville": "Ingeldorf",
-    "adresse": "28A Route d'Ettelbruck",
-    "code_postal": "L-9160",
-    "site": "https://www.lidl.lu/s/fr-LU/magasins/",
-    "description": "Supermarché Lidl d'Ingeldorf, route d'Ettelbruck, entre Ettelbruck et Diekirch. Ses horaires d'ouverture se trouvent dans la recherche de magasins de lidl.lu.",
-    "source": "Rédaction",
-    "enseigne_magasin": "lidl",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "1 656 m² · 137 places · 20 bornes · ouvert en février 2026"
   },
   {
     "nom": "Lidl Pommerloch",
@@ -35481,10 +35487,11 @@
     "adresse": "14 Bastnicherstrooss",
     "code_postal": "L-9638",
     "site": "https://www.lidl.lu/s/fr-LU/magasins/winseler/bastnicherstrooss-14/",
-    "description": "Supermarché Lidl de Pommerloch (commune de Winseler), dans l'Éislek, au nord du pays. Ses horaires d'ouverture sont indiqués sur la page du magasin, sur lidl.lu.",
+    "description": "Le Lidl de Pommerloch (commune de Winseler) est installé dans l'Éislek, tout près de la frontière belge et à environ cinq kilomètres de Wiltz. Il a ouvert le 28 novembre 2012 : c'était alors le septième magasin Lidl du Luxembourg, avec 999 m² de surface de vente et environ 82 places de parking annoncées à l'ouverture. Les horaires d'ouverture sont indiqués sur la page du magasin, sur lidl.lu.",
     "source": "Rédaction",
     "enseigne_magasin": "lidl",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "999 m² à l'ouverture, en novembre 2012"
   },
   {
     "nom": "Lidl Troisvierges",
@@ -35494,10 +35501,14 @@
     "adresse": "16 Route de Stavelot",
     "code_postal": "L-9964",
     "site": "https://www.lidl.lu/s/fr-LU/magasins/troisvierges/route-de-stavelot-16/",
-    "description": "Supermarché Lidl de Troisvierges, route de Stavelot (lieu-dit Schmëtt), à la pointe nord du Luxembourg. Ses horaires d'ouverture sont indiqués sur la page du magasin, sur lidl.lu.",
+    "description": "Le Lidl de Huldange (commune de Troisvierges) se trouve route de Stavelot, au lieu-dit Schmëtt, en face du Knauf Shopping Center. C'est le magasin Lidl le plus au nord du Luxembourg. Il a ouvert le 10 juin 2020, avec 1 249 m² de surface de vente et des bureaux à l'étage. Les horaires d'ouverture sont indiqués sur la page du magasin, sur lidl.lu.",
     "source": "Rédaction",
     "enseigne_magasin": "lidl",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "1 249 m² · ouvert en juin 2020",
+    "ville_carte": "Huldange",
+    "titre_seo": "Lidl Huldange (Troisvierges) : adresse du magasin",
+    "desc_seo": "Le Lidl de Huldange, route de Stavelot, commune de Troisvierges : adresse, itinéraire et page officielle du magasin le plus au nord du pays."
   },
   {
     "nom": "ALDI Luxembourg-Beggen",

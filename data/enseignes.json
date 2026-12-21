@@ -1,0 +1,37 @@
+{
+  "lidl": {
+    "nom": "Lidl",
+    "h2_magasins": "Les magasins Lidl au Luxembourg, ville par ville",
+    "intro_magasins": "Chaque nom ouvre la fiche du magasin, avec l'adresse complète, la carte et le lien vers sa page officielle. Les horaires changent d'un magasin à l'autre : vérifiez-les sur lidl.lu avant de vous déplacer.",
+    "a_venir": [
+      ["Wasserbillig", "Lidl annonce un nouveau magasin pour février 2027, après une reconstruction complète. Pas encore de fiche dans l'annuaire."],
+      ["Luxembourg, Cloche d'Or", "Ouverture annoncée par Lidl pour janvier 2027."]
+    ],
+    "sections": [
+      {
+        "titre": "Pas de Lidl dans votre localité ?",
+        "paragraphes": ["Voici le Lidl de l'annuaire le plus proche de quelques localités qui n'en ont pas. Les distances sont à vol d'oiseau, de localité à localité ; comptez un peu plus par la route."],
+        "proches": ["Bereldange", "Walferdange", "Bascharage", "Belval", "Esch-sur-Alzette", "Ettelbruck", "Wiltz", "Junglinster"]
+      },
+      {
+        "titre": "Lidl au Luxembourg depuis 2001",
+        "paragraphes": [
+          "Le premier Lidl du pays a ouvert à Differdange le 5 septembre 2001. Ingeldorf a suivi en 2004, Bertrange en 2005, Pétange en 2006, Mersch en 2009 et Pommerloch en 2012. L'enseigne compte aujourd'hui 13 magasins et en vise 19 d'ici 2030.",
+          "L'année 2026 a beaucoup bougé : le magasin d'Ingeldorf a laissé la place à celui de Diekirch en février, celui de Foetz a été modernisé pendant l'été, et celui de Pétange a déménagé le 2 décembre dans un bâtiment plus de deux fois plus grand."
+        ]
+      },
+      {
+        "titre": "Ce qu'on trouve en magasin",
+        "paragraphes": [
+          "Lidl annonce 2 700 références, dont 360 propres au Luxembourg et une centaine de produits locaux (Luxlait, Cobolux, Grosbusch, Moulins de Kleinbettingen ou Panelux, par exemple). Le Scan & Go, qui permet de scanner ses articles avec son téléphone pendant les courses, fonctionne dans les 13 magasins depuis décembre 2026."
+        ]
+      }
+    ],
+    "sources": [
+      ["Lidl Luxembourg, 25 ans au Grand-Duché (octobre 2026)", "https://lidl-luxembourg.prezly.com/lidl-celebre-25-ans-dancrage-au-grand-duche-et-vise-un-reseau-de-19-magasins-dici-2030"],
+      ["Lidl Luxembourg, ouverture de Pétange (décembre 2026)", "https://lidl-luxembourg.prezly.com/lidl-inaugure-a-petange-son-plus-grand-magasin-du-luxembourg-et-finalise-le-deploiement-du-scan-go-dans-tout-le-grand-duche"],
+      ["Lidl Luxembourg, 20 ans de présence (2021)", "https://lidl-luxembourg.prezly.com/lidl-celebre-son-20e-anniversaire-de-presence-au-luxembourg"]
+    ],
+    "verifie": "2026-12-21"
+  }
+}

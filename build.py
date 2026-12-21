@@ -419,6 +419,56 @@ def pub_fiche(e):
     return f'<div class="pub-maison"{sans}></div>'
 
 
+# ---------------------------------------------------------------- pages d'enseigne (pilote Lidl, déc. 2026)
+# Une fiche avec `page_enseigne: "<enseigne>"` devient la page de l'enseigne : elle liste toutes les fiches
+# `enseigne_magasin: "<enseigne>"`, et chacune de ces fiches renvoie vers elle. Textes : data/enseignes.json.
+ENSEIGNES = _lire_json("enseignes.json")
+PAGE_ENSEIGNE = {e["page_enseigne"]: e for e in ENTREPRISES if e.get("page_enseigne")}
+for _k in PAGE_ENSEIGNE:
+    if _k not in ENSEIGNES:
+        raise SystemExit(f"Enseigne absente de data/enseignes.json : {_k}")
+
+
+def magasins_enseigne(cle):
+    return sorted((a for a in ENTREPRISES if a.get("enseigne_magasin") == cle), key=lambda a: slugify(a["ville"]))
+
+
+def lien_page_enseigne(e):
+    """Sur une fiche magasin : lien vers la page de son enseigne, quand elle existe."""
+    p = PAGE_ENSEIGNE.get(e.get("enseigne_magasin"))
+    if not p:
+        return ""
+    nom = ENSEIGNES[e["enseigne_magasin"]]["nom"]
+    return (f'<p class="v2-enseigne"><a href="{url("/entreprise/" + p["slug"] + "/")}">'
+            f'Tous les magasins {esc(nom)} au Luxembourg →</a></p>')
+
+
+def corps_enseigne(e):
+    """Contenu propre à la page d'une enseigne : ses magasins, les ouvertures annoncées, puis les textes et leurs sources."""
+    cle = e.get("page_enseigne")
+    if not cle:
+        return ""
+    t, mags = ENSEIGNES[cle], magasins_enseigne(cle)
+    lien = lambda a, texte: f'<a href="{url("/entreprise/" + a["slug"] + "/")}">{texte}</a>'
+    cartes = "".join(
+        f'<li>{lien(a, "<b>" + esc(a["nom"]) + "</b><span>" + esc(a["adresse"] + ", " + a["code_postal"] + " " + a["ville"]) + "</span>" + ("<small>" + esc(a["faits_magasin"]) + "</small>" if a.get("faits_magasin") else ""))}</li>'
+        for a in mags)
+    venir = "".join(f"<li><b>{esc(n)}</b> : {esc(x)}</li>" for n, x in t.get("a_venir", []))
+    h = (f'<section class="ens-mags"><h2>{esc(t["h2_magasins"])}</h2><p>{esc(t["intro_magasins"])}</p><ul class="ens-liste">{cartes}</ul>'
+         + (f'<h3>Travaux et ouvertures annoncés</h3><ul class="ens-venir">{venir}</ul>' if venir else "") + "</section>")
+    blocs = ""
+    for s in t["sections"]:
+        proches = ""
+        for v in s.get("proches", []):
+            a = min(mags, key=lambda m: _distance(v, m.get("ville_carte") or m["ville"]))
+            km = f'{_distance(v, a.get("ville_carte") or a["ville"]):.1f}'.replace(".", ",")
+            proches += f"<li><b>{esc(v)}</b> : {lien(a, esc(a['nom']))}, à environ {km} km</li>"
+        blocs += (f'<section><h2>{esc(s["titre"])}</h2>' + "".join(f"<p>{esc(p)}</p>" for p in s["paragraphes"])
+                  + (f'<ul class="ens-proches">{proches}</ul>' if proches else "") + "</section>")
+    src = " · ".join(f'<a href="{esc(u)}" rel="nofollow noopener" target="_blank">{esc(n)}</a>' for n, u in t["sources"])
+    return f'{h}<div class="ens-texte">{blocs}<p class="ens-src">Informations vérifiées le {date_fr(t["verifie"])}. Sources : {src}.</p></div>'
+
+
 def liens_sante(e):
     """Encart « Liens utiles » sous les fiches des métiers de santé seulement (médical et paramédical)."""
     if e.get("groupe") != "sante" or e.get("metier") in ("association-sante", "bien-etre"):
@@ -692,10 +742,11 @@ def corps_fiche_v2(e, rel, lignes, adr, retour, ville_crumb, banniere, galerie, 
 <p class="v2-desc">{description_html(e, rel)}</p>
 {galerie}
 <dl class="infos">{''.join(lignes)}</dl>
-{article_fiche(e)}{ligne}
+{lien_page_enseigne(e)}{article_fiche(e)}{ligne}
 </section>
 {f'<div class="v2-carte">{carte}</div>' if carte else ''}
 </div>
+{corps_enseigne(e)}
 {liens}
 {bas}
 <div class="v2-pub sd">{pub_fiche(e)}</div>
@@ -1597,6 +1648,10 @@ def build():
         # Pas de téléphone dans les données structurées : il ne s'affiche qu'au clic, sur toutes les fiches.
         if e.get("site"):
             ld["url"] = e["site"]
+        if e.get("page_enseigne"):  # page d'enseigne : la liste de ses magasins, pas un commerce sans adresse
+            ld = {"@context": "https://schema.org", "@type": "ItemList", "name": ENSEIGNES[e["page_enseigne"]]["h2_magasins"],
+                  "itemListElement": [{"@type": "ListItem", "position": i, "name": a["nom"], "url": f'{SITE_URL}/entreprise/{a["slug"]}/'}
+                                      for i, a in enumerate(magasins_enseigne(e["page_enseigne"]), 1)]}
         extra = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'
         if e.get("telephone") or e.get("gsm") or e.get("email"):
             extra += f'\n<script src="{url("/contact.js")}?v={ASSET_V}" defer></script>'
@@ -1665,6 +1720,16 @@ def build():
                         e.get("desc_seo") or f"{e['nom']} : {e['metier_nom'].lower()} à {e['ville']}. Adresse, téléphone et site web.",
                         ch, corps, extra_head=extra, noindex=not e["indexable"],
                         classe_body="avec-actions" if actions else "", partage=partage_fiche(e)))
+
+    # Fiches retirées : simple redirection vers la fiche qui les remplace (data/redirections.json), hors sitemap
+    slugs = {e["slug"] for e in ENTREPRISES}
+    for ancien, nouveau in _lire_json("redirections.json").items():
+        if ancien in slugs or nouveau not in slugs:
+            raise SystemExit(f"Redirection de fiche invalide : {ancien} → {nouveau}")
+        cible = f"/entreprise/{nouveau}/"
+        ecrire(f"/entreprise/{ancien}/", f'<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Fiche déplacée</title>'
+               f'<link rel="canonical" href="{SITE_URL}{cible}"><meta http-equiv="refresh" content="0; url={url(cible)}"></head>'
+               f'<body><p><a href="{url(cible)}">Voir la nouvelle fiche</a></p></body></html>')
 
     # Ajouter
     options_cat = '<option value="">Choisissez une catégorie…</option>' + "".join(
