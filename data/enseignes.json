@@ -4,14 +4,31 @@
     "h2_magasins": "Les magasins Lidl au Luxembourg, ville par ville",
     "intro_magasins": "Chaque nom ouvre la fiche du magasin, avec l'adresse complète, la carte et le lien vers sa page officielle. Les horaires changent d'un magasin à l'autre : vérifiez-les sur lidl.lu avant de vous déplacer.",
     "a_venir": [
-      ["Wasserbillig", "Lidl annonce un nouveau magasin pour février 2027, après une reconstruction complète. Pas encore de fiche dans l'annuaire."],
-      ["Luxembourg, Cloche d'Or", "Ouverture annoncée par Lidl pour janvier 2027."]
+      [
+        "Wasserbillig",
+        "Lidl annonce un nouveau magasin pour février 2027, après une reconstruction complète. Pas encore de fiche dans l'annuaire."
+      ],
+      [
+        "Luxembourg, Cloche d'Or",
+        "Ouverture annoncée par Lidl pour janvier 2027."
+      ]
     ],
     "sections": [
       {
         "titre": "Pas de Lidl dans votre localité ?",
-        "paragraphes": ["Voici le Lidl de l'annuaire le plus proche de quelques localités qui n'en ont pas. Les distances sont à vol d'oiseau, de localité à localité ; comptez un peu plus par la route."],
-        "proches": ["Bereldange", "Walferdange", "Bascharage", "Belval", "Esch-sur-Alzette", "Ettelbruck", "Wiltz", "Junglinster"]
+        "paragraphes": [
+          "Voici le Lidl de l'annuaire le plus proche de quelques localités qui n'en ont pas. Les distances sont à vol d'oiseau, de localité à localité ; comptez un peu plus par la route."
+        ],
+        "proches": [
+          "Bereldange",
+          "Walferdange",
+          "Bascharage",
+          "Belval",
+          "Esch-sur-Alzette",
+          "Ettelbruck",
+          "Wiltz",
+          "Junglinster"
+        ]
       },
       {
         "titre": "Lidl au Luxembourg depuis 2001",
@@ -24,14 +41,198 @@
         "titre": "Ce qu'on trouve en magasin",
         "paragraphes": [
           "Lidl annonce 2 700 références, dont 360 propres au Luxembourg et une centaine de produits locaux (Luxlait, Cobolux, Grosbusch, Moulins de Kleinbettingen ou Panelux, par exemple). Le Scan & Go, qui permet de scanner ses articles avec son téléphone pendant les courses, fonctionne dans les 13 magasins depuis décembre 2026.",
-          ["Lidl fait aussi partie des cinq enseignes suivies par moinscher.lu, un site édité, comme cet annuaire, par Agence R-P Visibility. Notre article explique ", "comment fonctionne ce comparateur de promotions", "/blog/moinscher-lu-comparateur-promotions-luxembourg/", "."]
+          [
+            "Lidl fait aussi partie des cinq enseignes suivies par moinscher.lu, un site édité, comme cet annuaire, par Agence R-P Visibility. Notre article explique ",
+            "comment fonctionne ce comparateur de promotions",
+            "/blog/moinscher-lu-comparateur-promotions-luxembourg/",
+            "."
+          ]
         ]
       }
     ],
     "sources": [
-      ["Lidl Luxembourg, 25 ans au Grand-Duché (octobre 2026)", "https://lidl-luxembourg.prezly.com/lidl-celebre-25-ans-dancrage-au-grand-duche-et-vise-un-reseau-de-19-magasins-dici-2030"],
-      ["Lidl Luxembourg, ouverture de Pétange (décembre 2026)", "https://lidl-luxembourg.prezly.com/lidl-inaugure-a-petange-son-plus-grand-magasin-du-luxembourg-et-finalise-le-deploiement-du-scan-go-dans-tout-le-grand-duche"],
-      ["Lidl Luxembourg, 20 ans de présence (2021)", "https://lidl-luxembourg.prezly.com/lidl-celebre-son-20e-anniversaire-de-presence-au-luxembourg"]
+      [
+        "Lidl Luxembourg, 25 ans au Grand-Duché (octobre 2026)",
+        "https://lidl-luxembourg.prezly.com/lidl-celebre-25-ans-dancrage-au-grand-duche-et-vise-un-reseau-de-19-magasins-dici-2030"
+      ],
+      [
+        "Lidl Luxembourg, ouverture de Pétange (décembre 2026)",
+        "https://lidl-luxembourg.prezly.com/lidl-inaugure-a-petange-son-plus-grand-magasin-du-luxembourg-et-finalise-le-deploiement-du-scan-go-dans-tout-le-grand-duche"
+      ],
+      [
+        "Lidl Luxembourg, 20 ans de présence (2021)",
+        "https://lidl-luxembourg.prezly.com/lidl-celebre-son-20e-anniversaire-de-presence-au-luxembourg"
+      ]
+    ],
+    "verifie": "2026-12-21"
+  },
+  "cactus": {
+    "nom": "Cactus",
+    "h2_magasins": "Les supermarchés Cactus, ville par ville",
+    "intro_magasins": "Chaque nom ouvre la fiche du magasin, avec l'adresse, la carte et l'itinéraire. Les horaires changent d'un magasin à l'autre, surtout pendant les fêtes : vérifiez-les sur cactus.lu avant de vous déplacer.",
+    "sections": [
+      {
+        "titre": "Pas de Cactus dans votre localité ?",
+        "paragraphes": [
+          "Voici le supermarché Cactus de cette liste le plus proche de quelques localités. Les distances sont à vol d'oiseau ; comptez un peu plus par la route."
+        ],
+        "proches": [
+          "Walferdange",
+          "Strassen",
+          "Differdange",
+          "Dudelange",
+          "Diekirch",
+          "Wiltz",
+          "Grevenmacher",
+          "Junglinster"
+        ]
+      },
+      {
+        "titre": "De Bereldange à la Belle-Étoile",
+        "paragraphes": [
+          "L'histoire commence en 1900, quand Joseph Leesch ouvre une épicerie près de la gare de Luxembourg-Ville. Le premier supermarché Cactus ouvre à Bereldange le 19 octobre 1967, la Belle-Étoile suit en 1974 et le premier Cactus shoppi à Ettelbruck en 2008."
+        ]
+      },
+      {
+        "titre": "Et les autres formats",
+        "paragraphes": [
+          "Le groupe exploite aussi des Cactus marché, des Cactus shoppi (souvent dans des stations-service) et des Cactus hobbi. Ils ne figurent pas dans la liste ci-dessus ; vous les trouvez sur cactus.lu."
+        ]
+      }
+    ],
+    "sources": [
+      [
+        "Cactus, les magasins",
+        "https://www.cactus.lu/fr/nos-magasins"
+      ],
+      [
+        "Paperjam, Cactus en 5 dates",
+        "https://paperjam.lu/article/news-cactus-50-ans-de-commerce-en-5-dates"
+      ]
+    ],
+    "verifie": "2026-12-21"
+  },
+  "delhaize": {
+    "nom": "Delhaize",
+    "h2_magasins": "Les magasins Delhaize, ville par ville",
+    "intro_magasins": "Chaque nom ouvre la fiche du magasin, avec l'adresse, la carte et l'itinéraire. Les horaires changent d'un magasin à l'autre, surtout pendant les fêtes : vérifiez-les sur magasins.delhaize.lu avant de vous déplacer.",
+    "sections": [
+      {
+        "titre": "Supermarché, Proxy ou Shop & Go",
+        "paragraphes": [
+          "Les supermarchés (et l'AD d'Echternach) sont les plus grands. Les Proxy Delhaize sont des magasins de proximité, et les Shop & Go des petits formats pour les courses rapides. Sous chaque adresse, la liste indique le format quand il s'agit d'un Proxy ou d'un Shop & Go."
+        ]
+      },
+      {
+        "titre": "Delhaize au Luxembourg",
+        "paragraphes": [
+          "Fin 2008, l'enseigne disait être au Grand-Duché depuis 21 ans et comptait 35 points de vente. Le Proxy de Wickrange, ouvert en octobre 2026, a été annoncé comme le 68e magasin."
+        ]
+      }
+    ],
+    "sources": [
+      [
+        "Delhaize, les points de vente",
+        "https://magasins.delhaize.lu/fr"
+      ],
+      [
+        "Paperjam, nouveau supermarché Delhaize (2008)",
+        "https://paperjam.lu/article/communique-delhaize-poursuit-sa-croissance-au-luxembourg-avec-louverture-dun-nouveau-supermarche"
+      ],
+      [
+        "Paperjam, 68e magasin",
+        "https://paperjam.lu/article/delhaize-ouvre-son-68e-magasin-au-luxembourg-a-gridx"
+      ]
+    ],
+    "verifie": "2026-12-21"
+  },
+  "leclerc": {
+    "nom": "E.Leclerc",
+    "h2_magasins": "Les magasins E.Leclerc, ville par ville",
+    "intro_magasins": "Chaque nom ouvre la fiche du magasin, avec l'adresse, la carte et l'itinéraire. Les horaires changent d'un magasin à l'autre, surtout pendant les fêtes : vérifiez-les sur e.leclerc avant de vous déplacer.",
+    "sections": [
+      {
+        "titre": "De Cora et Match à E.Leclerc",
+        "paragraphes": [
+          "Le rachat des magasins Cora, Match et Smatch du Luxembourg au groupe Louis Delhaize a été signé en juillet 2023 : il portait sur 27 magasins, dont les deux hypermarchés Cora de Foetz et du City Concorde. Le changement d'enseigne a commencé en 2024."
+        ]
+      }
+    ],
+    "sources": [
+      [
+        "Le Quotidien, Cora et Match deviennent E.Leclerc",
+        "https://lequotidien.lu/a-la-une/luxembourg-cora-et-match-vont-devenir-des-e-leclerc-dici-a-lete/"
+      ]
+    ],
+    "verifie": "2026-12-21"
+  },
+  "aldi": {
+    "nom": "ALDI",
+    "h2_magasins": "Les magasins ALDI, ville par ville",
+    "intro_magasins": "Chaque nom ouvre la fiche du magasin, avec l'adresse, la carte et l'itinéraire. Les horaires changent d'un magasin à l'autre, surtout pendant les fêtes : vérifiez-les sur aldi.lu avant de vous déplacer.",
+    "sections": [
+      {
+        "titre": "ALDI au Luxembourg depuis 1991",
+        "paragraphes": [
+          "Le premier magasin ALDI du pays a ouvert à Dudelange le 19 décembre 1991. Il a fallu attendre 2017 pour le premier magasin dans la capitale, à Gasperich."
+        ]
+      }
+    ],
+    "sources": [
+      [
+        "Paperjam, ALDI fête ses 30 ans",
+        "https://paperjam.lu/article/deja-30-ans-au-grand-duche-bon"
+      ],
+      [
+        "Le Quotidien, un 15e magasin ALDI (2017)",
+        "https://lequotidien.lu/economie/un-15e-magasin-aldi-au-luxembourg/"
+      ]
+    ],
+    "verifie": "2026-12-21"
+  },
+  "colruyt": {
+    "nom": "Colruyt",
+    "h2_magasins": "Les magasins Colruyt, ville par ville",
+    "intro_magasins": "Chaque nom ouvre la fiche du magasin, avec l'adresse, la carte et l'itinéraire. Les horaires changent d'un magasin à l'autre, surtout pendant les fêtes : vérifiez-les sur colruyt.lu avant de vous déplacer.",
+    "sections": [
+      {
+        "titre": "De Mersch à Strassen",
+        "paragraphes": [
+          "Colruyt a ouvert son premier magasin luxembourgeois à Mersch en 2008, puis Gasperich en 2013, Soleuvre en 2014, Wemperhardt en 2017, Pommerloch en 2021 et Strassen en 2022."
+        ]
+      }
+    ],
+    "sources": [
+      [
+        "Colruyt Luxembourg",
+        "https://www.colruyt.lu/"
+      ]
+    ],
+    "verifie": "2026-12-21"
+  },
+  "grand-frais": {
+    "nom": "Grand Frais",
+    "h2_magasins": "Les magasins Grand Frais",
+    "intro_magasins": "Chaque nom ouvre la fiche du magasin, avec l'adresse, la carte et l'itinéraire. Les horaires changent d'un magasin à l'autre, surtout pendant les fêtes : vérifiez-les sur grandfrais.com avant de vous déplacer.",
+    "sections": [],
+    "sources": [
+      [
+        "Grand Frais",
+        "https://www.grandfrais.com/"
+      ]
+    ],
+    "verifie": "2026-12-21"
+  },
+  "foot-locker": {
+    "nom": "Foot Locker",
+    "h2_magasins": "Les magasins Foot Locker",
+    "intro_magasins": "Chaque nom ouvre la fiche du magasin, avec l'adresse, la carte et l'itinéraire. Les horaires changent d'un magasin à l'autre, surtout pendant les fêtes : vérifiez-les sur footlocker.lu avant de vous déplacer.",
+    "sections": [],
+    "sources": [
+      [
+        "Foot Locker, les magasins",
+        "https://stores.footlocker.lu/"
+      ]
     ],
     "verifie": "2026-12-21"
   }

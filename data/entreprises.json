@@ -648,15 +648,20 @@
     "osm": "way/316836289"
   },
   {
-    "nom": "Aldi",
+    "nom": "ALDI Luxembourg",
     "groupe": "commerces",
     "metier": "alimentation",
     "ville": "Luxembourg",
     "site": "https://www.aldi.lu/",
-    "description": "Commerce d'alimentation, enseigne présente dans plusieurs localités du Luxembourg.",
+    "description": "ALDI est présent au Luxembourg depuis 1991. Cette page réunit 18 magasins, avec leur adresse et un lien vers la fiche de chacun.",
     "source": "OpenStreetMap",
     "enseigne": "e:aldi",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "slug": "aldi-luxembourg",
+    "page_enseigne": "aldi",
+    "index": true,
+    "titre_seo": "ALDI Luxembourg : magasins et adresses",
+    "desc_seo": "18 magasins ALDI au Luxembourg, ville par ville : adresses et itinéraires."
   },
   {
     "nom": "Alena, Institut de Beaute",
@@ -6071,17 +6076,21 @@
     "osm": "node/11546026733"
   },
   {
-    "nom": "Cactus",
+    "nom": "Cactus Luxembourg",
     "groupe": "commerces",
     "metier": "alimentation",
     "ville": "Luxembourg",
     "telephone": "+352 28 28 - 3461",
     "site": "https://www.cactus.lu/",
-    "description": "Cactus est un groupe de distribution familial luxembourgeois, dont le siège se trouve à la Belle-Étoile, à Bertrange. L'histoire commence en 1900, quand Joseph Leesch ouvre une épicerie près de la gare de Luxembourg-Ville. Le premier supermarché Cactus ouvre à Bereldange en 1967, et le premier Cactus shoppi à Ettelbruck en 2008. L'enseigne regroupe aujourd'hui des supermarchés, des magasins Cactus hobbi (électronique, maison, jardin, loisirs), des Cactus shoppi franchisés pour la vente à emporter et des restaurants. Le site cactus.lu présente aussi la livraison à domicile, les cartes cadeaux, le service après-vente, un service photo et la Carte Cactus gratuite. Le service client répond par téléphone les jours ouvrables.",
+    "description": "Cactus est un groupe familial luxembourgeois dont le siège se trouve à la Belle-Étoile, à Bertrange. Cette page réunit 16 supermarchés et hypermarchés Cactus, avec leur adresse, leur parking et les services sur place.",
     "source": "Rédaction",
     "enseigne": "e:cactus",
     "index": true,
-    "liens_utiles": true
+    "liens_utiles": true,
+    "slug": "cactus-luxembourg",
+    "page_enseigne": "cactus",
+    "titre_seo": "Cactus Luxembourg : magasins, adresses et parkings",
+    "desc_seo": "16 supermarchés et hypermarchés Cactus : adresses, itinéraire, parking, bornes de recharge et services sur place."
   },
   {
     "nom": "Cactus Hobby",
@@ -10049,18 +10058,22 @@
     "osm": "node/14174671791"
   },
   {
-    "nom": "Colruyt",
+    "nom": "Colruyt Luxembourg",
     "groupe": "commerces",
     "metier": "alimentation",
     "ville": "Luxembourg",
     "site": "https://www.colruyt.lu/",
-    "description": "Colruyt est une enseigne de distribution alimentaire. Au Luxembourg, l'entité nationale est Colruyt Luxembourg S.A., dont le siège se trouve dans la zone industrielle Um Woeller, à Sanem ; elle fait partie du groupe belge Colruyt Group. Le site colruyt.lu présente l'offre (produits frais, bière, vin, produits pour les tout-petits), les promotions de la semaine, le programme d'avantages Xtra, la commande de courses en ligne avec Collect&Go et une offre destinée aux professionnels. Le service client répond par téléphone ou par e-mail.",
+    "description": "Colruyt Luxembourg, filiale du groupe belge Colruyt, exploite 6 magasins recensés ici, de Soleuvre à Wemperhardt. Son siège se trouve à Sanem.",
     "source": "Rédaction",
     "enseigne": "e:colruyt",
     "telephone": "+352 28 37 16 03",
     "email": "info@colruyt.lu",
     "index": true,
-    "liens_utiles": true
+    "liens_utiles": true,
+    "slug": "colruyt-luxembourg",
+    "page_enseigne": "colruyt",
+    "titre_seo": "Colruyt Luxembourg : les 6 magasins",
+    "desc_seo": "Les magasins Colruyt au Luxembourg : adresses, années d'ouverture et ouverture le dimanche."
   },
   {
     "nom": "Come al Teatro",
@@ -11191,15 +11204,20 @@
     "enseigne": "e:dekra"
   },
   {
-    "nom": "Delhaize",
+    "nom": "Delhaize Luxembourg",
     "groupe": "commerces",
     "metier": "alimentation",
     "ville": "Luxembourg",
     "site": "https://www.delhaize.lu/",
-    "description": "Commerce d'alimentation, enseigne présente dans plusieurs localités du Luxembourg.",
+    "description": "Supermarchés, AD, Proxy et Shop & Go : cette page réunit 67 points de vente Delhaize au Luxembourg, ville par ville.",
     "source": "OpenStreetMap",
     "enseigne": "e:delhaize",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "slug": "delhaize-luxembourg",
+    "page_enseigne": "delhaize",
+    "index": true,
+    "titre_seo": "Delhaize Luxembourg : tous les magasins et adresses",
+    "desc_seo": "Supermarchés, Proxy et Shop & Go Delhaize au Luxembourg : 67 adresses classées par ville."
   },
   {
     "nom": "Delhez Jean-Paul",
@@ -12388,15 +12406,20 @@
     "osm": "node/8569443874"
   },
   {
-    "nom": "E.Leclerc",
+    "nom": "E.Leclerc Luxembourg",
     "groupe": "commerces",
     "metier": "alimentation",
     "ville": "Luxembourg",
     "site": "https://www.e.leclerc/",
-    "description": "Commerce d'alimentation, enseigne présente dans plusieurs localités du Luxembourg.",
+    "description": "E.Leclerc est arrivé au Luxembourg en reprenant des magasins Cora, Match et Smatch. Cette page réunit 26 adresses, dont les hypermarchés de Bertrange et de Foetz.",
     "source": "OpenStreetMap",
     "enseigne": "e:e leclerc",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "slug": "e-leclerc-luxembourg",
+    "page_enseigne": "leclerc",
+    "index": true,
+    "titre_seo": "E.Leclerc Luxembourg : tous les magasins",
+    "desc_seo": "26 magasins E.Leclerc au Luxembourg : adresses, hypermarchés de Bertrange et Foetz, itinéraire."
   },
   {
     "nom": "East West United Bank",
@@ -14266,7 +14289,8 @@
     "source": "Rédaction",
     "enseigne_magasin": "foot-locker",
     "slug": "foot-locker-luxembourg",
-    "index": true
+    "index": true,
+    "faits_magasin": "Ouvert le dimanche après-midi"
   },
   {
     "nom": "Foot Locker Kirchberg",
@@ -14282,7 +14306,8 @@
     "source": "Rédaction",
     "enseigne_magasin": "foot-locker",
     "osm": "node/636026428",
-    "index": true
+    "index": true,
+    "faits_magasin": "Ouvert tous les jours"
   },
   {
     "nom": "Foot Locker Pommerloch",
@@ -14298,7 +14323,8 @@
     "description": "Magasin Foot Locker du Knauf Center de Pommerloch, dans le nord-ouest du pays, pratique pour les clients venant de Belgique. Ouvert tous les jours de 10 h à 19 h.",
     "source": "Rédaction",
     "enseigne_magasin": "foot-locker",
-    "index": true
+    "index": true,
+    "faits_magasin": "Ouvert tous les jours"
   },
   {
     "nom": "Foot Locker Cloche d'Or",
@@ -14313,7 +14339,8 @@
     "description": "Magasin Foot Locker du centre commercial Cloche d'Or, à Gasperich. Parmi les marques citées sur la page du magasin : Nike, Jordan, adidas, On, Hoka, UGG, Salomon et Vans.",
     "source": "Rédaction",
     "enseigne_magasin": "foot-locker",
-    "index": true
+    "index": true,
+    "faits_magasin": "Centre commercial Cloche d'Or"
   },
   {
     "nom": "Foot Locker Belval",
@@ -14328,7 +14355,8 @@
     "description": "Magasin Foot Locker de Belval, à Esch-sur-Alzette, avenue du Rock'n'Roll. Il ouvre à 10 h en semaine et à 9 h le samedi, et reste fermé le dimanche.",
     "source": "Rédaction",
     "enseigne_magasin": "foot-locker",
-    "index": true
+    "index": true,
+    "faits_magasin": "Fermé le dimanche"
   },
   {
     "nom": "Ford Autopolis",
@@ -15625,7 +15653,8 @@
     "source": "Rédaction",
     "enseigne_magasin": "grand-frais",
     "liens_utiles": true,
-    "ajout": "2026-12-17"
+    "ajout": "2026-12-17",
+    "faits_magasin": "À côté d'Asport"
   },
   {
     "nom": "Grand Frais Contern",
@@ -15640,7 +15669,9 @@
     "source": "Rédaction",
     "enseigne_magasin": "grand-frais",
     "liens_utiles": true,
-    "ajout": "2026-12-17"
+    "ajout": "2026-12-17",
+    "faits_magasin": "128 places",
+    "index": true
   },
   {
     "nom": "Grand Frais Mersch",
@@ -15656,7 +15687,9 @@
     "enseigne_magasin": "grand-frais",
     "liens_utiles": true,
     "ajout": "2026-12-17",
-    "slug": "grand-frais-mersch"
+    "slug": "grand-frais-mersch",
+    "faits_magasin": "À côté du Burger King",
+    "index": true
   },
   {
     "nom": "Grand Hotel Victor Hugo",
@@ -35566,7 +35599,8 @@
     "description": "Supermarché ALDI du quartier de Beggen, au nord de Luxembourg-Ville, rue de Beggen. Ses horaires d'ouverture se trouvent dans la recherche de magasins d'aldi.lu.",
     "source": "Rédaction",
     "enseigne_magasin": "aldi",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "index": false
   },
   {
     "nom": "ALDI Luxembourg-Gasperich",
@@ -35582,7 +35616,8 @@
     "index": true,
     "titre_seo": "ALDI Gasperich : adresse, rue Christophe Plantin",
     "desc_seo": "Le supermarché ALDI de Luxembourg-Gasperich, 9 rue Christophe Plantin : adresse, itinéraire, recherche de magasins ALDI et comparateur de promos.",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "Premier ALDI de la capitale"
   },
   {
     "nom": "ALDI Bertrange",
@@ -35595,7 +35630,8 @@
     "description": "Supermarché ALDI de Bertrange, route de Longwy. Ses horaires d'ouverture sont indiqués sur la page du magasin, sur aldi.lu.",
     "source": "Rédaction",
     "enseigne_magasin": "aldi",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "index": false
   },
   {
     "nom": "ALDI Capellen",
@@ -35608,7 +35644,8 @@
     "description": "Supermarché ALDI du parc d'activités de Capellen, à l'ouest de Luxembourg-Ville. Ses horaires d'ouverture sont indiqués sur la page du magasin, sur aldi.lu.",
     "source": "Rédaction",
     "enseigne_magasin": "aldi",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "index": false
   },
   {
     "nom": "ALDI Sandweiler",
@@ -35621,7 +35658,8 @@
     "description": "Supermarché ALDI de Sandweiler, rue de Luxembourg, à l'est de la capitale. Ses horaires d'ouverture sont indiqués sur la page du magasin, sur aldi.lu.",
     "source": "Rédaction",
     "enseigne_magasin": "aldi",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "index": false
   },
   {
     "nom": "ALDI Mersch",
@@ -35634,7 +35672,8 @@
     "description": "Supermarché ALDI de Mersch, au lieu-dit Um Mierscherbierg, au centre du pays. Ses horaires d'ouverture se trouvent dans la recherche de magasins d'aldi.lu.",
     "source": "Rédaction",
     "enseigne_magasin": "aldi",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "index": false
   },
   {
     "nom": "ALDI Bascharage",
@@ -35647,7 +35686,8 @@
     "description": "Supermarché ALDI de Bascharage, avenue de Luxembourg, dans le sud-ouest du pays. Ses horaires d'ouverture se trouvent dans la recherche de magasins d'aldi.lu.",
     "source": "Rédaction",
     "enseigne_magasin": "aldi",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "index": false
   },
   {
     "nom": "ALDI Belval",
@@ -35660,7 +35700,8 @@
     "description": "Supermarché ALDI de Belval (Esch-sur-Alzette), Porte de France. Ses horaires d'ouverture se trouvent dans la recherche de magasins d'aldi.lu.",
     "source": "Rédaction",
     "enseigne_magasin": "aldi",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "index": false
   },
   {
     "nom": "ALDI Differdange",
@@ -35673,7 +35714,8 @@
     "description": "Supermarché ALDI de Differdange, place des Alliés. Ses horaires d'ouverture se trouvent dans la recherche de magasins d'aldi.lu.",
     "source": "Rédaction",
     "enseigne_magasin": "aldi",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "index": false
   },
   {
     "nom": "ALDI Dudelange",
@@ -35683,10 +35725,12 @@
     "adresse": "Route de Luxembourg",
     "code_postal": "L-3515",
     "site": "https://www.aldi.lu/magasins/dudelange/route-de-luxembourg/3592103.html",
-    "description": "Supermarché ALDI situé route de Luxembourg, à Dudelange. Ses horaires d'ouverture sont indiqués sur la page du magasin, sur aldi.lu.",
+    "description": "ALDI Dudelange est situé route de Luxembourg. C'est à Dudelange qu'ALDI a ouvert son tout premier magasin au Luxembourg, le 19 décembre 1991, sur 700 m². Les horaires actuels sont indiqués sur la page du magasin, sur aldi.lu.",
     "source": "Rédaction",
     "enseigne_magasin": "aldi",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "Ville du premier ALDI du pays (1991)",
+    "index": true
   },
   {
     "nom": "ALDI Foetz",
@@ -35699,7 +35743,8 @@
     "description": "Supermarché ALDI de Foetz (commune de Mondercange), rue du Brill, dans la zone commerciale. Ses horaires d'ouverture se trouvent dans la recherche de magasins d'aldi.lu.",
     "source": "Rédaction",
     "enseigne_magasin": "aldi",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "index": false
   },
   {
     "nom": "ALDI Echternach",
@@ -35712,7 +35757,8 @@
     "description": "Supermarché ALDI d'Echternach, route de Luxembourg, dans l'est du pays. Ses horaires d'ouverture se trouvent dans la recherche de magasins d'aldi.lu.",
     "source": "Rédaction",
     "enseigne_magasin": "aldi",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "index": false
   },
   {
     "nom": "ALDI Junglinster",
@@ -35725,7 +35771,8 @@
     "description": "Supermarché ALDI de Junglinster, rue Hiel. Ses horaires d'ouverture se trouvent dans la recherche de magasins d'aldi.lu.",
     "source": "Rédaction",
     "enseigne_magasin": "aldi",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "index": false
   },
   {
     "nom": "ALDI Wasserbillig",
@@ -35738,7 +35785,8 @@
     "description": "Supermarché ALDI de Wasserbillig, dans le centre commercial Mercado, rue Sandkaul, près de la frontière allemande. Ses horaires d'ouverture se trouvent dans la recherche de magasins d'aldi.lu.",
     "source": "Rédaction",
     "enseigne_magasin": "aldi",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "index": false
   },
   {
     "nom": "ALDI Ingeldorf",
@@ -35751,7 +35799,8 @@
     "description": "Supermarché ALDI de la zone industrielle d'Ingeldorf, entre Ettelbruck et Diekirch. Ses horaires d'ouverture sont indiqués sur la page du magasin, sur aldi.lu.",
     "source": "Rédaction",
     "enseigne_magasin": "aldi",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "index": false
   },
   {
     "nom": "ALDI Marnach",
@@ -35761,10 +35810,12 @@
     "adresse": "16 Marbuergerstrooss",
     "code_postal": "L-9764",
     "site": "https://www.aldi.lu/magasins/marnach/marbuergerstrooss-16/5184339.html",
-    "description": "Supermarché ALDI de Marnach, Marbuergerstrooss, dans la Nordstrooss Shopping Mile. Ses horaires d'ouverture sont indiqués sur la page du magasin, sur aldi.lu.",
+    "description": "ALDI Marnach occupe le premier étage du centre commercial Nordstrooss Shopping Mile, avec plus de 1 000 m² de surface commerciale, environ un quart de plus que l'ancien magasin situé en face, et son propre parking. Les horaires sont indiqués sur la page du magasin, sur aldi.lu.",
     "source": "Rédaction",
     "enseigne_magasin": "aldi",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "Plus de 1 000 m² · parking",
+    "index": true
   },
   {
     "nom": "ALDI Pommerloch",
@@ -35777,7 +35828,8 @@
     "description": "Supermarché ALDI de Pommerloch, route de Bastogne, dans le nord du pays. Ses horaires d'ouverture se trouvent dans la recherche de magasins d'aldi.lu.",
     "source": "Rédaction",
     "enseigne_magasin": "aldi",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "index": false
   },
   {
     "nom": "ALDI Troisvierges",
@@ -35790,7 +35842,8 @@
     "description": "Supermarché ALDI de Schmiede (Troisvierges), Op d'Schmett, à la pointe nord du Luxembourg. Ses horaires d'ouverture se trouvent dans la recherche de magasins d'aldi.lu.",
     "source": "Rédaction",
     "enseigne_magasin": "aldi",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "index": false
   },
   {
     "nom": "Cactus Belle Étoile",
@@ -35801,10 +35854,11 @@
     "code_postal": "L-8050",
     "telephone": "+352 28 28 90 02",
     "site": "https://www.cactus.lu/",
-    "description": "Hypermarché Cactus du centre commercial Belle Étoile, à Bertrange, ouvert en 1974. Le siège du groupe Cactus se trouve aussi à la Belle-Étoile. Les horaires d'ouverture sont indiqués sur cactus.lu.",
+    "description": "Cactus Belle Étoile est l'hypermarché du centre commercial du même nom, à Bertrange, ouvert en 1974. Le siège du groupe Cactus se trouve aussi à la Belle-Étoile. Le parking compte 3 200 places et dispose de bornes de recharge, dont des bornes rapides de 400 kW. Sur place : Point POST, distributeurs BGL BNP Paribas et Spuerkeess, service après-vente, listes de cadeaux et photomaton. Les horaires du magasin sont à vérifier sur cactus.lu.",
     "source": "Rédaction",
     "enseigne_magasin": "cactus",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "Ouvert en 1974 · 3 200 places · bornes de recharge"
   },
   {
     "nom": "Cactus Bascharage",
@@ -35815,10 +35869,11 @@
     "code_postal": "L-4950",
     "telephone": "+352 28 28 90 04",
     "site": "https://www.cactus.lu/",
-    "description": "Hypermarché Cactus de Bascharage (commune de Käerjeng), avenue de Luxembourg, dans le sud-ouest du pays. Les horaires d'ouverture sont indiqués sur cactus.lu.",
+    "description": "Le Cactus de Bascharage (commune de Käerjeng) se trouve au 6, avenue de Luxembourg, dans le sud-ouest du pays. Son parking compte 1 237 places, avec une borne de recharge double. On y trouve un Point POST, un distributeur BGL, le service après-vente, les listes de cadeaux et la Loterie Nationale. Les horaires du magasin sont à vérifier sur cactus.lu.",
     "source": "Rédaction",
     "enseigne_magasin": "cactus",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "1 237 places"
   },
   {
     "nom": "Cactus Bereldange",
@@ -35834,7 +35889,8 @@
     "enseigne_magasin": "cactus",
     "index": true,
     "horaires": "Lun-Ven 08:00-20:00 ; Sam 08:00-19:00 ; Dim 08:00-13:00",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "Premier supermarché Cactus, 1967 · 150 places"
   },
   {
     "nom": "Cactus Bettembourg",
@@ -35845,10 +35901,11 @@
     "code_postal": "L-3225",
     "telephone": "+352 28 28 90 23",
     "site": "https://www.cactus.lu/",
-    "description": "Supermarché Cactus de la zone d'activités Wolser, à Bettembourg. Cactus est présent à Bettembourg depuis 1980. Les horaires d'ouverture sont indiqués sur cactus.lu.",
+    "description": "Le Cactus de Bettembourg est installé dans la zone d'activités Wolser ; l'enseigne est présente dans la localité depuis 1980. Le parking couvert, en sous-sol, compte 800 places et une borne de recharge double. Le magasin propose un service après-vente, la commande sur catalogue, un Point POST, la Loterie Nationale et des distributeurs BIL et Raiffeisen. Les horaires du magasin sont à vérifier sur cactus.lu.",
     "source": "Rédaction",
     "enseigne_magasin": "cactus",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "800 places en sous-sol"
   },
   {
     "nom": "Cactus Echternach",
@@ -35859,10 +35916,11 @@
     "code_postal": "L-6477",
     "telephone": "+352 28 28 90 12",
     "site": "https://www.cactus.lu/",
-    "description": "Supermarché Cactus d'Echternach, rue des Remparts, dans l'est du pays. Les horaires d'ouverture sont indiqués sur cactus.lu.",
+    "description": "Le Cactus d'Echternach, au 47, rue des Remparts, est un magasin de l'est du pays. Il dispose de 65 places de parking, avec deux bornes de recharge doubles, et d'un Point POST. Les horaires du magasin sont à vérifier sur cactus.lu.",
     "source": "Rédaction",
     "enseigne_magasin": "cactus",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "65 places · bornes de recharge"
   },
   {
     "nom": "Cactus Esch-Lallange",
@@ -35873,10 +35931,11 @@
     "code_postal": "L-4247",
     "telephone": "+352 28 28 90 50",
     "site": "https://www.cactus.lu/",
-    "description": "Supermarché Cactus du quartier de Lallange, à Esch-sur-Alzette, rue de Mondercange. Les horaires d'ouverture sont indiqués sur cactus.lu.",
+    "description": "Le Cactus de Lallange, rue de Mondercange à Esch-sur-Alzette, est un hypermarché de 7 000 m², complété par 5 000 m² de galerie commerciale. Le parking souterrain compte 800 places. La galerie réunit notamment des boutiques, des espaces de restauration, une crèche et une salle de fitness ; on y trouve aussi un Point POST et un Post Pack Up. Les horaires du magasin sont à vérifier sur cactus.lu.",
     "source": "Rédaction",
     "enseigne_magasin": "cactus",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "7 000 m² · 800 places souterraines"
   },
   {
     "nom": "Cactus Howald",
@@ -35887,10 +35946,11 @@
     "code_postal": "L-2529",
     "telephone": "+352 28 28 90 13",
     "site": "https://www.cactus.lu/",
-    "description": "Supermarché Cactus de Howald (commune de Hesperange), rue des Scillas, au sud de Luxembourg-Ville. Les horaires d'ouverture sont indiqués sur cactus.lu.",
+    "description": "Le Cactus de Howald (commune de Hesperange) se trouve au 40, rue des Scillas, au sud de Luxembourg-Ville. Le parking compte 671 places. La galerie commerciale accueille entre autres un Bruno Coffee Shop, un pressing 5 à sec, les Voyages Emile Weber, un k kiosk et un traiteur ; un distributeur ING est disponible. Les horaires du magasin sont à vérifier sur cactus.lu.",
     "source": "Rédaction",
     "enseigne_magasin": "cactus",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "671 places"
   },
   {
     "nom": "Cactus Ingeldorf",
@@ -35901,10 +35961,12 @@
     "code_postal": "L-9160",
     "telephone": "+352 28 28 90 14",
     "site": "https://www.cactus.lu/",
-    "description": "Supermarché Cactus d'Ingeldorf (commune d'Erpeldange), route d'Ettelbrück, entre Ettelbruck et Diekirch. Les horaires d'ouverture sont indiqués sur cactus.lu.",
+    "description": "Le Cactus d'Ingeldorf (commune d'Erpeldange-sur-Sûre), route d'Ettelbrück, se situe entre Ettelbruck et Diekirch. Il offre 600 places de parking, deux bornes de recharge doubles et des places pour vélos. Sur place : retrait des commandes photo Kodak, Point POST et Post Pack Up, distributeur BIL, Loterie Nationale, jeux pour enfants dans la galerie et points de recyclage.",
     "source": "Rédaction",
     "enseigne_magasin": "cactus",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "600 places · vélos et bornes de recharge",
+    "horaires": "Lun-Jeu 08:00-20:00 ; Ven 08:00-21:00 ; Sam 08:00-19:00 ; Dim 08:00-13:00"
   },
   {
     "nom": "Cactus Kayl",
@@ -35915,10 +35977,11 @@
     "code_postal": "L-3770",
     "telephone": "+352 28 28 90 15",
     "site": "https://www.cactus.lu/",
-    "description": "Supermarché Cactus de Tétange (commune de Kayl), rue Principale, dans le sud du pays. Les horaires d'ouverture sont indiqués sur cactus.lu.",
+    "description": "Le magasin Cactus Kayl se trouve en réalité à Tétange, au 149, rue Principale (commune de Kayl). Il compte 280 places de parking et deux bornes de recharge doubles. On y trouve un Point POST, la Loterie Nationale et des conteneurs de collecte pour les vêtements. Les horaires du magasin sont à vérifier sur cactus.lu.",
     "source": "Rédaction",
     "enseigne_magasin": "cactus",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "280 places · bornes de recharge"
   },
   {
     "nom": "Cactus Marnach",
@@ -35929,10 +35992,12 @@
     "code_postal": "L-9764",
     "telephone": "+352 28 28 90 22",
     "site": "https://www.cactus.lu/",
-    "description": "Supermarché Cactus de Marnach (commune de Clervaux), Marbuergerstrooss, dans le nord du pays. Les horaires d'ouverture sont indiqués sur cactus.lu.",
+    "description": "Le Cactus de Marnach (commune de Clervaux) est situé au 2, Marbuergerstrooss, dans le nord du pays, près de la frontière allemande. Il est ouvert du lundi au samedi jusqu'à 19 h 30 et le dimanche matin, et propose la Loterie Nationale.",
     "source": "Rédaction",
     "enseigne_magasin": "cactus",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "Ouvert le dimanche matin",
+    "horaires": "Lun-Sam 08:00-19:30 ; Dim 08:00-13:00"
   },
   {
     "nom": "Cactus Mersch",
@@ -35943,10 +36008,11 @@
     "code_postal": "L-7545",
     "telephone": "+352 28 28 90 17",
     "site": "https://www.cactus.lu/",
-    "description": "Supermarché Cactus de Mersch, rue Lohr. Cactus a ouvert son premier supermarché à Mersch en 1978. Les horaires d'ouverture sont indiqués sur cactus.lu.",
+    "description": "Cactus est présent à Mersch depuis 1978. Le magasin de la rue Lohr dispose de 275 places de parking, en partie couvertes, dont des places réservées aux familles, et de deux bornes de recharge doubles. Un Point POST, la Loterie Nationale et un distributeur de billets sont disponibles. Les horaires du magasin sont à vérifier sur cactus.lu.",
     "source": "Rédaction",
     "enseigne_magasin": "cactus",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "275 places · bornes de recharge"
   },
   {
     "nom": "Cactus Pétange",
@@ -35957,10 +36023,11 @@
     "code_postal": "L-4702",
     "telephone": "+352 28 28 90 18",
     "site": "https://www.cactus.lu/",
-    "description": "Supermarché Cactus de Pétange, rue Pierre Grégoire. Cactus est présent à Pétange depuis 1982. Les horaires d'ouverture sont indiqués sur cactus.lu.",
+    "description": "Le Cactus de Pétange, au 1, rue Pierre Grégoire, représente l'enseigne dans la localité depuis 1982. Le parking compte 140 places ; le magasin propose un Point POST et la Loterie Nationale. Les horaires du magasin sont à vérifier sur cactus.lu.",
     "source": "Rédaction",
     "enseigne_magasin": "cactus",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "140 places"
   },
   {
     "nom": "Cactus Redange",
@@ -35971,10 +36038,11 @@
     "code_postal": "L-8508",
     "telephone": "+352 28 28 90 19",
     "site": "https://www.cactus.lu/",
-    "description": "Supermarché Cactus de Redange-sur-Attert, rue de la Piscine, dans l'ouest du pays. Cactus est présent à Redange depuis 1984. Les horaires d'ouverture sont indiqués sur cactus.lu.",
+    "description": "Présent depuis 1984 à Redange-sur-Attert, dans l'ouest du pays, le Cactus de la rue de la Piscine dispose de 350 places de parking et de deux bornes de recharge doubles. Sur place : Point POST, distributeur Spuerkeess, photomaton, service photo Kodak et Loterie Nationale. Les horaires du magasin sont à vérifier sur cactus.lu.",
     "source": "Rédaction",
     "enseigne_magasin": "cactus",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "350 places · bornes de recharge"
   },
   {
     "nom": "Cactus Remich",
@@ -35985,10 +36053,12 @@
     "code_postal": "L-5531",
     "telephone": "+352 28 28 90 21",
     "site": "https://www.cactus.lu/",
-    "description": "Supermarché Cactus de Remich, route de l'Europe, sur la Moselle. Cactus est présent à Remich depuis 1983. Les horaires d'ouverture sont indiqués sur cactus.lu.",
+    "description": "Le Cactus de Remich, route de l'Europe, dessert la Moselle ; l'enseigne y est installée depuis 1983. Son parking couvert compte 250 places et deux bornes de recharge doubles. Le magasin comprend un Point POST et un tableau d'annonces.",
     "source": "Rédaction",
     "enseigne_magasin": "cactus",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "250 places couvertes · bornes de recharge",
+    "horaires": "Lun-Ven 08:00-20:00 ; Sam 08:00-19:00 ; Dim 08:00-13:00"
   },
   {
     "nom": "Cactus Roodt-sur-Syre",
@@ -35999,10 +36069,12 @@
     "code_postal": "L-6933",
     "telephone": "+352 28 28 90 55",
     "site": "https://www.cactus.lu/",
-    "description": "Supermarché Cactus de Roodt-sur-Syre, situé rue Strachen à Mensdorf (commune de Betzdorf). Les horaires d'ouverture sont indiqués sur cactus.lu.",
+    "description": "Le magasin Cactus de Roodt-sur-Syre se trouve rue Strachen, à Mensdorf (commune de Betzdorf). Il dispose de 365 places de parking, de deux bornes de recharge doubles et d'un Point POST avec Loterie Nationale.",
     "source": "Rédaction",
     "enseigne_magasin": "cactus",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "365 places · bornes de recharge",
+    "horaires": "Lun-Ven 08:00-20:00 ; Sam 08:00-19:00 ; Dim 08:00-13:00"
   },
   {
     "nom": "Cactus Windhof",
@@ -36013,10 +36085,11 @@
     "code_postal": "L-8399",
     "telephone": "+352 28 28 90 20",
     "site": "https://www.cactus.lu/",
-    "description": "Supermarché Cactus de Windhof (commune de Koerich), route d'Arlon, près de la frontière belge. Les horaires d'ouverture sont indiqués sur cactus.lu.",
+    "description": "Le Cactus de Windhof (commune de Koerich), au 1, route d'Arlon, près de la frontière belge, compte 233 places de parking et deux bornes de recharge doubles. On y trouve un Point POST, un distributeur BIL et un service après-vente. Les horaires du magasin sont à vérifier sur cactus.lu.",
     "source": "Rédaction",
     "enseigne_magasin": "cactus",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "233 places · bornes de recharge"
   },
   {
     "nom": "Delhaize Alzingen",
@@ -36026,12 +36099,15 @@
     "adresse": "582 Route de Thionville",
     "code_postal": "L-5888",
     "email": "serviceclients@delhaize.lu",
-    "site": "https://magasins.delhaize.lu/fr",
-    "description": "Supermarché Delhaize situé au 582, Route de Thionville, à Alzingen. Les horaires d'ouverture sont indiqués dans la recherche de magasins de Delhaize.",
+    "site": "https://magasins.delhaize.lu/fr/sm-delhaize-alzingen",
+    "description": "Le supermarché Delhaize d'Alzingen se trouve au 582, route de Thionville. Il ouvre dès 7 h 30, jusqu'à 20 h en semaine et le samedi, 21 h le vendredi, et 19 h le dimanche. On y trouve une boucherie, une boulangerie, une poissonnerie et une gamme de produits bio.",
     "source": "Rédaction",
     "enseigne_magasin": "delhaize",
     "telephone": "+352 26 36 20 97",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "Ouvert le dimanche jusqu'à 19 h",
+    "index": true,
+    "horaires": "Lun-Jeu 07:30-20:00 ; Ven 07:30-21:00 ; Sam 07:30-20:00 ; Dim 07:30-19:00"
   },
   {
     "nom": "Delhaize Belval",
@@ -36041,12 +36117,15 @@
     "adresse": "14 Avenue du Rock'n'Roll",
     "code_postal": "L-4361",
     "email": "serviceclients@delhaize.lu",
-    "site": "https://magasins.delhaize.lu/fr",
-    "description": "Supermarché Delhaize situé au 14, Avenue du Rock'n'Roll, à Belval (Esch-sur-Alzette). Les horaires d'ouverture sont indiqués dans la recherche de magasins de Delhaize.",
+    "site": "https://magasins.delhaize.lu/fr/sm-delhaize-belval",
+    "description": "Le Delhaize de Belval, avenue du Rock'n'Roll, est ouvert sept jours sur sept, à partir de 7 h 30. La boulangerie cuit sur place plusieurs fois par jour, la boucherie a son atelier et la poissonnerie un stand sushi. Le magasin ajoute un rayon traiteur, un grand rayon vins et des gammes sans gluten ou sans lactose.",
     "source": "Rédaction",
     "enseigne_magasin": "delhaize",
     "telephone": "+352 26 57 89 13",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "Ouvert 7 jours sur 7 · stand sushi",
+    "index": true,
+    "horaires": "Lun-Jeu 07:30-20:00 ; Ven 07:30-21:00 ; Sam 07:30-20:00 ; Dim 07:30-19:00"
   },
   {
     "nom": "Delhaize Bertrange",
@@ -36056,12 +36135,14 @@
     "adresse": "15-17 Route de Longwy",
     "code_postal": "L-8080",
     "email": "serviceclients@delhaize.lu",
-    "site": "https://magasins.delhaize.lu/fr",
-    "description": "Supermarché Delhaize situé au 15-17, Route de Longwy, à Bertrange. Les horaires d'ouverture sont indiqués dans la recherche de magasins de Delhaize.",
+    "site": "https://magasins.delhaize.lu/fr/sm-delhaize-bertrange",
+    "description": "Au 15-17, route de Longwy, à Bertrange, ce supermarché Delhaize réunit un atelier boucherie Emo, une poissonnerie avec stand sushi et un grand rayon vins avec un conseiller. La boulangerie cuit le pain et les viennoiseries sur place. Les horaires à jour sont sur la page du magasin, chez Delhaize.",
     "source": "Rédaction",
     "enseigne_magasin": "delhaize",
     "telephone": "+352 26 38 94 99",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "Atelier boucherie Emo · conseiller vin",
+    "index": true
   },
   {
     "nom": "Delhaize Capellen",
@@ -36071,12 +36152,14 @@
     "adresse": "41 Parc d'Activités Capellen",
     "code_postal": "L-8308",
     "email": "serviceclients@delhaize.lu",
-    "site": "https://magasins.delhaize.lu/fr",
-    "description": "Supermarché Delhaize situé au 41, Parc d'Activités Capellen, à Capellen (commune de Mamer). Les horaires d'ouverture sont indiqués dans la recherche de magasins de Delhaize.",
+    "site": "https://magasins.delhaize.lu/fr/sm-delhaize-capellen",
+    "description": "Le supermarché Delhaize de Capellen est installé dans le parc d'activités, à l'ouest de Luxembourg-Ville, le long de l'axe vers Arlon. Il est ouvert le dimanche. Les horaires à jour sont sur la page du magasin, chez Delhaize.",
     "source": "Rédaction",
     "enseigne_magasin": "delhaize",
     "telephone": "+352 27 56 22",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "Ouvert le dimanche",
+    "index": true
   },
   {
     "nom": "AD Delhaize Echternach",
@@ -36086,12 +36169,14 @@
     "adresse": "117 Route de Luxembourg",
     "code_postal": "L-6562",
     "email": "serviceclients@delhaize.lu",
-    "site": "https://magasins.delhaize.lu/fr",
-    "description": "Supermarché AD Delhaize situé au 117, Route de Luxembourg, à Echternach. Les horaires d'ouverture sont indiqués dans la recherche de magasins de Delhaize.",
+    "site": "https://magasins.delhaize.lu/fr/ad-echternach",
+    "description": "L'AD Delhaize d'Echternach, au 117, route de Luxembourg, met en avant des produits locaux de partenaires, un rayon bio, des produits sans gluten, une boucherie et des smoothies frais du jour. Il est ouvert le dimanche et réserve des places de parking aux personnes handicapées et aux parents avec bébé. Les horaires à jour sont sur la page du magasin, chez Delhaize.",
     "source": "Rédaction",
     "enseigne_magasin": "delhaize",
     "telephone": "+352 26 72 51",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "Produits locaux · ouvert le dimanche",
+    "index": true
   },
   {
     "nom": "Delhaize Junglinster",
@@ -36101,12 +36186,14 @@
     "adresse": "31 Rue Hiel",
     "code_postal": "L-6131",
     "email": "serviceclients@delhaize.lu",
-    "site": "https://magasins.delhaize.lu/fr",
-    "description": "Supermarché Delhaize situé au 31, Rue Hiel, à Junglinster, dans le centre commercial Langwies 1. Les horaires d'ouverture sont indiqués dans la recherche de magasins de Delhaize.",
+    "site": "https://magasins.delhaize.lu/fr/delhaize-junglinster",
+    "description": "Le Delhaize de Junglinster se trouve au centre commercial Langwies, rue Hiel. Boulangerie sur place, atelier boucherie Emo, poissonnerie avec sushi et rayon vins avec conseiller complètent le supermarché, ouvert aussi le dimanche. Les horaires à jour sont sur la page du magasin, chez Delhaize.",
     "source": "Rédaction",
     "enseigne_magasin": "delhaize",
     "telephone": "+352 78 81 94 40",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "Centre commercial Langwies",
+    "index": true
   },
   {
     "nom": "Delhaize Niederkorn",
@@ -36116,12 +36203,14 @@
     "adresse": "1 Rue de l'Atelier",
     "code_postal": "L-4513",
     "email": "serviceclients@delhaize.lu",
-    "site": "https://magasins.delhaize.lu/fr",
-    "description": "Supermarché Delhaize situé au 1, Rue de l'Atelier, à Niederkorn (commune de Differdange), au Niederkorn Mall. Les horaires d'ouverture sont indiqués dans la recherche de magasins de Delhaize.",
+    "site": "https://magasins.delhaize.lu/fr/delhaize-niederkorn",
+    "description": "Le supermarché Delhaize de Niederkorn occupe 1 500 m² au cœur du Niederkorn Mall, avec plus de 20 000 produits et un parking de 135 places. Il propose notamment un assortiment portugais, un stand sushi Isakaya, un atelier boucherie Emo et des caisses rapides avec QuickScan. Les horaires à jour sont sur la page du magasin, chez Delhaize.",
     "source": "Rédaction",
     "enseigne_magasin": "delhaize",
     "telephone": "+352 27 53 01 1",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "1 500 m² · 135 places",
+    "index": true
   },
   {
     "nom": "Delhaize Pommerloch",
@@ -36139,7 +36228,8 @@
     "telephone": "+352 26 95 25",
     "titre_seo": "Delhaize Pommerloch : téléphone et adresse",
     "desc_seo": "Supermarché Delhaize au 19, route de Bastogne à Pommerloch : téléphone, e-mail du service client, adresse et itinéraire.",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "Adresse du siège de Delhaize Luxembourg"
   },
   {
     "nom": "Delhaize Schengen",
@@ -36149,12 +36239,14 @@
     "adresse": "6 Centre Commercial Schengerwiss",
     "code_postal": "L-5439",
     "email": "serviceclients@delhaize.lu",
-    "site": "https://magasins.delhaize.lu/fr",
-    "description": "Supermarché Delhaize situé au 6, Centre Commercial Schengerwiss, à Schengen. Les horaires d'ouverture sont indiqués dans la recherche de magasins de Delhaize.",
+    "site": "https://magasins.delhaize.lu/fr/sm-delhaize-schengen",
+    "description": "Delhaize Schengen est le supermarché du centre commercial Schengerwiss, près des frontières française et allemande. Il est ouvert sept jours sur sept, avec boulangerie, boucherie, poissonnerie avec stand sushi et grand rayon vins. Les horaires à jour sont sur la page du magasin, chez Delhaize.",
     "source": "Rédaction",
     "enseigne_magasin": "delhaize",
     "telephone": "+352 27 35 45 1",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "Centre commercial Schengerwiss",
+    "index": true
   },
   {
     "nom": "Delhaize Schmiede",
@@ -36164,11 +36256,13 @@
     "adresse": "3 Op der Schmett",
     "code_postal": "L-9964",
     "email": "serviceclients@delhaize.lu",
-    "site": "https://magasins.delhaize.lu/fr",
-    "description": "Supermarché Delhaize situé au 3, Op der Schmett, à Schmiede (Huldange). Les horaires d'ouverture sont indiqués dans la recherche de magasins de Delhaize.",
+    "site": "https://magasins.delhaize.lu/fr/sm-delhaize-schmiede-knauf-center",
+    "description": "Le Delhaize de Schmiede est installé au Knauf Center, à Huldange, à l'extrême nord du pays. Il est ouvert le dimanche et propose boulangerie, boucherie, poissonnerie avec stand sushi, traiteur et un grand choix de vins. Les horaires à jour sont sur la page du magasin, chez Delhaize.",
     "source": "Rédaction",
     "enseigne_magasin": "delhaize",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "Knauf Center",
+    "index": true
   },
   {
     "nom": "Delhaize Strassen",
@@ -36178,12 +36272,14 @@
     "adresse": "1 Route d'Arlon",
     "code_postal": "L-8009",
     "email": "serviceclients@delhaize.lu",
-    "site": "https://magasins.delhaize.lu/fr",
-    "description": "Supermarché Delhaize situé au 1, Route d'Arlon, à Strassen. Les horaires d'ouverture sont indiqués dans la recherche de magasins de Delhaize.",
+    "site": "https://magasins.delhaize.lu/fr/sm-delhaize-strassen",
+    "description": "Au 1, route d'Arlon, le Delhaize de Strassen dispose d'une boulangerie avec cuisson sur place, d'un atelier boucherie Emo, d'une poissonnerie avec stand sushi et d'un rayon vins avec conseiller. Il est ouvert le dimanche. Les horaires à jour sont sur la page du magasin, chez Delhaize.",
     "source": "Rédaction",
     "enseigne_magasin": "delhaize",
     "telephone": "+352 26 45 92 65",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "Atelier boucherie Emo",
+    "index": true
   },
   {
     "nom": "Delhaize Walferdange",
@@ -36193,12 +36289,14 @@
     "adresse": "2 Rue des Romains",
     "code_postal": "L-7220",
     "email": "serviceclients@delhaize.lu",
-    "site": "https://magasins.delhaize.lu/fr",
-    "description": "Supermarché Delhaize situé au 2, Rue des Romains, à Walferdange. Les horaires d'ouverture sont indiqués dans la recherche de magasins de Delhaize.",
+    "site": "https://magasins.delhaize.lu/fr/sm-delhaize-walferdange",
+    "description": "Le Delhaize de Walferdange, rue des Romains, est l'un des trois supermarchés que l'enseigne exploitait déjà en propre fin 2008, avec Bertrange et Alzingen. Il était alors présenté comme le premier supermarché « vert » du pays, avec des comptoirs frigorifiques à portes vitrées. Il est ouvert le dimanche. Les horaires à jour sont sur la page du magasin, chez Delhaize.",
     "source": "Rédaction",
     "enseigne_magasin": "delhaize",
     "telephone": "+352 27 03 38 31",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "Ouvert le dimanche jusqu'à 19 h",
+    "index": true
   },
   {
     "nom": "Proxy Delhaize Beaufort",
@@ -36212,7 +36310,9 @@
     "description": "Magasin de proximité Proxy Delhaize situé au 89A, Grand-Rue, à Beaufort. Les horaires d'ouverture sont indiqués dans la recherche de magasins de Delhaize.",
     "source": "Rédaction",
     "enseigne_magasin": "delhaize",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "index": false,
+    "faits_magasin": "Proxy Delhaize"
   },
   {
     "nom": "Proxy Delhaize Luxembourg-Belair",
@@ -36226,7 +36326,9 @@
     "description": "Magasin de proximité Proxy Delhaize situé au 20, Avenue du Dix Septembre, dans le quartier de Belair, à Luxembourg-Ville. Les horaires d'ouverture sont indiqués dans la recherche de magasins de Delhaize.",
     "source": "Rédaction",
     "enseigne_magasin": "delhaize",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "index": false,
+    "faits_magasin": "Proxy Delhaize"
   },
   {
     "nom": "Proxy Delhaize Bettborn",
@@ -36240,7 +36342,9 @@
     "description": "Magasin de proximité Proxy Delhaize situé au 88, Rue Principale, à Bettborn (commune de Préizerdaul). Les horaires d'ouverture sont indiqués dans la recherche de magasins de Delhaize.",
     "source": "Rédaction",
     "enseigne_magasin": "delhaize",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "index": false,
+    "faits_magasin": "Proxy Delhaize"
   },
   {
     "nom": "Proxy Delhaize Bettembourg",
@@ -36254,7 +36358,9 @@
     "description": "Magasin de proximité Proxy Delhaize situé au 247, Route de Luxembourg, à Bettembourg. Les horaires d'ouverture sont indiqués dans la recherche de magasins de Delhaize.",
     "source": "Rédaction",
     "enseigne_magasin": "delhaize",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "index": false,
+    "faits_magasin": "Proxy Delhaize"
   },
   {
     "nom": "Proxy Delhaize Luxembourg-Bonnevoie",
@@ -36269,7 +36375,9 @@
     "source": "Rédaction",
     "enseigne_magasin": "delhaize",
     "telephone": "+352 48 17 74",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "index": false,
+    "faits_magasin": "Proxy Delhaize"
   },
   {
     "nom": "Proxy Delhaize Luxembourg-Ville-Haute (Avenue de la Porte-Neuve)",
@@ -36284,7 +36392,9 @@
     "source": "Rédaction",
     "enseigne_magasin": "delhaize",
     "telephone": "+352 27 52 07",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "index": false,
+    "faits_magasin": "Proxy Delhaize"
   },
   {
     "nom": "Proxy Delhaize Luxembourg-Cents",
@@ -36298,7 +36408,9 @@
     "description": "Magasin de proximité Proxy Delhaize situé au 1, Allée du Carmel, dans le quartier de Cents, à Luxembourg-Ville. Les horaires d'ouverture sont indiqués dans la recherche de magasins de Delhaize.",
     "source": "Rédaction",
     "enseigne_magasin": "delhaize",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "index": false,
+    "faits_magasin": "Proxy Delhaize"
   },
   {
     "nom": "Proxy Delhaize Differdange",
@@ -36312,7 +36424,9 @@
     "description": "Magasin de proximité Proxy Delhaize situé au 19, Rue du Chemin de Fer, à Differdange. Les horaires d'ouverture sont indiqués dans la recherche de magasins de Delhaize.",
     "source": "Rédaction",
     "enseigne_magasin": "delhaize",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "index": false,
+    "faits_magasin": "Proxy Delhaize"
   },
   {
     "nom": "Proxy Delhaize Dippach",
@@ -36326,7 +36440,9 @@
     "description": "Magasin de proximité Proxy Delhaize situé au 4, Op de Geieren, à Dippach. Les horaires d'ouverture sont indiqués dans la recherche de magasins de Delhaize.",
     "source": "Rédaction",
     "enseigne_magasin": "delhaize",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "index": false,
+    "faits_magasin": "Proxy Delhaize"
   },
   {
     "nom": "Proxy Delhaize Doncols",
@@ -36340,7 +36456,9 @@
     "description": "Magasin de proximité Proxy Delhaize situé au 25, Bohey, à Doncols (commune de Winseler). Les horaires d'ouverture sont indiqués dans la recherche de magasins de Delhaize.",
     "source": "Rédaction",
     "enseigne_magasin": "delhaize",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "index": false,
+    "faits_magasin": "Proxy Delhaize"
   },
   {
     "nom": "Proxy Delhaize Dudelange (Place Am Duerf)",
@@ -36354,7 +36472,9 @@
     "description": "Magasin de proximité Proxy Delhaize situé au 4, Place Am Duerf, à Dudelange. Les horaires d'ouverture sont indiqués dans la recherche de magasins de Delhaize.",
     "source": "Rédaction",
     "enseigne_magasin": "delhaize",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "index": false,
+    "faits_magasin": "Proxy Delhaize"
   },
   {
     "nom": "Proxy Delhaize Dudelange (Route de Zoufftgen)",
@@ -36368,7 +36488,9 @@
     "description": "Magasin de proximité Proxy Delhaize situé au 59, Route de Zoufftgen, à Dudelange. Les horaires d'ouverture sont indiqués dans la recherche de magasins de Delhaize.",
     "source": "Rédaction",
     "enseigne_magasin": "delhaize",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "index": false,
+    "faits_magasin": "Proxy Delhaize"
   },
   {
     "nom": "Proxy Delhaize Esch-sur-Alzette (Avenue de la Gare)",
@@ -36382,7 +36504,9 @@
     "description": "Magasin de proximité Proxy Delhaize situé au 27, Avenue de la Gare, à Esch-sur-Alzette. Les horaires d'ouverture sont indiqués dans la recherche de magasins de Delhaize.",
     "source": "Rédaction",
     "enseigne_magasin": "delhaize",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "index": false,
+    "faits_magasin": "Proxy Delhaize"
   },
   {
     "nom": "Proxy Delhaize Esch-sur-Alzette (Rue de Belvaux)",
@@ -36396,7 +36520,9 @@
     "description": "Magasin de proximité Proxy Delhaize situé au 14, Rue de Belvaux, à Esch-sur-Alzette. Les horaires d'ouverture sont indiqués dans la recherche de magasins de Delhaize.",
     "source": "Rédaction",
     "enseigne_magasin": "delhaize",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "index": false,
+    "faits_magasin": "Proxy Delhaize"
   },
   {
     "nom": "Proxy Delhaize Ettelbruck",
@@ -36410,7 +36536,9 @@
     "description": "Magasin de proximité Proxy Delhaize situé au 33, Grand-Rue, à Ettelbruck. Les horaires d'ouverture sont indiqués dans la recherche de magasins de Delhaize.",
     "source": "Rédaction",
     "enseigne_magasin": "delhaize",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "index": false,
+    "faits_magasin": "Proxy Delhaize"
   },
   {
     "nom": "Proxy Delhaize Grevenmacher",
@@ -36424,7 +36552,9 @@
     "description": "Magasin de proximité Proxy Delhaize situé au 9, Place du Marché, à Grevenmacher. Les horaires d'ouverture sont indiqués dans la recherche de magasins de Delhaize.",
     "source": "Rédaction",
     "enseigne_magasin": "delhaize",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "index": false,
+    "faits_magasin": "Proxy Delhaize"
   },
   {
     "nom": "Proxy Delhaize Huldange",
@@ -36438,7 +36568,9 @@
     "description": "Magasin de proximité Proxy Delhaize situé au 3, Op d'Schmett, à Huldange. Les horaires d'ouverture sont indiqués dans la recherche de magasins de Delhaize.",
     "source": "Rédaction",
     "enseigne_magasin": "delhaize",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "index": false,
+    "faits_magasin": "Proxy Delhaize"
   },
   {
     "nom": "Proxy Delhaize Kehlen",
@@ -36452,7 +36584,9 @@
     "description": "Magasin de proximité Proxy Delhaize situé au 12, Rue de Nospelt, à Kehlen. Les horaires d'ouverture sont indiqués dans la recherche de magasins de Delhaize.",
     "source": "Rédaction",
     "enseigne_magasin": "delhaize",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "index": false,
+    "faits_magasin": "Proxy Delhaize"
   },
   {
     "nom": "Proxy Delhaize Luxembourg-Kirchberg (Rue Edward Steichen)",
@@ -36467,7 +36601,9 @@
     "source": "Rédaction",
     "enseigne_magasin": "delhaize",
     "telephone": "+352 26 49 70 20",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "index": false,
+    "faits_magasin": "Proxy Delhaize"
   },
   {
     "nom": "Proxy Delhaize Luxembourg-Kirchberg (Avenue John F. Kennedy)",
@@ -36482,7 +36618,9 @@
     "source": "Rédaction",
     "enseigne_magasin": "delhaize",
     "telephone": "+352 26 43 28 43",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "index": false,
+    "faits_magasin": "Proxy Delhaize"
   },
   {
     "nom": "Proxy Delhaize Larochette",
@@ -36496,7 +36634,9 @@
     "description": "Magasin de proximité Proxy Delhaize situé au 35, Rue de Medernach, à Larochette. Les horaires d'ouverture sont indiqués dans la recherche de magasins de Delhaize.",
     "source": "Rédaction",
     "enseigne_magasin": "delhaize",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "index": false,
+    "faits_magasin": "Proxy Delhaize"
   },
   {
     "nom": "Proxy Delhaize Luxembourg-Gare (Place de la Gare)",
@@ -36511,7 +36651,9 @@
     "source": "Rédaction",
     "enseigne_magasin": "delhaize",
     "telephone": "+352 26 64 92 79",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "index": false,
+    "faits_magasin": "Proxy Delhaize"
   },
   {
     "nom": "Proxy Delhaize Luxembourg-Gasperich",
@@ -36526,7 +36668,9 @@
     "source": "Rédaction",
     "enseigne_magasin": "delhaize",
     "telephone": "+352 26 64 66",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "index": false,
+    "faits_magasin": "Proxy Delhaize"
   },
   {
     "nom": "Proxy Delhaize Luxembourg-Ville-Haute (Avenue Monterey)",
@@ -36540,7 +36684,9 @@
     "description": "Magasin de proximité Proxy Delhaize situé au 10, Avenue Monterey, dans la Ville-Haute, à Luxembourg-Ville. Les horaires d'ouverture sont indiqués dans la recherche de magasins de Delhaize.",
     "source": "Rédaction",
     "enseigne_magasin": "delhaize",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "index": false,
+    "faits_magasin": "Proxy Delhaize"
   },
   {
     "nom": "Proxy Delhaize Luxembourg-Gare (Rue de Strasbourg)",
@@ -36554,7 +36700,9 @@
     "description": "Magasin de proximité Proxy Delhaize situé au 61, Rue de Strasbourg, dans le quartier de la Gare, à Luxembourg-Ville. Les horaires d'ouverture sont indiqués dans la recherche de magasins de Delhaize.",
     "source": "Rédaction",
     "enseigne_magasin": "delhaize",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "index": false,
+    "faits_magasin": "Proxy Delhaize"
   },
   {
     "nom": "Proxy Delhaize Rombach-Martelange",
@@ -36568,7 +36716,9 @@
     "description": "Magasin de proximité Proxy Delhaize situé au 2, Rue des Tilleuls, à Rombach-Martelange. Les horaires d'ouverture sont indiqués dans la recherche de magasins de Delhaize.",
     "source": "Rédaction",
     "enseigne_magasin": "delhaize",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "index": false,
+    "faits_magasin": "Proxy Delhaize"
   },
   {
     "nom": "Proxy Delhaize Weiswampach",
@@ -36582,7 +36732,9 @@
     "description": "Magasin de proximité Proxy Delhaize situé au 64, Gruuss Stroos, à Weiswampach. Les horaires d'ouverture sont indiqués dans la recherche de magasins de Delhaize.",
     "source": "Rédaction",
     "enseigne_magasin": "delhaize",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "index": false,
+    "faits_magasin": "Proxy Delhaize"
   },
   {
     "nom": "Proxy Delhaize Wickrange",
@@ -36592,11 +36744,13 @@
     "adresse": "4-6 Rue des Trois Cantons",
     "code_postal": "L-3980",
     "email": "serviceclients@delhaize.lu",
-    "site": "https://magasins.delhaize.lu/fr",
-    "description": "Magasin de proximité Proxy Delhaize situé au 4-6, Rue des Trois Cantons, à Wickrange. Les horaires d'ouverture sont indiqués dans la recherche de magasins de Delhaize.",
+    "site": "https://magasins.delhaize.lu/fr/proxy-delhaize-gridx",
+    "description": "Le Proxy Delhaize de Wickrange, sur le site Gridx, a ouvert le 8 octobre 2026 sur 1 350 m². C'était le 68e magasin de l'enseigne au Luxembourg et le premier Delhaize à accueillir une boucherie Steffen. Les horaires à jour sont sur la page du magasin, chez Delhaize.",
     "source": "Rédaction",
     "enseigne_magasin": "delhaize",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "1 350 m² · ouvert en octobre 2026",
+    "index": true
   },
   {
     "nom": "Proxy Delhaize Wiltz",
@@ -36610,7 +36764,9 @@
     "description": "Magasin de proximité Proxy Delhaize situé au 1, Beim Hundsburn, à Wiltz. Les horaires d'ouverture sont indiqués dans la recherche de magasins de Delhaize.",
     "source": "Rédaction",
     "enseigne_magasin": "delhaize",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "index": false,
+    "faits_magasin": "Proxy Delhaize"
   },
   {
     "nom": "Shop & Go Delhaize Belvaux",
@@ -36624,7 +36780,9 @@
     "description": "Magasin Shop & Go Delhaize situé au 65, Route d'Esch, à Belvaux (commune de Sanem). Les horaires d'ouverture sont indiqués dans la recherche de magasins de Delhaize.",
     "source": "Rédaction",
     "enseigne_magasin": "delhaize",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "index": false,
+    "faits_magasin": "Shop & Go"
   },
   {
     "nom": "Shop & Go Delhaize Berchem (A3, direction Thionville)",
@@ -36638,7 +36796,9 @@
     "description": "Magasin Shop & Go Delhaize de l'aire de Berchem, sur l'autoroute A3 (direction Thionville), dans la commune de Roeser. Les horaires d'ouverture sont indiqués dans la recherche de magasins de Delhaize.",
     "source": "Rédaction",
     "enseigne_magasin": "delhaize",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "index": false,
+    "faits_magasin": "Shop & Go"
   },
   {
     "nom": "Shop & Go Delhaize Berchem (A3, direction Luxembourg)",
@@ -36652,7 +36812,9 @@
     "description": "Magasin Shop & Go Delhaize de l'aire de Berchem, sur l'autoroute A3 (direction Luxembourg), dans la commune de Roeser. Les horaires d'ouverture sont indiqués dans la recherche de magasins de Delhaize.",
     "source": "Rédaction",
     "enseigne_magasin": "delhaize",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "index": false,
+    "faits_magasin": "Shop & Go"
   },
   {
     "nom": "Shop & Go Delhaize Bereldange",
@@ -36666,7 +36828,9 @@
     "description": "Magasin Shop & Go Delhaize situé au 91, Rue de Luxembourg, à Bereldange (commune de Walferdange). Les horaires d'ouverture sont indiqués dans la recherche de magasins de Delhaize.",
     "source": "Rédaction",
     "enseigne_magasin": "delhaize",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "index": false,
+    "faits_magasin": "Shop & Go"
   },
   {
     "nom": "Shop & Go Delhaize Bettembourg",
@@ -36680,7 +36844,9 @@
     "description": "Magasin Shop & Go Delhaize situé au 130, Route du Luxembourg, à Bettembourg. Les horaires d'ouverture sont indiqués dans la recherche de magasins de Delhaize.",
     "source": "Rédaction",
     "enseigne_magasin": "delhaize",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "index": false,
+    "faits_magasin": "Shop & Go"
   },
   {
     "nom": "Shop & Go Delhaize Bridel",
@@ -36694,7 +36860,9 @@
     "description": "Magasin Shop & Go Delhaize situé au 59, Route de Luxembourg, à Bridel (commune de Kopstal). Les horaires d'ouverture sont indiqués dans la recherche de magasins de Delhaize.",
     "source": "Rédaction",
     "enseigne_magasin": "delhaize",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "index": false,
+    "faits_magasin": "Shop & Go"
   },
   {
     "nom": "Shop & Go Delhaize Dudelange",
@@ -36708,7 +36876,9 @@
     "description": "Magasin Shop & Go Delhaize situé au 211, Route du Luxembourg, à Dudelange. Les horaires d'ouverture sont indiqués dans la recherche de magasins de Delhaize.",
     "source": "Rédaction",
     "enseigne_magasin": "delhaize",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "index": false,
+    "faits_magasin": "Shop & Go"
   },
   {
     "nom": "Shop & Go Delhaize Esch-sur-Alzette",
@@ -36722,7 +36892,9 @@
     "description": "Magasin Shop & Go Delhaize situé au 2, Rue Romain Fandel, à Esch-sur-Alzette. Les horaires d'ouverture sont indiqués dans la recherche de magasins de Delhaize.",
     "source": "Rédaction",
     "enseigne_magasin": "delhaize",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "index": false,
+    "faits_magasin": "Shop & Go"
   },
   {
     "nom": "Shop & Go Delhaize Frisange",
@@ -36736,7 +36908,9 @@
     "description": "Magasin Shop & Go Delhaize situé au 28, Rue Robert Schuman, à Frisange. Les horaires d'ouverture sont indiqués dans la recherche de magasins de Delhaize.",
     "source": "Rédaction",
     "enseigne_magasin": "delhaize",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "index": false,
+    "faits_magasin": "Shop & Go"
   },
   {
     "nom": "Shop & Go Delhaize Hesperange",
@@ -36750,7 +36924,9 @@
     "description": "Magasin Shop & Go Delhaize situé au 468, Route de Thionville, à Hesperange. Les horaires d'ouverture sont indiqués dans la recherche de magasins de Delhaize.",
     "source": "Rédaction",
     "enseigne_magasin": "delhaize",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "index": false,
+    "faits_magasin": "Shop & Go"
   },
   {
     "nom": "Shop & Go Delhaize Leudelange",
@@ -36764,7 +36940,9 @@
     "description": "Magasin Shop & Go Delhaize situé au 1, Rue Léon Laval, à Leudelange. Les horaires d'ouverture sont indiqués dans la recherche de magasins de Delhaize.",
     "source": "Rédaction",
     "enseigne_magasin": "delhaize",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "index": false,
+    "faits_magasin": "Shop & Go"
   },
   {
     "nom": "Shop & Go Delhaize Luxembourg-Bonnevoie",
@@ -36778,7 +36956,9 @@
     "description": "Magasin Shop & Go Delhaize situé au 12, Route de Thionville, dans le quartier de Bonnevoie, à Luxembourg-Ville. Les horaires d'ouverture sont indiqués dans la recherche de magasins de Delhaize.",
     "source": "Rédaction",
     "enseigne_magasin": "delhaize",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "index": false,
+    "faits_magasin": "Shop & Go"
   },
   {
     "nom": "Shop & Go Delhaize Luxembourg-Eich",
@@ -36793,7 +36973,9 @@
     "source": "Rédaction",
     "enseigne_magasin": "delhaize",
     "telephone": "+352 43 19 81",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "index": false,
+    "faits_magasin": "Shop & Go"
   },
   {
     "nom": "Shop & Go Delhaize Luxembourg-Gasperich",
@@ -36808,7 +36990,9 @@
     "source": "Rédaction",
     "enseigne_magasin": "delhaize",
     "telephone": "+352 48 66 95",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "index": false,
+    "faits_magasin": "Shop & Go"
   },
   {
     "nom": "Shop & Go Delhaize Luxembourg-Merl",
@@ -36822,7 +37006,9 @@
     "description": "Magasin Shop & Go Delhaize situé au 258, Route de Longwy, dans le quartier de Merl, à Luxembourg-Ville. Les horaires d'ouverture sont indiqués dans la recherche de magasins de Delhaize.",
     "source": "Rédaction",
     "enseigne_magasin": "delhaize",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "index": false,
+    "faits_magasin": "Shop & Go"
   },
   {
     "nom": "Shop & Go Delhaize Pommerloch (26 Route de Bastogne)",
@@ -36836,7 +37022,9 @@
     "description": "Magasin Shop & Go Delhaize situé au 26, Route de Bastogne, à Pommerloch (commune de Winseler). Les horaires d'ouverture sont indiqués dans la recherche de magasins de Delhaize.",
     "source": "Rédaction",
     "enseigne_magasin": "delhaize",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "index": false,
+    "faits_magasin": "Shop & Go"
   },
   {
     "nom": "Shop & Go Delhaize Pommerloch (18 Route de Bastogne)",
@@ -36850,7 +37038,9 @@
     "description": "Magasin Shop & Go Delhaize situé au 18, Route de Bastogne, à Pommerloch (commune de Winseler). Les horaires d'ouverture sont indiqués dans la recherche de magasins de Delhaize.",
     "source": "Rédaction",
     "enseigne_magasin": "delhaize",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "index": false,
+    "faits_magasin": "Shop & Go"
   },
   {
     "nom": "Shop & Go Delhaize Luxembourg-Pulvermühl",
@@ -36864,7 +37054,9 @@
     "description": "Magasin Shop & Go Delhaize situé au 2, Val de Hamm, dans le quartier de Pulvermühl, à Luxembourg-Ville. Les horaires d'ouverture sont indiqués dans la recherche de magasins de Delhaize.",
     "source": "Rédaction",
     "enseigne_magasin": "delhaize",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "index": false,
+    "faits_magasin": "Shop & Go"
   },
   {
     "nom": "Shop & Go Delhaize Remich",
@@ -36878,7 +37070,9 @@
     "description": "Magasin Shop & Go Delhaize situé au 13, Rue de l'Europe, à Remich. Les horaires d'ouverture sont indiqués dans la recherche de magasins de Delhaize.",
     "source": "Rédaction",
     "enseigne_magasin": "delhaize",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "index": false,
+    "faits_magasin": "Shop & Go"
   },
   {
     "nom": "Shop & Go Delhaize Rodange",
@@ -36892,7 +37086,9 @@
     "description": "Magasin Shop & Go Delhaize situé au 432, Route de Longwy, à Rodange (commune de Pétange). Les horaires d'ouverture sont indiqués dans la recherche de magasins de Delhaize.",
     "source": "Rédaction",
     "enseigne_magasin": "delhaize",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "index": false,
+    "faits_magasin": "Shop & Go"
   },
   {
     "nom": "Shop & Go Delhaize Saeul",
@@ -36906,7 +37102,9 @@
     "description": "Magasin Shop & Go Delhaize situé au 2, Rue de Mersch, à Saeul. Les horaires d'ouverture sont indiqués dans la recherche de magasins de Delhaize.",
     "source": "Rédaction",
     "enseigne_magasin": "delhaize",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "index": false,
+    "faits_magasin": "Shop & Go"
   },
   {
     "nom": "Shop & Go Delhaize Schouweiler",
@@ -36920,7 +37118,9 @@
     "description": "Magasin Shop & Go Delhaize situé au 115, Route de Longwy, à Schouweiler (commune de Dippach). Les horaires d'ouverture sont indiqués dans la recherche de magasins de Delhaize.",
     "source": "Rédaction",
     "enseigne_magasin": "delhaize",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "index": false,
+    "faits_magasin": "Shop & Go"
   },
   {
     "nom": "Shop & Go Delhaize Steinfort",
@@ -36934,7 +37134,9 @@
     "description": "Magasin Shop & Go Delhaize situé au 46, Rue d'Arlon, à Steinfort. Les horaires d'ouverture sont indiqués dans la recherche de magasins de Delhaize.",
     "source": "Rédaction",
     "enseigne_magasin": "delhaize",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "index": false,
+    "faits_magasin": "Shop & Go"
   },
   {
     "nom": "Shop & Go Delhaize Strassen",
@@ -36948,7 +37150,9 @@
     "description": "Magasin Shop & Go Delhaize situé au 46, Route d'Arlon, à Strassen. Les horaires d'ouverture sont indiqués dans la recherche de magasins de Delhaize.",
     "source": "Rédaction",
     "enseigne_magasin": "delhaize",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "index": false,
+    "faits_magasin": "Shop & Go"
   },
   {
     "nom": "Shop & Go Delhaize Vianden",
@@ -36962,7 +37166,9 @@
     "description": "Magasin Shop & Go Delhaize situé au 11, Rue de la Frontière, à Vianden. Les horaires d'ouverture sont indiqués dans la recherche de magasins de Delhaize.",
     "source": "Rédaction",
     "enseigne_magasin": "delhaize",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "index": false,
+    "faits_magasin": "Shop & Go"
   },
   {
     "nom": "Shop & Go Delhaize Wincrange",
@@ -36976,7 +37182,9 @@
     "description": "Magasin Shop & Go Delhaize situé au 96, Haaptstrooss, à Wincrange. Les horaires d'ouverture sont indiqués dans la recherche de magasins de Delhaize.",
     "source": "Rédaction",
     "enseigne_magasin": "delhaize",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "index": false,
+    "faits_magasin": "Shop & Go"
   },
   {
     "nom": "Colruyt Mersch",
@@ -36993,7 +37201,8 @@
     "source": "Rédaction",
     "enseigne_magasin": "colruyt",
     "index": true,
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "Premier Colruyt du pays, 2008"
   },
   {
     "nom": "Colruyt Luxembourg-Gasperich",
@@ -37010,7 +37219,8 @@
     "source": "Rédaction",
     "enseigne_magasin": "colruyt",
     "index": true,
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "Ouvert en 2013"
   },
   {
     "nom": "Colruyt Soleuvre",
@@ -37027,7 +37237,8 @@
     "source": "Rédaction",
     "enseigne_magasin": "colruyt",
     "index": true,
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "Ouvert en 2014"
   },
   {
     "nom": "Colruyt Wemperhardt",
@@ -37044,7 +37255,8 @@
     "source": "Rédaction",
     "enseigne_magasin": "colruyt",
     "index": true,
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "Ouvert le dimanche de 9 h à 18 h"
   },
   {
     "nom": "Colruyt Pommerloch",
@@ -37061,7 +37273,8 @@
     "source": "Rédaction",
     "enseigne_magasin": "colruyt",
     "index": true,
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "Ouvert le dimanche de 9 h à 18 h"
   },
   {
     "nom": "Colruyt Strassen",
@@ -37078,7 +37291,8 @@
     "source": "Rédaction",
     "enseigne_magasin": "colruyt",
     "index": true,
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "Fermé le dimanche"
   },
   {
     "nom": "ShallPass",
@@ -37113,7 +37327,8 @@
     "index": true,
     "titre_seo": "E.Leclerc Bertrange City Concorde : horaires et dimanche",
     "desc_seo": "Hypermarché E.Leclerc au City Concorde, route de Longwy : horaires, ouverture le dimanche de 10 h à 19 h, téléphone et adresse.",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "Hypermarché"
   },
   {
     "nom": "E.Leclerc Foetz",
@@ -37132,7 +37347,8 @@
     "index": true,
     "titre_seo": "E.Leclerc Foetz : horaires, dimanche et téléphone",
     "desc_seo": "Hypermarché E.Leclerc, 11 rue du Brill à Foetz : horaires de la semaine, ouverture le dimanche matin, téléphone et adresse.",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "Hypermarché"
   },
   {
     "nom": "E.Leclerc Luxembourg-Gasperich",
@@ -37148,7 +37364,8 @@
     "description": "Supermarché E.Leclerc à Luxembourg-Gasperich, 24, Rue de Gasperich. Ouvert 7 jours sur 7.",
     "source": "Rédaction",
     "enseigne_magasin": "leclerc",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "Ouvert 7 jours sur 7"
   },
   {
     "nom": "E.Leclerc Capellen",
@@ -37164,7 +37381,8 @@
     "description": "Supermarché E.Leclerc à Capellen, 22, Route d'Arlon. Ouvert 7 jours sur 7.",
     "source": "Rédaction",
     "enseigne_magasin": "leclerc",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "Ouvert 7 jours sur 7"
   },
   {
     "nom": "E.Leclerc Leudelange",
@@ -37180,7 +37398,8 @@
     "description": "Supermarché E.Leclerc à Leudelange, 5-7, Rue Léon Laval (Z.A. Am Bann). Ouvert 7 jours sur 7.",
     "source": "Rédaction",
     "enseigne_magasin": "leclerc",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "Ouvert 7 jours sur 7"
   },
   {
     "nom": "E.Leclerc Sandweiler",
@@ -37196,7 +37415,8 @@
     "description": "Supermarché E.Leclerc à Sandweiler, Ennert dem Bierg. Ouvert 7 jours sur 7.",
     "source": "Rédaction",
     "enseigne_magasin": "leclerc",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "Ouvert 7 jours sur 7"
   },
   {
     "nom": "E.Leclerc Munsbach",
@@ -37212,7 +37432,8 @@
     "description": "Supermarché E.Leclerc à Munsbach, 237, Rue Principale. Ouvert 7 jours sur 7.",
     "source": "Rédaction",
     "enseigne_magasin": "leclerc",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "Ouvert 7 jours sur 7"
   },
   {
     "nom": "E.Leclerc Niederanven",
@@ -37228,7 +37449,8 @@
     "description": "Supermarché E.Leclerc à Senningen, 141, Route de Trèves. Ouvert 7 jours sur 7.",
     "source": "Rédaction",
     "enseigne_magasin": "leclerc",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "Ouvert 7 jours sur 7"
   },
   {
     "nom": "E.Leclerc Mersch",
@@ -37244,7 +37466,8 @@
     "description": "Supermarché E.Leclerc à Mersch, Rue de Colmar-Berg. Ouvert 7 jours sur 7.",
     "source": "Rédaction",
     "enseigne_magasin": "leclerc",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "Ouvert 7 jours sur 7"
   },
   {
     "nom": "E.Leclerc Livange",
@@ -37260,7 +37483,8 @@
     "description": "Supermarché E.Leclerc à Livange, Rue de Bettembourg. Ouvert 7 jours sur 7.",
     "source": "Rédaction",
     "enseigne_magasin": "leclerc",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "Ouvert 7 jours sur 7"
   },
   {
     "nom": "E.Leclerc Bascharage",
@@ -37276,7 +37500,8 @@
     "description": "Supermarché E.Leclerc à Bascharage, 3B, Rue de la Résistance. Ouvert 7 jours sur 7.",
     "source": "Rédaction",
     "enseigne_magasin": "leclerc",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "Ouvert 7 jours sur 7"
   },
   {
     "nom": "E.Leclerc Differdange",
@@ -37291,7 +37516,8 @@
     "description": "Supermarché E.Leclerc à Differdange, 52, Rue de Soleuvre. Ouvert 7 jours sur 7.",
     "source": "Rédaction",
     "enseigne_magasin": "leclerc",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "Ouvert 7 jours sur 7"
   },
   {
     "nom": "E.Leclerc Dudelange",
@@ -37307,7 +37533,8 @@
     "description": "Supermarché E.Leclerc à Dudelange, 75, Rue du Commerce. Ouvert 7 jours sur 7.",
     "source": "Rédaction",
     "enseigne_magasin": "leclerc",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "Ouvert 7 jours sur 7"
   },
   {
     "nom": "E.Leclerc Esch-Raemerich",
@@ -37323,7 +37550,8 @@
     "description": "Supermarché E.Leclerc à Esch-sur-Alzette, 29, Rue de Moedling. Ouvert 7 jours sur 7.",
     "source": "Rédaction",
     "enseigne_magasin": "leclerc",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "Ouvert 7 jours sur 7"
   },
   {
     "nom": "E.Leclerc Express Esch-Centre",
@@ -37339,7 +37567,8 @@
     "description": "Magasin de proximité E.Leclerc à Esch-sur-Alzette, 60, Rue d'Ehlerange. Ouvert 7 jours sur 7.",
     "source": "Rédaction",
     "enseigne_magasin": "leclerc",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "Ouvert 7 jours sur 7"
   },
   {
     "nom": "E.Leclerc Rumelange",
@@ -37355,7 +37584,8 @@
     "description": "Supermarché E.Leclerc à Rumelange, 1, Rue des Martyrs. Ouvert 7 jours sur 7.",
     "source": "Rédaction",
     "enseigne_magasin": "leclerc",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "Ouvert 7 jours sur 7"
   },
   {
     "nom": "E.Leclerc Soleuvre",
@@ -37371,7 +37601,8 @@
     "description": "Supermarché E.Leclerc à Soleuvre, 195-197, Rue de Differdange. Ouvert 7 jours sur 7.",
     "source": "Rédaction",
     "enseigne_magasin": "leclerc",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "Ouvert 7 jours sur 7"
   },
   {
     "nom": "E.Leclerc Mondorf-les-Bains",
@@ -37387,7 +37618,8 @@
     "description": "Supermarché E.Leclerc à Mondorf-les-Bains, 69, Avenue François Clément. Ouvert 7 jours sur 7.",
     "source": "Rédaction",
     "enseigne_magasin": "leclerc",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "Ouvert 7 jours sur 7"
   },
   {
     "nom": "E.Leclerc Ellange",
@@ -37403,7 +37635,8 @@
     "description": "Supermarché E.Leclerc à Ellange, 1, Route de Remich. Ouvert 7 jours sur 7.",
     "source": "Rédaction",
     "enseigne_magasin": "leclerc",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "Ouvert 7 jours sur 7"
   },
   {
     "nom": "E.Leclerc Grevenmacher (Copal)",
@@ -37419,7 +37652,8 @@
     "description": "Supermarché E.Leclerc à Grevenmacher, 2, Route Nationale 1. Ouvert 7 jours sur 7.",
     "source": "Rédaction",
     "enseigne_magasin": "leclerc",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "Ouvert 7 jours sur 7"
   },
   {
     "nom": "E.Leclerc Mertert (Copal)",
@@ -37435,7 +37669,8 @@
     "description": "Supermarché E.Leclerc à Wasserbillig, 20, Route de Wasserbillig. Ouvert 7 jours sur 7.",
     "source": "Rédaction",
     "enseigne_magasin": "leclerc",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "Ouvert 7 jours sur 7"
   },
   {
     "nom": "E.Leclerc Echternach",
@@ -37451,7 +37686,8 @@
     "description": "Supermarché E.Leclerc à Echternach, 1, Route de Luxembourg. Ouvert 7 jours sur 7.",
     "source": "Rédaction",
     "enseigne_magasin": "leclerc",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "Ouvert 7 jours sur 7"
   },
   {
     "nom": "E.Leclerc Ettelbruck",
@@ -37467,7 +37703,8 @@
     "description": "Supermarché E.Leclerc à Ettelbruck, 45, Avenue J-F Kennedy. Ouvert 7 jours sur 7.",
     "source": "Rédaction",
     "enseigne_magasin": "leclerc",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "Ouvert 7 jours sur 7"
   },
   {
     "nom": "E.Leclerc Diekirch",
@@ -37483,7 +37720,8 @@
     "description": "Supermarché E.Leclerc à Diekirch, 8, Rue du Curé. Ouvert 7 jours sur 7.",
     "source": "Rédaction",
     "enseigne_magasin": "leclerc",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "Ouvert 7 jours sur 7"
   },
   {
     "nom": "E.Leclerc Wiltz Haut",
@@ -37499,7 +37737,8 @@
     "description": "Supermarché E.Leclerc à Wiltz, Ilôt du Château, Rue Hannelast. Ouvert 7 jours sur 7.",
     "source": "Rédaction",
     "enseigne_magasin": "leclerc",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "Ouvert 7 jours sur 7"
   },
   {
     "nom": "E.Leclerc Troisvierges",
@@ -37515,7 +37754,8 @@
     "description": "Supermarché E.Leclerc à Troisvierges, 31, Rue de Wilwerdange. Ouvert 7 jours sur 7.",
     "source": "Rédaction",
     "enseigne_magasin": "leclerc",
-    "liens_utiles": true
+    "liens_utiles": true,
+    "faits_magasin": "Ouvert 7 jours sur 7"
   },
   {
     "nom": "Bereloptik",
@@ -42323,5 +42563,34 @@
     "site": "https://nettoyage-luxembourg.lu",
     "source": "Rédaction",
     "ville": "Strassen"
+  },
+  {
+    "nom": "Grand Frais Luxembourg",
+    "groupe": "commerces",
+    "metier": "alimentation",
+    "ville": "Luxembourg",
+    "site": "https://www.grandfrais.com/",
+    "description": "Grand Frais est un marché de produits frais : primeur, fromagerie, boucherie et poissonnerie. Cette page réunit les magasins de Wickrange, Contern et Mersch.",
+    "source": "Rédaction",
+    "slug": "grand-frais-luxembourg",
+    "page_enseigne": "grand-frais",
+    "index": true,
+    "titre_seo": "Grand Frais Luxembourg : les 3 magasins",
+    "desc_seo": "Grand Frais à Wickrange, Contern et Mersch : adresses et itinéraires.",
+    "liens_utiles": true
+  },
+  {
+    "nom": "Foot Locker Luxembourg",
+    "groupe": "commerces",
+    "metier": "mode",
+    "ville": "Luxembourg",
+    "site": "https://www.footlocker.lu/",
+    "description": "Foot Locker vend des baskets et des vêtements de sport. Cette page réunit les cinq magasins de Luxembourg-Ville, Belval et Pommerloch.",
+    "source": "Rédaction",
+    "slug": "foot-locker-magasins-luxembourg",
+    "page_enseigne": "foot-locker",
+    "index": true,
+    "titre_seo": "Foot Locker Luxembourg : les 5 magasins",
+    "desc_seo": "Les magasins Foot Locker au Luxembourg : adresses et ouverture le dimanche."
   }
 ]
