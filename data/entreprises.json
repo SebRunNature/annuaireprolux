@@ -440,7 +440,8 @@
     "horaires": "Lun-Ven 09:00-12:00, 14:00-17:00 ; jours fériés fermé",
     "description": "Agence immobilière à Mersch.",
     "source": "OpenStreetMap",
-    "osm": "node/10285782779"
+    "osm": "node/10285782779",
+    "index": true
   },
   {
     "nom": "Agence Jorge Fernando Ferreira Godinho",
@@ -795,7 +796,8 @@
     "horaires": "Lun-Ven 08:00-12:00 ; 13:00-17:00",
     "description": "Fabricant à Esch-sur-Alzette.",
     "source": "OpenStreetMap",
-    "osm": "node/12802352241"
+    "osm": "node/12802352241",
+    "index": true
   },
   {
     "nom": "Alles Paletti Café",
@@ -3562,7 +3564,8 @@
     "horaires": "Mer-Lun 11:30-14:00, 18:00-23:00",
     "description": "Restaurant à Mondorf-les-Bains.",
     "source": "OpenStreetMap",
-    "osm": "node/2194033477"
+    "osm": "node/2194033477",
+    "index": true
   },
   {
     "nom": "Belle Vue",
@@ -5980,7 +5983,8 @@
     "description": "Dentiste à Differdange.",
     "source": "OpenStreetMap",
     "osm": "node/12115805598",
-    "horaires": "Lun-Ven 09:00-12:00, 13:00-20:00 ; Sam 10:00-12:00, 13:00-17:00 ; jours fériés fermé"
+    "horaires": "Lun-Ven 09:00-12:00, 13:00-20:00 ; Sam 10:00-12:00, 13:00-17:00 ; jours fériés fermé",
+    "index": true
   },
   {
     "nom": "Cabinet Dentaire Nadia Santos",
@@ -8847,7 +8851,8 @@
     "site": "https://copp.lu/",
     "description": "Ophtalmologue à Luxembourg.",
     "source": "OpenStreetMap",
-    "osm": "way/681138492"
+    "osm": "way/681138492",
+    "index": true
   },
   {
     "nom": "Centre ORL Kordall",
@@ -9681,18 +9686,20 @@
     "osm": "way/1187903711"
   },
   {
-    "nom": "CK Fitness Esch/Alzette",
+    "nom": "CK Fitness Esch",
     "groupe": "beaute-loisirs",
     "metier": "salle-sport",
     "ville": "Esch-sur-Alzette",
-    "adresse": "40 Boulevard Hubert Clément",
-    "code_postal": "L-4064",
+    "adresse": "2 Rue de Mondercange",
+    "code_postal": "L-4247",
     "telephone": "+352 55 22 40 200",
     "site": "https://www.ck-fitness.lu",
     "horaires": "Lun-Ven 07:00-22:00 ; Sam-Dim 08:30-13:30 ; jours fériés 08:30-13:00",
-    "description": "Salle de sport ou piscine à Esch-sur-Alzette.",
-    "source": "OpenStreetMap",
-    "osm": "way/999336721"
+    "description": "Centre CK Fitness à Esch-sur-Alzette, rue de Mondercange.",
+    "source": "Rédaction",
+    "osm": "way/999336721",
+    "slug": "ck-fitness-esch-alzette-esch-sur-alzette",
+    "index": false
   },
   {
     "nom": "Classic Garage",
@@ -10139,7 +10146,8 @@
     "site": "https://logfire.lu/",
     "description": "Magasin d'électronique et informatique à Beaufort.",
     "source": "OpenStreetMap",
-    "osm": "way/297906878"
+    "osm": "way/297906878",
+    "index": true
   },
   {
     "nom": "Concept Color",
@@ -10348,9 +10356,12 @@
     "ville": "Luxembourg",
     "adresse": "22 Rue Christophe Plantin",
     "code_postal": "L-2339",
-    "description": "Salle de sport ou piscine à Luxembourg.",
-    "source": "OpenStreetMap",
-    "osm": "way/35603278"
+    "description": "Salle de CrossFit à Gasperich, rue Christophe Plantin.",
+    "source": "Rédaction",
+    "osm": "way/35603278",
+    "slug": "crossfit-valens-luxembourg",
+    "telephone": "+352 621 171 491",
+    "index": false
   },
   {
     "nom": "Crèche a Butzen Ell",
@@ -12853,15 +12864,18 @@
     "osm": "way/281559844"
   },
   {
-    "nom": "Ellipse",
+    "nom": "Jims Kirchberg Ellipse",
     "groupe": "beaute-loisirs",
     "metier": "salle-sport",
     "ville": "Luxembourg",
     "adresse": "33 Avenue John F. Kennedy",
-    "code_postal": "L-1359",
-    "description": "Salle de sport ou piscine à Luxembourg.",
-    "source": "OpenStreetMap",
-    "osm": "node/621221607"
+    "code_postal": "L-1855",
+    "description": "Club de fitness Jims du bâtiment Ellipse, avenue John F. Kennedy, au Kirchberg.",
+    "source": "Rédaction",
+    "osm": "node/621221607",
+    "slug": "ellipse-luxembourg",
+    "site": "https://www.jims.lu/fr/clubs/jims-kirchberg-ellipse",
+    "index": false
   },
   {
     "nom": "Eltrona",
@@ -12887,7 +12901,8 @@
     "horaires": "Lun-Ven 08:00-19:00",
     "description": "Avocat à Luxembourg.",
     "source": "OpenStreetMap",
-    "osm": "node/9586949018"
+    "osm": "node/9586949018",
+    "index": true
   },
   {
     "nom": "Emmanuel Esch",
@@ -13483,11 +13498,16 @@
     "groupe": "beaute-loisirs",
     "metier": "salle-sport",
     "ville": "Luxembourg",
-    "adresse": "6 Rue François Hogenberg",
+    "adresse": "4-6 Rue François Hogenberg",
     "code_postal": "L-1735",
-    "description": "Salle de sport ou piscine à Luxembourg.",
-    "source": "OpenStreetMap",
-    "osm": "way/35603244"
+    "description": "Salle de sport du quartier de Gasperich, à Luxembourg, rue François Hogenberg.",
+    "source": "Rédaction",
+    "osm": "way/35603244",
+    "slug": "factory-4-luxembourg",
+    "telephone": "+352 27 12 37",
+    "email": "info@factory4.lu",
+    "site": "https://www.factory4.lu",
+    "index": false
   },
   {
     "nom": "Fado",
@@ -13921,9 +13941,11 @@
     "code_postal": "L-2311",
     "telephone": "+352 621 214 912",
     "site": "https://www.fitnest.lu",
-    "description": "Salle de sport ou piscine à Luxembourg.",
-    "source": "OpenStreetMap",
-    "osm": "node/12731744683"
+    "description": "Salle de fitness avenue Pasteur, à Luxembourg.",
+    "source": "Rédaction",
+    "osm": "node/12731744683",
+    "slug": "fitnest-luxembourg",
+    "index": false
   },
   {
     "nom": "Flashdance",
@@ -17186,7 +17208,8 @@
     "site": "https://hotelbv.com/en",
     "description": "Hôtel ou hébergement à Vianden.",
     "source": "OpenStreetMap",
-    "osm": "way/1051254500"
+    "osm": "way/1051254500",
+    "index": true
   },
   {
     "nom": "Hôtel de l'Esplanade",
@@ -18256,21 +18279,23 @@
     "osm": "node/1495744618"
   },
   {
-    "nom": "Jim's Fitness",
+    "nom": "Jims Beggen",
     "groupe": "beaute-loisirs",
     "metier": "salle-sport",
     "ville": "Luxembourg",
-    "adresse": "233-241 Rue de Beggen",
+    "adresse": "233 Rue de Beggen",
     "code_postal": "L-1221",
     "telephone": "+352 2 66 83 159",
-    "site": "https://www.jimsfitness.lu/fr/jims-fitness-luxembourg-beggen",
+    "site": "https://www.jims.lu/fr/clubs/jims-beggen",
     "horaires": "Lun-Ven 07:00-22:00 ; Sam-Dim 09:00-17:00",
-    "description": "Salle de sport ou piscine à Luxembourg.",
-    "source": "OpenStreetMap",
-    "osm": "node/2302715461"
+    "description": "Club de fitness Jims à Beggen, au nord de Luxembourg-Ville.",
+    "source": "Rédaction",
+    "osm": "node/2302715461",
+    "slug": "jim-s-fitness-luxembourg",
+    "index": false
   },
   {
-    "nom": "Jims",
+    "nom": "Jims Gare",
     "groupe": "beaute-loisirs",
     "metier": "salle-sport",
     "ville": "Luxembourg",
@@ -18279,9 +18304,11 @@
     "telephone": "+352 2618 7792",
     "site": "https://www.jims.lu/fr/clubs/jims-gare",
     "horaires": "Lun-Ven 06:00-22:00 ; Sam-Dim 09:00-17:00",
-    "description": "Salle de sport ou piscine à Luxembourg.",
-    "source": "OpenStreetMap",
-    "osm": "node/13656985977"
+    "description": "Club de fitness Jims rue Joseph Junck, dans le quartier de la gare de Luxembourg.",
+    "source": "Rédaction",
+    "osm": "node/13656985977",
+    "slug": "jims-luxembourg",
+    "index": false
   },
   {
     "nom": "Jin Chen",
@@ -18552,9 +18579,12 @@
     "telephone": "+352 45 47 98",
     "site": "https://www.justmove.lu/",
     "horaires": "Lun-Ven 07:30-21:00 ; Sam 08:45-15:00 ; Dim 10:00-13:00",
-    "description": "Salle de sport ou piscine à Luxembourg.",
-    "source": "OpenStreetMap",
-    "osm": "node/2406455009"
+    "description": "Salle de fitness rue de Merl, à Luxembourg.",
+    "source": "Rédaction",
+    "osm": "node/2406455009",
+    "slug": "just-move-luxembourg",
+    "email": "info@justmove.lu",
+    "index": false
   },
   {
     "nom": "K Kiosk",
@@ -22313,7 +22343,8 @@
     "description": "Clinique ou centre médical à Luxembourg.",
     "source": "OpenStreetMap",
     "osm": "node/12324530170",
-    "horaires": "Lun-Ven 20:00-24:00 ; Sam-Dim 08:00-24:00 ; jours fériés 08:00-24:00"
+    "horaires": "Lun-Ven 20:00-24:00 ; Sam-Dim 08:00-24:00 ; jours fériés 08:00-24:00",
+    "index": true
   },
   {
     "nom": "Maison Médicale de garde",
@@ -25582,7 +25613,8 @@
     "description": "Opticien à Differdange.",
     "source": "OpenStreetMap",
     "osm": "node/3020376619",
-    "horaires": "Lun-Ven 09:00-12:00, 13:00-18:00"
+    "horaires": "Lun-Ven 09:00-12:00, 13:00-18:00",
+    "index": true
   },
   {
     "nom": "Optique Rodenbourg",
@@ -25620,7 +25652,8 @@
     "description": "Opticien à Diekirch.",
     "source": "OpenStreetMap",
     "osm": "node/11504232040",
-    "horaires": "Lun-Ven 08:00-18:00, Sam 08:00-12:00"
+    "horaires": "Lun-Ven 08:00-18:00, Sam 08:00-12:00",
+    "index": true
   },
   {
     "nom": "OpusMer",
@@ -26777,7 +26810,8 @@
     "description": "Pharmacie à Mullendorf.",
     "source": "OpenStreetMap",
     "osm": "node/864445192",
-    "horaires": "Lun-Mar 08:30-12:15, 13:45-18:15 ; Mer 08:30-12:15 ; Jeu-Ven 08:30-12:15, 13:45-18:15 ; Sam 08:30-12:15"
+    "horaires": "Lun-Mar 08:30-12:15, 13:45-18:15 ; Mer 08:30-12:15 ; Jeu-Ven 08:30-12:15, 13:45-18:15 ; Sam 08:30-12:15",
+    "index": true
   },
   {
     "nom": "Pharmacie de Strassen",
@@ -27027,7 +27061,8 @@
     "description": "Pharmacie à Ettelbruck.",
     "source": "OpenStreetMap",
     "osm": "node/457734430",
-    "horaires": "Lun-Ven 08:00-12:30, 13:30-18:30 ; Sam 08:00-12:00"
+    "horaires": "Lun-Ven 08:00-12:30, 13:30-18:30 ; Sam 08:00-12:00",
+    "index": true
   },
   {
     "nom": "Pharmacie Thiry",
@@ -34441,7 +34476,8 @@
     "site": "http://www.wgl-avocats.lu/",
     "description": "Avocat à Luxembourg.",
     "source": "OpenStreetMap",
-    "osm": "node/13309390850"
+    "osm": "node/13309390850",
+    "index": true
   },
   {
     "nom": "White Swan Hotel",
@@ -44888,5 +44924,349 @@
     "source": "Rédaction",
     "enseigne_magasin": "basic-fit",
     "index": true
+  },
+  {
+    "nom": "Jims Foetz",
+    "groupe": "beaute-loisirs",
+    "metier": "salle-sport",
+    "ville": "Foetz",
+    "adresse": "11 Rue du Brill",
+    "code_postal": "L-3898",
+    "site": "https://www.jims.lu/fr/clubs/jims-foetz",
+    "description": "Club de fitness Jims à Foetz, rue du Brill.",
+    "source": "Rédaction",
+    "index": false
+  },
+  {
+    "nom": "Jims Gasperich",
+    "groupe": "beaute-loisirs",
+    "metier": "salle-sport",
+    "ville": "Luxembourg",
+    "adresse": "18 Rue Christophe Plantin",
+    "code_postal": "L-2339",
+    "telephone": "+352 26 64 99 65",
+    "site": "https://www.jims.lu/fr/clubs/jims-gasperich",
+    "description": "Club de fitness Jims à Gasperich, à l'adresse de l'ancienne salle Painworld.",
+    "source": "Rédaction",
+    "index": false
+  },
+  {
+    "nom": "Jims Kirchberg Infinity",
+    "groupe": "beaute-loisirs",
+    "metier": "salle-sport",
+    "ville": "Luxembourg",
+    "adresse": "7 Avenue John F. Kennedy",
+    "code_postal": "L-1855",
+    "site": "https://www.jims.lu/fr/clubs/jims-kirchberg-infinity",
+    "description": "Club de fitness Jims du centre Infinity, au Kirchberg.",
+    "source": "Rédaction",
+    "index": false
+  },
+  {
+    "nom": "Jims Mersch",
+    "groupe": "beaute-loisirs",
+    "metier": "salle-sport",
+    "ville": "Mersch",
+    "adresse": "1 Centre commercial LISTO, ZI Mierscherbierg",
+    "code_postal": "L-7526",
+    "site": "https://www.jims.lu/fr/clubs/jims-lux-mersch",
+    "description": "Club de fitness Jims au centre commercial LISTO, à Mersch.",
+    "source": "Rédaction",
+    "index": false
+  },
+  {
+    "nom": "CK Fitness Bertrange",
+    "groupe": "beaute-loisirs",
+    "metier": "salle-sport",
+    "ville": "Bertrange",
+    "adresse": "80 Route de Longwy (City Concorde)",
+    "code_postal": "L-8060",
+    "telephone": "+352 55 22 40 300",
+    "site": "https://www.ck-fitness.lu/fr/nos-centres",
+    "description": "Centre CK Fitness du centre commercial City Concorde, à Bertrange.",
+    "source": "Rédaction",
+    "index": false
+  },
+  {
+    "nom": "CK Fitness Junglinster",
+    "groupe": "beaute-loisirs",
+    "metier": "salle-sport",
+    "ville": "Junglinster",
+    "adresse": "Laangwiss II, Rue Nicolas Glesener",
+    "code_postal": "L-6131",
+    "telephone": "+352 55 22 40 500",
+    "site": "https://www.ck-fitness.lu/fr/nos-centres",
+    "description": "Centre CK Fitness de la zone d'activité Laangwiss, à Junglinster.",
+    "source": "Rédaction",
+    "osm": "node/4502199193",
+    "index": false
+  },
+  {
+    "nom": "CK Fitness Mersch",
+    "groupe": "beaute-loisirs",
+    "metier": "salle-sport",
+    "ville": "Mersch",
+    "adresse": "Topaze, Rue de Colmar-Berg",
+    "code_postal": "L-7525",
+    "telephone": "+352 55 22 40 400",
+    "site": "https://www.ck-fitness.lu/fr/nos-centres",
+    "description": "Centre CK Fitness du Topaze Shopping Center, à Mersch.",
+    "source": "Rédaction",
+    "osm": "node/4266345196",
+    "index": false
+  },
+  {
+    "nom": "Athletic Center",
+    "groupe": "beaute-loisirs",
+    "metier": "salle-sport",
+    "ville": "Luxembourg",
+    "adresse": "66 Rue de Hollerich",
+    "code_postal": "L-1740",
+    "telephone": "+352 49 21 06",
+    "description": "Salle de sport rue de Hollerich, à Luxembourg.",
+    "source": "Rédaction",
+    "osm": "way/164340777",
+    "index": false
+  },
+  {
+    "nom": "Vitaly-Fit Strassen",
+    "groupe": "beaute-loisirs",
+    "metier": "salle-sport",
+    "ville": "Strassen",
+    "adresse": "Rue des Thermes",
+    "code_postal": "L-8018",
+    "telephone": "+352 27 03 00 57",
+    "description": "Salle de fitness sur le site des Thermes, à Strassen.",
+    "source": "Rédaction",
+    "osm": "node/4266401389",
+    "index": false
+  },
+  {
+    "nom": "Fitness Zone",
+    "groupe": "beaute-loisirs",
+    "metier": "salle-sport",
+    "ville": "Howald",
+    "adresse": "103 Rue des Bruyères",
+    "code_postal": "L-1274",
+    "telephone": "+352 29 10 15",
+    "description": "Salle de fitness à Howald, rue des Bruyères.",
+    "source": "Rédaction",
+    "index": false
+  },
+  {
+    "nom": "Elysium Gym",
+    "groupe": "beaute-loisirs",
+    "metier": "salle-sport",
+    "ville": "Howald",
+    "adresse": "34 Rangwee",
+    "code_postal": "L-2412",
+    "gsm": "+352 621 632 795",
+    "email": "info@elysium-gym.lu",
+    "site": "https://elysium-gym.lu",
+    "description": "Salle de sport à Howald, Rangwee.",
+    "source": "Rédaction",
+    "osm": "node/12070543319",
+    "index": false
+  },
+  {
+    "nom": "Kieser Training",
+    "groupe": "beaute-loisirs",
+    "metier": "salle-sport",
+    "ville": "Luxembourg",
+    "adresse": "21 Boulevard F.W. Raiffeisen",
+    "code_postal": "L-2411",
+    "telephone": "+352 31 37 38",
+    "description": "Studio Kieser Training du quartier de la Cloche d'Or.",
+    "source": "Rédaction",
+    "osm": "node/2045158786",
+    "index": false
+  },
+  {
+    "nom": "Fitness Center Bonnevoie",
+    "groupe": "beaute-loisirs",
+    "metier": "salle-sport",
+    "ville": "Luxembourg",
+    "adresse": "115 Rue Anatole France",
+    "code_postal": "L-1530",
+    "telephone": "+352 49 65 95",
+    "description": "Salle de fitness du club de tennis de Bonnevoie, à Luxembourg.",
+    "source": "Rédaction",
+    "index": false
+  },
+  {
+    "nom": "CrossFit Cloud 9",
+    "groupe": "beaute-loisirs",
+    "metier": "salle-sport",
+    "ville": "Sandweiler",
+    "adresse": "ZI Rolach, Hall 8",
+    "code_postal": "L-5280",
+    "gsm": "+352 621 299 252",
+    "email": "info@crossfitcloud9.com",
+    "site": "https://www.crossfitcloud9.com",
+    "description": "Salle de CrossFit de la zone industrielle Rolach, à Sandweiler.",
+    "source": "Rédaction",
+    "index": false
+  },
+  {
+    "nom": "BoulderForest",
+    "groupe": "beaute-loisirs",
+    "metier": "salle-sport",
+    "ville": "Leudelange",
+    "adresse": "10 Rue Jean Fischbach",
+    "code_postal": "L-3372",
+    "telephone": "+352 20 20 33 20",
+    "site": "https://boulderforest.lu",
+    "description": "Salle d'escalade de bloc à Leudelange, avec un espace pour les enfants et un café.",
+    "source": "Rédaction",
+    "index": false
+  },
+  {
+    "nom": "The Cube",
+    "groupe": "beaute-loisirs",
+    "metier": "salle-sport",
+    "ville": "Dudelange",
+    "adresse": "1 Ruckesch-Gaessel",
+    "code_postal": "L-3551",
+    "telephone": "+352 51 50 85",
+    "site": "https://www.thecube.lu",
+    "description": "Salle de sport à Dudelange, Ruckesch-Gaessel.",
+    "source": "Rédaction",
+    "index": false
+  },
+  {
+    "nom": "Blackbox",
+    "groupe": "beaute-loisirs",
+    "metier": "salle-sport",
+    "ville": "Dudelange",
+    "adresse": "3 Rue de l'Abattoir",
+    "code_postal": "L-3409",
+    "telephone": "+352 26 51 15 86",
+    "gsm": "+352 621 330 276",
+    "email": "info@blackbox.lu",
+    "site": "https://www.blackbox.lu",
+    "horaires": "Lun-Ven 07:00-21:15 ; Sam 08:00-15:30",
+    "description": "Salle de musculation et de sports de combat à Dudelange : boxe anglaise, muay thaï, MMA, grappling.",
+    "source": "Rédaction",
+    "index": false
+  },
+  {
+    "nom": "Club 23 Fitness",
+    "groupe": "beaute-loisirs",
+    "metier": "salle-sport",
+    "ville": "Esch-sur-Alzette",
+    "adresse": "86 Rue de l'Alzette",
+    "code_postal": "L-4010",
+    "gsm": "+352 661 232 354",
+    "site": "https://www.club-23.fr/esch-sur-alzette",
+    "horaires": "Lun-Dim 06:00-22:00",
+    "description": "Salle de fitness rue de l'Alzette, à Esch, accessible tous les jours avec une carte d'accès.",
+    "source": "Rédaction",
+    "index": false
+  },
+  {
+    "nom": "Vitality Sàrl",
+    "groupe": "beaute-loisirs",
+    "metier": "salle-sport",
+    "ville": "Pétange",
+    "adresse": "37 Rue Michel Rodange",
+    "code_postal": "L-4776",
+    "description": "Centre de fitness à Pétange, rue Michel Rodange.",
+    "source": "Rédaction",
+    "index": false
+  },
+  {
+    "nom": "Yucca Fitness Club",
+    "groupe": "beaute-loisirs",
+    "metier": "salle-sport",
+    "ville": "Diekirch",
+    "adresse": "14 Rue du Walebroch",
+    "code_postal": "L-9291",
+    "description": "Club de fitness à Diekirch, rue du Walebroch.",
+    "source": "Rédaction",
+    "index": false
+  },
+  {
+    "nom": "Asad Gym",
+    "groupe": "beaute-loisirs",
+    "metier": "salle-sport",
+    "ville": "Wiltz",
+    "adresse": "Hall Omnisport, 9 Avenue Nic. Kreins",
+    "code_postal": "L-9652",
+    "description": "Salle de sport au hall omnisport de Wiltz.",
+    "source": "Rédaction",
+    "index": false
+  },
+  {
+    "nom": "MOLLITIAM 1839",
+    "groupe": "beaute-loisirs",
+    "metier": "salle-sport",
+    "ville": "Contern",
+    "adresse": "5b Rue de l'Étang",
+    "code_postal": "L-5326",
+    "site": "https://mollitiam1839.lu",
+    "description": "Salle de CrossFit à Contern, rue de l'Étang.",
+    "source": "Rédaction",
+    "index": false
+  },
+  {
+    "nom": "Iron Bodyfit Leudelange",
+    "groupe": "beaute-loisirs",
+    "metier": "salle-sport",
+    "ville": "Leudelange",
+    "adresse": "5 Rue Léon Laval",
+    "code_postal": "L-3372",
+    "gsm": "+352 661 649 083",
+    "site": "https://studios.ironbodyfit.com/pf/fr/esch-sur-alzette/leudelange/iron-bodyfit-leudelange-8",
+    "description": "Studio d'électrostimulation musculaire (EMS) à Leudelange.",
+    "source": "Rédaction",
+    "index": false
+  },
+  {
+    "nom": "Fit Concept Belval",
+    "groupe": "beaute-loisirs",
+    "metier": "salle-sport",
+    "ville": "Belval",
+    "adresse": "10-12 Avenue du Swing",
+    "code_postal": "L-4367",
+    "gsm": "+352 661 262 225",
+    "email": "contact@fit-concept.com",
+    "site": "https://fit-concept.com",
+    "description": "Studio de coaching personnel et de remise en forme à Belval.",
+    "source": "Rédaction",
+    "index": false
+  },
+  {
+    "nom": "Fit Me",
+    "groupe": "beaute-loisirs",
+    "metier": "salle-sport",
+    "ville": "Ellange",
+    "adresse": "2 Route de Remich",
+    "code_postal": "L-5690",
+    "description": "Salle de fitness à Ellange, près de Mondorf-les-Bains.",
+    "source": "Rédaction",
+    "index": false
+  },
+  {
+    "nom": "Ladies First Marnach",
+    "groupe": "beaute-loisirs",
+    "metier": "salle-sport",
+    "ville": "Marnach",
+    "adresse": "2 Marburgerstrooss",
+    "code_postal": "L-9764",
+    "telephone": "+352 26 90 39 76",
+    "description": "Salle de sport réservée aux femmes, à Marnach.",
+    "source": "Rédaction",
+    "index": false
+  },
+  {
+    "nom": "Ladies First Bertrange",
+    "groupe": "beaute-loisirs",
+    "metier": "salle-sport",
+    "ville": "Bertrange",
+    "adresse": "290 Belle-Étoile",
+    "code_postal": "L-8050",
+    "description": "Salle de sport réservée aux femmes, à la Belle-Étoile, à Bertrange.",
+    "source": "Rédaction",
+    "index": false
   }
 ]

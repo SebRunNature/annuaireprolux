@@ -933,14 +933,6 @@
     "osm": "node/3711005098"
   },
   {
-    "nom": "Bereloptik",
-    "groupe": "sante",
-    "metier": "opticien",
-    "site": "https://www.bereloptik.lu/",
-    "source": "OpenStreetMap",
-    "osm": "node/3843484449"
-  },
-  {
     "nom": "CME Kinésithérapie",
     "groupe": "sante",
     "metier": "medecin",
@@ -1975,31 +1967,12 @@
     "osm": "way/504437870"
   },
   {
-    "nom": "Optikstudio",
-    "groupe": "sante",
-    "metier": "opticien",
-    "telephone": "+352 661 199 270",
-    "email": "maxime.d@optikstudio.lu",
-    "site": "https://www.optikstudio.lu/",
-    "source": "OpenStreetMap",
-    "osm": "way/1286133729"
-  },
-  {
     "nom": "CMD Bains",
     "groupe": "sante",
     "metier": "dentiste",
     "site": "https://cmdbains.lu/",
     "source": "OpenStreetMap",
     "osm": "way/1286565470"
-  },
-  {
-    "nom": "GrandOptical",
-    "groupe": "sante",
-    "metier": "opticien",
-    "telephone": "+352 26 26 68 68",
-    "site": "https://www.grandoptical.com/opticien/luxembourg/302",
-    "source": "OpenStreetMap",
-    "osm": "way/1293030348"
   },
   {
     "nom": "ALDI",
@@ -11161,22 +11134,6 @@
     "osm": "node/4161566811"
   },
   {
-    "nom": "CK Fitness Mersch",
-    "groupe": "beaute-loisirs",
-    "metier": "salle-sport",
-    "telephone": "+352 552240-400",
-    "horaires": "Lun,Mer,Ven 08:00-22:00 ; Mar,Jeu 07:00-22:00 ; Sam 08:30-13:30 ; Apr-Oct Dim 08:30-13:30 ; Nov-Mar Dim 08:30-18:30 ; jours fériés 08:30-13:00",
-    "source": "OpenStreetMap",
-    "osm": "node/4266345196"
-  },
-  {
-    "nom": "Vitaly-Fit Strassen",
-    "groupe": "beaute-loisirs",
-    "metier": "salle-sport",
-    "source": "OpenStreetMap",
-    "osm": "node/4266401389"
-  },
-  {
     "nom": "Beauty Case",
     "groupe": "beaute-loisirs",
     "metier": "coiffeur",
@@ -11235,15 +11192,6 @@
     "metier": "loisirs",
     "source": "OpenStreetMap",
     "osm": "node/4453814917"
-  },
-  {
-    "nom": "CK Fitness Jonglënster",
-    "groupe": "beaute-loisirs",
-    "metier": "salle-sport",
-    "telephone": "+352 2678 0633",
-    "horaires": "Lun-Ven 07:00-22:00 ; Sam-Dim 08:30-13:30",
-    "source": "OpenStreetMap",
-    "osm": "node/4502199193"
   },
   {
     "nom": "MaxiMouss GYM",
@@ -12386,14 +12334,6 @@
     "osm": "node/11926734310"
   },
   {
-    "nom": "Elysium Gym",
-    "groupe": "beaute-loisirs",
-    "metier": "salle-sport",
-    "horaires": "Lun-Ven 05:00-22:00 ; Sam,Dim 07:00-19:00 ; jours fériés 07:00-19:00",
-    "source": "OpenStreetMap",
-    "osm": "node/12070543319"
-  },
-  {
     "nom": "LXTattoo",
     "groupe": "beaute-loisirs",
     "metier": "institut-beaute",
@@ -13097,14 +13037,6 @@
     "metier": "loisirs",
     "source": "OpenStreetMap",
     "osm": "way/164179103"
-  },
-  {
-    "nom": "Athletic Center",
-    "groupe": "beaute-loisirs",
-    "metier": "salle-sport",
-    "site": "http://www.athletic-center.lu/",
-    "source": "OpenStreetMap",
-    "osm": "way/164340777"
   },
   {
     "nom": "Fondation de l'Architecture et de l'ingénierie Luxembourg",
@@ -27458,13 +27390,6 @@
     "metier": "conseil",
     "source": "OpenStreetMap",
     "osm": "way/159598119"
-  },
-  {
-    "nom": "Kieser Training",
-    "groupe": "education",
-    "metier": "ecole-formation",
-    "source": "OpenStreetMap",
-    "osm": "node/2045158786"
   },
   {
     "nom": "Inlingua",

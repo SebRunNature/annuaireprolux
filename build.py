@@ -108,6 +108,8 @@ def est_indexable(e):
     score += 1 if len(e.get("description", "")) > 60 else 0
     if e.get("enseigne_magasin") and e.get("adresse"):  # fiches magasin : l'adresse compte (17 déc. 2026)
         score += 1
+    if len(e.get("description", "")) <= 60:  # texte type (« Restaurant à … ») : il faut une info de plus (22 déc. 2026)
+        return score > SEUIL_INDEX
     return score >= SEUIL_INDEX
 
 
@@ -135,6 +137,9 @@ for e in ENTREPRISES:
     VILLES[e["ville_slug"]] = e["ville"]
 
 PAGES_VILLE = {v for v, l in PAR_VILLE.items() if len(l) >= SEUIL}
+# Petite localité (moins de 5 fiches) sans aucune fiche indexée : page de liste en noindex, sauf si Google l'affiche déjà (22 déc. 2026)
+VILLES_NOINDEX = {v for v in PAGES_VILLE if len(PAR_VILLE[v]) < 5 and not any(e["indexable"] for e in PAR_VILLE[v])
+                  and v not in CFG.get("localites_index", [])}
 PAGES_METIER = {k for k, l in PAR_METIER.items() if len(l) >= SEUIL}
 
 
@@ -1611,11 +1616,12 @@ def build():
     # Localités (seulement à partir de SEUIL fiches)
     for v in PAGES_VILLE:
         ch = f"/ville/{v}/"
-        urls.append(ch)
+        if v not in VILLES_NOINDEX:
+            urls.append(ch)
         ecrire_liste(ch, PAR_VILLE[v], f"Entreprises à {VILLES[v]}",
                      f"Annuaire des entreprises et professionnels à {VILLES[v]} (Luxembourg).",
                      f'<a href="{url("/")}">Accueil</a> › <a href="{url("/communes/")}">Localités</a> › {esc(VILLES[v])}',
-                     f"Entreprises à {esc(VILLES[v])}", f"<h2>Les entreprises à {esc(VILLES[v])}</h2>" + intro_ville(v), bas=bas_ville(v))
+                     f"Entreprises à {esc(VILLES[v])}", f"<h2>Les entreprises à {esc(VILLES[v])}</h2>" + intro_ville(v), bas=bas_ville(v), noindex=v in VILLES_NOINDEX)
 
     # Liste de toutes les localités
     toutes = "".join(lien_ville(v) for v in sorted(PAR_VILLE, key=lambda v: VILLES[v]))
