@@ -852,27 +852,21 @@ b.addEventListener('click',function(){{var o=h.classList.toggle('menu-ouvert');b
       <p>Au Luxembourg, le bouche-à-oreille a maintenant <em>une adresse</em>.</p>
       <a href="{url('/ajouter/')}">Référencer mon entreprise</a>
     </div>
-    <p class="foot-legal"><a href="{url('/mentions-legales/')}">Mentions légales</a> · <a href="{url('/confidentialite/')}">Confidentialité</a></p>
     <div class="foot-cols">
       <div><h2>L'annuaire</h2><ul>
-        <li><a href="{url('/ajouter/')}">Référencer mon entreprise</a></li>
         <li><a href="{url('/visibilite/')}#publicite">Ajouter mon annonce</a></li>
         <li><a href="{url('/visibilite/')}">Boostez votre visibilité</a></li>
         <li><a href="{url('/contact/')}">Contact</a></li>
         <li><a href="{url('/blog/')}">Blog</a></li>
-        <li><a href="{url('/mentions-legales/')}">Mentions légales</a></li>
-        <li><a href="{url('/confidentialite/')}">Confidentialité</a></li>
       </ul></div>
       <div><h2><a class="foot-titre" href="{url('/categorie/')}">Catégories</a></h2><ul>{foot_cats}</ul></div>
       <div><h2><a class="foot-titre" href="{url('/communes/')}">Localités</a></h2><ul>{foot_villes}</ul></div>
-      <div><h2><a href="https://agence-r-p-visibility.eu/" rel="nofollow noopener">Agence R-P Visibility</a></h2><ul>
+      <div><h2>Agence R-P Visibility</h2><ul>
         <li><a href="https://agence-r-p-visibility.eu/site-vitrine/" rel="nofollow noopener">Création de site vitrine</a></li>
         <li><a href="https://agence-r-p-visibility.eu/landing-page/" rel="nofollow noopener">Création de landing page</a></li>
-        <li><a href="https://agence-r-p-visibility.eu/blog/creer-site-vitrine-github-pages/" rel="nofollow noopener">GitHub, c'est quoi ?</a></li>
-        <li><a href="https://agence-r-p-visibility.eu/blog/cloudflare-c-est-quoi-site-web-luxembourg/" rel="nofollow noopener">Cloudflare, c'est quoi ?</a></li>
-        <li><a href="https://agence-r-p-visibility.eu/claude-assistant-seo-luxembourg/" rel="nofollow noopener">Claude, votre assistant SEO</a></li>
       </ul></div>
     </div>
+    <p class="foot-legal"><a href="{url('/mentions-legales/')}">Mentions légales</a> · <a href="{url('/confidentialite/')}">Confidentialité</a></p>
     <p class="foot-promesse">Pas de robot ici : chaque fiche est validée par un vrai humain (café inclus).</p>
     <p class="foot-bar">© {date.today().year} {esc(SITE_NAME)} · Édité par <a href="{esc(CFG["legal"]["editeur_url"])}" rel="nofollow noopener">{esc(CFG["legal"]["editeur"])}</a> · <a class="foot-fb" href="https://www.facebook.com/AnnuaireProLuxembourg/" rel="me noopener" target="_blank"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>Suivez-nous sur Facebook</a></p>
   </div>

@@ -461,12 +461,13 @@ main .e404 p, main .e404 .lead { text-align: center; hyphens: none; }
 }
 
 /* Pied de page sur mobile : seulement l'accroche, le bouton et les liens légaux (mentions légales, confidentialité). */
-.foot-legal { display: none; }
+.foot-legal { margin: 22px 0 0; text-align: center; font-size: .88rem; }
+.foot-legal + .foot-promesse { margin-top: 8px; }
 @media (max-width: 760px) {
   .foot-cols, .foot-promesse { display: none; }
   .foot-punch { padding-bottom: 0; margin-bottom: 0; border-bottom: 0; }
   .foot-punch p { font-size: 1.3rem; }
-  .foot-legal { display: block; margin: 18px 0 0; text-align: center; font-size: .88rem; color: #cfe0d6; }
+  .foot-legal { margin-top: 18px; color: #cfe0d6; }
   .foot-legal a { color: #cfe0d6; text-decoration: underline; }
   .foot-bar { margin-top: 12px; }
 }
