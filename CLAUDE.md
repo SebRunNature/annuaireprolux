@@ -100,7 +100,7 @@ Site : https://annuaireproluxembourg.eu (GitHub Pages, branche main, dossier /do
 - Le texte de la page diffère de la description Payhip : ne pas les recopier l'une dans l'autre.
 
 ## Badge pour le site des entreprises (22 déc. 2026, proposition, à valider)
-- Page `/badge/` (`corps_badge()` dans build.py, `assets/badge.js`), en noindex et hors sitemap ; `/badge/?fiche=<slug>` l'ouvre avec la fiche déjà choisie. Trois modèles (`BADGES`), images 3x dans assets/badge/, fabriquées par `tools/badges.js`.
+- Page `/badge/` (`corps_badge()` dans build.py, `assets/badge.js`), en noindex et hors sitemap ; `/badge/?fiche=<slug>` l'ouvre avec la fiche déjà choisie. Quatre modèles (`BADGES` : encart clair, encart foncé, logo + APL à fond transparent en noir et en blanc, demandé par le user), images 3x dans assets/badge/, fabriquées par `tools/badges.js`.
 - Le badge mène à la fiche de l'entreprise, en `nofollow noopener`, avec le seul nom de l'annuaire (jamais de mots-clés). Toujours facultatif : ne jamais l'exiger en échange de la fiche gratuite.
 - Ne pas renommer ni supprimer les images de assets/badge/ : les sites des entreprises les affichent depuis notre adresse.
 
