@@ -413,5 +413,60 @@
       ]
     ],
     "verifie": "2026-12-21"
+  },
+  "basic-fit": {
+    "nom": "Basic-Fit",
+    "lien": "Tous les clubs Basic-Fit au Luxembourg",
+    "h2_magasins": "Les clubs Basic-Fit, ville par ville",
+    "intro_magasins": "Chaque nom ouvre la fiche du club, avec l'adresse, la carte et l'itinéraire. Les horaires peuvent changer pendant les fêtes ou des travaux : vérifiez sur basic-fit.com avant de vous déplacer.",
+    "sections": [
+      {
+        "titre": "Quel club choisir ?",
+        "paragraphes": [
+          "Huit de ces clubs sont accessibles 24h/24. Ceux de Bettembourg et de Luxembourg Gare ont des horaires fixes.",
+          [
+            "Pour la surface, regardez du côté de ",
+            "Basic-Fit Foetz",
+            "/entreprise/basic-fit-foetz/",
+            " (plus de 2 625 m²) ou de Belval, qui a en plus une zone Fitness Race."
+          ],
+          [
+            "Pour une séance avec du matériel Hyrox, il y a ",
+            "Basic-Fit Windhof",
+            "/entreprise/basic-fit-windhof/",
+            "."
+          ],
+          [
+            "Un partenaire en physiothérapie est présent à ",
+            "Basic-Fit Gasperich",
+            "/entreprise/basic-fit-gasperich/",
+            ". Le parking y est payant, comme à la Gare."
+          ]
+        ]
+      },
+      {
+        "titre": "Pas de Basic-Fit dans votre localité ?",
+        "paragraphes": [
+          "Voici le club de cette liste le plus proche de quelques localités. Les distances sont à vol d'oiseau ; comptez un peu plus par la route."
+        ],
+        "proches": [
+          "Walferdange",
+          "Diekirch",
+          "Mersch",
+          "Mamer",
+          "Howald",
+          "Dudelange",
+          "Differdange",
+          "Junglinster"
+        ]
+      }
+    ],
+    "sources": [
+      [
+        "Basic-Fit, les salles au Luxembourg",
+        "https://www.basic-fit.com/fr-lu/salles-de-fitness"
+      ]
+    ],
+    "verifie": "2026-12-22"
   }
 }
