@@ -765,7 +765,9 @@ def encart_completer(e):
     categorie = f"{e['groupe_nom']} – {e['metier_nom']}"
     return (f'<aside class="completer"><div><h2>C\'est votre entreprise ?</h2>'
             '<p>Complétez ou corrigez gratuitement votre fiche : description, horaires, coordonnées. '
-            f'Pour la supprimer, <a href="{url("/contact/")}">écrivez-nous</a>.</p></div>'
+            f'Pour la supprimer, <a href="{url("/contact/")}">écrivez-nous</a>.</p>'
+            f'<p class="comp-badge">Vous avez un site ? Mettez-y <a href="{url(BADGE_CH)}?fiche={esc(e["slug"])}" rel="nofollow">notre petit badge</a>&nbsp;: '
+            'vos visiteurs arrivent sur cette fiche en un clic. C\'est gratuit et facultatif.</p></div>'
             f'<a class="btn-completer" href="{url("/ajouter/")}?fiche={esc(e["slug"])}" data-nom="{esc(e["nom"])}" '
             f'data-adresse="{esc(e.get("adresse") or "")}" data-ville="{esc((e.get("code_postal", "") + " " + e["ville"]).strip())}" data-categorie="{esc(categorie)}" '
             "onclick=\"try{sessionStorage.setItem('apl_fiche',JSON.stringify(this.dataset))}catch(e){}\">"

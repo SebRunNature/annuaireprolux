@@ -945,3 +945,4 @@ article h3{font-size:1rem;color:#14472f}
 .bdg-etat{margin:12px 0 0;color:var(--accent);font-weight:600}
 .bdg-savoir{padding-left:20px}
 @media (max-width:640px){#bdg-code{min-height:190px}.bdg-actions button{width:100%}}
+.completer .comp-badge,.v2-comp .comp-badge{margin-top:10px}

@@ -102,6 +102,7 @@ Site : https://annuaireproluxembourg.eu (GitHub Pages, branche main, dossier /do
 ## Badge pour le site des entreprises (22 déc. 2026, validé par le user, en ligne)
 - Page `/badge/` (`corps_badge()` dans build.py, `assets/badge.js`), en noindex et hors sitemap ; `/badge/?fiche=<slug>` l'ouvre avec la fiche déjà choisie. Quatre modèles (`BADGES` : clair, foncé, discret, discret plus = logo + APL à fond transparent), montrés sans fond de démonstration (demande du user), images 3x dans assets/badge/, fabriquées par `tools/badges.js`.
 - Le badge mène à la fiche de l'entreprise, en `nofollow noopener`, avec le seul nom de l'annuaire (jamais de mots-clés). Toujours facultatif : ne jamais l'exiger en échange de la fiche gratuite.
+- Lien vers le badge sous chaque fiche gratuite, dans l'encart « C'est votre entreprise ? » (`encart_completer()`), avec une phrase qui l'explique ; `rel="nofollow"` pour que Google ne parcoure pas une adresse `?fiche=` par fiche.
 - Ne pas renommer ni supprimer les images de assets/badge/ : les sites des entreprises les affichent depuis notre adresse.
 
 ## Blog : encart « Publier un article invité » (17 déc. 2026)
