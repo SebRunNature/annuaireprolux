@@ -1419,17 +1419,20 @@ def corps_guide():
 
 
 BADGE_CH = "/badge/"                                # badge « Retrouvez-nous sur… » pour le site des entreprises
-BADGES = [("clair", "Clair", "Fond blanc.", 280, 68),
-          ("fonce", "Foncé", "Fond vert foncé.", 280, 68),
-          ("discret", "Discret", "Petit format, fond blanc.", 218, 36),
-          ("discret-plus", "Discret plus", "Logo et initiales, fond transparent. Pour un site clair.", 98, 36)]
+BADGES = [("complet", "Complet", "Avec « Retrouvez-nous sur ».", 254, 44),
+          ("discret", "Discret", "Une seule ligne, petit format.", 202, 24),
+          ("discret-plus", "Discret plus", "Le logo et nos initiales.", 94, 36)]
+BADGES_COULEURS = [("gris", "Gris", "#6e6e6e"), ("noir", "Noir", "#111"), ("blanc", "Blanc", "#fff")]
 
 
 def corps_badge():
-    """Page /badge/ : l'entreprise choisit sa fiche et un modèle, puis copie le code. /badge/?fiche=<slug> ouvre la page avec la fiche déjà choisie."""
+    """Page /badge/ : l'entreprise choisit sa fiche, une couleur et un modèle, puis copie le code. /badge/?fiche=<slug> ouvre la page avec la fiche déjà choisie."""
+    couleurs = "".join(
+        f'<label><input type="radio" name="couleur" value="{c}"{" checked" if i == 0 else ""}><span class="bdg-pastille" style="background:{x}"></span>{n}</label>'
+        for i, (c, n, x) in enumerate(BADGES_COULEURS))
     choix = "".join(
         f'<label class="bdg-choix"><input type="radio" name="modele" value="{c}" data-l="{l}" data-h="{h}"{" checked" if i == 0 else ""}>'
-        f'<span class="bdg-img"><img src="{url("/badge/" + c + ".png")}" alt="Badge Annuaire Pro Luxembourg" width="{l}" height="{h}"></span>'
+        f'<span class="bdg-img"><img src="{url("/badge/" + c + "-gris.png")}" alt="Badge Annuaire Pro Luxembourg" width="{l}" height="{h}"></span>'
         f'<strong>{n}</strong><span class="bdg-txt">{t}</span></label>'
         for i, (c, n, t, l, h) in enumerate(BADGES))
     return f"""
@@ -1446,7 +1449,10 @@ def corps_badge():
 <p id="bdg-fiche" class="bdg-fiche" aria-live="polite">Aucune fiche choisie pour l'instant.</p>
 
 <h2>2. Le modèle</h2>
-<div class="bdg-modeles" role="radiogroup" aria-label="Modèle de badge">{choix}</div>
+<p>Une seule couleur et un fond transparent : le badge se fond dans votre pied de page.</p>
+<div class="bdg-couleurs" role="radiogroup" aria-label="Couleur du badge">{couleurs}</div>
+<div class="bdg-modeles" id="bdg-modeles" role="radiogroup" aria-label="Modèle de badge">{choix}</div>
+<p id="bdg-sombre" class="bdg-attente" hidden>Le fond sombre sert seulement à voir le blanc. Il ne fait pas partie du badge.</p>
 
 <h2>3. Le code à copier</h2>
 <p id="bdg-attente" class="bdg-attente">Choisissez d'abord votre entreprise : le code apparaîtra ici.</p>
@@ -1460,7 +1466,7 @@ def corps_badge():
 <h3>Votre site accepte le code</h3>
 <p>Collez-le dans le pied de page, dans un bloc «&nbsp;HTML&nbsp;» ou «&nbsp;Code intégré&nbsp;». C'est tout : l'image s'affiche et le lien vers votre fiche est déjà dedans. Vous n'avez rien à régler.</p>
 <h3>Votre site n'accepte pas le code</h3>
-<p><a id="bdg-image" href="{url('/badge/clair.png')}" download>Téléchargez l'image</a>, placez-la dans votre pied de page, puis ajoutez-lui ce lien : <span id="bdg-lien" class="bdg-lien"></span></p>
+<p><a id="bdg-image" href="{url('/badge/complet-gris.png')}" download>Téléchargez l'image</a>, placez-la dans votre pied de page, puis ajoutez-lui ce lien : <span id="bdg-lien" class="bdg-lien"></span></p>
 </div>
 
 <h2>4. Votre cadeau</h2>

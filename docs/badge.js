@@ -9,16 +9,24 @@
     return donnees;
   }
 
+  function couleur() { return document.querySelector("input[name=couleur]:checked").value; }
+
   function code() {
     var m = document.querySelector("input[name=modele]:checked");
     return '<a href="' + site + fiche.u + '" target="_blank" rel="nofollow noopener">' +
-      '<img src="' + site + "/badge/" + m.value + '.png" alt="' + TEXTE + '" width="' + m.dataset.l +
+      '<img src="' + site + "/badge/" + m.value + "-" + couleur() + '.png" alt="' + TEXTE + '" width="' + m.dataset.l +
       '" height="' + m.dataset.h + '" style="border:0"></a>';
   }
 
   function afficher() {
     var m = document.querySelector("input[name=modele]:checked");
     $("bdg-etat").textContent = "";
+    document.querySelectorAll(".bdg-choix").forEach(function (l) {
+      var i = l.querySelector("img");
+      i.src = i.src.replace(/-(gris|noir|blanc)\.png/, "-" + couleur() + ".png");
+    });
+    $("bdg-modeles").classList.toggle("sombre", couleur() === "blanc");
+    $("bdg-sombre").hidden = couleur() !== "blanc";
     $("bdg-attente").hidden = !!fiche;
     $("bdg-fini").hidden = !fiche;
     $("bdg-cadeau").href = $("bdg-cadeau").href.split("?")[0] + "?sujet=badge" + (fiche ? "&fiche=" + encodeURIComponent(fiche.u.split("/").slice(-2)[0]) : "");
@@ -58,7 +66,7 @@
     });
   });
 
-  document.querySelectorAll("input[name=modele]").forEach(function (r) { r.addEventListener("change", afficher); });
+  document.querySelectorAll("input[name=modele], input[name=couleur]").forEach(function (r) { r.addEventListener("change", afficher); });
 
   function copier(texte, ok) {
     function secours() {
@@ -77,6 +85,8 @@
     copier("Bonjour,\n\nPouvez-vous ajouter ce badge au pied de page de notre site ? Il mène à notre fiche sur Annuaire Pro Luxembourg.\n\n" +
       code() + "\n\nMerci !", "Message copié, prêt à coller dans un e-mail.");
   });
+
+  afficher(); // le navigateur peut restaurer un ancien choix après un rechargement
 
   // /badge/?fiche=<slug> : fiche déjà choisie (lien à donner à une entreprise).
   var slug = new URLSearchParams(location.search).get("fiche");

@@ -27,7 +27,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#21724e">
-<link rel="stylesheet" href="/style.css?v=9bdc4d5f">
+<link rel="stylesheet" href="/style.css?v=2f734929">
 
 </head>
 <body>
@@ -65,7 +65,10 @@ b.addEventListener('click',function(){var o=h.classList.toggle('menu-ouvert');b.
 <p id="bdg-fiche" class="bdg-fiche" aria-live="polite">Aucune fiche choisie pour l'instant.</p>
 
 <h2>2. Le modèle</h2>
-<div class="bdg-modeles" role="radiogroup" aria-label="Modèle de badge"><label class="bdg-choix"><input type="radio" name="modele" value="clair" data-l="280" data-h="68" checked><span class="bdg-img"><img src="/badge/clair.png" alt="Badge Annuaire Pro Luxembourg" width="280" height="68"></span><strong>Clair</strong><span class="bdg-txt">Fond blanc.</span></label><label class="bdg-choix"><input type="radio" name="modele" value="fonce" data-l="280" data-h="68"><span class="bdg-img"><img src="/badge/fonce.png" alt="Badge Annuaire Pro Luxembourg" width="280" height="68"></span><strong>Foncé</strong><span class="bdg-txt">Fond vert foncé.</span></label><label class="bdg-choix"><input type="radio" name="modele" value="discret" data-l="218" data-h="36"><span class="bdg-img"><img src="/badge/discret.png" alt="Badge Annuaire Pro Luxembourg" width="218" height="36"></span><strong>Discret</strong><span class="bdg-txt">Petit format, fond blanc.</span></label><label class="bdg-choix"><input type="radio" name="modele" value="discret-plus" data-l="98" data-h="36"><span class="bdg-img"><img src="/badge/discret-plus.png" alt="Badge Annuaire Pro Luxembourg" width="98" height="36"></span><strong>Discret plus</strong><span class="bdg-txt">Logo et initiales, fond transparent. Pour un site clair.</span></label></div>
+<p>Une seule couleur et un fond transparent : le badge se fond dans votre pied de page.</p>
+<div class="bdg-couleurs" role="radiogroup" aria-label="Couleur du badge"><label><input type="radio" name="couleur" value="gris" checked><span class="bdg-pastille" style="background:#6e6e6e"></span>Gris</label><label><input type="radio" name="couleur" value="noir"><span class="bdg-pastille" style="background:#111"></span>Noir</label><label><input type="radio" name="couleur" value="blanc"><span class="bdg-pastille" style="background:#fff"></span>Blanc</label></div>
+<div class="bdg-modeles" id="bdg-modeles" role="radiogroup" aria-label="Modèle de badge"><label class="bdg-choix"><input type="radio" name="modele" value="complet" data-l="254" data-h="44" checked><span class="bdg-img"><img src="/badge/complet-gris.png" alt="Badge Annuaire Pro Luxembourg" width="254" height="44"></span><strong>Complet</strong><span class="bdg-txt">Avec « Retrouvez-nous sur ».</span></label><label class="bdg-choix"><input type="radio" name="modele" value="discret" data-l="202" data-h="24"><span class="bdg-img"><img src="/badge/discret-gris.png" alt="Badge Annuaire Pro Luxembourg" width="202" height="24"></span><strong>Discret</strong><span class="bdg-txt">Une seule ligne, petit format.</span></label><label class="bdg-choix"><input type="radio" name="modele" value="discret-plus" data-l="94" data-h="36"><span class="bdg-img"><img src="/badge/discret-plus-gris.png" alt="Badge Annuaire Pro Luxembourg" width="94" height="36"></span><strong>Discret plus</strong><span class="bdg-txt">Le logo et nos initiales.</span></label></div>
+<p id="bdg-sombre" class="bdg-attente" hidden>Le fond sombre sert seulement à voir le blanc. Il ne fait pas partie du badge.</p>
 
 <h2>3. Le code à copier</h2>
 <p id="bdg-attente" class="bdg-attente">Choisissez d'abord votre entreprise : le code apparaîtra ici.</p>
@@ -79,7 +82,7 @@ b.addEventListener('click',function(){var o=h.classList.toggle('menu-ouvert');b.
 <h3>Votre site accepte le code</h3>
 <p>Collez-le dans le pied de page, dans un bloc «&nbsp;HTML&nbsp;» ou «&nbsp;Code intégré&nbsp;». C'est tout : l'image s'affiche et le lien vers votre fiche est déjà dedans. Vous n'avez rien à régler.</p>
 <h3>Votre site n'accepte pas le code</h3>
-<p><a id="bdg-image" href="/badge/clair.png" download>Téléchargez l'image</a>, placez-la dans votre pied de page, puis ajoutez-lui ce lien : <span id="bdg-lien" class="bdg-lien"></span></p>
+<p><a id="bdg-image" href="/badge/complet-gris.png" download>Téléchargez l'image</a>, placez-la dans votre pied de page, puis ajoutez-lui ce lien : <span id="bdg-lien" class="bdg-lien"></span></p>
 </div>
 
 <h2>4. Votre cadeau</h2>
@@ -94,11 +97,11 @@ b.addEventListener('click',function(){var o=h.classList.toggle('menu-ouvert');b.
 <li>Pas encore de fiche ? <a href="/ajouter/">Référencez votre entreprise</a>, c'est gratuit.</li>
 </ul>
 </div>
-<script src="/badge.js?v=9bdc4d5f" defer></script>
+<script src="/badge.js?v=2f734929" defer></script>
 
 </main>
 <script>window.SITE_SEARCH = "/search.json";</script>
-<script src="/recherche-entete.js?v=9bdc4d5f" defer></script>
+<script src="/recherche-entete.js?v=2f734929" defer></script>
 <footer class="foot">
   <div class="wrap">
     <div class="foot-punch">
@@ -126,6 +129,6 @@ b.addEventListener('click',function(){var o=h.classList.toggle('menu-ouvert');b.
 </footer>
 <script>(function(){var b=document.querySelector('.foot-bar');if(!b||!window.IntersectionObserver||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;b.classList.add('fb-att');var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){b.classList.add('vu');o.disconnect();}},{threshold:.5});o.observe(b);})();</script>
 <script>window.SW_URL = "/sw.js";</script>
-<script src="/pwa.js?v=9bdc4d5f" defer></script>
+<script src="/pwa.js?v=2f734929" defer></script>
 </body>
 </html>
