@@ -21,8 +21,10 @@
     $("bdg-etat").textContent = "";
     $("bdg-attente").hidden = !!fiche;
     $("bdg-fini").hidden = !fiche;
+    $("bdg-cadeau").href = $("bdg-cadeau").href.split("?")[0] + "?sujet=badge" + (fiche ? "&fiche=" + encodeURIComponent(fiche.u.split("/").slice(-2)[0]) : "");
     if (!fiche) return;
     $("bdg-code").value = code();
+    $("bdg-lien").textContent = site + fiche.u;
     $("bdg-image").href = m.parentNode.querySelector("img").src;
   }
 

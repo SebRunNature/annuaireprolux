@@ -946,3 +946,8 @@ article h3{font-size:1rem;color:#14472f}
 .bdg-savoir{padding-left:20px}
 @media (max-width:640px){#bdg-code{min-height:190px}.bdg-actions button{width:100%}}
 .completer .comp-badge,.v2-comp .comp-badge{margin-top:10px}
+.bdg .bdg-merci{max-width:660px;margin:18px 0 0;padding:14px 18px;border-radius:12px;background:#fff4e2;color:#5c3a1a}
+.bdg-merci strong{color:#8a3f00}
+.bdg h3{margin:22px 0 4px;font-size:1.05rem;color:#12372a}
+.bdg h3+p{margin-top:0}
+.bdg-lien{color:#12372a;font-weight:600;overflow-wrap:anywhere;user-select:all}

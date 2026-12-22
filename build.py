@@ -1436,6 +1436,7 @@ def corps_badge():
 <div class="bdg" data-site="{SITE_URL}">
 <h1>Le badge de votre fiche</h1>
 <p class="bdg-chapo">Vous êtes dans l'annuaire ? Ajoutez ce badge au pied de page de votre site. Un clic, et vos visiteurs arrivent sur votre fiche, avec vos coordonnées et vos horaires s'ils y sont indiqués.</p>
+<p class="bdg-merci"><strong>Pour vous remercier :</strong> une fois le badge posé, nous rédigeons gratuitement la description détaillée de votre fiche.</p>
 
 <h2>1. Votre entreprise</h2>
 <div class="bdg-cherche">
@@ -1456,8 +1457,15 @@ def corps_badge():
 <button type="button" class="btn-of" id="bdg-message">Copier un message pour mon webmaster</button>
 </div>
 <p id="bdg-etat" class="bdg-etat" aria-live="polite"></p>
-<p>Collez le code dans le pied de page de votre site, dans un bloc «&nbsp;HTML&nbsp;» ou «&nbsp;Code intégré&nbsp;». Si votre site n'accepte pas de code, <a id="bdg-image" href="{url('/badge/clair.png')}" download>téléchargez l'image</a> et ajoutez-y vous-même le lien vers votre fiche.</p>
+<h3>Votre site accepte le code</h3>
+<p>Collez-le dans le pied de page, dans un bloc «&nbsp;HTML&nbsp;» ou «&nbsp;Code intégré&nbsp;». C'est tout : l'image s'affiche et le lien vers votre fiche est déjà dedans. Vous n'avez rien à régler.</p>
+<h3>Votre site n'accepte pas le code</h3>
+<p><a id="bdg-image" href="{url('/badge/clair.png')}" download>Téléchargez l'image</a>, placez-la dans votre pied de page, puis ajoutez-lui ce lien : <span id="bdg-lien" class="bdg-lien"></span></p>
 </div>
+
+<h2>4. Votre cadeau</h2>
+<p>Le badge est en place ? Dites-le-nous, avec quelques mots sur votre activité. Nous écrirons avec plaisir une description détaillée pour votre fiche, à partir de vos informations.</p>
+<p><a id="bdg-cadeau" class="btn-of" href="{url('/contact/')}?sujet=badge">J'ai posé le badge</a></p>
 
 <h2>Bon à savoir</h2>
 <ul class="bdg-savoir">
@@ -2089,12 +2097,13 @@ def build():
     <option value="Proposition d'article invité">Proposer un article invité</option>
     <option value="Correction ou suppression d'une fiche">Corriger ou supprimer une fiche</option>
     <option value="Offres de visibilité">Les offres de visibilité</option>
+    <option value="Badge posé sur mon site">J'ai posé le badge sur mon site</option>
     <option value="Autre">Autre chose</option>
   </select></label>
   <label>Votre message <textarea name="message" rows="6" required></textarea></label>
   <button type="submit">Envoyer</button>
 </form>
-<script>(function(){{try{{var q=new URLSearchParams(location.search).get("sujet");if(q==="article"){{document.getElementById("sujet-contact").value="Proposition d'article invité";}}var o=new URLSearchParams(location.search).get("offre");if(o){{document.getElementById("sujet-contact").value="Offres de visibilité";var t=document.querySelector("#form-contact textarea");if(t&&!t.value){{t.value="Bonjour, je souhaite commander : "+o.slice(0,80)+".\\n\\n";}}}}}}catch(e){{}}}})();</script>
+<script>(function(){{try{{var q=new URLSearchParams(location.search).get("sujet");if(q==="article"){{document.getElementById("sujet-contact").value="Proposition d'article invité";}}if(q==="badge"){{document.getElementById("sujet-contact").value="Badge posé sur mon site";var b=document.querySelector("#form-contact textarea"),f=new URLSearchParams(location.search).get("fiche");if(b&&!b.value){{b.value="Bonjour, j'ai posé le badge sur mon site.\\n\\nMa fiche : "+(f||"").slice(0,120)+"\\nAdresse de mon site : \\nMon activité en quelques mots : ";}}}}var o=new URLSearchParams(location.search).get("offre");if(o){{document.getElementById("sujet-contact").value="Offres de visibilité";var t=document.querySelector("#form-contact textarea");if(t&&!t.value){{t.value="Bonjour, je souhaite commander : "+o.slice(0,80)+".\\n\\n";}}}}}}catch(e){{}}}})();</script>
 </div>
 <aside class="aj-fun">
   <div class="aj-svg"><svg viewBox="0 0 680 380" role="img" aria-labelledby="ct-t ct-d"><title id="ct-t">Une boîte aux lettres qui attend votre message</title><desc id="ct-d">Une boîte aux lettres verte au visage souriant, un drapeau orange levé, et une enveloppe qui s'envole vers elle avec une petite horloge.</desc>
