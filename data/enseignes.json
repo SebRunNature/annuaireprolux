@@ -467,6 +467,12 @@
         "https://www.basic-fit.com/fr-lu/salles-de-fitness"
       ]
     ],
-    "verifie": "2026-12-22"
+    "verifie": "2026-12-22",
+    "comparatif": {
+      "titre": "Quel Basic-Fit choisir ?",
+      "texte": "Run Nature a testé des clubs sur place au Luxembourg et les a notés sur 35 : matériel, surface, douches, parking.",
+      "bouton": "Le match des Basic-Fit : voir le classement",
+      "url": "https://run-nature.com/basic-fit-luxembourg-comparatif/"
+    }
   }
 }

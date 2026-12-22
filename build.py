@@ -457,6 +457,15 @@ ARTICLE_METIER = {
 }
 
 
+def encart_comparatif(e):
+    """Encart à bouton vers un comparatif externe (clé `comparatif` de data/enseignes.json), page d'enseigne et fiches magasin."""
+    c = ENSEIGNES.get(e.get("page_enseigne") or e.get("enseigne_magasin"), {}).get("comparatif")
+    if not c:
+        return ""
+    return (f'<aside class="ens-comparatif"><div><h2>{esc(c["titre"])}</h2><p>{esc(c["texte"])}</p></div>'
+            f'<a href="{esc(c["url"])}" rel="nofollow noopener" target="_blank">{esc(c["bouton"])} <span aria-hidden="true">→</span></a></aside>')
+
+
 def corps_enseigne(e):
     """Contenu propre à la page d'une enseigne : ses magasins, les ouvertures annoncées, puis les textes et leurs sources."""
     cle = e.get("page_enseigne")
@@ -760,6 +769,7 @@ def corps_fiche_v2(e, rel, lignes, adr, retour, ville_crumb, banniere, galerie, 
 </section>
 {f'<div class="v2-carte">{carte}</div>' if carte else ''}
 </div>
+{encart_comparatif(e)}
 {corps_enseigne(e)}
 {liens}
 {bas}
