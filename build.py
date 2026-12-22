@@ -724,7 +724,7 @@ def balises_partage(titre, description, canon, image=None, image_alt=None, type_
     return "\n".join(f'<meta {attr}="{nom}" content="{esc(val)}">' for attr, nom, val in balises)
 
 
-BOX_FB_EXCLUS = ("/annuaire-inverse/", "/ajouter/", "/annonce/", "/visibilite/", "/contact/", "/404/", "/offline/")
+BOX_FB_EXCLUS = ("/guide-artisan-luxembourg/", "/annuaire-inverse/", "/ajouter/", "/annonce/", "/visibilite/", "/contact/", "/404/", "/offline/")
 
 
 def badge_ouvert(e):
@@ -1334,6 +1334,69 @@ def banniere_modele(e):
             f'{logo}{ligne(e["nom"], 62, 42, 800)}{ligne(sous, 94, 22, 400)}</svg>')
 
 
+GUIDE_CH = "/guide-artisan-luxembourg/"           # page de présentation du guide PDF
+GUIDE_PAYHIP = "https://payhip.com/b/LeMJO"     # téléchargement (0 €, Payhip recueille l'e-mail)
+
+
+def encart_guide():
+    """Encart « Guide gratuit » de la colonne de droite des articles : mène à la page de présentation, jamais directement à Payhip."""
+    return (f'<aside class="encart-guide" aria-label="Guide gratuit"><a href="{url(GUIDE_CH)}">'
+            f'<img src="{url("/guide/couverture-guide-artisan-luxembourg.webp")}" alt="Couverture du guide Trouver un artisan au Luxembourg, sans se faire avoir" width="640" height="960" loading="lazy">'
+            f'<strong>Trouver un artisan sans se faire avoir</strong>'
+            f'<span class="eg-txt">Le guide gratuit de 18 pages pour vos travaux au Luxembourg.</span>'
+            f'<span class="eg-btn">Découvrir le guide</span></a></aside>')
+
+
+def corps_guide():
+    b = "/categorie/batiment/"
+    img = lambda f, alt: f'<img src="{url("/guide/" + f + ".webp")}" alt="{alt}" width="662" height="936" loading="lazy">'
+    return f"""
+<div class="guide">
+<div class="guide-tete">
+<div>
+<p class="guide-sur">Guide gratuit · PDF de 18 pages</p>
+<h1>Trouver un artisan au Luxembourg sans se faire avoir</h1>
+<p class="guide-chapo">Une toiture, une chaudière, une salle de bain : avant de signer, quelques vérifications simples évitent beaucoup d'ennuis. Ce guide les réunit, avec les règles qui s'appliquent au Luxembourg.</p>
+<p>Il se lit en une vingtaine de minutes. Voici ce qu'il contient, et trois conseils à utiliser dès maintenant.</p>
+</div>
+<img class="guide-couv" src="{url('/guide/couverture-guide-artisan-luxembourg.webp')}" alt="Couverture du guide : Trouver un artisan au Luxembourg, sans se faire avoir" width="640" height="960">
+</div>
+
+<h2>Pourquoi ce guide</h2>
+<p>L'idée vient d'une fenêtre de toit à changer. Le site le mieux placé sur Google avait l'air sérieux. En y regardant de près, ses photos étaient générées par une IA, une page avait été créée pour chaque ville du pays et aucune mention légale ne disait à qui l'on avait affaire.</p>
+<p>Les bonnes informations existent, mais elles sont dispersées entre plusieurs sites officiels et souvent écrites pour des spécialistes. Le guide les reprend en langage courant, avec les sources à la fin.</p>
+
+<h2>Trois conseils à appliquer tout de suite</h2>
+<ol class="guide-conseils">
+<li><h3>Cherchez l'autorisation d'établissement</h3><p>La plupart des métiers du bâtiment en ont besoin. L'<a href="https://guichet.public.lu/fr/entreprises/outils/autorisations.html" rel="nofollow noopener" target="_blank">outil public de Guichet.lu</a> permet de vérifier une entreprise par son nom ou sa localité.</p></li>
+<li><h3>Demandez l'attestation d'assurance</h3><p>Au Luxembourg, l'assurance décennale n'est en règle générale pas obligatoire pour les entrepreneurs de construction. La garantie de dix ans existe, mais mieux vaut savoir qui paiera.</p></li>
+<li><h3>Parlez de la TVA à 3 % avant les travaux</h3><p>Pour rénover une habitation principale, le taux réduit est possible sous conditions. S'il est appliqué directement, l'accord doit être obtenu avant le début du chantier.</p></li>
+</ol>
+
+<h2>Un aperçu des pages</h2>
+<div class="guide-pages">
+<figure>{img("site-trompeur", "Page du guide sur les signes d'un site trompeur")}<figcaption>Les signes d'un site trompeur</figcaption></figure>
+<figure>{img("devis-explique", "Page du guide avec un exemple de devis annoté de repères numérotés")}<figcaption>Un devis annoté, repère par repère</figcaption></figure>
+<figure>{img("fiche-comparer-trois-devis", "Fiche à imprimer pour comparer trois devis, avec 16 critères")}<figcaption>La fiche à imprimer pour comparer</figcaption></figure>
+</div>
+<p>Le guide aborde aussi les questions à poser au téléphone, les entreprises venues de l'étranger, l'acompte, le droit de rétractation, la réception des travaux et les recours en cas de litige.</p>
+
+<section class="guide-dl" id="telecharger">
+<img src="{url('/guide/couverture-guide-artisan-luxembourg.webp')}" alt="" width="640" height="960" loading="lazy">
+<div>
+<h2>Recevoir le guide</h2>
+<p>Le PDF est gratuit. Le téléchargement passe par Payhip, qui vous demande une adresse e-mail.</p>
+<p><a class="btn-of plein" href="{GUIDE_PAYHIP}" rel="nofollow noopener" target="_blank">Télécharger le guide gratuit</a></p>
+<p class="small">Informations générales, vérifiées en décembre 2026. Elles ne remplacent pas un conseil juridique.</p>
+</div>
+</section>
+
+<h2>Vous cherchez déjà une entreprise ?</h2>
+<p>Parcourez les <a href="{url(b)}">professionnels du bâtiment au Luxembourg</a>, ou allez droit au métier : <a href="{url(b + 'couvreur/')}">couvreurs</a>, <a href="{url(b + 'plombier/')}">plombiers</a>, <a href="{url(b + 'chauffagiste/')}">chauffagistes</a>, <a href="{url(b + 'electricien/')}">électriciens</a>. Une fiche dans l'annuaire aide à trouver une entreprise ; elle ne remplace pas les vérifications du guide.</p>
+</div>
+"""
+
+
 def ecrire_liste(ch, items, titre, description, crumbs, h1, intro, noindex=False, bas="", extra_head=""):
     """Écrit une page de liste, découpée en pages de PAR_PAGE fiches (/…/page/2/, etc.).
     Mise en page : colonne de liste (fil d'Ariane, titre, nombre d'entreprises) + colonne « Annonces ».
@@ -1398,6 +1461,7 @@ def build():
     if os.path.isdir(blog_src):
         shutil.copytree(blog_src, os.path.join(OUT, "blog-img"))
     shutil.copytree(os.path.join(ROOT, "assets", "partage"), os.path.join(OUT, "partage"))
+    shutil.copytree(os.path.join(ROOT, "assets", "guide"), os.path.join(OUT, "guide"))
     if CFG.get("domaine_perso"):
         with open(os.path.join(OUT, "CNAME"), "w") as f:
             f.write(CFG["domaine_perso"] + "\n")
@@ -2172,6 +2236,13 @@ def build():
                                 "Qui paie quoi ? Fiche gratuite ou Premium, publicité, sponsor de catégorie or, argent, bronze et article sur le blog : toutes les offres sur une seule page.",
                                 "/visibilite/", corps))
 
+    # Guide PDF « Trouver un artisan » (22 déc. 2026)
+    urls.append(GUIDE_CH)
+    ecrire(GUIDE_CH, page(f"Trouver un artisan au Luxembourg : le guide gratuit – {SITE_NAME}",
+                          "Vérifier une entreprise, lire un devis, comprendre les garanties et la TVA à 3 % : un guide PDF gratuit de 18 pages pour vos travaux au Luxembourg.",
+                          GUIDE_CH, corps_guide(),
+                          partage={"image": "/partage/guide-artisan-luxembourg.png", "image_alt": "Guide gratuit : trouver un artisan au Luxembourg, sans se faire avoir"}))
+
     # Pages légales
     L = CFG["legal"]
     editeur = (f'<a href="{esc(L["editeur_url"])}" rel="nofollow noopener" target="_blank">{esc(L["editeur"])}</a>'
@@ -2264,8 +2335,8 @@ def build():
 {lire_aussi}
 <p class="small">Vous souhaitez publier un article sur l'annuaire ? <a href="{url('/blog/')}#publier">Découvrez les conditions</a>.</p>
 """
-        # Colonne de droite : encart « Annonces » sur les articles non sponsorisés, vide sur les sponsorisés (futur e-book)
-        colonne = '<div class="col-article-droite"></div>' if a["sponsorise"] else annonces_html()
+        # Colonne de droite : guide gratuit partout, puis encart « Annonces » sur les articles non sponsorisés
+        colonne = f'<div class="col-article-droite">{encart_guide()}{"" if a["sponsorise"] else annonces_html()}</div>'
         corps = f'<div class="mise-en-page mise-article"><div class="col-liste">{corps}</div>{colonne}</div>'
         ecrire(ch, page(f"{a.get('titre_seo') or a['titre']} – {SITE_NAME}", a["resume"], ch, corps,
                         extra_head='<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>", partage=partage))
