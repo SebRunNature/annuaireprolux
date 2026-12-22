@@ -108,8 +108,8 @@ def est_indexable(e):
     score += 1 if len(e.get("description", "")) > 60 else 0
     if e.get("enseigne_magasin") and e.get("adresse"):  # fiches magasin : l'adresse compte (17 déc. 2026)
         score += 1
-    if len(e.get("description", "")) <= 60:  # texte type (« Restaurant à … ») : il faut une info de plus (22 déc. 2026)
-        return score > SEUIL_INDEX
+    if len(e.get("description", "")) <= 60:  # texte type (« Restaurant à … ») : jamais indexée, même avec toutes ses coordonnées (22 déc. 2026)
+        return False
     return score >= SEUIL_INDEX
 
 

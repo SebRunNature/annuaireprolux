@@ -622,7 +622,8 @@
     "horaires": "Lun-Ven 08:00-19:00 ; Sam 8:00-18:00",
     "description": "Commerce d'alimentation à Luxembourg.",
     "source": "OpenStreetMap",
-    "osm": "node/1186359587"
+    "osm": "node/1186359587",
+    "index": true
   },
   {
     "nom": "Albus Fleurs",
@@ -14964,7 +14965,8 @@
     "horaires": "Lun-Ven 08:00-12:00, 13:00-18:00 ; Sam 08:00-12:00",
     "description": "Concessionnaire à Bech-Kleinmacher.",
     "source": "OpenStreetMap",
-    "osm": "node/2547499047"
+    "osm": "node/2547499047",
+    "index": true
   },
   {
     "nom": "Garage J. Leyder",
@@ -25599,7 +25601,8 @@
     "description": "Opticien à Luxembourg.",
     "source": "OpenStreetMap",
     "osm": "node/2179100796",
-    "horaires": "Lun-Sam 09:00-18:00 ; Dim fermé"
+    "horaires": "Lun-Sam 09:00-18:00 ; Dim fermé",
+    "index": true
   },
   {
     "nom": "Optique Moitzheim",
@@ -34750,7 +34753,8 @@
     "horaires": "06:30-09:00 ; 11:45-14:30 ; 18:00-21:00",
     "description": "Hôtel ou hébergement à Luxembourg.",
     "source": "OpenStreetMap",
-    "osm": "way/52091728"
+    "osm": "way/52091728",
+    "index": true
   },
   {
     "nom": "Yves Desbordes",
@@ -35071,7 +35075,8 @@
     "ville": "Luxembourg",
     "adresse": "25 Boulevard F. W. Raiffeisen",
     "code_postal": "L-2411",
-    "description": "Magasin de sport et loisirs à Luxembourg."
+    "description": "Magasin de sport et loisirs à Luxembourg.",
+    "index": true
   },
   {
     "nom": "Aashirbad",
@@ -37459,7 +37464,8 @@
     "source": "Rédaction",
     "enseigne_magasin": "leclerc",
     "liens_utiles": true,
-    "faits_magasin": "Ouvert 7 jours sur 7"
+    "faits_magasin": "Ouvert 7 jours sur 7",
+    "index": false
   },
   {
     "nom": "E.Leclerc Capellen",
@@ -37476,7 +37482,8 @@
     "source": "Rédaction",
     "enseigne_magasin": "leclerc",
     "liens_utiles": true,
-    "faits_magasin": "Ouvert 7 jours sur 7"
+    "faits_magasin": "Ouvert 7 jours sur 7",
+    "index": false
   },
   {
     "nom": "E.Leclerc Leudelange",
@@ -37493,7 +37500,8 @@
     "source": "Rédaction",
     "enseigne_magasin": "leclerc",
     "liens_utiles": true,
-    "faits_magasin": "Ouvert 7 jours sur 7"
+    "faits_magasin": "Ouvert 7 jours sur 7",
+    "index": false
   },
   {
     "nom": "E.Leclerc Sandweiler",
@@ -37510,7 +37518,8 @@
     "source": "Rédaction",
     "enseigne_magasin": "leclerc",
     "liens_utiles": true,
-    "faits_magasin": "Ouvert 7 jours sur 7"
+    "faits_magasin": "Ouvert 7 jours sur 7",
+    "index": false
   },
   {
     "nom": "E.Leclerc Munsbach",
@@ -37527,7 +37536,8 @@
     "source": "Rédaction",
     "enseigne_magasin": "leclerc",
     "liens_utiles": true,
-    "faits_magasin": "Ouvert 7 jours sur 7"
+    "faits_magasin": "Ouvert 7 jours sur 7",
+    "index": false
   },
   {
     "nom": "E.Leclerc Niederanven",
@@ -37544,7 +37554,8 @@
     "source": "Rédaction",
     "enseigne_magasin": "leclerc",
     "liens_utiles": true,
-    "faits_magasin": "Ouvert 7 jours sur 7"
+    "faits_magasin": "Ouvert 7 jours sur 7",
+    "index": false
   },
   {
     "nom": "E.Leclerc Mersch",
@@ -37561,7 +37572,8 @@
     "source": "Rédaction",
     "enseigne_magasin": "leclerc",
     "liens_utiles": true,
-    "faits_magasin": "Ouvert 7 jours sur 7"
+    "faits_magasin": "Ouvert 7 jours sur 7",
+    "index": false
   },
   {
     "nom": "E.Leclerc Livange",
@@ -37578,7 +37590,8 @@
     "source": "Rédaction",
     "enseigne_magasin": "leclerc",
     "liens_utiles": true,
-    "faits_magasin": "Ouvert 7 jours sur 7"
+    "faits_magasin": "Ouvert 7 jours sur 7",
+    "index": false
   },
   {
     "nom": "E.Leclerc Bascharage",
@@ -37595,7 +37608,8 @@
     "source": "Rédaction",
     "enseigne_magasin": "leclerc",
     "liens_utiles": true,
-    "faits_magasin": "Ouvert 7 jours sur 7"
+    "faits_magasin": "Ouvert 7 jours sur 7",
+    "index": false
   },
   {
     "nom": "E.Leclerc Differdange",
@@ -37611,7 +37625,8 @@
     "source": "Rédaction",
     "enseigne_magasin": "leclerc",
     "liens_utiles": true,
-    "faits_magasin": "Ouvert 7 jours sur 7"
+    "faits_magasin": "Ouvert 7 jours sur 7",
+    "index": false
   },
   {
     "nom": "E.Leclerc Dudelange",
@@ -37628,7 +37643,8 @@
     "source": "Rédaction",
     "enseigne_magasin": "leclerc",
     "liens_utiles": true,
-    "faits_magasin": "Ouvert 7 jours sur 7"
+    "faits_magasin": "Ouvert 7 jours sur 7",
+    "index": false
   },
   {
     "nom": "E.Leclerc Esch-Raemerich",
@@ -37645,7 +37661,8 @@
     "source": "Rédaction",
     "enseigne_magasin": "leclerc",
     "liens_utiles": true,
-    "faits_magasin": "Ouvert 7 jours sur 7"
+    "faits_magasin": "Ouvert 7 jours sur 7",
+    "index": false
   },
   {
     "nom": "E.Leclerc Express Esch-Centre",
@@ -37662,7 +37679,8 @@
     "source": "Rédaction",
     "enseigne_magasin": "leclerc",
     "liens_utiles": true,
-    "faits_magasin": "Ouvert 7 jours sur 7"
+    "faits_magasin": "Ouvert 7 jours sur 7",
+    "index": false
   },
   {
     "nom": "E.Leclerc Rumelange",
@@ -37679,7 +37697,8 @@
     "source": "Rédaction",
     "enseigne_magasin": "leclerc",
     "liens_utiles": true,
-    "faits_magasin": "Ouvert 7 jours sur 7"
+    "faits_magasin": "Ouvert 7 jours sur 7",
+    "index": false
   },
   {
     "nom": "E.Leclerc Soleuvre",
@@ -37696,7 +37715,8 @@
     "source": "Rédaction",
     "enseigne_magasin": "leclerc",
     "liens_utiles": true,
-    "faits_magasin": "Ouvert 7 jours sur 7"
+    "faits_magasin": "Ouvert 7 jours sur 7",
+    "index": false
   },
   {
     "nom": "E.Leclerc Mondorf-les-Bains",
@@ -37713,7 +37733,8 @@
     "source": "Rédaction",
     "enseigne_magasin": "leclerc",
     "liens_utiles": true,
-    "faits_magasin": "Ouvert 7 jours sur 7"
+    "faits_magasin": "Ouvert 7 jours sur 7",
+    "index": false
   },
   {
     "nom": "E.Leclerc Ellange",
@@ -37730,7 +37751,8 @@
     "source": "Rédaction",
     "enseigne_magasin": "leclerc",
     "liens_utiles": true,
-    "faits_magasin": "Ouvert 7 jours sur 7"
+    "faits_magasin": "Ouvert 7 jours sur 7",
+    "index": false
   },
   {
     "nom": "E.Leclerc Grevenmacher (Copal)",
@@ -37747,7 +37769,8 @@
     "source": "Rédaction",
     "enseigne_magasin": "leclerc",
     "liens_utiles": true,
-    "faits_magasin": "Ouvert 7 jours sur 7"
+    "faits_magasin": "Ouvert 7 jours sur 7",
+    "index": false
   },
   {
     "nom": "E.Leclerc Mertert (Copal)",
@@ -37764,7 +37787,8 @@
     "source": "Rédaction",
     "enseigne_magasin": "leclerc",
     "liens_utiles": true,
-    "faits_magasin": "Ouvert 7 jours sur 7"
+    "faits_magasin": "Ouvert 7 jours sur 7",
+    "index": false
   },
   {
     "nom": "E.Leclerc Echternach",
@@ -37781,7 +37805,8 @@
     "source": "Rédaction",
     "enseigne_magasin": "leclerc",
     "liens_utiles": true,
-    "faits_magasin": "Ouvert 7 jours sur 7"
+    "faits_magasin": "Ouvert 7 jours sur 7",
+    "index": false
   },
   {
     "nom": "E.Leclerc Ettelbruck",
@@ -37798,7 +37823,8 @@
     "source": "Rédaction",
     "enseigne_magasin": "leclerc",
     "liens_utiles": true,
-    "faits_magasin": "Ouvert 7 jours sur 7"
+    "faits_magasin": "Ouvert 7 jours sur 7",
+    "index": false
   },
   {
     "nom": "E.Leclerc Diekirch",
@@ -37815,7 +37841,8 @@
     "source": "Rédaction",
     "enseigne_magasin": "leclerc",
     "liens_utiles": true,
-    "faits_magasin": "Ouvert 7 jours sur 7"
+    "faits_magasin": "Ouvert 7 jours sur 7",
+    "index": false
   },
   {
     "nom": "E.Leclerc Wiltz Haut",
@@ -37832,7 +37859,8 @@
     "source": "Rédaction",
     "enseigne_magasin": "leclerc",
     "liens_utiles": true,
-    "faits_magasin": "Ouvert 7 jours sur 7"
+    "faits_magasin": "Ouvert 7 jours sur 7",
+    "index": false
   },
   {
     "nom": "E.Leclerc Troisvierges",
@@ -37849,7 +37877,8 @@
     "source": "Rédaction",
     "enseigne_magasin": "leclerc",
     "liens_utiles": true,
-    "faits_magasin": "Ouvert 7 jours sur 7"
+    "faits_magasin": "Ouvert 7 jours sur 7",
+    "index": false
   },
   {
     "nom": "Bereloptik",
