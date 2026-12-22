@@ -2,7 +2,7 @@
 * { box-sizing: border-box; }
 body { margin: 0; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #0f172a; background: #fff; }
 a { color: var(--accent); text-decoration: none; }
-a:hover { text-decoration: underline; }
+a:hover { text-decoration: none; }
 .wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
 .top { border-bottom: 1px solid #0c2a1f; background: #12372a; }
 .top .wrap { display: flex; justify-content: space-between; align-items: center; padding-top: 14px; padding-bottom: 14px; flex-wrap: wrap; gap: 8px; }
@@ -179,7 +179,7 @@ main .plain li, main .tiles li, main .card h3 { text-align: left; hyphens: none;
 .picto-grid .lab { hyphens: none; font-size: .9rem; line-height: 1.25; max-width: 140px; }
 .picto-grid .n { color: var(--gris); font-size: .78rem; }
 .picto-grid a:hover .ico, .picto-grid a:focus-visible .ico { transform: translateY(-5px) scale(1.07); background: var(--accent); color: #fff; box-shadow: 0 8px 18px rgba(33, 114, 78, .3); }
-.picto-grid a:hover .lab, .picto-grid a:focus-visible .lab { color: var(--accent); text-decoration: underline; }
+.picto-grid a:hover .lab, .picto-grid a:focus-visible .lab { color: var(--accent); text-decoration: none; }
 @media (prefers-reduced-motion: reduce) { .picto-grid .ico { transition: none; } .picto-grid a:hover .ico { transform: none; } }
 
 /* Bannière d'accueil plus petite */
@@ -255,7 +255,7 @@ main .villes-ligne { justify-content: flex-start; text-align: left; }
 @media (max-width: 640px) { .hero-plx { padding-bottom: 120px; } .hero-plx .plx-l { height: 190px; } }
 /* Pied de page : titre du lien vers l'agence en mauve clair (lisible sur le vert foncé) */
 .foot h2 a { color: #b78bff; }
-.foot h2 a:hover { color: #d2b5ff; text-decoration: underline; }
+.foot h2 a:hover { color: #d2b5ff; text-decoration: none; }
 
 /* Page 404 */
 .e404 { text-align: center; padding: 12px 0 8px; }
@@ -265,7 +265,7 @@ main .villes-ligne { justify-content: flex-start; text-align: left; }
 .btn.btn-sec { background: #fff; color: var(--accent); border: 2px solid var(--accent); }
 .btn.btn-sec:hover { background: #eef6f1; }
 .e404-auto { margin: 10px 0; color: #475569; }
-.lien-btn { background: none; border: 0; padding: 0; font: inherit; color: var(--accent); text-decoration: underline; cursor: pointer; }
+.lien-btn { background: none; border: 0; padding: 0; font: inherit; color: var(--accent); text-decoration: none; cursor: pointer; }
 main .e404 p, main .e404 .lead { text-align: center; hyphens: none; }
 
 /* Bio d'auteur en fin d'article */
@@ -285,7 +285,7 @@ main .e404 p, main .e404 .lead { text-align: center; hyphens: none; }
 /* Fiches Premium : en tête de liste, fond orangé léger (complémentaire du vert) */
 .card.premium { background: #fff4e8; border-color: #f2c18f; }
 .annonce a.u { text-decoration: none; }
-.annonce a.u:hover, .annonce a.u:focus-visible { text-decoration: underline; }
+.annonce a.u:hover, .annonce a.u:focus-visible { text-decoration: none; }
 
 
 .galerie { display: grid; grid-template-columns: repeat(4, minmax(0, 190px)); justify-content: center; gap: 32px; margin: 24px 0; }
@@ -366,7 +366,7 @@ main .e404 p, main .e404 .lead { text-align: center; hyphens: none; }
 .bandeau-art p { text-align: left; hyphens: manual; }
 
 .inscrire { margin: 14px 0 0; font-size: .95rem; color: #334155; }
-.inscrire a { font-weight: 700; text-decoration: underline; }
+.inscrire a { font-weight: 700; text-decoration: none; }
 @media (min-width: 1020px) { .hero .searchbox { margin-top: 56px; } .hero .searchbox .fleche { top: -50px; } .hero .searchbox .fl-txt { font-size: 1.15rem; } .hero .searchbox .fleche svg { width: 90px; } }
 .hero-plx { padding-bottom: 200px; }
 @media (max-width: 640px) { .hero-plx { padding-bottom: 140px; } }
@@ -468,7 +468,7 @@ main .e404 p, main .e404 .lead { text-align: center; hyphens: none; }
   .foot-punch { padding-bottom: 0; margin-bottom: 0; border-bottom: 0; }
   .foot-punch p { font-size: 1.3rem; }
   .foot-legal { margin-top: 18px; color: #cfe0d6; }
-  .foot-legal a { color: #cfe0d6; text-decoration: underline; }
+  .foot-legal a { color: #cfe0d6; text-decoration: none; }
   .foot-bar { margin-top: 12px; }
 }
 
@@ -782,7 +782,7 @@ body { overflow-x: clip; } /* les cartes qui glissent depuis les côtés ne cré
 .top nav a.blog{padding:7px 14px}
 .top nav .nav-boost .ico-nav{color:#b45309}
 .hinv{display:flex;align-items:center;gap:8px;margin-left:auto}
-.hinv label{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:.92rem;color:#12372a;white-space:nowrap}
+.hinv .hinv-lien{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:.92rem;color:#12372a;white-space:nowrap}
 .hinv input{width:170px;height:36px;padding:0 12px;border:1.5px solid var(--bord);border-radius:999px;background:#f1f5f4;font:inherit;font-size:.9rem}
 .hinv input:focus{outline:none;background:#fff;border-color:var(--accent);box-shadow:0 0 0 3px rgba(33,114,78,.2)}
 .hinv button{height:36px;width:36px;border:0;border-radius:50%;background:var(--accent);color:#fff;font-size:1.05rem;cursor:pointer}
@@ -838,7 +838,7 @@ body { overflow-x: clip; } /* les cartes qui glissent depuis les côtés ne cré
 /* Menu en couleur (21 déc. 2026) : bande verte pleine largeur sous la rangée du logo, qui reste blanche ; même vert dans le menu replié */
 .top .wrap{padding-bottom:0;row-gap:10px}
 .top nav{padding:7px 0;border-top:0;background:#1b6144;box-shadow:0 0 0 100vmax #1b6144;clip-path:inset(0 -100vmax)}
-.top nav a,.hinv label{color:#fff}
+.top nav a,.top nav .hinv-lien{color:#fff}
 .top nav a:hover{background:rgba(255,255,255,.14);color:#fff}
 .top nav a.blog{background:rgba(255,255,255,.16);color:#fff}
 .top nav a.blog:hover{background:rgba(255,255,255,.26)}
@@ -864,3 +864,14 @@ body { overflow-x: clip; } /* les cartes qui glissent depuis les côtés ne cré
 .ens-comparatif a{flex:none;display:inline-block;padding:13px 22px;border-radius:999px;background:#efad34;color:#3d2500;font-weight:800;box-shadow:0 8px 18px -8px rgba(239,173,52,.9);transition:transform .2s,background .2s}
 .ens-comparatif a:hover,.ens-comparatif a:focus-visible{background:#ffc04d;color:#3d2500;text-decoration:none;transform:translateY(-2px)}
 @media (max-width:760px){.ens-comparatif{flex-direction:column;align-items:stretch;text-align:left}.ens-comparatif a{text-align:center}}
+
+/* Liens sans soulignement (22 déc. 2026) : la couleur change au survol */
+main p a:not([class]):hover,.crumbs a:hover,.villes-ligne a:hover,.plain a:hover,.card h3 a:hover{color:#0f3d2b}
+.hero .inscrire a:hover{color:#fff}
+/* Pastilles de liens : grandes enseignes d'un métier, localités voisines */
+.chips-liens{margin:14px 0 18px}
+.chips-liens .chip{background:#fff;border-color:#b9d8c9;font-weight:600}
+.chips-liens .chip:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.bas-page .chips-liens{margin:0 0 0 -3px}
+.chips-liens{text-align:left;justify-content:flex-start}
+@media (max-width:1179px){.top nav .hinv-lien{border-bottom:0;padding:12px 0;flex:1 1 100%}}

@@ -53,7 +53,7 @@ Le site n'est affilié à aucune enseigne : il n'est pas payé par un supermarch
 
 ## Et la suite ?
 
-Pour l'instant, le comparateur couvre cinq enseignes. Une ou deux autres devraient s'ajouter. Pour trouver un magasin, l'annuaire a déjà une page qui réunit [les magasins Lidl au Luxembourg](/entreprise/lidl-luxembourg/), ville par ville. Le site deviendra aussi, plus tard, une application.
+Pour l'instant, le comparateur couvre cinq enseignes. Une ou deux autres devraient s'ajouter. Pour trouver un magasin, l'annuaire a une page par enseigne, ville par ville : [les magasins Lidl au Luxembourg](/entreprise/lidl-luxembourg/), mais aussi [Delhaize](/entreprise/delhaize-luxembourg/), [Aldi](/entreprise/aldi-luxembourg/), [Cactus](/entreprise/cactus-luxembourg/) et [Colruyt](/entreprise/colruyt-luxembourg/). Le site deviendra aussi, plus tard, une application.
 
 En attendant, si vous faites vos courses au Grand-Duché et que vous voulez savoir où vos produits sont en promo cette semaine, le [comparateur de promotions au Luxembourg](https://moinscher.lu/) est en accès libre.
 

@@ -466,7 +466,8 @@
     "description": "Agence R-P Visibility conçoit des sites web simples et rapides pour les entreprises et les indépendants. Son offre principale est la création de site vitrine hébergé sur GitHub Pages : quatre pages (accueil, services, à propos, contact), sans abonnement mensuel d'hébergement. L'agence réalise aussi des landing pages, ces pages uniques pensées pour une offre ou une campagne. Elle prend en charge la partie technique du référencement : vitesse de chargement, affichage sur téléphone, erreurs 404, titres et descriptions, suivi dans la Search Console. L'agence s'occupe aussi du référencement au Luxembourg, pour aider les entreprises et les indépendants à être trouvés en ligne, sur Google comme dans les recherches IA. Ses outils au quotidien : GitHub, Cloudflare, HTML et CSS. Pour un devis, contactez l'agence par e-mail ou par téléphone.",
     "source": "Inscription",
     "premium": false,
-    "dofollow": true
+    "dofollow": true,
+    "article": "agence-referencement-luxembourg-a-quoi-ca-sert"
   },
   {
     "nom": "Agri-Distribution",
@@ -35411,7 +35412,8 @@
     "source": "Inscription",
     "premium": false,
     "ancre": "comparateur de promotions des supermarchés au Luxembourg",
-    "description": "moinscher.lu est un comparateur de promotions des supermarchés au Luxembourg, mis à jour chaque semaine. Les prix sont relevés dans les catalogues promotionnels que les enseignes publient librement, sur Internet ou en magasin, comme ceux de Cactus, Delhaize, Lidl, Aldi ou Colruyt. Pour un même produit, le site indique dans quelle enseigne il est le moins cher, en comparant uniquement des offres valables sur la même période, au kilo ou au litre. Les offres réservées aux cartes de fidélité sont présentées à part. Vous pouvez ajouter des produits à votre liste de courses, sans carte à présenter ni compte à créer. Pour toute question, contactez l'éditeur par e-mail."
+    "description": "moinscher.lu est un comparateur de promotions des supermarchés au Luxembourg, mis à jour chaque semaine. Les prix sont relevés dans les catalogues promotionnels que les enseignes publient librement, sur Internet ou en magasin, comme ceux de Cactus, Delhaize, Lidl, Aldi ou Colruyt. Pour un même produit, le site indique dans quelle enseigne il est le moins cher, en comparant uniquement des offres valables sur la même période, au kilo ou au litre. Les offres réservées aux cartes de fidélité sont présentées à part. Vous pouvez ajouter des produits à votre liste de courses, sans carte à présenter ni compte à créer. Pour toute question, contactez l'éditeur par e-mail.",
+    "article": "moinscher-lu-comparateur-promotions-luxembourg"
   },
   {
     "ville": "Ahn",
@@ -40818,7 +40820,8 @@
     "description": "L'ILR régule notamment les télécommunications, l'énergie et les services postaux.",
     "source": "Rédaction",
     "ajout": "2026-12-13",
-    "index": true
+    "index": true,
+    "article": "numero-inconnu-luxembourg-qui-appelle"
   },
   {
     "nom": "Autorité de la concurrence",
@@ -40848,7 +40851,8 @@
     "description": "La CNPD contrôle le respect des règles qui protègent les données personnelles.",
     "source": "Rédaction",
     "ajout": "2026-12-13",
-    "index": true
+    "index": true,
+    "article": "effacer-ses-traces-en-ligne-luxembourg"
   },
   {
     "nom": "Luxinnovation",
@@ -40965,7 +40969,8 @@
     "description": "La Police grand-ducale assure la sécurité publique, la prévention et la recherche des infractions. En cas d'urgence : 113.",
     "source": "Rédaction",
     "ajout": "2026-12-13",
-    "index": true
+    "index": true,
+    "article": "numero-inconnu-luxembourg-qui-appelle"
   },
   {
     "nom": "CGDIS, Corps grand-ducal d'incendie et de secours",

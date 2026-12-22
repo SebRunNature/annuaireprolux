@@ -136,6 +136,20 @@ for e in ENTREPRISES:
     PAR_VILLE[e["ville_slug"]].append(e)
     VILLES[e["ville_slug"]] = e["ville"]
 
+
+
+def nb_infos(e):
+    """Nombre d'informations d'une fiche : adresse, téléphone, e-mail, site, horaires, vraie description. Une page d'enseigne compte comme complète."""
+    if e.get("page_enseigne"):
+        return 6
+    return (sum(1 for k in ("adresse", "email", "site", "horaires") if e.get(k)) + (1 if e.get("telephone") or e.get("gsm") else 0)
+            + (1 if len(e.get("description", "")) > 60 else 0))
+
+
+# Ordre des listes (22 déc. 2026) : Premium, puis fiches indexées, puis les mieux renseignées ; à égalité, ordre alphabétique
+for _l in (*PAR_GROUPE.values(), *PAR_METIER.values(), *PAR_VILLE.values()):
+    _l.sort(key=lambda e: (not e["premium"], not e["indexable"], -nb_infos(e), e["nom"].lower()))
+
 PAGES_VILLE = {v for v, l in PAR_VILLE.items() if len(l) >= SEUIL}
 # Petite localité (moins de 5 fiches) sans aucune fiche indexée : page de liste en noindex, sauf si Google l'affiche déjà (22 déc. 2026)
 VILLES_NOINDEX = {v for v in PAGES_VILLE if len(PAR_VILLE[v]) < 5 and not any(e["indexable"] for e in PAR_VILLE[v])
@@ -218,15 +232,18 @@ def liens_formule(h, a):
     return re.sub(r'rel="sponsored noopener"', f, h)
 
 
-def md_html(texte, rel, annonceur=None, rel_autres="noopener"):
+def md_html(texte, rel, annonceur=None, rel_autres="noopener", seul=False):
     """Mini-Markdown : ## titres, - listes, **gras**, [texte](url), ![alt](fichier) seul dans son paragraphe. Les liens externes reçoivent `rel`
-    (ou, si `annonceur` est donné, seuls les liens vers l'annonceur : les autres reçoivent `rel_autres`)."""
+    (ou, si `annonceur` est donné, seuls les liens vers l'annonceur : les autres reçoivent `rel_autres`).
+    `seul` (articles sponsorisés, 22 déc. 2026) : seuls les liens vers l'annonceur restent cliquables, les autres deviennent du texte."""
     def inline(t):
         t = esc(t)
         t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
 
         def lien(m):
             href = html.unescape(m.group(2))
+            if seul and not href.startswith("tel:") and not (href.startswith(("http://", "https://")) and rel_lien(href, rel, annonceur, None) == rel):
+                return m.group(1)
             if href.startswith(("http://", "https://")):
                 r = "nofollow noopener" if est_agence(href) else rel_lien(href, rel, annonceur, rel_autres)
                 return f'<a href="{esc(href)}" rel="{r}" target="_blank">{m.group(1)}</a>'
@@ -335,7 +352,7 @@ BIO_LIENS = [("agence", "Agence RP", "https://agence-r-p-visibility.eu/", "nofol
              ("x", "X", "https://x.com/Seb_Run_Nature", "me ")]
 
 
-def bio_auteur(phrase, auteur=""):
+def bio_auteur(phrase, auteur="", liens=True):
     """Encart « À propos de l'auteur » : phrase adaptée à l'article (champ `bio:`) + texte fixe sobre + liens courts à pictogrammes SVG (Agence RP, LinkedIn, X)."""
     if not phrase:
         return ""
@@ -344,7 +361,7 @@ def bio_auteur(phrase, auteur=""):
         for i, n, u, r in BIO_LIENS)
     rp = "R-P Visibility" in (auteur or "")
     return (f'<aside class="auteur-bio" aria-label="À propos de l\'auteur"><h2>À propos de l\'auteur</h2>'
-            f'<p>{html.escape(phrase)} {BIO_RP if rp else BIO_FIXE}</p><ul>{lis}</ul></aside>')
+            f'<p>{html.escape(phrase)} {BIO_RP if rp else BIO_FIXE}</p>' + (f'<ul>{lis}</ul>' if liens else '') + '</aside>')
 
 
 LIENS_SANTE = [
@@ -400,8 +417,8 @@ def suggestions_fiche(e, par_metier):
     if e["premium"]:
         return ""
     autres = [a for a in par_metier[(e["groupe"], e["metier"])] if a["slug"] != e["slug"] and a["nom"] != e["nom"]]
-    # même localité d'abord ; à distance égale : Premium, fiches indexables, puis un ordre qui varie d'une fiche à l'autre
-    autres.sort(key=lambda a: (_distance(e["ville"], a["ville"]), not a["premium"], not a["indexable"], not a.get("adresse"),
+    # fiches indexées à 10 km au plus d'abord (22 déc. 2026), puis les plus proches ; à égalité : Premium, puis un ordre qui varie d'une fiche à l'autre
+    autres.sort(key=lambda a: (not (a["indexable"] and _distance(e["ville"], a["ville"]) <= 10), _distance(e["ville"], a["ville"]), not a["premium"], not a["indexable"], not a.get("adresse"),
                                hashlib.md5((e["slug"] + a["slug"]).encode()).hexdigest()))
     cartes, noms = [], set()
     for a in autres:
@@ -434,6 +451,15 @@ for _k in PAGE_ENSEIGNE:
         raise SystemExit(f"Enseigne absente de data/enseignes.json : {_k}")
 
 
+def grandes_enseignes(g, m):
+    """Liens vers les pages d'enseigne d'un métier, au-dessus de sa liste (22 déc. 2026)."""
+    pages = sorted((e for e in PAGE_ENSEIGNE.values() if (e["groupe"], e["metier"]) == (g, m)), key=lambda e: ENSEIGNES[e["page_enseigne"]]["nom"].lower())
+    if not pages:
+        return ""
+    liens = "".join(f'<a class="chip" href="{url("/entreprise/" + e["slug"] + "/")}">{esc(ENSEIGNES[e["page_enseigne"]]["nom"])}</a>' for e in pages)
+    return f'<nav class="chips chips-liens" aria-label="Grandes enseignes"><strong>{"Grandes enseignes" if len(pages) > 1 else "Grande enseigne"} :</strong> {liens}</nav>'
+
+
 def magasins_enseigne(cle):
     return sorted((a for a in ENTREPRISES if a.get("enseigne_magasin") == cle), key=lambda a: slugify(a["ville"]))
 
@@ -456,10 +482,17 @@ def texte_lien(p):
     return f'{esc(avant)}<a href="{url(chemin)}">{esc(texte)}</a>{esc(apres)}'
 
 
-# Article du blog à signaler sous la liste d'un métier (clé "groupe/metier") ; un article sponsorisé est annoncé comme tel
+# Article du blog à signaler sous la liste d'un métier (clé "groupe/metier", ou "groupe" pour une catégorie) : articles de l'annuaire seulement, jamais un article sponsorisé (22 déc. 2026)
+_CNVV = ["À lire sur le blog : ", "victime de violence au Luxembourg, qui appeler 24 h/24", "/blog/victime-de-violence-luxembourg-qui-appeler-cnvv/", "."]
 ARTICLE_METIER = {
-    "sante/dentiste": ["À lire sur le blog : ", "urgence dentaire au Luxembourg, quand et qui appeler", "/blog/urgence-dentaire-luxembourg-quand-et-qui-appeler/", " (article sponsorisé)."],
+    "sante/psychotherapeute": _CNVV,
+    "sante/medecin-generaliste": _CNVV,
+    "commerces/alimentation": ["À lire sur le blog : ", "comment comparer les promotions des supermarchés avec moinscher.lu", "/blog/moinscher-lu-comparateur-promotions-luxembourg/", "."],
+    "informatique-web": ["À lire sur le blog : ", "à quoi sert une agence de référencement au Luxembourg", "/blog/agence-referencement-luxembourg-a-quoi-ca-sert/", "."],
 }
+for _p in ARTICLE_METIER.values():
+    if any(_p[2] == f"/blog/{a['slug']}/" and a["sponsorise"] for a in ARTICLES):
+        raise SystemExit(f"ARTICLE_METIER : article sponsorisé à ne pas relier ({_p[2]})")
 
 
 def encart_comparatif(e):
@@ -736,6 +769,13 @@ SCRIPT_PREMIUM = """<script>(function(){document.querySelectorAll('ul.list').for
 SCRIPT_V2 = """<script>(function(){var r=document.querySelectorAll('.v2 .sd');if(!r.length)return;if(window.CSS&&CSS.supports&&CSS.supports('animation-timeline','view()'))return;if(!window.IntersectionObserver||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){return;}document.documentElement.classList.add('v2-io');var o=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('vu');o.unobserve(x.target);}});},{rootMargin:'0px 0px -10% 0px'});r.forEach(function(x){o.observe(x);});})();</script>"""
 
 
+def metier_crumb(e):
+    """Métier dans le fil d'Ariane d'une fiche (22 déc. 2026), seulement si sa page existe."""
+    if (e["groupe"], e["metier"]) not in PAGES_METIER:
+        return ""
+    return f'<a href="{url("/categorie/" + e["groupe"] + "/" + e["metier"] + "/")}">{esc(e["metier_nom"])}</a> › '
+
+
 def corps_fiche_v2(e, rel, lignes, adr, retour, ville_crumb, banniere, galerie, par_metier, barre_actions):
     sens = ["g", "h", "b", "d", "d"]
     liens = ""
@@ -760,7 +800,7 @@ def corps_fiche_v2(e, rel, lignes, adr, retour, ville_crumb, banniere, galerie, 
 <p class="retour v2-retour">{retour}</p>
 <div class="v2-haut{'' if carte else ' sans-carte'}">
 <section class="v2-info">
-<p class="crumbs"><a href="{url('/')}">Accueil</a> › <a href="{url('/categorie/' + e['groupe'] + '/')}">{esc(e['groupe_nom'])}</a> › {ville_crumb}</p>
+<p class="crumbs"><a href="{url('/')}">Accueil</a> › <a href="{url('/categorie/' + e['groupe'] + '/')}">{esc(e['groupe_nom'])}</a> › {metier_crumb(e)}{ville_crumb}</p>
 <div class="entete">{logo_html(e, "logo-box")}<div>
 <h1>{esc(e['nom'])}{' <span class="badge">Premium</span>' if e['premium'] else ''}</h1>
 <p class="meta">{esc(e['metier_nom'])} · {esc(e['ville'])}</p>
@@ -835,8 +875,8 @@ def page(titre, description, chemin, corps, extra_head="", noindex=False, classe
       <a href="{url('/blog/')}" class="blog">{ico("blog")}Blog</a>
       <a href="https://agence-r-p-visibility.eu/" rel="nofollow noopener" target="_blank" class="nav-boost">{ico("visi")}Booster mon business</a>
       <form class="hinv" action="{url('/annuaire-inverse/')}" method="get" role="search">
-        <label for="hinv-n">{ico("tel")}Qui m'a contacté ?</label>
-        <input id="hinv-n" name="n" type="tel" inputmode="tel" placeholder="Entrer un numéro" required>
+        <a class="hinv-lien" href="{url('/annuaire-inverse/')}">{ico("tel")}Qui m'a contacté ?</a>
+        <input id="hinv-n" name="n" aria-label="Numéro à chercher" type="tel" inputmode="tel" placeholder="Entrer un numéro" required>
         <button type="submit" aria-label="Chercher ce numéro">→</button>
       </form>
     </nav>
@@ -947,8 +987,8 @@ def _phrase_contacts(liste_e):
 
 def _phrase_ordre(liste_e):
     if any(e.get("premium") for e in liste_e):
-        return "Les fiches Premium, signalées comme telles, passent en premier ; les autres suivent par ordre alphabétique."
-    return "Les fiches sont classées par ordre alphabétique."
+        return "Les fiches Premium, signalées comme telles, passent en premier, suivies des fiches les plus détaillées."
+    return "Les fiches les plus détaillées passent en premier."
 
 
 def _liste_fr(items):
@@ -1104,6 +1144,12 @@ def bas_groupe(g):
     return html, ld
 
 
+def villes_voisines(vs, k=4):
+    """Les k localités les plus proches qui ont une page indexée."""
+    d = sorted((_distance(VILLES[vs], VILLES[v]), VILLES[v], v) for v in PAGES_VILLE - VILLES_NOINDEX if v != vs)
+    return [v for km, _, v in d[:k] if km < 999]
+
+
 def bas_ville(vs):
     fiches = PAR_VILLE[vs]
     nom = esc(VILLES[vs])
@@ -1111,10 +1157,12 @@ def bas_ville(vs):
     liens = _liste_fr([
         (f'<a href="{url("/categorie/" + k[0] + "/" + k[1] + "/")}">{esc(GROUPES[k[0]]["metiers"][k[1]].lower())}</a>' if k in PAGES_METIER
          else esc(GROUPES[k[0]]["metiers"][k[1]].lower())) for k, c in top])
+    voisines = "".join(f'<a class="chip" href="{url("/ville/" + v + "/")}">{esc(VILLES[v])}</a>' for v in villes_voisines(vs))
+    voisines = f'<h3>Localités voisines</h3><nav class="chips chips-liens" aria-label="Localités voisines">{voisines}</nav>' if voisines else ""
     return (f'<section class="bas-page"><h2>Ce que vous trouverez à {nom}</h2>'
             f'<p>Cette page rassemble les entreprises de {nom} présentes dans l\'annuaire, par exemple {liens}. '
             f'Besoin d\'un professionnel dans une autre commune ? Consultez la <a href="{url("/communes/")}">liste des localités</a> '
-            f'ou parcourez <a href="{url("/categorie/")}">toutes les catégories</a>.</p></section>')
+            f'ou parcourez <a href="{url("/categorie/")}">toutes les catégories</a>.</p>{voisines}</section>')
 
 
 def intro_categories():
@@ -1289,7 +1337,9 @@ def ecrire_liste(ch, items, titre, description, crumbs, h1, intro, noindex=False
                  f'{annonces_html(items)}</div>')
         t = titre if n == 1 else f"{titre} (page {n})"
         d = description if n == 1 else f"{description} Page {n} sur {total}."
-        ecrire(chemin, page(f"{t} – {SITE_NAME}", d, chemin, corps, extra_head=extra_head if n == 1 else "", noindex=noindex, classe_body="liste"))
+        # page de suite sans aucune fiche indexée : noindex (22 déc. 2026)
+        vide_google = n > 1 and not any(e["indexable"] for e in morceau)
+        ecrire(chemin, page(f"{t} – {SITE_NAME}", d, chemin, corps, extra_head=extra_head if n == 1 else "", noindex=noindex or vide_google, classe_body="liste"))
 
 
 def ecrire(chemin, contenu):
@@ -1537,6 +1587,7 @@ def build():
   <p>{esc(SITE_NAME)} est un annuaire gratuit qui permet de trouver rapidement une entreprise, un artisan ou un prestataire de services au Luxembourg. Chaque fiche rassemble les informations utiles : adresse, numéro de téléphone, adresse e-mail et site web.</p>
   <p>Chaque fiche est relue et validée par un humain. Oui, oui, il en reste, derrière un écran.</p>
   <p>Utilisez la barre de recherche ou parcourez les catégories : <a href="{url('/categorie/sante/')}">santé et bien-être</a>, <a href="{url('/categorie/batiment/')}">bâtiment et artisans</a> (plombiers, électriciens, chauffagistes), <a href="{url('/categorie/restauration/')}">restauration et hôtellerie</a>, <a href="{url('/categorie/droit-finance/')}">droit, comptabilité et finance</a> (avocats, comptables, fiduciaires), <a href="{url('/categorie/immobilier/')}">immobilier</a>, <a href="{url('/categorie/informatique-web/')}">informatique et web</a>, <a href="{url('/categorie/auto-transport/')}">auto et transport</a>, <a href="{url('/categorie/commerces/')}">commerces et magasins</a>, <a href="{url('/categorie/beaute-loisirs/')}">beauté, mode et loisirs</a>, <a href="{url('/categorie/services-entreprises/')}">services aux entreprises</a>, <a href="{url('/categorie/education/')}">éducation et enfance</a>, <a href="{url('/categorie/industrie/')}">industrie</a> et <a href="{url('/categorie/organismes-publics/')}">organismes publics</a>. Vous pouvez aussi filtrer par localité, ou ne garder que les entreprises qui ont un site web, un e-mail ou un téléphone.</p>
+  <p>Un numéro inconnu vous a appelé ? Cherchez-le dans l'<a href="{url('/annuaire-inverse/')}">annuaire inversé des professionnels</a> : si l'entreprise est référencée, sa fiche s'affiche.</p>
   <p>Vous dirigez une entreprise au Luxembourg ? <a href="{url('/ajouter/')}">L'inscription est 100 % gratuite</a>. Pour gagner en visibilité auprès des clients du Luxembourg, de la France et de la Belgique, découvrez la <a href="{url('/visibilite/')}">fiche Premium et les articles sponsorisés</a>.</p>
 </section>
 <script>window.SITE_SEARCH = "{url('/search.json')}";</script>
@@ -1583,6 +1634,8 @@ def build():
             ecrire(ch, page(f"{info['nom']} au Luxembourg – {SITE_NAME}", desc, ch, corps, noindex=True))
         else:
             bas, ld = bas_groupe(g)
+            if g in ARTICLE_METIER:
+                bas = bas.replace("</section>", f"<p>{texte_lien(ARTICLE_METIER[g])}</p></section>")
             ecrire_liste(ch, items, f"{info['nom']} au Luxembourg", desc,
                          f'<a href="{url("/")}">Accueil</a> › <a href="{url("/categorie/")}">Catégories</a> › {esc(info["nom"])}', f'{esc(info["nom"])} au Luxembourg',
                          (f'<p class="chips">{chips}</p>' if chips else "") + intro_groupe(g), bas=bas, extra_head=ld)
@@ -1604,7 +1657,7 @@ def build():
                      perso.get("desc", f"Annuaire : {lib.lower()} au Luxembourg. Coordonnées, téléphone et site web."),
                      f'<a href="{url("/")}">Accueil</a> › <a href="{url("/categorie/" + g + "/")}">{esc(GROUPES[g]["nom"])}</a> › {esc(lib)}',
                      f"{esc(lib)} au Luxembourg",
-                     "".join(f'<p class="intro">{esc(t)}</p>' for t in perso["paragraphes"]) if perso else intro_metier(g, m),
+                     ("".join(f'<p class="intro">{esc(t)}</p>' for t in perso["paragraphes"]) if perso else intro_metier(g, m)) + grandes_enseignes(g, m),
                      bas=bas_m, extra_head=ld_m)
 
     # Localités (seulement à partir de SEUIL fiches)
@@ -1721,7 +1774,7 @@ def build():
             retour = f'<a class="btn-retour" href="{url("/categorie/" + e["groupe"] + "/")}">← Retour à la liste : {esc(e["groupe_nom"])}</a>'
         corps = f"""
 <p class="retour">{retour}</p>
-<p class="crumbs"><a href="{url('/')}">Accueil</a> › <a href="{url('/categorie/' + e['groupe'] + '/')}">{esc(e['groupe_nom'])}</a> › {ville_crumb}</p>
+<p class="crumbs"><a href="{url('/')}">Accueil</a> › <a href="{url('/categorie/' + e['groupe'] + '/')}">{esc(e['groupe_nom'])}</a> › {metier_crumb(e)}{ville_crumb}</p>
 <div class="entete">{logo_html(e, "logo-box")}<div>
 <h1>{esc(e['nom'])}{' <span class="badge">Premium</span>' if e['premium'] else ''}</h1>
 <p class="meta">{esc(e['metier_nom'])} · {esc(e['ville'])}</p>
@@ -1766,7 +1819,7 @@ def build():
     ) + '<optgroup label="Autre"><option value="Autre (précisé dans la description)">Autre (précisez dans la description)</option></optgroup>'
     corps = f"""
 <h1>Référencer mon entreprise</h1>
-<p>L'inscription est <strong>gratuite</strong>. Chaque fiche est vérifiée manuellement avant publication, pour garantir des informations fiables et un annuaire de qualité. La validation prend 48 h maximum.</p>
+<p>L'inscription est <strong>gratuite</strong>. Chaque fiche est vérifiée manuellement avant publication, pour garantir des informations fiables et un annuaire de qualité. La validation prend 48 h maximum. Avant de remplir la description, vous pouvez lire <a href="{url('/blog/decrire-son-entreprise-dans-un-annuaire-que-mettre/')}">comment bien décrire votre entreprise</a>.</p>
 <div class="aj-grid">
 <div class="aj-form">
 <form action="{esc(FORM_ACTION)}" method="POST" class="form">
@@ -1774,7 +1827,7 @@ def build():
     <legend>Choisissez votre fiche</legend>
     <label class="formule"><input type="radio" name="formule" value="Gratuite" checked>
       <strong>Gratuite</strong> <span class="prix">0 €</span>
-      <span class="det">Fiche vérifiée à la main, classée par ordre alphabétique.</span></label>
+      <span class="det">Fiche vérifiée à la main. Plus elle est détaillée, mieux elle est placée dans les listes, après les fiches Premium.</span></label>
     <label class="formule premium-choix"><input type="radio" name="formule" value="Premium">
       <strong>Premium</strong> <span class="prix">{esc(CFG["offres"][0]["prix"])}, une seule fois</span>
       <span class="det">Traitée en priorité, en tête des listes de votre catégorie et de votre localité avec le badge Premium. Votre logo, une bannière à vos couleurs et jusqu'à 4 images. Une description étendue de 100 à 115 mots avec 2 ancres optimisées vers votre site : un lien en nofollow et un lien en dofollow. Aucun concurrent suggéré sous votre fiche. <a href="{url('/visibilite/')}#fiche">Tout le détail</a></span></label>
@@ -2013,7 +2066,7 @@ def build():
     "Fiche vérifiée à la main, en ligne sous 48 h maximum",
     "Nom, adresse, téléphone, e-mail, horaires et carte",
     "Lien vers votre site (en nofollow)",
-    "Classement par ordre alphabétique dans les listes",
+    "Placée après les fiches Premium, les fiches les plus détaillées en premier",
 ], f'<a class="btn-of" href="{url("/ajouter/")}">Référencer mon entreprise</a>')}
 {carte("of-premium", "sd-d", "Le plus complet", "Fiche Premium", f'{esc(str(prem["prix_simple"]))} €', f'payé une seule fois, pour toute la durée de vie de l\'annuaire ({esc(str(prem["prix_crypto"]))} € en BTC ou USDC)', [
     "<strong>Traitée en priorité</strong>, avant les fiches gratuites",
@@ -2164,7 +2217,7 @@ def build():
         else:
             bandeau = ""
         auteur = esc(a.get("auteur", "")) if a.get("auteur") else ""
-        if a.get("auteur") and a.get("auteur_url"):
+        if a.get("auteur") and a.get("auteur_url") and not a["sponsorise"]:  # article sponsorisé : aucun autre lien que l'annonceur
             r_aut = "nofollow noopener" if est_agence(a["auteur_url"]) else rel
             auteur = f'<a href="{esc(a["auteur_url"])}" rel="{r_aut}" target="_blank">{auteur}</a>'
         ld = {"@context": "https://schema.org", "@type": "Article", "headline": a["titre"],
@@ -2193,9 +2246,9 @@ def build():
 <h1>{esc(a['titre'])}</h1>
 <p class="meta"><a href="{url('/blog/' + a['pays_slug'] + '/' + a['theme_slug'] + '/')}">{esc(THEME_PAR_SLUG[a['theme_slug']]['nom'])}</a>{(' · Par ' + auteur) if auteur else ''}</p>
 {img_html}
-{liens_formule(md_html(a['corps'], rel, a.get('annonceur') if a['sponsorise'] else None, 'nofollow noopener' if a.get('liens_externes','').lower()=='nofollow' else 'noopener'), a)}
+{liens_formule(md_html(a['corps'], rel, a.get('annonceur') if a['sponsorise'] else None, 'nofollow noopener' if a.get('liens_externes','').lower()=='nofollow' else 'noopener', seul=a['sponsorise']), a)}
 </article>
-{bio_auteur(a.get('bio'), a.get('auteur'))}
+{bio_auteur(a.get('bio'), a.get('auteur'), liens=not a['sponsorise'])}
 {lire_aussi}
 <p class="small">Vous souhaitez publier un article sur l'annuaire ? <a href="{url('/blog/')}#publier">Découvrez les conditions</a>.</p>
 """

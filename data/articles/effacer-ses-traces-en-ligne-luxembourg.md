@@ -67,7 +67,7 @@ Effacer l'appareil ne supprime pas ce que d'autres détiennent sur vous. Le RGPD
 - vous pouvez écrire par courrier, par e-mail ou via son site, et il peut vérifier votre identité ;
 - il doit répondre au plus vite et au maximum dans un mois, avec une prolongation possible de deux mois s'il vous en informe ;
 - le droit n'est pas absolu : l'organisme peut refuser si la loi impose de conserver les données (des factures pendant 10 ans, par exemple), pour la liberté d'expression ou pour des droits en justice, mais il doit motiver son refus ;
-- sans réponse, ou si la réponse ne vous convient pas, vous pouvez déposer une réclamation auprès de la CNPD.
+- sans réponse, ou si la réponse ne vous convient pas, vous pouvez déposer une réclamation auprès de la CNPD ([ses coordonnées dans l'annuaire](/entreprise/commission-nationale-pour-la-protection-des-donnees-cnpd-belvaux/)).
 
 **Pour une entreprise**, ce droit joue dans les deux sens : vous pouvez l'exercer pour vos propres données, et vos clients peuvent l'exercer envers vous. Prévoyez une procédure simple : une adresse e-mail de contact, une personne qui répond, un délai d'un mois. Dans notre annuaire, vous pouvez demander la correction ou le retrait d'une fiche en écrivant à l'adresse indiquée sur la page de confidentialité, et [ajouter gratuitement votre entreprise](/ajouter/) si elle n'y figure pas encore.
 

@@ -37,7 +37,7 @@ Depuis n'importe quelle page, le bouton « Qui m'a contacté ? » y mène direct
 
 ## Ce que le numéro dit déjà
 
-Avant toute recherche, les premiers chiffres donnent un indice. D'après le [plan de numérotation de l'ILR](https://www.ilr.lu/secteurs-activites/communications-electroniques/numerotation/plan-national-numerotation/), l'Institut Luxembourgeois de Régulation, un mobile commence par 6 et compte neuf chiffres. Un numéro en 800 est gratuit, un 801 est à coûts partagés, et les 900, 901 et 905 sont surtaxés.
+Avant toute recherche, les premiers chiffres donnent un indice. D'après le [plan de numérotation de l'ILR](https://www.ilr.lu/secteurs-activites/communications-electroniques/numerotation/plan-national-numerotation/), l'Institut Luxembourgeois de Régulation ([sa fiche](/entreprise/institut-luxembourgeois-de-regulation-ilr-luxembourg/)), un mobile commence par 6 et compte neuf chiffres. Un numéro en 800 est gratuit, un 801 est à coûts partagés, et les 900, 901 et 905 sont surtaxés.
 
 Le début d'un numéro mobile ne permet plus d'en déduire l'opérateur avec certitude : on peut changer d'opérateur en gardant son numéro.
 
@@ -67,7 +67,7 @@ La Police grand-ducale donne des conseils simples :
 - contacter soi-même l'administration ou la banque par ses canaux habituels ;
 - ne pas rappeler un numéro étranger inconnu, qui peut être surtaxé.
 
-En cas de préjudice financier, déposez plainte auprès de la police.
+En cas de préjudice financier, déposez plainte auprès de la [Police grand-ducale](/entreprise/police-grand-ducale-findel/).
 
 ## Professionnels : votre numéro doit pouvoir être reconnu
 
