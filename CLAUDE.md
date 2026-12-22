@@ -99,6 +99,11 @@ Site : https://annuaireproluxembourg.eu (GitHub Pages, branche main, dossier /do
 - Lien texte vers cette page sous la liste de la catégorie Bâtiment et de ses métiers d'artisans, phrase différente à chaque fois (`ARTICLE_METIER`, demande du user) ; pas sur Architectes (profession libérale).
 - Le texte de la page diffère de la description Payhip : ne pas les recopier l'une dans l'autre.
 
+## Badge pour le site des entreprises (22 déc. 2026, proposition, à valider)
+- Page `/badge/` (`corps_badge()` dans build.py, `assets/badge.js`), en noindex et hors sitemap ; `/badge/?fiche=<slug>` l'ouvre avec la fiche déjà choisie. Trois modèles (`BADGES`), images 3x dans assets/badge/, fabriquées par `tools/badges.js`.
+- Le badge mène à la fiche de l'entreprise, en `nofollow noopener`, avec le seul nom de l'annuaire (jamais de mots-clés). Toujours facultatif : ne jamais l'exiger en échange de la fiche gratuite.
+- Ne pas renommer ni supprimer les images de assets/badge/ : les sites des entreprises les affichent depuis notre adresse.
+
 ## Blog : encart « Publier un article invité » (17 déc. 2026)
 - Carte en relief (`.encart-invite`, apparition au défilement) : titre, phrase d'accroche, pays acceptés, bouton « Proposer un article » → /visibilite/#article (étape 4). Le reste (conditions, refus) est sur /visibilite/. Colonne Annonces : moinscher.lu seule annonce, Montre de Vie retirée (2 places libres).
 

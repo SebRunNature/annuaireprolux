@@ -743,7 +743,7 @@ def balises_partage(titre, description, canon, image=None, image_alt=None, type_
     return "\n".join(f'<meta {attr}="{nom}" content="{esc(val)}">' for attr, nom, val in balises)
 
 
-BOX_FB_EXCLUS = ("/guide-artisan-luxembourg/", "/annuaire-inverse/", "/ajouter/", "/annonce/", "/visibilite/", "/contact/", "/404/", "/offline/")
+BOX_FB_EXCLUS = ("/badge/", "/guide-artisan-luxembourg/", "/annuaire-inverse/", "/ajouter/", "/annonce/", "/visibilite/", "/contact/", "/404/", "/offline/")
 
 
 def badge_ouvert(e):
@@ -1273,7 +1273,7 @@ ANNONCES = charger_annonces()
 def _version_assets():
     import hashlib
     h = hashlib.md5()
-    for f in ("style.css", "recherche-commune.js", "search.js", "recherche-entete.js", "contact.js", "pwa.js", "box-facebook.js", "pub.js", "ouvert.js"):
+    for f in ("style.css", "recherche-commune.js", "search.js", "recherche-entete.js", "contact.js", "pwa.js", "box-facebook.js", "pub.js", "ouvert.js", "badge.js"):
         p = os.path.join(ROOT, "assets", f)
         if os.path.isfile(p):
             h.update(open(p, "rb").read())
@@ -1416,6 +1416,58 @@ def corps_guide():
 """
 
 
+BADGE_CH = "/badge/"                                # badge « Retrouvez-nous sur… » pour le site des entreprises
+BADGES = [("clair", "Clair", "Pour un pied de page blanc ou gris clair.", 280, 68),
+          ("fonce", "Foncé", "Pour un pied de page sombre.", 280, 68),
+          ("discret", "Discret", "Petit format, sur tous les fonds.", 218, 36)]
+
+
+def corps_badge():
+    """Page /badge/ : l'entreprise choisit sa fiche et un modèle, puis copie le code. /badge/?fiche=<slug> ouvre la page avec la fiche déjà choisie."""
+    choix = "".join(
+        f'<label class="bdg-choix"><input type="radio" name="modele" value="{c}" data-l="{l}" data-h="{h}"{" checked" if i == 0 else ""}>'
+        f'<span class="bdg-fond bdg-{c}"><img src="{url("/badge/" + c + ".png")}" alt="Badge {n.lower()} : Annuaire Pro Luxembourg" width="{l}" height="{h}"></span>'
+        f'<strong>{n}</strong><span class="bdg-txt">{t}</span></label>'
+        for i, (c, n, t, l, h) in enumerate(BADGES))
+    return f"""
+<div class="bdg" data-site="{SITE_URL}">
+<h1>Le badge de votre fiche</h1>
+<p class="bdg-chapo">Vous êtes dans l'annuaire ? Ajoutez ce badge au pied de page de votre site. Un clic, et vos visiteurs arrivent sur votre fiche, avec vos coordonnées et vos horaires s'ils y sont indiqués.</p>
+
+<h2>1. Votre entreprise</h2>
+<div class="bdg-cherche">
+<input id="bdg-q" type="search" placeholder="Nom de votre entreprise" aria-label="Nom de votre entreprise" autocomplete="off">
+<ul id="bdg-res" hidden></ul>
+</div>
+<p id="bdg-fiche" class="bdg-fiche" aria-live="polite">Aucune fiche choisie pour l'instant.</p>
+
+<h2>2. Le modèle</h2>
+<div class="bdg-modeles" role="radiogroup" aria-label="Modèle de badge">{choix}</div>
+
+<h2>3. Le code à copier</h2>
+<p id="bdg-attente" class="bdg-attente">Choisissez d'abord votre entreprise : le code apparaîtra ici.</p>
+<div id="bdg-fini" hidden>
+<textarea id="bdg-code" readonly rows="4" aria-label="Code du badge" spellcheck="false"></textarea>
+<div class="bdg-actions">
+<button type="button" class="btn-of plein" id="bdg-copier">Copier le code</button>
+<button type="button" class="btn-of" id="bdg-message">Copier un message pour mon webmaster</button>
+</div>
+<p id="bdg-etat" class="bdg-etat" aria-live="polite"></p>
+<p>Collez le code dans le pied de page de votre site, dans un bloc «&nbsp;HTML&nbsp;» ou «&nbsp;Code intégré&nbsp;». Si votre site n'accepte pas de code, <a id="bdg-image" href="{url('/badge/clair.png')}" download>téléchargez l'image</a> et ajoutez-y vous-même le lien vers votre fiche.</p>
+</div>
+
+<h2>Bon à savoir</h2>
+<ul class="bdg-savoir">
+<li>Le badge est facultatif. Votre fiche reste gratuite et visible, avec ou sans lui.</li>
+<li>C'est une image et un lien : ni script, ni cookie.</li>
+<li>Pour le retirer, effacez le code de votre site. Rien d'autre à faire.</li>
+<li>Pas encore de fiche ? <a href="{url('/ajouter/')}">Référencez votre entreprise</a>, c'est gratuit.</li>
+</ul>
+</div>
+<script src="{url('/badge.js')}?v={ASSET_V}" defer></script>
+"""
+
+
 def ecrire_liste(ch, items, titre, description, crumbs, h1, intro, noindex=False, bas="", extra_head=""):
     """Écrit une page de liste, découpée en pages de PAR_PAGE fiches (/…/page/2/, etc.).
     Mise en page : colonne de liste (fil d'Ariane, titre, nombre d'entreprises) + colonne « Annonces ».
@@ -1481,6 +1533,8 @@ def build():
         shutil.copytree(blog_src, os.path.join(OUT, "blog-img"))
     shutil.copytree(os.path.join(ROOT, "assets", "partage"), os.path.join(OUT, "partage"))
     shutil.copytree(os.path.join(ROOT, "assets", "guide"), os.path.join(OUT, "guide"))
+    shutil.copytree(os.path.join(ROOT, "assets", "badge"), os.path.join(OUT, "badge"))
+    shutil.copy(os.path.join(ROOT, "assets", "badge.js"), os.path.join(OUT, "badge.js"))
     if CFG.get("domaine_perso"):
         with open(os.path.join(OUT, "CNAME"), "w") as f:
             f.write(CFG["domaine_perso"] + "\n")
@@ -2261,6 +2315,11 @@ def build():
                           "Vérifier une entreprise, lire un devis, comprendre les garanties et la TVA à 3 % : un guide PDF gratuit de 18 pages pour vos travaux au Luxembourg.",
                           GUIDE_CH, corps_guide(),
                           partage={"image": "/partage/guide-artisan-luxembourg.png", "image_alt": "Guide gratuit : trouver un artisan au Luxembourg, sans se faire avoir"}))
+
+    # Badge pour le site des entreprises : page outil, en noindex et hors sitemap
+    ecrire(BADGE_CH, page(f"Le badge de votre fiche – {SITE_NAME}",
+                          "Ajoutez à votre site un badge qui mène à votre fiche sur Annuaire Pro Luxembourg : choisissez un modèle et copiez le code.",
+                          BADGE_CH, corps_badge(), noindex=True))
 
     # Pages légales
     L = CFG["legal"]
