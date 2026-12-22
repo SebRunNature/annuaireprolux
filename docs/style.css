@@ -879,3 +879,8 @@ main p a:not([class]):hover,.crumbs a:hover,.villes-ligne a:hover,.plain a:hover
 /* Articles du blog : ancres du sommaire sous l'en-tête figé (22 déc. 2026) */
 article h2[id]{scroll-margin-top:140px}
 article h3{font-size:1rem;color:#14472f}
+
+/* Articles : texte de 621,22 px et colonne de droite (22 déc. 2026) */
+.mise-article{grid-template-columns:minmax(0,621.22px) minmax(0,279px);justify-content:space-between}
+.mise-article>.col-liste{padding-top:16px}
+@media (max-width:860px){.mise-article{grid-template-columns:minmax(0,1fr)}.col-article-droite:empty{display:none}}

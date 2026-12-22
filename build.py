@@ -2264,10 +2264,10 @@ def build():
 {lire_aussi}
 <p class="small">Vous souhaitez publier un article sur l'annuaire ? <a href="{url('/blog/')}#publier">Découvrez les conditions</a>.</p>
 """
-        if not a["sponsorise"]:  # encart « Annonces » seulement sur les articles non sponsorisés
-            corps = f'<div class="mise-en-page"><div class="col-liste">{corps}</div>{annonces_html()}</div>'
+        # Colonne de droite : encart « Annonces » sur les articles non sponsorisés, vide sur les sponsorisés (futur e-book)
+        colonne = '<div class="col-article-droite"></div>' if a["sponsorise"] else annonces_html()
+        corps = f'<div class="mise-en-page mise-article"><div class="col-liste">{corps}</div>{colonne}</div>'
         ecrire(ch, page(f"{a.get('titre_seo') or a['titre']} – {SITE_NAME}", a["resume"], ch, corps,
-                        classe_body="" if a["sponsorise"] else "liste",
                         extra_head='<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>", partage=partage))
         urls.append(ch)
         a["_ch"] = ch
