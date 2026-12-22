@@ -223,6 +223,9 @@ def rel_lien(href, rel, annonceur=None, rel_autres="noopener"):
 def liens_formule(h, a):
     """Offre article (17 déc. 2026) : `liens_annonceur: dofollow` dans l'en-tête -> le 1er lien vers l'annonceur en dofollow,
     les suivants en nofollow (au lieu de sponsored)."""
+    for d in [x.strip() for x in a.get("liens_dofollow", "").split(",") if x.strip()]:
+        # `liens_dofollow: domaine` : 1er lien vers ce domaine en dofollow, les suivants gardent leur rel
+        h = re.sub(r'(<a href="https?://(?:www\.)?' + re.escape(d) + r'(?:/[^"]*)?" rel=")[^"]*(")', r"\1noopener\2", h, count=1)
     if not a.get("sponsorise") or a.get("liens_annonceur", "").lower() != "dofollow":
         return h
     n = [0]
@@ -233,7 +236,7 @@ def liens_formule(h, a):
 
 
 def md_html(texte, rel, annonceur=None, rel_autres="noopener", seul=False):
-    """Mini-Markdown : ## titres, - listes, **gras**, [texte](url), ![alt](fichier) seul dans son paragraphe. Les liens externes reçoivent `rel`
+    """Mini-Markdown : ## et ### titres, - listes, 1. listes numérotées, <a id="…"></a> seul (ancre du titre suivant), **gras**, [texte](url), ![alt](fichier) seul dans son paragraphe. Les liens externes reçoivent `rel`
     (ou, si `annonceur` est donné, seuls les liens vers l'annonceur : les autres reçoivent `rel_autres`).
     `seul` (articles sponsorisés, 22 déc. 2026) : seuls les liens vers l'annonceur restent cliquables, les autres deviennent du texte."""
     def inline(t):
@@ -250,10 +253,14 @@ def md_html(texte, rel, annonceur=None, rel_autres="noopener", seul=False):
             return f'<a href="{esc(href)}">{m.group(1)}</a>'
         return re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", lien, t)
 
-    sortie, liste_ouverte = [], False
+    sortie, ancre = [], ""
     for bloc in re.split(r"\n\s*\n", texte.strip()):
         lignes = bloc.strip().splitlines()
         image = re.fullmatch(r"!\[([^\]]+)\]\(([\w.-]+)\)", bloc.strip())
+        m_ancre = re.fullmatch(r'<a id="([\w-]+)"></a>', bloc.strip())
+        if m_ancre:
+            ancre = f' id="{m_ancre.group(1)}"'
+            continue
         if image:  # ![texte alternatif](fichier de assets/blog/)
             alt, fichier = image.groups()
             if not os.path.isfile(os.path.join(ROOT, "assets", "blog", fichier)):
@@ -263,8 +270,13 @@ def md_html(texte, rel, annonceur=None, rel_autres="noopener", seul=False):
             sortie.append('<aside class="encart-aide">' + inline(" ".join(l.lstrip(">").strip() for l in lignes)) + "</aside>")
         elif all(l.startswith("- ") for l in lignes):
             sortie.append("<ul>" + "".join(f"<li>{inline(l[2:])}</li>" for l in lignes) + "</ul>")
+        elif all(re.match(r"\d+\. ", l) for l in lignes):
+            sortie.append("<ol>" + "".join("<li>" + inline(l.split(". ", 1)[1]) + "</li>" for l in lignes) + "</ol>")
+        elif bloc.startswith("### "):
+            sortie.append(f"<h3>{inline(bloc[4:].strip())}</h3>")
         elif bloc.startswith("## "):
-            sortie.append(f"<h2>{inline(bloc[3:].strip())}</h2>")
+            sortie.append(f"<h2{ancre}>{inline(bloc[3:].strip())}</h2>")
+            ancre = ""
         else:
             sortie.append(f"<p>{inline(' '.join(l.strip() for l in lignes))}</p>")
     return "\n".join(sortie)
@@ -2225,7 +2237,7 @@ def build():
               "mainEntityOfPage": f"{SITE_URL}{ch}",
               "publisher": {"@type": "Organization", "name": SITE_NAME}}
         if a.get("auteur"):
-            ld["author"] = {"@type": "Person", "name": a["auteur"]}
+            ld["author"] = {"@type": "Person", "name": a["auteur"].split(",")[0]}  # « Nom, fonction » : le nom seul
         img_html, partage = "", {"titre": a["titre"], "type_og": "article"}
         if a.get("image"):
             if not os.path.isfile(os.path.join(ROOT, "assets", "blog", a["image"])):
@@ -2246,7 +2258,7 @@ def build():
 <h1>{esc(a['titre'])}</h1>
 <p class="meta"><a href="{url('/blog/' + a['pays_slug'] + '/' + a['theme_slug'] + '/')}">{esc(THEME_PAR_SLUG[a['theme_slug']]['nom'])}</a>{(' · Par ' + auteur) if auteur else ''}</p>
 {img_html}
-{liens_formule(md_html(a['corps'], rel, a.get('annonceur') if a['sponsorise'] else None, 'nofollow noopener' if a.get('liens_externes','').lower()=='nofollow' else 'noopener', seul=a['sponsorise']), a)}
+{liens_formule(md_html(a['corps'], rel, a.get('annonceur') if a['sponsorise'] else None, 'nofollow noopener' if a.get('liens_externes','').lower()=='nofollow' else 'noopener', seul=a['sponsorise'] and not a.get('liens_externes')), a)}
 </article>
 {bio_auteur(a.get('bio'), a.get('auteur'), liens=not a['sponsorise'])}
 {lire_aussi}
@@ -2254,7 +2266,7 @@ def build():
 """
         if not a["sponsorise"]:  # encart « Annonces » seulement sur les articles non sponsorisés
             corps = f'<div class="mise-en-page"><div class="col-liste">{corps}</div>{annonces_html()}</div>'
-        ecrire(ch, page(f"{a['titre']} – {SITE_NAME}", a["resume"], ch, corps,
+        ecrire(ch, page(f"{a.get('titre_seo') or a['titre']} – {SITE_NAME}", a["resume"], ch, corps,
                         classe_body="" if a["sponsorise"] else "liste",
                         extra_head='<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>", partage=partage))
         urls.append(ch)

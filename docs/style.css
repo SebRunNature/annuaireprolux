@@ -875,3 +875,7 @@ main p a:not([class]):hover,.crumbs a:hover,.villes-ligne a:hover,.plain a:hover
 .bas-page .chips-liens{margin:0 0 0 -3px}
 .chips-liens{text-align:left;justify-content:flex-start}
 @media (max-width:1179px){.top nav .hinv-lien{border-bottom:0;padding:12px 0;flex:1 1 100%}}
+
+/* Articles du blog : ancres du sommaire sous l'en-tête figé (22 déc. 2026) */
+article h2[id]{scroll-margin-top:140px}
+article h3{font-size:1rem;color:#14472f}
