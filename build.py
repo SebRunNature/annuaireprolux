@@ -502,6 +502,25 @@ ARTICLE_METIER = {
     "commerces/alimentation": ["À lire sur le blog : ", "comment comparer les promotions des supermarchés avec moinscher.lu", "/blog/moinscher-lu-comparateur-promotions-luxembourg/", "."],
     "informatique-web": ["À lire sur le blog : ", "à quoi sert une agence de référencement au Luxembourg", "/blog/agence-referencement-luxembourg-a-quoi-ca-sert/", "."],
 }
+# Guide PDF « Trouver un artisan » : catégorie Bâtiment et métiers d'artisans, sans les architectes (profession libérale) (22 déc. 2026)
+_GUIDE = "/guide-artisan-luxembourg/"
+ARTICLE_METIER.update({
+    "batiment": ["Avant de signer un devis : ", "notre guide gratuit pour trouver un artisan au Luxembourg", _GUIDE, ", avec une fiche à imprimer pour comparer trois devis."],
+    **{f"batiment/{m}": [avant, texte, _GUIDE, apres] for m, avant, texte, apres in (
+        ("plombier", "Des travaux de plomberie en vue ? ", "Lisez le guide gratuit pour choisir un artisan", " : questions à poser, devis, garanties."),
+        ("electricien", "Avant de confier votre installation électrique, ", "vérifiez l'entreprise avec notre guide gratuit", " : autorisation d'établissement, assurance, devis."),
+        ("chauffagiste", "Une chaudière à remplacer ? ", "Le guide gratuit pour trouver un artisan", " explique le devis, l'acompte et la TVA à 3 %."),
+        ("peintre", "Plusieurs devis de peinture à départager ? ", "Notre guide gratuit", " contient une fiche à imprimer pour en comparer trois."),
+        ("menuisier", "Fenêtres, portes, escalier : ", "le guide gratuit pour lire un devis d'artisan", " vous aide à repérer ce qui manque avant de signer."),
+        ("couvreur", "Une toiture ou une fenêtre de toit à refaire ? ", "Notre guide gratuit pour trouver un couvreur sans se faire avoir", " montre comment repérer un site trompeur et lire un devis."),
+        ("carreleur", "Avant de verser un acompte, ", "consultez notre guide gratuit sur le choix d'un artisan", "."),
+        ("vitrier", "Avant d'accepter un devis, ", "consultez notre guide gratuit sur le choix d'un artisan", "."),
+        ("platrier", "Façade ou plâtrerie : ", "le guide gratuit pour bien choisir son artisan", " rappelle les vérifications à faire avant de signer."),
+        ("construction", "Garantie de dix ans, réception, assurance : ", "le guide gratuit pour choisir une entreprise au Luxembourg", " explique ces règles simplement."),
+        ("amenagement-interieur", "Vous rénovez votre logement ? ", "Le guide gratuit pour bien choisir ses artisans", " aborde aussi la TVA à 3 %."),
+        ("jardinier-paysagiste", "Avant un aménagement extérieur, ", "le guide gratuit pour choisir un artisan", " liste les questions à poser et les points à vérifier dans le devis."),
+    )},
+})
 for _p in ARTICLE_METIER.values():
     if any(_p[2] == f"/blog/{a['slug']}/" and a["sponsorise"] for a in ARTICLES):
         raise SystemExit(f"ARTICLE_METIER : article sponsorisé à ne pas relier ({_p[2]})")

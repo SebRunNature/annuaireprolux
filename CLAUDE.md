@@ -96,6 +96,7 @@ Site : https://annuaireproluxembourg.eu (GitHub Pages, branche main, dossier /do
 ## Guide PDF « Trouver un artisan » (22 déc. 2026)
 - Page de présentation `/guide-artisan-luxembourg/` (`corps_guide()` dans build.py), images dans assets/guide/. Un seul bouton vers Payhip (`GUIDE_PAYHIP`), **volontairement en bas de page** (demande du user : le visiteur lit d'abord). Ne pas le remonter ni en ajouter un en haut.
 - L'encart de la colonne de droite des articles (`encart_guide()`) mène à cette page, jamais directement à Payhip.
+- Lien texte vers cette page sous la liste de la catégorie Bâtiment et de ses métiers d'artisans, phrase différente à chaque fois (`ARTICLE_METIER`, demande du user) ; pas sur Architectes (profession libérale).
 - Le texte de la page diffère de la description Payhip : ne pas les recopier l'une dans l'autre.
 
 ## Blog : encart « Publier un article invité » (17 déc. 2026)
