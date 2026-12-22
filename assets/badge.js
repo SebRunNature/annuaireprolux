@@ -23,7 +23,7 @@
     $("bdg-fini").hidden = !fiche;
     if (!fiche) return;
     $("bdg-code").value = code();
-    $("bdg-image").href = document.querySelector(".bdg-" + m.value + " img").src;
+    $("bdg-image").href = m.parentNode.querySelector("img").src;
   }
 
   function choisir(e) {

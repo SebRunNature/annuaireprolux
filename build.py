@@ -1417,17 +1417,17 @@ def corps_guide():
 
 
 BADGE_CH = "/badge/"                                # badge « Retrouvez-nous sur… » pour le site des entreprises
-BADGES = [("clair", "Encart clair", "Fond blanc.", 280, 68),
-          ("fonce", "Encart foncé", "Fond vert foncé.", 280, 68),
-          ("apl-noir", "Logo + APL, écriture noire", "Fond transparent, pour un site clair.", 112, 40),
-          ("apl-blanc", "Logo + APL, écriture blanche", "Fond transparent, pour un site sombre. Le fond sombre montré ici est un exemple : il ne fait pas partie du badge.", 112, 40)]
+BADGES = [("clair", "Clair", "Fond blanc.", 280, 68),
+          ("fonce", "Foncé", "Fond vert foncé.", 280, 68),
+          ("discret", "Discret", "Petit format, fond blanc.", 218, 36),
+          ("discret-plus", "Discret plus", "Logo et initiales, fond transparent. Pour un site clair.", 98, 36)]
 
 
 def corps_badge():
     """Page /badge/ : l'entreprise choisit sa fiche et un modèle, puis copie le code. /badge/?fiche=<slug> ouvre la page avec la fiche déjà choisie."""
     choix = "".join(
         f'<label class="bdg-choix"><input type="radio" name="modele" value="{c}" data-l="{l}" data-h="{h}"{" checked" if i == 0 else ""}>'
-        f'<span class="bdg-fond bdg-{c}"><img src="{url("/badge/" + c + ".png")}" alt="Badge Annuaire Pro Luxembourg" width="{l}" height="{h}"></span>'
+        f'<span class="bdg-img"><img src="{url("/badge/" + c + ".png")}" alt="Badge Annuaire Pro Luxembourg" width="{l}" height="{h}"></span>'
         f'<strong>{n}</strong><span class="bdg-txt">{t}</span></label>'
         for i, (c, n, t, l, h) in enumerate(BADGES))
     return f"""
