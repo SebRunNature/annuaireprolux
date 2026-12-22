@@ -45302,5 +45302,29 @@
     "description": "Salle de sport réservée aux femmes, à la Belle-Étoile, à Bertrange.",
     "source": "Rédaction",
     "index": false
+  },
+  {
+    "nom": "Iinnovalux",
+    "groupe": "batiment",
+    "metier": "amenagement-interieur",
+    "categories_sup": [
+      [
+        "batiment",
+        "jardinier-paysagiste"
+      ]
+    ],
+    "ville": "Born",
+    "adresse": "76 Haaptstrooss",
+    "code_postal": "L-6661",
+    "gsm": "+352 621 479 364",
+    "email": "iinnovalux@gmail.com",
+    "site": "https://iinnovalux.lu/",
+    "horaires": "Lun-Ven 08:00-18:00",
+    "description": "Petits travaux et entretien de la maison à Born, près de Rosport. Iinnovalux monte des meubles, des cuisines et des dressings, fait des réparations, entretient les jardins (gazon, haies, abattage d'arbres), débarrasse caves et greniers et assure des déménagements. L'entreprise se déplace dans tout le Luxembourg et indique répondre aux urgences 24 h/24, 7 j/7, par exemple pour un arbre tombé.",
+    "source": "Rédaction",
+    "ajout": "2026-12-22",
+    "vignette": "iinnovalux.svg",
+    "titre_seo": "Iinnovalux à Born : petits travaux, meubles, jardin",
+    "desc_seo": "Iinnovalux, à Born : petits travaux, montage de meubles, entretien du jardin, débarras et déménagement. Adresse, horaires, téléphone et site web."
   }
 ]
