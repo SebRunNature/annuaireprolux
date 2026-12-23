@@ -45326,5 +45326,24 @@
     "vignette": "iinnovalux.svg",
     "titre_seo": "Iinnovalux à Born : petits travaux, meubles, jardin",
     "desc_seo": "Iinnovalux, à Born : petits travaux, montage de meubles, entretien du jardin, débarras et déménagement. Adresse, horaires, téléphone et site web."
+  },
+  {
+    "nom": "FlexOffice Wemperhardt",
+    "groupe": "services-entreprises",
+    "metier": "coworking",
+    "ville": "Wemperhardt",
+    "adresse": "8A Op der Haart",
+    "code_postal": "L-9999",
+    "gsm": "+352 661 681 888",
+    "email": "info@flexoffice.lu",
+    "site": "https://flexoffice.lu/fr/",
+    "horaires": "Lun-Ven 08:00-18:00",
+    "description": "FlexOffice Wemperhardt propose des bureaux privés, une formule Flex, du coworking à la journée et des box de stockage dans le nord du Luxembourg, à 50 mètres de la frontière belge. Bureau à la journée dès 39 € HT, formule Flex dès 250 € HT par mois et bureau privé dès 600 € HT par mois, avec internet par fibre, cuisine, salle de réunion et parking gratuit. Les locataires ont accès aux locaux 24 h/24.",
+    "source": "Rédaction",
+    "ajout": "2026-12-23",
+    "vignette": "flexoffice.svg",
+    "titre_seo": "FlexOffice Wemperhardt : bureaux et coworking",
+    "desc_seo": "FlexOffice à Wemperhardt : bureaux privés, formule Flex, coworking à la journée et box de stockage. Adresse, horaires, téléphone et site web.",
+    "slug": "flexoffice-wemperhardt"
   }
 ]
