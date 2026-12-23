@@ -2131,7 +2131,7 @@ def build():
 </svg></div>
   <p class="aj-cit">« Pas de robot, pas de répondeur : juste quelqu'un qui lit votre message. »</p>
   <ul class="aj-etapes">
-    <li><strong>Articles invités :</strong> texte original, 600 mots minimum, pour le Luxembourg, la Belgique ou la France. Article signalé comme sponsorisé, avec 2 ancres vers votre site (un lien en nofollow, un lien en dofollow). 10 € écrit par vous, 25 € écrit par nous.</li>
+    <li><strong>Articles invités :</strong> texte original, 600 mots minimum, pour le Luxembourg, la Belgique ou la France. Article signalé comme sponsorisé, avec 2 ancres vers votre site (un lien en nofollow, un lien en dofollow). 5 € écrit par vous, 10 € écrit par nous.</li>
     <li><strong>Fiche à corriger ?</strong> Indiquez le nom de l'entreprise et ce qui doit changer.</li>
     <li><strong>Délai :</strong> nous répondons dès que possible.</li>
   </ul>
@@ -2179,13 +2179,12 @@ def build():
         return f'<a class="btn" href="{url("/contact/")}?offre={quote(nom)}">Commander</a>'
 
     durees = CFG["annonce"]["durees"]
+    def usdc(eur):
+        # Équivalent indicatif en USDC (taux de référence dans data/config.json), arrondi au demi-dollar
+        v = round(eur * CFG["usdc_par_euro"] * 2) / 2
+        return (f"{v:.1f}".replace(".", ",") if v % 1 else f"{int(v)}") + " USDC"
     def _lib(m):
         return "1 mois" if m == 1 else f"{m} mois"
-    lignes_prix = "\n".join(
-        f'<li><strong>{_lib(d["mois"])} :</strong> {d["prix"]} € <span class="meta">({d["crypto"]} € en BTC ou USDC)</span></li>' for d in durees)
-    options_duree = "".join(
-        f'<option value="{_lib(d["mois"])}" data-prix="{d["prix"]}" data-crypto="{d["crypto"]}">{_lib(d["mois"])} : {d["prix"]} € ({d["crypto"]} € en BTC ou USDC)</option>'
-        for d in durees)
 
     # Page unique des offres (17 déc. 2026) : 1 fiche, 2 publicité, 3 sponsor de catégorie, 4 article, pack agences.
     prem = CFG["offres"][0]
@@ -2202,12 +2201,12 @@ def build():
         return (f'<article class="of-carte {classe} sd {sd}"><p class="of-etiq">{etiquette}</p><h3>{titre}</h3>'
                 f'<p class="of-prix">{prix}</p><p class="of-sous">{sous_prix}</p>{lis(items)}<p class="of-cta">{bouton}</p></article>')
 
-    lignes_annonce = "".join(f'<li><span>{_lib(d["mois"])}</span><strong>{d["prix"]} €</strong></li>' for d in durees)
-    lignes_pa = "".join(f'<li><span>{_lib(d["mois"])}</span><strong>{d["prix"]} €</strong></li>' for d in pa["durees"])
+    lignes_annonce = "".join(f'<li><span>{_lib(d["mois"])}</span><strong>{d["prix"]} €</strong><em>{usdc(d["prix"])}</em></li>' for d in durees)
+    lignes_pa = "".join(f'<li><span>{_lib(d["mois"])}</span><strong>{d["prix"]} €</strong><em>{usdc(d["prix"])}</em></li>' for d in pa["durees"])
 
     podium = "".join(
         f'<article class="of-carte of-{t["cle"]} sd {sd}"><p class="of-medaille" aria-hidden="true"></p>'
-        f'<h3>{esc(t["nom"])}</h3><p class="of-prix">{t["prix"]} €<small> / mois</small></p>'
+        f'<h3>{esc(t["nom"])}</h3><p class="of-prix">{t["prix"]} €<small> / mois</small></p><p class="of-sous">ou {usdc(t["prix"])}</p>'
         f'<p class="of-sous">{esc(t["ou"])}</p><p class="of-cta">{cta("Sponsor de catégorie " + t["nom"])}</p></article>'
         for t, sd in zip(sp["niveaux"], ("sd-g", "sd-b", "sd-d")))
 
@@ -2235,7 +2234,7 @@ def build():
     "Lien vers votre site (en nofollow)",
     "Placée après les fiches Premium, les fiches les plus détaillées en premier",
 ], f'<a class="btn-of" href="{url("/ajouter/")}">Référencer mon entreprise</a>')}
-{carte("of-premium", "sd-d", "Le plus complet", "Fiche Premium", f'{esc(str(prem["prix_simple"]))} €', f'payé une seule fois, pour toute la durée de vie de l\'annuaire ({esc(str(prem["prix_crypto"]))} € en BTC ou USDC)', [
+{carte("of-premium", "sd-d", "Le plus complet", "Fiche Premium", f'{esc(str(prem["prix_simple"]))} €', f'payé une seule fois, pour toute la durée de vie de l\'annuaire (ou {usdc(prem["prix_simple"])})', [
     "<strong>Traitée en priorité</strong>, avant les fiches gratuites",
     "<strong>En tête des listes</strong> de votre catégorie et de votre localité, avec le badge Premium. S'il y a plusieurs fiches Premium, elles se partagent la tête de liste, dans un ordre tiré au sort à chaque visite",
     "<strong>Votre logo</strong> sur la fiche et dans les listes",
@@ -2258,11 +2257,11 @@ def build():
 <div class="of-duo">
 <article class="of-carte sd sd-g"><p class="of-etiq">Colonne de droite</p><h3>Annonce « Annonces »</h3>
 <p>Votre annonce (un titre, deux lignes de texte et votre site) dans la colonne de droite des pages de catégories, de métiers, de localités et du blog. Trois annonces au plus en même temps.</p>
-<ul class="of-tarifs">{lignes_annonce}</ul><p class="of-sous">−20 % en BTC ou USDC</p>
+<ul class="of-tarifs">{lignes_annonce}</ul><p class="of-sous">Prix pour toute la durée, équivalent en USDC sous chaque prix</p>
 <p class="of-cta">{cta("Annonce colonne de droite")}</p></article>
 <article class="of-carte sd sd-d"><p class="of-etiq">Un seul annonceur à la fois</p><h3>Publicité en page d'accueil</h3>
 <p>Le grand encart illustré de la page d'accueil, sous les catégories, à votre image : votre logo, votre phrase et un bouton vers votre site. Aujourd'hui, il affiche nos propres sites : le premier annonceur prend leur place.</p>
-<ul class="of-tarifs">{lignes_pa}</ul><p class="of-sous">−20 % en BTC ou USDC</p>
+<ul class="of-tarifs">{lignes_pa}</ul><p class="of-sous">Prix pour toute la durée, équivalent en USDC sous chaque prix</p>
 <p class="of-cta">{cta("Publicité page d'accueil")}</p></article>
 </div>
 </section>
@@ -2279,14 +2278,14 @@ def build():
 <h2>Article sur le blog</h2>
 <p>Un article qui présente votre entreprise, votre métier ou celui de votre client, signalé « Article sponsorisé ». Vous l'écrivez, ou nous l'écrivons pour vous. Sujets acceptés : entreprises du Luxembourg, de Belgique et de France.</p>
 <div class="of-duo">
-{carte("of-gratuit", "sd-g", "Vous avez déjà le texte", "Article écrit par vous", f'{art_vous["prix"]} €', f'par article ({art_vous["crypto"]} € en BTC ou USDC)', [
+{carte("of-gratuit", "sd-g", "Vous avez déjà le texte", "Article écrit par vous", f'{art_vous["prix"]} €', f'par article (ou {usdc(art_vous["prix"])})', [
     "Votre texte original, 600 mots minimum",
     "Relu et mis en page par nos soins avant publication",
     "<strong>2 ancres optimisées</strong> vers votre site, avec l'intitulé de votre choix",
     "<strong>Un lien en nofollow et un lien en dofollow</strong>",
     "Une image d'illustration fournie par nous",
 ], f'<a class="btn-of" href="{url("/contact/")}?sujet=article">Proposer mon article</a>')}
-{carte("of-premium of-nobadge", "sd-d", "Nous écrivons pour vous", "Article écrit par nous", f'{art_nous["prix"]} €', f'par article ({art_nous["crypto"]} € en BTC ou USDC)', [
+{carte("of-premium of-nobadge", "sd-d", "Nous écrivons pour vous", "Article écrit par nous", f'{art_nous["prix"]} €', f'par article (ou {usdc(art_nous["prix"])})', [
     "Rédigé par notre équipe à partir de vos informations, sans rien inventer",
     "Vous relisez et validez avant publication",
     "<strong>2 ancres optimisées</strong> vers votre site, avec l'intitulé de votre choix",
@@ -2303,7 +2302,7 @@ def build():
   <li class="sd sd-b"><strong>Nous confirmons</strong> le contenu et le prix, puis nous envoyons les informations de paiement.</li>
   <li class="sd sd-b"><strong>C'est en ligne</strong> à réception du paiement, et vous recevez le lien.</li>
 </ol>
-<p>Prix en euros, nets : TVA non applicable. Paiement par <strong>Wero</strong>, <strong>virement</strong> (IBAN fourni sur demande), <strong>Bitcoin</strong> ou <strong>USDC</strong> avec 20 % de remise. Pour une cryptomonnaie, le montant est calculé le jour de notre confirmation ; respectez le réseau indiqué, un envoi sur un mauvais réseau est perdu.</p>
+<p>Prix en euros, nets : TVA non applicable. Paiement par <strong>Wero</strong>, <strong>virement</strong> (IBAN fourni sur demande), <strong>USDC</strong> ou <strong>Bitcoin</strong>. Les montants en USDC sont indicatifs (taux du {CFG["usdc_taux_date"]}) : pour une cryptomonnaie, le montant exact est calculé le jour de notre confirmation ; respectez le réseau indiqué, un envoi sur un mauvais réseau est perdu.</p>
 
 <h2>Questions fréquentes</h2>
 <details><summary>L'inscription est-elle vraiment gratuite ?</summary><p>Oui. Toutes les offres de cette page sont facultatives : <a href="{url('/ajouter/')}">ajoutez votre entreprise</a> gratuitement.</p></details>

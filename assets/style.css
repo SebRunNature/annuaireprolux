@@ -957,3 +957,4 @@ article h3{font-size:1rem;color:#14472f}
 .bdg h3{margin:22px 0 4px;font-size:1.05rem;color:#12372a}
 .bdg h3+p{margin-top:0}
 .bdg-lien{color:#12372a;font-weight:600;overflow-wrap:anywhere;user-select:all}
+.of-tarifs em{font-style:normal;font-size:.72rem;color:var(--gris)}

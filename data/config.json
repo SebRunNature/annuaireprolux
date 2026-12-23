@@ -7,7 +7,7 @@
   "offres": [
     {
       "nom": "Fiche Premium",
-      "prix": "25 € (20 € en BTC ou USDC)",
+      "prix": "15 €",
       "public": "Entreprises, indépendants, solopreneurs",
       "detail": "Votre fiche en tête de sa catégorie et de sa localité, payée une seule fois pour toute la durée de vie de l'annuaire.",
       "inclus": [
@@ -18,12 +18,11 @@
         "Lien vers votre site dans la description (intitulé de votre choix) et adresse complète du site, balisés rel=\"sponsored\"",
         "Modification de la fiche à tout moment, sur demande"
       ],
-      "prix_simple": 25,
-      "prix_crypto": 20
+      "prix_simple": 15
     },
     {
       "nom": "Article sponsorisé",
-      "prix": "10 € écrit par vous, 25 € écrit par nous (8 € ou 20 € en BTC ou USDC)",
+      "prix": "5 € écrit par vous, 10 € écrit par nous",
       "public": "Entreprises, agences, indépendants",
       "detail": "Un article ou une liste thématique qui présente votre entreprise ou celle de votre client.",
       "inclus": [
@@ -31,12 +30,11 @@
         "2 ancres optimisées : un lien en nofollow et un lien en dofollow",
         "Texte rédigé par nous ou relu avant publication"
       ],
-      "prix_simple": 50,
-      "prix_crypto": 40
+      "prix_simple": 10
     },
     {
       "nom": "Pack agences et indépendants",
-      "prix": "15 € par fiche (12 € en BTC ou USDC), à partir de 3 fiches",
+      "prix": "10 € par fiche Premium, à partir de 3 fiches",
       "public": "Agences SEO, freelances, solopreneurs",
       "detail": "Pour ceux qui gèrent la visibilité de plusieurs clients ou de plusieurs projets : fiches Premium payées une seule fois, pour toute la durée de vie de l'annuaire.",
       "inclus": [
@@ -55,28 +53,29 @@
   },
   "seuil_pages": 3,
   "seuil_index": 3,
-  "localites_index": ["colmar-berg", "roost", "waldbillig", "born"],
+  "localites_index": [
+    "colmar-berg",
+    "roost",
+    "waldbillig",
+    "born"
+  ],
   "annonce": {
     "durees": [
       {
         "mois": 1,
-        "prix": 10,
-        "crypto": 8
+        "prix": 3
       },
       {
         "mois": 3,
-        "prix": 15,
-        "crypto": 12
+        "prix": 7
       },
       {
         "mois": 6,
-        "prix": 25,
-        "crypto": 20
+        "prix": 12
       },
       {
         "mois": 12,
-        "prix": 45,
-        "crypto": 36
+        "prix": 20
       }
     ]
   },
@@ -85,23 +84,19 @@
     "durees": [
       {
         "mois": 1,
-        "prix": 11,
-        "crypto": 9
+        "prix": 4
       },
       {
         "mois": 3,
-        "prix": 17,
-        "crypto": 14
+        "prix": 8
       },
       {
         "mois": 6,
-        "prix": 28,
-        "crypto": 22
+        "prix": 14
       },
       {
         "mois": 12,
-        "prix": 50,
-        "crypto": 40
+        "prix": 22
       }
     ]
   },
@@ -110,31 +105,31 @@
       {
         "cle": "or",
         "nom": "Or",
-        "prix": 40,
+        "prix": 20,
         "ou": "En haut de la page de la catégorie, visible dès l'arrivée, au-dessus de toutes les fiches."
       },
       {
         "cle": "argent",
         "nom": "Argent",
-        "prix": 25,
+        "prix": 10,
         "ou": "Au milieu de la liste des fiches de la catégorie."
       },
       {
         "cle": "bronze",
         "nom": "Bronze",
-        "prix": 15,
+        "prix": 5,
         "ou": "En bas de la page de la catégorie, juste au-dessus du pied de page."
       }
     ]
   },
   "article": {
     "vous": {
-      "prix": 10,
-      "crypto": 8
+      "prix": 5
     },
     "nous": {
-      "prix": 25,
-      "crypto": 20
+      "prix": 10
     }
-  }
+  },
+  "usdc_par_euro": 1.0704,
+  "usdc_taux_date": "18 déc. 2026"
 }
