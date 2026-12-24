@@ -550,17 +550,19 @@
     "osm": "node/14304944117"
   },
   {
-    "nom": "AKOR Café & Cycles",
+    "nom": "Cycles Arnold Kontz Gare",
     "groupe": "commerces",
     "metier": "sport-loisirs",
     "ville": "Luxembourg",
     "adresse": "3 Rue de Strasbourg",
     "code_postal": "L-2561",
-    "site": "https://arnoldkontz.lu",
+    "site": "https://www.arnoldkontz.lu/fr",
     "horaires": "Lun-Sam 09:00-18:00 ; jours fériés fermé",
-    "description": "Magasin de sport et loisirs à Luxembourg.",
+    "description": "Magasin de vélos de la rue de Strasbourg, près de la gare centrale de Luxembourg. Il vend des vélos de route, de ville et gravel, et dispose d'un atelier de réparation. La même enseigne a un second magasin à Bonnevoie.",
     "source": "OpenStreetMap",
-    "osm": "node/7466757254"
+    "osm": "node/7466757254",
+    "slug": "akor-cafe-cycles-luxembourg",
+    "telephone": "+352 40 96 74 214"
   },
   {
     "nom": "Al Bahia",
@@ -691,20 +693,6 @@
     "description": "Institut de beauté et bien-être à Luxembourg.",
     "source": "OpenStreetMap",
     "osm": "node/13291571739"
-  },
-  {
-    "nom": "Aleo",
-    "groupe": "restauration",
-    "metier": "restaurant",
-    "ville": "Luxembourg",
-    "adresse": "37 Rue de Beggen",
-    "code_postal": "L-1221",
-    "telephone": "+352 28778869",
-    "site": "https://www.aleo-restaurant.lu/",
-    "horaires": "Mar-Dim 11:00-01:00",
-    "description": "Restaurant à Luxembourg.",
-    "source": "OpenStreetMap",
-    "osm": "way/161967516"
   },
   {
     "nom": "Alfa Immo",
@@ -10549,18 +10537,18 @@
     "osm": "node/13326889620"
   },
   {
-    "nom": "Cycles Arnold Kontz",
+    "nom": "Cycles Arnold Kontz Bonnevoie",
     "groupe": "commerces",
     "metier": "sport-loisirs",
     "ville": "Luxembourg",
-    "adresse": "128 Route de Thionville",
-    "code_postal": "L-2610",
-    "telephone": "+352409684",
-    "site": "https://www.arnoldkontz-cycles.com/index.html",
-    "horaires": "Lun-Ven 08:30-18:30 ; Sam 09:00-18:00",
-    "description": "Magasin de sport et loisirs à Luxembourg.",
+    "adresse": "8 Rue de Neufchâteau",
+    "code_postal": "L-2223",
+    "telephone": "+352 40 96 74 215",
+    "site": "https://www.arnoldkontz.lu/fr",
+    "description": "Magasin de vélos à Bonnevoie, près de l'arrêt de tram « Lycée Bonnevoie ». Son atelier répare les vélos de toutes marques et les scooters Peugeot, de préférence sur rendez-vous. Stationnement devant le magasin.",
     "source": "OpenStreetMap",
-    "osm": "way/195207742"
+    "osm": "way/195207742",
+    "slug": "cycles-arnold-kontz-luxembourg"
   },
   {
     "nom": "Cycles Rasqui",
@@ -11701,19 +11689,6 @@
     "description": "Restaurant à Luxembourg.",
     "source": "OpenStreetMap",
     "osm": "node/7284435595"
-  },
-  {
-    "nom": "Diyalo",
-    "groupe": "restauration",
-    "metier": "restaurant",
-    "ville": "Bascharage",
-    "adresse": "124 Avenue de Luxembourg",
-    "code_postal": "L-4940",
-    "telephone": "+352 26503909",
-    "site": "https://diyalo.lu/",
-    "description": "Restaurant à Bascharage.",
-    "source": "OpenStreetMap",
-    "osm": "node/9837097467"
   },
   {
     "nom": "Do for love",
@@ -16002,19 +15977,6 @@
     "osm": "node/12022175318"
   },
   {
-    "nom": "Gudde Maufel",
-    "groupe": "restauration",
-    "metier": "restaurant",
-    "ville": "Eischen",
-    "adresse": "8 Rue de la Gare",
-    "code_postal": "L-8471",
-    "telephone": "+352 28 77 77 44",
-    "site": "https://www.guddemaufel.lu/",
-    "description": "Restaurant à Eischen.",
-    "source": "OpenStreetMap",
-    "osm": "node/5865569638"
-  },
-  {
     "nom": "Guerin Marc",
     "groupe": "sante",
     "metier": "medecin-generaliste",
@@ -16878,21 +16840,6 @@
     "osm": "way/601040771"
   },
   {
-    "nom": "Honoloa",
-    "groupe": "restauration",
-    "metier": "restaurant",
-    "ville": "Luxembourg",
-    "adresse": "16 Rue des Bains",
-    "code_postal": "L-1212",
-    "telephone": "+352 621 635 777",
-    "email": "aloha@honoloa.lu",
-    "site": "https://honoloa.lu/",
-    "horaires": "Lun-Ven 11:30-14:30",
-    "description": "Restaurant à Luxembourg.",
-    "source": "OpenStreetMap",
-    "osm": "node/11681736043"
-  },
-  {
     "nom": "Hornbach",
     "groupe": "commerces",
     "metier": "maison",
@@ -17111,20 +17058,6 @@
     "description": "Café ou bar à Hosingen.",
     "source": "OpenStreetMap",
     "osm": "node/12384174198"
-  },
-  {
-    "nom": "Huberty",
-    "groupe": "restauration",
-    "metier": "hotel",
-    "ville": "Kautenbach",
-    "adresse": "3 Duerfstrooss",
-    "code_postal": "L-9663",
-    "telephone": "+352 95 85 51",
-    "email": "info@hotelhuberty.com",
-    "site": "https://www.hotelhuberty.com/",
-    "description": "Hôtel familial de 10 chambres avec deux restaurants à Kautenbach, près de la gare et des sentiers de l'Éislek : pratique pour arriver en train et repartir à pied.",
-    "source": "Rédaction",
-    "osm": "way/642134743"
   },
   {
     "nom": "Hugo Coffee & Brunch",
@@ -20644,11 +20577,12 @@
     "ville": "Clervaux",
     "adresse": "9 Grand-Rue",
     "code_postal": "L-9710",
-    "site": "https://www.le-clervaux.com/contact_hotel_leclervaux_luxembourg.aspx",
-    "description": "Le Clervaux est un hôtel 4 étoiles de la Grand-Rue, à Clervaux. Il fait partie d'Excellence Group, qui exploite aussi l'hôtel Koener, quelques numéros plus loin.",
+    "site": "https://le-clervaux.excellence-group.lu/en/",
+    "description": "Le Clervaux est un hôtel 4 étoiles de la Grand-Rue, à Clervaux, avec 22 suites et un spa : piscine intérieure, sauna, hammam et cabines de massage. Il fait partie d'Excellence Group, qui exploite aussi l'hôtel Koener, quelques numéros plus loin.",
     "source": "Rédaction",
     "osm": "way/204310498",
-    "email": "info@excellence-hotels.com"
+    "email": "hello@excellence-group.lu",
+    "telephone": "+352 92 93 92"
   },
   {
     "nom": "Le Club Les Thermes",
@@ -27139,21 +27073,6 @@
     "description": "Librairie, papeterie ou cadeaux à Putscheid.",
     "source": "OpenStreetMap",
     "osm": "node/4300086689"
-  },
-  {
-    "nom": "PhotoSud",
-    "groupe": "commerces",
-    "metier": "librairie-cadeaux",
-    "ville": "Differdange",
-    "adresse": "13 Avenue de la Liberté",
-    "code_postal": "L-4601",
-    "telephone": "+352 58 82 52",
-    "email": "actshop@pt.lu",
-    "site": "https://www.photo-sud.lu/",
-    "horaires": "Lun 13:45-18:15 ; Mar-Ven 08:30-12:00, 13:45-18:15 ; Sam 08:30-12:00, 13:45-18:00",
-    "description": "Librairie, papeterie ou cadeaux à Differdange.",
-    "source": "OpenStreetMap",
-    "osm": "node/2991188041"
   },
   {
     "nom": "Phuong-Phi",
@@ -33684,9 +33603,10 @@
     "adresse": "7 Avenue du Rock'n'Roll",
     "code_postal": "L-4361",
     "horaires": "Lun-Mar 11:00-23:00 ; Mer-Jeu 11:00-24:00 ; Ven-Sam 11:00-01:00 ; Dim 12:00-23:00",
-    "description": "Café ou bar à Esch-sur-Alzette.",
+    "description": "Bar et restaurant de Belval, avenue du Rock'n'Roll, ouvert tous les jours de l'année. Plus de 160 places en salle, plus de 100 en terrasse et deux grands écrans de projection. La carte change avec les saisons.",
     "source": "OpenStreetMap",
-    "osm": "node/2344116083"
+    "osm": "node/2344116083",
+    "site": "https://www.urban.lu/urban-belval/"
   },
   {
     "nom": "Urban",
@@ -33709,11 +33629,12 @@
     "ville": "Luxembourg",
     "adresse": "2 Rue de la Boucherie",
     "code_postal": "L-1247",
-    "site": "https://www.urban.lu/",
-    "horaires": "Dim-Jeu 11:00-01:00, Ven,Sam 11:00-02:00",
-    "description": "Café ou bar à Luxembourg.",
+    "site": "https://www.urban.lu/urban-city/",
+    "horaires": "Lun-Jeu 10:00-01:00 ; Ven-Dim 10:00-03:00",
+    "description": "Bar et restaurant de la rue de la Boucherie, dans la vieille ville de Luxembourg. Large choix de bières à la pression, gins et spiritueux, avec un bar à cocktails, The Parlour, au premier étage. Réservation de tables, soirées privées, plats à emporter et livraison.",
     "source": "OpenStreetMap",
-    "osm": "way/171465218"
+    "osm": "way/171465218",
+    "telephone": "+352 26 47 85 78"
   },
   {
     "nom": "USCars Import Sàrl",
@@ -33887,20 +33808,6 @@
     "description": "Assurance à Mersch.",
     "source": "OpenStreetMap",
     "osm": "way/316037004"
-  },
-  {
-    "nom": "Verso",
-    "groupe": "beaute-loisirs",
-    "metier": "loisirs",
-    "ville": "Luxembourg",
-    "adresse": "17 Rives de Clausen",
-    "code_postal": "L-2165",
-    "telephone": "+352 621 277 487",
-    "site": "https://www.verso.lu/",
-    "horaires": "Ven,Sam 22:00-03:00 ; jours fériés fermé",
-    "description": "Lieu de loisirs à Luxembourg.",
-    "source": "OpenStreetMap",
-    "osm": "way/48993127"
   },
   {
     "nom": "Vervoort Anne-Catherine",
