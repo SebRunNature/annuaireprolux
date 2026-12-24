@@ -1,0 +1,19 @@
+name: Contrôle unique des liens
+on:
+  push:
+    branches: [verif-liens]
+permissions:
+  contents: write
+jobs:
+  verif:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 verif.py urls.json resultats.json
+      - run: |
+          git config user.name "Claude"
+          git config user.email "noreply@anthropic.com"
+          git add resultats.json
+          git commit -m "Résultats du contrôle des liens"
+          git push
