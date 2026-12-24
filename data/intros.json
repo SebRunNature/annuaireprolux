@@ -59,5 +59,14 @@
     ],
     "guide": "sante-medecin-generaliste.md",
     "guide_lien": "Avant de consulter : remboursement, médecin de garde le soir et le week-end, délais d'arrêt maladie"
+  },
+  "immobilier/promoteur": {
+    "titre": "Promoteurs immobiliers au Luxembourg",
+    "desc": "Liste de promoteurs immobiliers au Luxembourg : adresses, téléphones et types de projets, plus l'essentiel sur la VEFA, les paiements et les garanties.",
+    "paragraphes": [
+      "Appartement sur plan, maison dans un lotissement, résidence en chantier : cette liste réunit des promoteurs immobiliers établis au Luxembourg, de l'entreprise familiale au groupe présent dans plusieurs pays. Chaque fiche donne l'adresse et, quand ils sont connus, le téléphone, le site et le type de projets. Les fiches les plus complètes sont en tête."
+    ],
+    "guide": "immobilier-promoteur.md",
+    "guide_lien": "Avant de signer : réservation, paiements par tranches, garantie d'achèvement et aides"
   }
 }

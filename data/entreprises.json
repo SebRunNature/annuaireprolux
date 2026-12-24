@@ -39165,7 +39165,7 @@
         "promoteur"
       ]
     ],
-    "description": "Promotion et gestion immobilière à Beggen, rue de Beggen.",
+    "description": "Promotion et gestion immobilière à Beggen : conception et construction de maisons et de bureaux, rénovation, transformation et gestion locative.",
     "source": "Rédaction",
     "ajout": "2026-12-09",
     "email": "contact@aedes.lu"
@@ -39203,7 +39203,7 @@
         "promoteur"
       ]
     ],
-    "description": "Conseil, promotion et agence immobilière à Steinsel, rue des Prés. Ouverte du lundi au vendredi, de 8 h à 12 h et de 14 h à 18 h.",
+    "description": "Promoteur familial fondé en 1957, installé rue des Prés à Steinsel. L'entreprise indique avoir construit plus de 2 000 logements. Elle vend et loue aussi des appartements, des maisons, des bureaux et des terrains.",
     "source": "Rédaction",
     "ajout": "2026-12-09"
   },
@@ -40771,7 +40771,13 @@
     "description": "Le Fonds du logement développe des logements abordables au titre de la politique publique.",
     "source": "Rédaction",
     "ajout": "2026-12-13",
-    "index": true
+    "index": true,
+    "categories_sup": [
+      [
+        "immobilier",
+        "promoteur"
+      ]
+    ]
   },
   {
     "nom": "Observatoire de l'habitat",
@@ -45177,5 +45183,105 @@
     "localites_sup": [
       "Weiswampach"
     ]
+  },
+  {
+    "nom": "Créahaus",
+    "groupe": "immobilier",
+    "metier": "promoteur",
+    "ville": "Strassen",
+    "adresse": "224 Route d'Arlon",
+    "code_postal": "L-8010",
+    "telephone": "+352 31 61 350",
+    "email": "info@creahaus.lu",
+    "site": "https://www.creahaus.lu/",
+    "description": "Entreprise familiale de construction et de promotion à Strassen, dirigée par la famille Olmedo depuis plus de 35 ans. Elle construit des résidences et des maisons, du studio à l'appartement de trois chambres, et suit ses acheteurs du chantier à la remise des clés.",
+    "source": "Rédaction"
+  },
+  {
+    "nom": "Trend House",
+    "groupe": "immobilier",
+    "metier": "promoteur",
+    "ville": "Bereldange",
+    "adresse": "59 Rue du Dix Octobre",
+    "code_postal": "L-7243",
+    "telephone": "+352 28 22 54 55",
+    "email": "contact@trendhouse.lu",
+    "site": "http://www.trendhouse.lu/",
+    "description": "Promoteur spécialisé dans la vente en l'état futur d'achèvement, à Bereldange. Trend House réalise de petites résidences et des maisons, par exemple à Steinsel, Itzig, Lintgen, Diekirch ou Kehlen. Son site distingue les projets à venir, en vente, en construction et terminés.",
+    "source": "Rédaction"
+  },
+  {
+    "nom": "Nozo Home",
+    "groupe": "immobilier",
+    "metier": "promoteur",
+    "ville": "Bertrange",
+    "adresse": "2 Rue des Celtes",
+    "code_postal": "L-8071",
+    "telephone": "+352 621 26 86 74",
+    "email": "info@nozo.lu",
+    "site": "http://www.nozo.lu/",
+    "description": "Promotion et rénovation immobilière à Bertrange. Nozo Home coordonne aussi des travaux pour des particuliers. Parmi ses projets : une résidence de douze appartements à Merl et trois maisons à Aspelt.",
+    "source": "Rédaction"
+  },
+  {
+    "nom": "Di Cato Promotions",
+    "groupe": "immobilier",
+    "metier": "promoteur",
+    "ville": "Schieren",
+    "adresse": "4 Rue du Moulin",
+    "code_postal": "L-9126",
+    "telephone": "+352 81 20 40-1",
+    "email": "promotions@dicato.lu",
+    "site": "https://www.dicato.lu/",
+    "description": "Promoteur du nord du pays, à Schieren : construction et rénovation d'immeubles. Il partage son adresse avec l'entreprise Di Cato Construction.",
+    "source": "Rédaction"
+  },
+  {
+    "nom": "Thomas & Piron Luxembourg",
+    "groupe": "immobilier",
+    "metier": "promoteur",
+    "ville": "Strassen",
+    "adresse": "2 Rue Marie Curie",
+    "code_postal": "L-8049",
+    "telephone": "+352 34 18 14-1",
+    "site": "https://www.thomas-piron.lu/",
+    "description": "Société de promotion immobilière créée en 2002, installée rue Marie Curie à Strassen.",
+    "source": "Rédaction"
+  },
+  {
+    "nom": "Tracol Immobilier",
+    "groupe": "immobilier",
+    "metier": "promoteur",
+    "ville": "Belvaux",
+    "adresse": "5 Rue Jules Ferry",
+    "code_postal": "L-4368",
+    "telephone": "+352 26 58 60-1",
+    "site": "https://www.tracol.lu/",
+    "description": "Développement et promotion immobilière à Belvaux. La société, créée en 2006, est liée au groupe Getral et a notamment porté le Verger Ermesinde, au Limpertsberg : 42 appartements et 9 maisons.",
+    "source": "Rédaction"
+  },
+  {
+    "nom": "IKO Real Estate",
+    "groupe": "immobilier",
+    "metier": "promoteur",
+    "ville": "Howald",
+    "adresse": "22 Rue des Bruyères",
+    "code_postal": "L-1274",
+    "telephone": "+352 26 18 87-1",
+    "site": "https://www.ikorealestate.eu/",
+    "description": "Développeur immobilier créé en 1989, à Howald. IKO Real Estate mène des projets de bureaux et de logements, dont le quartier Rout Lëns à Esch-sur-Alzette et l'immeuble de bureaux en bois Wooden.",
+    "source": "Rédaction"
+  },
+  {
+    "nom": "BPI Real Estate Luxembourg",
+    "groupe": "immobilier",
+    "metier": "promoteur",
+    "ville": "Leudelange",
+    "adresse": "8 Rue du Château d'Eau",
+    "code_postal": "L-3364",
+    "telephone": "+352 26 18 74 33",
+    "site": "https://lu.bpi-realestate.com/",
+    "description": "Promoteur créé en 2004 et installé à Leudelange : logements, bureaux et projets mixtes. Langues annoncées : français, anglais, allemand, luxembourgeois, néerlandais et portugais.",
+    "source": "Rédaction"
   }
 ]
