@@ -16,5 +16,14 @@
       "Construire, transformer, assainir ou restaurer un bâtiment ancien : tous les bureaux ne font pas tout à fait le même travail. Chaque fiche indique les spécialités connues, avec les coordonnées pour poser la question directement.",
       "L'OAI est l'Ordre des architectes et des ingénieurs-conseils. Son site permet de vérifier si un bureau en est membre."
     ]
+  },
+  "sante/kinesitherapeute": {
+    "titre": "Kinésithérapeutes au Luxembourg",
+    "desc": "Kinésithérapeutes au Luxembourg : adresses, téléphones et horaires, plus l'essentiel sur l'ordonnance, le remboursement CNS et les soins à domicile.",
+    "paragraphes": [
+      "Vous avez une ordonnance et vous cherchez un kinésithérapeute près de chez vous ? Cette page réunit des cabinets de tout le pays, avec leur adresse, leur téléphone et, quand ils sont connus, leurs horaires, leurs spécialités et les langues parlées. Les fiches les plus complètes sont en tête."
+    ],
+    "guide": "sante-kinesitherapeute.md",
+    "guide_lien": "Avant d'appeler : ordonnance, remboursement CNS et soins à domicile"
   }
 }

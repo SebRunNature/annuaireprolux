@@ -5865,7 +5865,8 @@
     "source": "OpenStreetMap",
     "osm": "node/2056856623",
     "ville": "Luxembourg",
-    "description": "Kinésithérapeute à Luxembourg."
+    "description": "Cabinet de kinésithérapie et d'ostéopathie de la rue Auguste Charles, à Luxembourg. Il pratique la thérapie manuelle (concepts Maitland et Sohier), la rééducation posturale globale et le drainage lymphatique selon Leduc.",
+    "horaires": "Lun-Ven 07:00-19:00"
   },
   {
     "nom": "Cabinet de Kinésithérapie",
@@ -6053,9 +6054,11 @@
     "code_postal": "L-1941",
     "telephone": "+352 27449294",
     "site": "https://www.kinesitherapie-osteopathie-merl.com/",
-    "description": "Kinésithérapeute à Luxembourg.",
+    "description": "Cabinet de kinésithérapie et d'ostéopathie situé route de Longwy, dans le quartier de Merl à Luxembourg. Il est ouvert du lundi au vendredi, dès 7 h 30.",
     "source": "OpenStreetMap",
-    "osm": "node/13309390888"
+    "osm": "node/13309390888",
+    "email": "cabinetabcd@gmail.com",
+    "horaires": "Lun-Ven 07:30-19:00"
   },
   {
     "nom": "Cabinet Médical de Bettembourg",
@@ -8465,12 +8468,14 @@
     "groupe": "sante",
     "metier": "kinesitherapeute",
     "ville": "Junglinster",
-    "adresse": "26 Rue Hiehl",
+    "adresse": "26 Rue Hiel",
     "code_postal": "L-6131",
     "site": "https://www.kinesitherapie-junglinster.lu/fr/",
-    "description": "Kinésithérapeute à Junglinster.",
+    "description": "Kinésithérapie, ostéopathie, dry needling et massages à Junglinster, dans la zone d'activités Laangwiss. Le centre est accessible sans marche, dispose d'un grand parking et propose aussi des soins à domicile. Langues parlées : luxembourgeois, français, allemand, anglais et russe.",
     "source": "OpenStreetMap",
-    "osm": "way/383962142"
+    "osm": "way/383962142",
+    "telephone": "+352 78 91 18",
+    "horaires": "Lun-Ven 07:30-20:00"
   },
   {
     "nom": "Centre de Pédiatrie du Val Sainte-Croix",
@@ -18968,9 +18973,11 @@
     "code_postal": "L-4660",
     "telephone": "+352 58 86 99",
     "site": "https://kineduparc.lu",
-    "description": "Kinésithérapeute à Differdange.",
+    "description": "Cabinet de quatre kinésithérapeutes à Differdange, tourné vers les troubles de l'appareil locomoteur. Il pratique aussi la rééducation vestibulaire, maxillo-faciale et périnéale, le drainage lymphatique et les ondes de choc. Langues parlées : luxembourgeois, allemand, français et anglais.",
     "source": "OpenStreetMap",
-    "osm": "node/12111605760"
+    "osm": "node/12111605760",
+    "email": "info@kineduparc.lu",
+    "horaires": "Lun-Ven 08:30-19:00"
   },
   {
     "nom": "Kinésithérapie Lambot Aurélie & Jaques Julie",
@@ -22468,12 +22475,14 @@
     "ville": "Kayl",
     "adresse": "7 Rue de Tétange",
     "code_postal": "L-3672",
-    "telephone": "+352 661 444 308",
+    "telephone": "+352 26 56 06 51",
     "site": "https://www.kinesitherapie-malane.lu/",
-    "description": "Kinésithérapeute à Kayl.",
+    "description": "Kinésithérapie générale et du sport au centre de Kayl, dans l'ancienne pharmacie, depuis 2018. Julien Malané et son équipe reçoivent sur rendez-vous, au cabinet ou à domicile dans les environs. Langues parlées : luxembourgeois, français, allemand et anglais.",
     "source": "OpenStreetMap",
     "osm": "node/1480066648",
-    "horaires": "Lun-Ven 08:00-19:00"
+    "horaires": "Lun-Ven 08:00-19:00",
+    "gsm": "+352 661 444 308",
+    "email": "info@kine-malane.lu"
   },
   {
     "nom": "Maler Berger",
@@ -23768,9 +23777,10 @@
     "code_postal": "L-8011",
     "telephone": "+352 26 11 98 71",
     "site": "https://www.aktiverleben.com/",
-    "description": "Kinésithérapeute à Strassen.",
+    "description": "Kinésithérapie et entraînement neurocentré à Strassen, au sein du cabinet Aktiverleben, installé dans le Centre Médical de la route d'Arlon. Au programme : thérapie manuelle, drainage lymphatique, ondes de choc, dry needling et kinesiotape.",
     "source": "OpenStreetMap",
-    "osm": "way/457031878"
+    "osm": "way/457031878",
+    "horaires": "Lun-Ven 07:00-19:00"
   },
   {
     "nom": "Moimoi",
@@ -25855,13 +25865,15 @@
     "groupe": "sante",
     "metier": "kinesitherapeute",
     "ville": "Waldbillig",
-    "adresse": "4 Rue Michel Rodange",
+    "adresse": "14 Rue des Fleurs",
     "code_postal": "L-7681",
     "telephone": "+352 26873798",
     "site": "https://oskin.lu/",
-    "description": "Kinésithérapeute à Waldbillig.",
+    "description": "Cabinet Oskin, ostéopathie et kinésithérapie à Waldbillig. Il propose aussi le drainage lymphatique, le traitement de la mâchoire et des fascias, et les ondes de choc. L'accueil est ouvert du lundi au jeudi, de 8 h à 13 h.",
     "source": "OpenStreetMap",
-    "osm": "node/9000451842"
+    "osm": "node/9000451842",
+    "email": "info@oskin.lu",
+    "horaires": "Lun-Jeu 08:00-13:00, 14:00-19:00 ; Ven 08:00-13:00"
   },
   {
     "nom": "Osweiler",
@@ -27149,7 +27161,7 @@
     "telephone": "+35227757183",
     "email": "info@physiocenter.lu",
     "site": "https://physiocenter.lu",
-    "description": "Kinésithérapeute à Pontpierre.",
+    "description": "Rééducation orthopédique, neurologique, respiratoire, périnéale et de la mâchoire, kinésithérapie du sport et suivi en oncologie ou en gériatrie. Le cabinet de Pontpierre a un parking privé ; Physio Center reçoit aussi à Luxembourg-Gare et se déplace à domicile dans les cantons d'Esch-sur-Alzette et de Luxembourg.",
     "source": "OpenStreetMap",
     "osm": "node/13086891101"
   },
