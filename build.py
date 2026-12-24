@@ -1995,6 +1995,13 @@ def build():
                         ch, corps, extra_head=extra, noindex=not e["indexable"],
                         classe_body="avec-actions" if actions else "", partage=partage_fiche(e)))
 
+    # Page « Médecins » (fourre-tout de l'import) : remplacée par « Médecins généralistes » (24 déc. 2026)
+    if ("sante", "medecin") not in PAGES_METIER:
+        cible = "/categorie/sante/medecin-generaliste/"
+        ecrire("/categorie/sante/medecin/", f'<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Page déplacée</title>'
+               f'<link rel="canonical" href="{SITE_URL}{cible}"><meta http-equiv="refresh" content="0; url={url(cible)}"></head>'
+               f'<body><p><a href="{url(cible)}">Voir les médecins généralistes</a></p></body></html>')
+
     # Fiches retirées : simple redirection vers la fiche qui les remplace (data/redirections.json), hors sitemap
     slugs = {e["slug"] for e in ENTREPRISES}
     for ancien, nouveau in _lire_json("redirections.json").items():

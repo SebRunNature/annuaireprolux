@@ -50,5 +50,14 @@
     "paragraphes": [
       "L'huissier de justice fait exécuter les décisions des tribunaux, par exemple par une saisie. Cette page réunit des études à Luxembourg, Esch-sur-Alzette et Diekirch, ainsi que la Chambre des huissiers de justice, dont le site tient la liste complète des huissiers du pays."
     ]
+  },
+  "sante/medecin-generaliste": {
+    "titre": "Médecins généralistes au Luxembourg",
+    "desc": "Médecins généralistes au Luxembourg : adresses, téléphones et horaires des cabinets, plus l'essentiel sur le remboursement CNS, la garde et l'arrêt maladie.",
+    "paragraphes": [
+      "Un renouvellement d'ordonnance, une fièvre qui dure, un certificat : cette page réunit des médecins généralistes et des cabinets de groupe établis au Luxembourg, d'Esch-sur-Alzette à Echternach. Chaque fiche donne l'adresse et, quand ils sont connus, le téléphone, les horaires et la façon de prendre rendez-vous. Les fiches les plus complètes sont en tête."
+    ],
+    "guide": "sante-medecin-generaliste.md",
+    "guide_lien": "Avant de consulter : remboursement, médecin de garde le soir et le week-end, délais d'arrêt maladie"
   }
 }

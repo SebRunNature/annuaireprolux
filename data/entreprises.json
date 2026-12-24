@@ -1772,11 +1772,11 @@
   {
     "nom": "Association médicale du Limpertsberg",
     "groupe": "sante",
-    "metier": "medecin",
+    "metier": "medecin-generaliste",
     "ville": "Luxembourg",
     "adresse": "53 Avenue Pasteur",
     "code_postal": "L-2311",
-    "description": "Médecin à Luxembourg.",
+    "description": "Cabinet de médecine générale au Limpertsberg, avenue Pasteur, où consulte le Dr Hirsa Farghadani. La prise de rendez-vous se fait en ligne.",
     "source": "OpenStreetMap",
     "osm": "node/3624021522"
   },
@@ -3640,7 +3640,7 @@
     "adresse": "92 Rue des Aubépines",
     "code_postal": "L-1145",
     "telephone": "+352 27 62 20 20",
-    "description": "Médecin généraliste à Luxembourg.",
+    "description": "Le Dr Caroline Bernacchi est médecin généraliste au Centre Médical Aubépines, à Belair, cabinet partagé avec le Dr Thierry Michels.",
     "source": "OpenStreetMap",
     "osm": "node/11415232219",
     "horaires": "Lun-Ven 08:30-17:00"
@@ -5868,12 +5868,12 @@
   {
     "nom": "Cabinet de Kinésithérapie Van Acker Eric",
     "groupe": "sante",
-    "metier": "medecin",
+    "metier": "kinesitherapeute",
     "ville": "Redange",
     "adresse": "37 Grand-Rue",
     "code_postal": "L-8510",
     "telephone": "+352 23 62 03 77",
-    "description": "Médecin à Redange.",
+    "description": "Kinésithérapeute à Redange.",
     "source": "OpenStreetMap",
     "osm": "node/4305115791"
   },
@@ -8510,7 +8510,7 @@
     "telephone": "+352 58 48 48",
     "email": "info@cmdiff.lu",
     "site": "https://www.centremedicalgravity.com/",
-    "description": "Médecin généraliste à Differdange.",
+    "description": "Cabinet de groupe à Differdange, rue Émile Mark : médecine générale, médecine interne et médecine du sport, avec une dizaine de médecins.\n\nLe rendez-vous se prend en ligne, par téléphone ou par e-mail. Le samedi matin, les consultations urgentes sont réservées aux patients suivis par un médecin du centre.",
     "source": "OpenStreetMap",
     "osm": "node/13186285892",
     "horaires": "Lun-Ven 07:30-19:30 ; Sam 09:30-11:30 ; Dim fermé ; jours fériés fermé"
@@ -8518,11 +8518,11 @@
   {
     "nom": "Centre Medical Remich",
     "groupe": "sante",
-    "metier": "medecin",
+    "metier": "clinique",
     "ville": "Remich",
     "adresse": "34 Route de l'Europe",
     "code_postal": "L-5531",
-    "description": "Médecin à Remich.",
+    "description": "Clinique ou centre médical à Remich.",
     "source": "OpenStreetMap",
     "osm": "way/768521150"
   },
@@ -8574,38 +8574,26 @@
     "osm": "way/298655535"
   },
   {
-    "nom": "Centre Médical du Château Differdange",
-    "groupe": "sante",
-    "metier": "clinique",
-    "ville": "Differdange",
-    "adresse": "15-17 Avenue Charlotte",
-    "code_postal": "L-4530",
-    "site": "http://www.cmdiff.lu/",
-    "description": "Clinique ou centre médical à Differdange.",
-    "source": "OpenStreetMap",
-    "osm": "node/6010314390",
-    "horaires": "Lun-Ven 08:00-18:30 ; Sam-Dim 09:30-11:30 ; jours fériés 09:30-11:30"
-  },
-  {
     "nom": "Centre médical Ewert et Meyers",
     "groupe": "sante",
     "metier": "medecin-generaliste",
     "ville": "Kehlen",
-    "adresse": "2 Rue de Nospelt",
+    "adresse": "2A Rue de Nospelt",
     "code_postal": "L-8283",
-    "site": "https://www.kehlen.lu/index/centre-medical",
-    "description": "Médecin généraliste à Kehlen.",
+    "site": "https://www.kehlen.lu/fr/vie-communale/sante-et-soins/medecins",
+    "description": "Les Drs Manette Ewert et Vincent Meyers sont médecins généralistes au 2A, rue de Nospelt, à Kehlen. Chacun a sa ligne : le numéro de cette fiche est celui du Dr Ewert, celui du Dr Meyers figure sur le site de la commune.",
     "source": "OpenStreetMap",
-    "osm": "node/968992544"
+    "osm": "node/968992544",
+    "telephone": "+352 27 39 09 22"
   },
   {
     "nom": "Centre Médical Fondation Norbert Metz",
     "groupe": "sante",
-    "metier": "medecin",
+    "metier": "clinique",
     "ville": "Luxembourg",
     "adresse": "76 Rue d'Eich",
     "code_postal": "L-1460",
-    "description": "Médecin à Luxembourg.",
+    "description": "Clinique ou centre médical à Luxembourg.",
     "source": "OpenStreetMap",
     "osm": "way/189452986"
   },
@@ -8617,9 +8605,18 @@
     "adresse": "476 Route de Thionville",
     "code_postal": "L-5886",
     "site": "https://cmhesper.lu/",
-    "description": "Clinique ou centre médical à Hesperange.",
+    "description": "Cabinet de groupe à Hesperange, route de Thionville : sept médecins généralistes, ainsi que la cardiologie, la neurologie et la radiologie. Le rendez-vous se prend en ligne, par téléphone ou par e-mail. Un rendez-vous non annulé est facturé.",
     "source": "OpenStreetMap",
-    "osm": "node/5627333734"
+    "osm": "node/5627333734",
+    "categories_sup": [
+      [
+        "sante",
+        "medecin-generaliste"
+      ]
+    ],
+    "telephone": "+352 288 559-1",
+    "email": "info@cmhesper.lu",
+    "horaires": "Lun-Ven 07:30-17:30"
   },
   {
     "nom": "Centre Médical Jong Mëtt",
@@ -8662,7 +8659,13 @@
     "horaires": "Lun-Ven 08:00-18:00",
     "email": "admin@cmilux.lu",
     "titre_seo": "Centre Médical Limpertsberg : horaires et téléphone",
-    "desc_seo": "Cabinet de médecine générale au 30 rue Frantz Seimetz, Limpertsberg : horaires, téléphone, e-mail et rendez-vous."
+    "desc_seo": "Cabinet de médecine générale au 30 rue Frantz Seimetz, Limpertsberg : horaires, téléphone, e-mail et rendez-vous.",
+    "categories_sup": [
+      [
+        "sante",
+        "medecin-generaliste"
+      ]
+    ]
   },
   {
     "nom": "Centre médical Luxembourg",
@@ -8691,14 +8694,16 @@
   {
     "nom": "Centre Médical Potaschbierg",
     "groupe": "sante",
-    "metier": "medecin-generaliste",
+    "metier": "clinique",
     "ville": "Grevenmacher",
     "adresse": "13 Rue de Flaxweiler",
     "code_postal": "L-6776",
     "site": "https://www.cm-potaschbierg.lu/",
-    "description": "Médecin généraliste à Grevenmacher.",
+    "description": "Centre de médecins spécialistes à Grevenmacher, au Potaschbierg : cardiologie, médecine interne, neurologie, ophtalmologie, orthopédie, urologie et imagerie médicale. Les rendez-vous se prennent auprès de chaque spécialité.",
     "source": "OpenStreetMap",
-    "osm": "way/646844392"
+    "osm": "way/646844392",
+    "telephone": "+352 437521 700",
+    "email": "info@cm-potaschbierg.lu"
   },
   {
     "nom": "Centre Médical Rédange",
@@ -11988,11 +11993,11 @@
   {
     "nom": "Dr Lech",
     "groupe": "sante",
-    "metier": "medecin",
+    "metier": "medecin-generaliste",
     "ville": "Soleuvre",
     "adresse": "51 Rue de Differdange",
     "code_postal": "L-4437",
-    "description": "Médecin à Soleuvre.",
+    "description": "Médecin généraliste à Soleuvre.",
     "source": "OpenStreetMap",
     "osm": "node/14415544646",
     "horaires": "Lun-Ven 09:00-11:30"
@@ -12051,11 +12056,11 @@
   {
     "nom": "Dr. Danièle Schneider",
     "groupe": "sante",
-    "metier": "medecin",
+    "metier": "medecin-generaliste",
     "ville": "Strassen",
     "adresse": "41B Rue des Romains",
     "code_postal": "L-8041",
-    "description": "Médecin à Strassen.",
+    "description": "Médecin généraliste à Strassen.",
     "source": "OpenStreetMap",
     "osm": "node/9285450105"
   },
@@ -12201,11 +12206,11 @@
   {
     "nom": "Dr. Smets Nathalie",
     "groupe": "sante",
-    "metier": "medecin",
+    "metier": "medecin-generaliste",
     "ville": "Bertrange",
     "adresse": "3 Beim Schlass",
     "code_postal": "L-8058",
-    "description": "Médecin à Bertrange.",
+    "description": "Médecin généraliste à Bertrange.",
     "source": "OpenStreetMap",
     "osm": "node/8465495455"
   },
@@ -16463,12 +16468,12 @@
   {
     "nom": "Help Antenne Aides et Soins Luxembourg Nord",
     "groupe": "sante",
-    "metier": "medecin",
+    "metier": "autre-sante",
     "ville": "Luxembourg",
     "adresse": "50 Rue d'Eich",
     "code_postal": "L-1460",
     "site": "https://www.help.lu/",
-    "description": "Médecin à Luxembourg.",
+    "description": "Antenne d'aides et de soins à Luxembourg.",
     "source": "OpenStreetMap",
     "osm": "node/3761862301"
   },
@@ -21214,11 +21219,11 @@
   {
     "nom": "Ligue Médico Sociale (Centre Médico Sociale)",
     "groupe": "sante",
-    "metier": "medecin",
+    "metier": "autre-sante",
     "ville": "Grevenmacher",
     "adresse": "20 Route du Vin",
     "code_postal": "L-6794",
-    "description": "Médecin à Grevenmacher.",
+    "description": "Centre médico-social à Grevenmacher.",
     "source": "OpenStreetMap",
     "osm": "node/5329664322"
   },
@@ -21937,7 +21942,7 @@
   {
     "nom": "M E D I + K A Y L",
     "groupe": "sante",
-    "metier": "medecin",
+    "metier": "clinique",
     "adresse": "31 Rue Neuve",
     "code_postal": "L-3781",
     "telephone": "+352 26 56 06 80",
@@ -21945,7 +21950,13 @@
     "source": "OpenStreetMap",
     "osm": "node/14138093201",
     "ville": "Tétange",
-    "description": "Médecin à Tétange."
+    "description": "Centre médical rue Neuve, à Kayl-Tétange : médecine générale, pédiatrie, cardiologie, pneumologie, urologie, médecine dentaire, kinésithérapie, psychologie, diététique et laboratoire d'analyses. Un parking est réservé aux patients derrière le bâtiment.",
+    "categories_sup": [
+      [
+        "sante",
+        "medecin-generaliste"
+      ]
+    ]
   },
   {
     "nom": "M's Lounge Bar",
@@ -22237,7 +22248,7 @@
     "code_postal": "L-1526",
     "telephone": "+352 20 333 111",
     "site": "https://santesecu.public.lu/fr/urgences-gardes/services-garde/maisons-medicales.html",
-    "description": "Clinique ou centre médical à Luxembourg.",
+    "description": "Maison médicale de garde de Luxembourg-Ville, au Val Fleuri. Consultations de médecine générale sans rendez-vous, le soir en semaine, le week-end et les jours fériés. Après minuit, il faut appeler le 112.",
     "source": "OpenStreetMap",
     "osm": "node/12324530170",
     "horaires": "Lun-Ven 20:00-24:00 ; Sam-Dim 08:00-24:00 ; jours fériés 08:00-24:00",
@@ -22250,11 +22261,12 @@
     "ville": "Belval",
     "adresse": "3-5 Avenue du Swing",
     "code_postal": "L-4367",
-    "site": "https://sante.public.lu/fr/urgences-gardes/services-garde/maisons-medicales.html",
-    "description": "Clinique ou centre médical à Belval.",
+    "site": "https://santesecu.public.lu/fr/urgences-gardes/services-garde/maisons-medicales.html",
+    "description": "Maison médicale de garde du sud du pays, avenue du Swing à Belval. Consultations de médecine générale sans rendez-vous, le soir en semaine, le week-end et les jours fériés. Après minuit, il faut appeler le 112.",
     "source": "OpenStreetMap",
     "osm": "node/9175423038",
-    "horaires": "Lun-Ven 20:00-24:00 ; Sam-Dim 08:00-24:00"
+    "horaires": "Lun-Ven 20:00-24:00 ; Sam-Dim 08:00-24:00 ; jours fériés 08:00-24:00",
+    "telephone": "+352 20 333 111"
   },
   {
     "nom": "Maison Steffen",
@@ -23305,9 +23317,10 @@
     "adresse": "92 Rue des Aubépines",
     "code_postal": "L-1145",
     "telephone": "+352 27 62 20 20",
-    "description": "Médecin généraliste à Luxembourg.",
+    "description": "Médecin généraliste à Luxembourg-Belair, le Dr Thierry Michels consulte au Centre Médical Aubépines, comme le Dr Caroline Bernacchi.",
     "source": "OpenStreetMap",
-    "osm": "node/11402737327"
+    "osm": "node/11402737327",
+    "horaires": "Lun-Ven 08:30-17:00"
   },
   {
     "nom": "Microtarians SIS",
@@ -24427,12 +24440,15 @@
     "groupe": "sante",
     "metier": "medecin-generaliste",
     "ville": "Luxembourg",
-    "adresse": "129 Rue de Strasbourg",
-    "code_postal": "L-2561",
+    "adresse": "8 Rue Mil Neuf Cents",
+    "code_postal": "L-2157",
     "site": "https://drbenzerga.lu/",
-    "description": "Médecin généraliste à Luxembourg.",
+    "description": "Cabinet de médecine générale du Dr Nawal Benzerga, à environ 500 mètres de la gare de Luxembourg. Le rendez-vous se prend en ligne, à toute heure, ou auprès du secrétariat.",
     "source": "OpenStreetMap",
-    "osm": "node/13650645619"
+    "osm": "node/13650645619",
+    "telephone": "+352 27 86 14 47",
+    "email": "contact@drbenzerga.lu",
+    "horaires": "Secrétariat : Lun-Ven 08:00-18:00"
   },
   {
     "nom": "NCR Avocats",
@@ -29045,9 +29061,11 @@
     "code_postal": "L-6450",
     "telephone": "+352 27 99 30 22",
     "site": "https://www.arztpraxis-reuter.com/praxis-lu",
-    "description": "Médecin généraliste à Echternach.",
+    "description": "Cabinet de médecine générale du Dr Reuter, route de Luxembourg à Echternach. Les consultations se font sur rendez-vous, pris par téléphone ou en ligne. Le site du cabinet est en allemand.",
     "source": "OpenStreetMap",
-    "osm": "node/9163396617"
+    "osm": "node/9163396617",
+    "email": "lux@arztpraxis-reuter.com",
+    "horaires": "Lun 10:00-18:00 ; Mar 08:00-13:00 ; Mer 12:30-15:00 ; Jeu 10:00-15:00 ; Ven 08:00-12:00"
   },
   {
     "nom": "REWE:XL",
@@ -30334,15 +30352,15 @@
   {
     "nom": "Schiltz Sophie",
     "groupe": "sante",
-    "metier": "medecin-generaliste",
+    "metier": "dentiste",
     "ville": "Luxembourg",
     "adresse": "63 Rue Antoine Meyer",
     "code_postal": "L-2153",
     "telephone": "+352 27 76 29 16",
-    "description": "Médecin généraliste à Luxembourg.",
+    "description": "Dentiste à Luxembourg-Merl, rue Antoine Meyer. Soins courants, consultations pour enfants, détartrage et orthodontie par gouttières. Langues : luxembourgeois, français, allemand et anglais.",
     "source": "OpenStreetMap",
     "osm": "node/11426250923",
-    "horaires": "Lun-Ven 08:00-18:00"
+    "horaires": "Lun-Mar 08:00-18:00 ; Mer 08:00-12:00 ; Ven 08:00-16:00"
   },
   {
     "nom": "Schlass Beefort",
@@ -31641,7 +31659,7 @@
     "adresse": "4 Rue de l'Hôpital",
     "code_postal": "L-6448",
     "telephone": "+352 72 01 41",
-    "description": "Médecin généraliste à Echternach.",
+    "description": "Médecin généraliste à Echternach, rue de l'Hôpital. Consultations sur rendez-vous, le matin et le jeudi après-midi.",
     "source": "OpenStreetMap",
     "osm": "node/8963502019"
   },
@@ -33565,12 +33583,12 @@
   {
     "nom": "Van Winckel Manoëlle",
     "groupe": "sante",
-    "metier": "medecin-generaliste",
+    "metier": "dentiste",
     "ville": "Luxembourg",
     "adresse": "63 Rue Antoine Meyer",
     "code_postal": "L-2153",
     "telephone": "+352 27 76 29 16",
-    "description": "Médecin généraliste à Luxembourg.",
+    "description": "Dentiste au Cabinet dentaire Marie-Adélaïde, à Merl : soins pour adultes et enfants, prothèses, traitements de racine et blanchiment. Langues : français, anglais, espagnol et néerlandais.",
     "source": "OpenStreetMap",
     "osm": "node/11426250922"
   },
@@ -33707,7 +33725,8 @@
     "telephone": "+352 26 72 19 75",
     "description": "Médecin généraliste à Echternach.",
     "source": "OpenStreetMap",
-    "osm": "node/9696961156"
+    "osm": "node/9696961156",
+    "adresse": "5 Place du Marché"
   },
   {
     "nom": "Veräinsbau Christnach",
