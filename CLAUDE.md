@@ -31,6 +31,7 @@ Site : https://annuaireproluxembourg.eu (GitHub Pages, branche main, dossier /do
 - Suggestions sous une fiche : fiches indexées à 10 km au plus d'abord, puis les plus proches.
 - « Localités voisines » : les 4 plus proches en index, dans l'encart du bas des pages localité (`villes_voisines()`).
 - Fil d'Ariane des fiches : Accueil › catégorie › métier › localité.
+- Fil d'Ariane balisé (24 déc. 2026, validé) : `ariane_ld()` le tire automatiquement du fil affiché, sur toutes les pages en index qui en ont un. Ne pas l'écrire à la main.
 - **Liens jamais soulignés, même au survol** (demande du user) : la couleur change.
 
 ## Bas des fiches et publicités maison (13 déc. 2026, validé)

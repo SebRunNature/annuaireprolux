@@ -844,6 +844,26 @@ def corps_fiche_v2(e, rel, lignes, adr, retour, ville_crumb, banniere, galerie, 
 """
 
 
+def ariane_ld(corps, chemin):
+    """Fil d'Ariane balisé (BreadcrumbList, 24 déc. 2026), tiré du fil affiché en haut de la page : les deux disent toujours la même chose.
+    Sur une fiche, le nom de l'entreprise termine le fil. Une étape sans page (petite localité) est omise : Google exige une adresse pour chaque étape sauf la dernière."""
+    m = re.search(r'<p class="(?:crumbs|meta)">((?:(?!</p>).)*? › (?:(?!</p>).)*)</p>', corps)
+    if not m:
+        return ""
+    texte = lambda h: html.unescape(re.sub(r"<[^>]+>", "", h)).strip()
+    etapes = []
+    for morceau in m.group(1).split(" › "):
+        lien = re.search(r'href="([^"]+)"', morceau)
+        etapes.append((texte(morceau), lien and SITE_URL + "/" + html.unescape(lien.group(1))[len(url("/")):]))
+    if chemin.startswith("/entreprise/"):
+        h1 = re.search(r"<h1>(.*?)</h1>", corps, re.S).group(1)
+        etapes.append((texte(re.sub(r'<span class="badge">.*?</span>', "", h1)), None))
+    etapes = [x for x in etapes[:-1] if x[1]] + [(etapes[-1][0], f"{SITE_URL}{chemin}")]
+    ld = {"@context": "https://schema.org", "@type": "BreadcrumbList",
+          "itemListElement": [{"@type": "ListItem", "position": i, "name": n, "item": u} for i, (n, u) in enumerate(etapes, 1)]}
+    return '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + "</script>"
+
+
 def page(titre, description, chemin, corps, extra_head="", noindex=False, classe_body="", partage=None):
     canon = f"{SITE_URL}{chemin}"
     meta_partage = balises_partage(**{"titre": titre, "description": description, "canon": canon, **(partage or {})})
@@ -854,6 +874,8 @@ def page(titre, description, chemin, corps, extra_head="", noindex=False, classe
     script_entete = "" if chemin == "/" else (
         f'<script>window.SITE_SEARCH = "{url("/search.json")}";</script>\n<script src="{url("/recherche-entete.js")}?v={ASSET_V}" defer></script>\n')
     robots = '<meta name="robots" content="noindex,follow">' if noindex else ""
+    if not noindex:  # inutile sur une page que Google n'affiche pas
+        extra_head = "\n".join(x for x in (extra_head, ariane_ld(corps, chemin)) if x)
     # Box « Aimer notre page Facebook » : partout sauf sur les pages où le visiteur doit agir (inscription, annonce, Premium, contact) et les pages techniques.
     pub_js = f'<script src="{url("/pub.js")}?v={ASSET_V}" defer></script>\n' if 'class="pub-maison"' in corps else ""
     box_fb = "" if chemin.startswith(BOX_FB_EXCLUS) else f'<script src="{url("/box-facebook.js")}?v={ASSET_V}" defer></script>\n'
