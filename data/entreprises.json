@@ -1222,10 +1222,13 @@
     "ville": "Contern",
     "adresse": "10 Rue Albert Simon",
     "code_postal": "L-5315",
-    "site": "https://ang.lu",
-    "description": "Garage à Contern.",
+    "site": "https://anga.lu/",
+    "description": "Garage de Contern issu des Ateliers Nic. Georges, fondés en 1918, et devenu ANG Automotive en 2019. Mécanique et entretien, réfection de moteurs et de culasses, carrosserie, peinture et restauration de voitures anciennes et youngtimers. L'entreprise transporte aussi des véhicules sur remorque et vend des pièces et des turbos.",
     "source": "OpenStreetMap",
-    "osm": "way/661601712"
+    "osm": "way/661601712",
+    "telephone": "+352 48 41 11 1",
+    "email": "contact@anga.lu",
+    "horaires": "Lun-Ven 08:00-17:00"
   },
   {
     "nom": "Angelsbierg Stuff",
