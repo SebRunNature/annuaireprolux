@@ -1140,6 +1140,19 @@ def faq_bloc(questions):
             '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + "</script>")
 
 
+def guide_metier(fichier):
+    """Guide pratique sous la liste d'un métier (data/guides/, mini-Markdown). `[texte](FICHE:Nom de la fiche)` pointe vers une fiche ; le build échoue si elle n'existe plus."""
+    with open(os.path.join(ROOT, "data", "guides", fichier), encoding="utf-8") as f:
+        texte = f.read()
+
+    def fiche(m):
+        slugs = [e["slug"] for e in ENTREPRISES if e["nom"] == m.group(1)]
+        if len(slugs) != 1:
+            raise SystemExit(f"Guide {fichier} : fiche introuvable ou en double ({m.group(1)})")
+        return "(" + url(f"/entreprise/{slugs[0]}/") + ")"
+    return f'<section class="bas-page guide-metier" id="guide">{md_html(re.sub(r"[(]FICHE:([^)]+)[)]", fiche, texte), "noopener")}</section>'
+
+
 def _top_metiers(fiches, k):
     mets = defaultdict(int)
     for e in fiches:
@@ -1825,14 +1838,14 @@ def build():
         faq_m, ld_m = faq_bloc([{"plombier": FAQ_PLOMBIER, "electricien": FAQ_ELECTRICIEN}[m]] if g == "batiment" and m in ("plombier", "electricien") else [])
         if f"{g}/{m}" in ARTICLE_METIER:
             faq_m += f'<p>{texte_lien(ARTICLE_METIER[f"{g}/{m}"])}</p>'
-        bas_m = f'<section class="bas-page">{faq_m}</section>' if faq_m else ""
         lib = GROUPES[g]["metiers"][m]
         perso = intros.get(f"{g}/{m}", {})
+        bas_m = (guide_metier(perso["guide"]) if perso.get("guide") else "") + (f'<section class="bas-page">{faq_m}</section>' if faq_m else "")
         ecrire_liste(ch, PAR_METIER[(g, m)], perso.get("titre", f"{lib} au Luxembourg"),
                      perso.get("desc", f"Annuaire : {lib.lower()} au Luxembourg. Coordonnées, téléphone et site web."),
                      f'<a href="{url("/")}">Accueil</a> › <a href="{url("/categorie/" + g + "/")}">{esc(GROUPES[g]["nom"])}</a> › {esc(lib)}',
                      f"{esc(lib)} au Luxembourg",
-                     ("".join(f'<p class="intro">{esc(t)}</p>' for t in perso["paragraphes"]) if perso else intro_metier(g, m)) + grandes_enseignes(g, m),
+                     ("".join(f'<p class="intro">{esc(t)}</p>' for t in perso["paragraphes"]) + (f'<p class="intro"><a href="#guide">{esc(perso["guide_lien"])} ↓</a></p>' if perso.get("guide") else "") if perso else intro_metier(g, m)) + grandes_enseignes(g, m),
                      bas=bas_m, extra_head=ld_m, noindex=(g, m) in METIERS_NOINDEX)
 
     # Localités (seulement à partir de SEUIL fiches)
