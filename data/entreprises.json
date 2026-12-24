@@ -1393,18 +1393,6 @@
     "osm": "way/1286133726"
   },
   {
-    "nom": "Apdikt",
-    "groupe": "restauration",
-    "metier": "restaurant",
-    "ville": "Steinfort",
-    "adresse": "1 Rue des Martyrs",
-    "code_postal": "L-8442",
-    "telephone": "+352 26 30 50 87",
-    "description": "Restaurant à Steinfort.",
-    "source": "OpenStreetMap",
-    "osm": "node/4797109116"
-  },
-  {
     "nom": "APM Monaco",
     "groupe": "commerces",
     "metier": "mode",
@@ -32318,18 +32306,6 @@
     "description": "Couvreur à Haller.",
     "source": "OpenStreetMap",
     "osm": "node/9002205842"
-  },
-  {
-    "nom": "Tempo",
-    "groupe": "restauration",
-    "metier": "restaurant",
-    "ville": "Luxembourg",
-    "adresse": "1 Place de l'Europe",
-    "code_postal": "L-1499",
-    "telephone": "+35227990666",
-    "description": "Restaurant à Luxembourg.",
-    "source": "OpenStreetMap",
-    "osm": "node/443864799"
   },
   {
     "nom": "Tempura",
