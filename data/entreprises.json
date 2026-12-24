@@ -1704,9 +1704,10 @@
     "code_postal": "L-2560",
     "telephone": "+352 691 271 977",
     "site": "https://www.arvinezamani.com/",
-    "description": "Avocat à Luxembourg.",
+    "description": "Avocate à Luxembourg, membre du Barreau de Luxembourg depuis 2019 : droit des sociétés, droit du travail, immobilier, fiscalité, gestion de patrimoine et planification successorale.",
     "source": "OpenStreetMap",
-    "osm": "node/13650329952"
+    "osm": "node/13650329952",
+    "email": "arvine.zamani@barreau.lu"
   },
   {
     "nom": "As Minhotas",
@@ -9098,13 +9099,14 @@
   {
     "nom": "Chambre des huissiers de justice du Grand-Duché de Luxembourg",
     "groupe": "droit-finance",
-    "metier": "avocat",
+    "metier": "huissier",
     "ville": "Luxembourg",
     "adresse": "65 Rue d'Eich",
     "code_postal": "L-1461",
-    "description": "Avocat à Luxembourg.",
+    "description": "Organe qui représente les huissiers de justice du Luxembourg. Son site permet de trouver un huissier et de consulter les ventes aux enchères.",
     "source": "OpenStreetMap",
-    "osm": "node/10872160554"
+    "osm": "node/10872160554",
+    "site": "https://huissier.lu/"
   },
   {
     "nom": "Chambre des Notaires",
@@ -12852,7 +12854,7 @@
     "telephone": "+352 44 66 44 0",
     "site": "https://www.elvingerhoss.lu/",
     "horaires": "Lun-Ven 08:00-19:00",
-    "description": "Avocat à Luxembourg.",
+    "description": "Cabinet d'avocats indépendant fondé en 1964, place Winston Churchill à Luxembourg : droit des sociétés, banque et finance, fonds d'investissement, fiscalité, droit du travail, propriété intellectuelle et contentieux.",
     "source": "OpenStreetMap",
     "osm": "node/9586949018",
     "index": true
@@ -13274,25 +13276,29 @@
   {
     "nom": "Etude Carlos Calvo",
     "groupe": "droit-finance",
-    "metier": "avocat",
+    "metier": "huissier",
     "ville": "Luxembourg",
     "adresse": "65 Rue d'Eich",
     "code_postal": "L-1461",
-    "description": "Avocat à Luxembourg.",
+    "description": "Étude d'huissiers de justice à Luxembourg, rue d'Eich : Carlos Calvo, Martine Lise et Laura Geiger.",
     "source": "OpenStreetMap",
-    "osm": "node/2288153320"
+    "osm": "node/2288153320",
+    "telephone": "+352 44 13 33-1",
+    "email": "info@huissier-luxembourg.com"
   },
   {
-    "nom": "Etude Cathérine Nilles",
+    "nom": "Etude Patrick Kurdyban",
     "groupe": "droit-finance",
-    "metier": "avocat",
+    "metier": "huissier",
     "ville": "Luxembourg",
     "adresse": "21 Rue des Genêts",
     "code_postal": "L-1621",
-    "site": "https://huissier.lu/",
-    "description": "Avocat à Luxembourg.",
+    "description": "Étude de l'huissier de justice Patrick Kurdyban, rue des Genêts à Luxembourg.",
     "source": "OpenStreetMap",
-    "osm": "node/10873043179"
+    "osm": "node/10873043179",
+    "slug": "etude-catherine-nilles-luxembourg",
+    "telephone": "+352 26 35 08 08",
+    "email": "patrick.kurdyban@gmail.com"
   },
   {
     "nom": "Etude Danielle Kolbach",
@@ -13311,14 +13317,15 @@
   {
     "nom": "Etude Josiane Gloden",
     "groupe": "droit-finance",
-    "metier": "avocat",
+    "metier": "huissier",
     "ville": "Esch-sur-Alzette",
     "adresse": "8 Rue de l'Alzette",
     "code_postal": "L-4010",
-    "site": "https://huissier.lu/",
-    "description": "Avocat à Esch-sur-Alzette.",
+    "description": "Étude de l'huissier de justice Josiane Gloden, rue de l'Alzette à Esch-sur-Alzette.",
     "source": "OpenStreetMap",
-    "osm": "node/10873124792"
+    "osm": "node/10873124792",
+    "telephone": "+352 27 76 34 50",
+    "email": "huissier.gloden@gmail.com"
   },
   {
     "nom": "Etude Michel Vallet",
@@ -13334,14 +13341,15 @@
   {
     "nom": "Etude Patrick Muller",
     "groupe": "droit-finance",
-    "metier": "avocat",
+    "metier": "huissier",
     "ville": "Diekirch",
     "adresse": "20 Rue Pierre Olinger",
     "code_postal": "L-9264",
-    "site": "https://huissier.lu/",
-    "description": "Avocat à Diekirch.",
+    "description": "Étude de l'huissier de justice Patrick Muller, rue Pierre Olinger à Diekirch.",
     "source": "OpenStreetMap",
-    "osm": "node/10872190153"
+    "osm": "node/10872190153",
+    "telephone": "+352 28 86 69-1",
+    "email": "info@huissier-muller.lu"
   },
   {
     "nom": "Euro-Indian Market",
@@ -18465,7 +18473,7 @@
     "code_postal": "L-2227",
     "telephone": "+352 26 38 98 08",
     "site": "https://www.jurisconsul.com/",
-    "description": "Avocat à Luxembourg.",
+    "description": "Cabinet d'avocats à Luxembourg tourné vers le numérique : intelligence artificielle, protection des données, cybersécurité, crypto-actifs, propriété intellectuelle et marques.",
     "source": "OpenStreetMap",
     "osm": "node/3391056115"
   },
@@ -21495,10 +21503,11 @@
     "adresse": "18-20 Rue Edward Steichen",
     "code_postal": "L-2540",
     "telephone": "+352 466230",
-    "site": "https://www.loyensloeff.com/",
-    "description": "Avocat à Luxembourg.",
+    "site": "https://www.loyensloeff.com/contact/luxembourg/",
+    "description": "Bureau luxembourgeois du cabinet Loyens & Loeff, au Kirchberg : droit des sociétés, fiscalité, fonds d'investissement, banque et finance, immobilier, droit du travail et contentieux.",
     "source": "OpenStreetMap",
-    "osm": "node/5485933997"
+    "osm": "node/5485933997",
+    "email": "info@loyensloeff.lu"
   },
   {
     "nom": "LS Sports",
@@ -24432,9 +24441,9 @@
     "ville": "Luxembourg",
     "adresse": "62 Rue de Strasbourg",
     "code_postal": "L-2560",
-    "telephone": "( +352 ) 26 20 65 65",
+    "telephone": "+352 26 20 65 65",
     "site": "https://www.ncravocats.lu/",
-    "description": "Avocat à Luxembourg.",
+    "description": "Cabinet d'avocats fondé en 1999 à Luxembourg : droit administratif, droit de la construction, droit civil et commercial, droit social. Langues : luxembourgeois, français, allemand et anglais.",
     "source": "OpenStreetMap",
     "osm": "node/2138273475"
   },
@@ -34293,7 +34302,7 @@
     "telephone": "(+352) 288 354-1",
     "email": "avocats@wgl-avocats.lu",
     "site": "http://www.wgl-avocats.lu/",
-    "description": "Avocat à Luxembourg.",
+    "description": "Cabinet d'avocats à Luxembourg, route de Longwy : droit de la famille, successions, baux, travail, pénal, assurances et droit des affaires. Langues annoncées : luxembourgeois, français, allemand, anglais et italien.",
     "source": "OpenStreetMap",
     "osm": "node/13309390850",
     "index": true
