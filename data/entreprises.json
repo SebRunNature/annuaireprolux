@@ -45274,13 +45274,17 @@
     "gsm": "+352 661 681 888",
     "email": "info@flexoffice.lu",
     "site": "https://flexoffice.lu/fr/",
-    "horaires": "Lun-Ven 08:00-18:00",
-    "description": "FlexOffice Wemperhardt propose des bureaux privés, une formule Flex, du coworking à la journée et des box de stockage dans le nord du Luxembourg, à 50 mètres de la frontière belge. Bureau à la journée dès 39 € HT, formule Flex dès 250 € HT par mois et bureau privé dès 600 € HT par mois, avec internet par fibre, cuisine, salle de réunion et parking gratuit. Les locataires ont accès aux locaux 24 h/24.",
+    "horaires": "Lun-Ven 08:00-18:00 ; Sam 08:00-12:00",
+    "description": "FlexOffice loue des bureaux et des box de stockage à Wemperhardt, dans la commune de Weiswampach, à 50 mètres de la frontière belge. On peut y travailler une seule journée, dès 39 € HT, prendre la formule Flex dans un bureau partagé, dès 250 € HT par mois, ou louer un bureau privé meublé qui ferme à clé, dès 600 € HT par mois. Internet par fibre, café, cuisine, salle de réunion et parking sont compris. Les locataires d'un bureau privé ou de la formule Flex entrent 24 h/24 et peuvent y installer le siège de leur société. Le self-stockage, dès 99 € HT par mois, est ouvert aux particuliers comme aux entreprises. Les box sont au sec, au sous-sol, et accessibles sans rendez-vous pendant les heures d'ouverture : l'équipe ouvre et aide à porter.",
     "source": "Rédaction",
     "ajout": "2026-12-23",
     "vignette": "flexoffice.svg",
-    "titre_seo": "FlexOffice Wemperhardt : bureaux et coworking",
-    "desc_seo": "FlexOffice à Wemperhardt : bureaux privés, formule Flex, coworking à la journée et box de stockage. Adresse, horaires, téléphone et site web.",
-    "slug": "flexoffice-wemperhardt"
+    "titre_seo": "FlexOffice Wemperhardt : bureaux et self-stockage",
+    "desc_seo": "FlexOffice à Wemperhardt, commune de Weiswampach : bureaux privés, formule Flex, bureau à la journée et self-stockage avec service. Horaires et contact.",
+    "slug": "flexoffice-wemperhardt",
+    "commune": "Weiswampach",
+    "localites_sup": [
+      "Weiswampach"
+    ]
   }
 ]

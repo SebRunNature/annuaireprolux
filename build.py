@@ -135,6 +135,11 @@ for e in ENTREPRISES:
         PAR_METIER[(cg, cm)].append(e)
     PAR_VILLE[e["ville_slug"]].append(e)
     VILLES[e["ville_slug"]] = e["ville"]
+for e in ENTREPRISES:  # localités secondaires (`localites_sup`) : la fiche apparaît aussi sur la page de sa commune
+    for v in e.get("localites_sup", []):
+        if slugify(v) not in VILLES:
+            raise SystemExit(f"Localité secondaire inconnue: {v} ({e['nom']})")
+        PAR_VILLE[slugify(v)].append(e)
 
 
 
@@ -1891,6 +1896,8 @@ def build():
             q = urlquote(f"{adr}, Luxembourg")
             itin = f' · <a href="https://www.google.com/maps/search/?api=1&query={q}" rel="nofollow noopener" target="_blank">Itinéraire</a>'
         lignes.append(f"<dt>Adresse</dt><dd>{esc(adr)}{itin}</dd>")
+        if e.get("commune"):
+            lignes.append(f"<dt>Commune</dt><dd>{esc(e['commune'])}</dd>")
         if e.get("fax"):
             lignes.append(f"<dt>Fax</dt><dd>{esc(e['fax'])}</dd>")
         if e.get("horaires"):
