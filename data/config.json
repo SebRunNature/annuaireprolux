@@ -57,7 +57,13 @@
     "colmar-berg",
     "roost",
     "waldbillig",
-    "born"
+    "born",
+    "sanem",
+    "mondercange",
+    "ellange"
+  ],
+  "metiers_index": [
+    "sante/psychotherapeute"
   ],
   "annonce": {
     "durees": [

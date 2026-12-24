@@ -151,10 +151,12 @@ for _l in (*PAR_GROUPE.values(), *PAR_METIER.values(), *PAR_VILLE.values()):
     _l.sort(key=lambda e: (not e["premium"], not e["indexable"], -nb_infos(e), e["nom"].lower()))
 
 PAGES_VILLE = {v for v, l in PAR_VILLE.items() if len(l) >= SEUIL}
-# Petite localité (moins de 5 fiches) sans aucune fiche indexée : page de liste en noindex, sauf si Google l'affiche déjà (22 déc. 2026)
-VILLES_NOINDEX = {v for v in PAGES_VILLE if len(PAR_VILLE[v]) < 5 and not any(e["indexable"] for e in PAR_VILLE[v])
+# Petite localité ou petit métier (moins de 10 fiches) sans aucune fiche indexée : page de liste en noindex, sauf si Google l'affiche déjà (22 et 24 déc. 2026)
+VILLES_NOINDEX = {v for v in PAGES_VILLE if len(PAR_VILLE[v]) < 10 and not any(e["indexable"] for e in PAR_VILLE[v])
                   and v not in CFG.get("localites_index", [])}
 PAGES_METIER = {k for k, l in PAR_METIER.items() if len(l) >= SEUIL}
+METIERS_NOINDEX = {k for k in PAGES_METIER if len(PAR_METIER[k]) < 10 and not any(e["indexable"] for e in PAR_METIER[k])
+                   and "/".join(k) not in CFG.get("metiers_index", [])}
 
 
 # ---------------------------------------------------------------- blog
@@ -1818,7 +1820,8 @@ def build():
         intros = json.load(fi)
     for (g, m) in PAGES_METIER:
         ch = f"/categorie/{g}/{m}/"
-        urls.append(ch)
+        if (g, m) not in METIERS_NOINDEX:
+            urls.append(ch)
         faq_m, ld_m = faq_bloc([{"plombier": FAQ_PLOMBIER, "electricien": FAQ_ELECTRICIEN}[m]] if g == "batiment" and m in ("plombier", "electricien") else [])
         if f"{g}/{m}" in ARTICLE_METIER:
             faq_m += f'<p>{texte_lien(ARTICLE_METIER[f"{g}/{m}"])}</p>'
@@ -1830,7 +1833,7 @@ def build():
                      f'<a href="{url("/")}">Accueil</a> › <a href="{url("/categorie/" + g + "/")}">{esc(GROUPES[g]["nom"])}</a> › {esc(lib)}',
                      f"{esc(lib)} au Luxembourg",
                      ("".join(f'<p class="intro">{esc(t)}</p>' for t in perso["paragraphes"]) if perso else intro_metier(g, m)) + grandes_enseignes(g, m),
-                     bas=bas_m, extra_head=ld_m)
+                     bas=bas_m, extra_head=ld_m, noindex=(g, m) in METIERS_NOINDEX)
 
     # Localités (seulement à partir de SEUIL fiches)
     for v in PAGES_VILLE:
