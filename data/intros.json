@@ -25,5 +25,14 @@
     ],
     "guide": "sante-kinesitherapeute.md",
     "guide_lien": "Avant d'appeler : ordonnance, remboursement CNS et soins à domicile"
+  },
+  "auto-transport/garage": {
+    "titre": "Garages automobiles au Luxembourg",
+    "desc": "Garages, carrosseries et spécialistes du pneu au Luxembourg : adresses, téléphones et horaires, plus l'essentiel sur le devis, la garantie et le contrôle technique.",
+    "paragraphes": [
+      "Révision, carrosserie, pare-brise ou pneus : cette page réunit des garages et des ateliers automobiles de tout le Luxembourg. Chaque fiche donne l'adresse et, quand ils sont connus, le téléphone, les horaires et les travaux pris en charge. Les fiches les plus complètes sont en tête."
+    ],
+    "guide": "auto-transport-garage.md",
+    "guide_lien": "Avant de confier votre voiture : devis, garantie, contrôle technique et pneus d'hiver"
   }
 }

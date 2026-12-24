@@ -2322,16 +2322,17 @@
   {
     "nom": "Auto Ventura SARL",
     "groupe": "auto-transport",
-    "metier": "garage",
-    "ville": "Luxembourg",
-    "adresse": "3 Rue Saint-Willibrord",
-    "code_postal": "L-2729",
-    "telephone": "+352 691 216 107",
-    "site": "https://www.auto-ventura.com/",
-    "horaires": "Lun-Sam 09:30-18:00 ; Dim,jours fériés fermé",
-    "description": "Garage à Luxembourg.",
+    "metier": "lavage-auto",
+    "ville": "Kehlen",
+    "adresse": "9 Rue d'Olm",
+    "code_postal": "L-8281",
+    "telephone": "+352 691 115 843",
+    "site": "https://autoventura.lu/fr",
+    "horaires": "Mar-Sam 09:30-18:00",
+    "description": "Lavage à la main et soin de carrosserie à Kehlen : traitement céramique, correction de peinture, film de protection et covering. Des abonnements d'entretien mensuels sont proposés.",
     "source": "OpenStreetMap",
-    "osm": "way/1298846909"
+    "osm": "way/1298846909",
+    "slug": "auto-ventura-sarl-luxembourg"
   },
   {
     "nom": "Auto École Bel'Air",
@@ -7688,9 +7689,10 @@
     "code_postal": "L-4702",
     "telephone": "+352 50 27 54",
     "site": "https://www.carfit.lu/fr/sites/4",
-    "description": "Garage à Pétange.",
+    "description": "Atelier CarFit de Pétange, rue Robert Krieps : révision, vidange, climatisation, freins et changement de roues, ainsi que carrosserie et peinture.",
     "source": "OpenStreetMap",
-    "osm": "node/13004255991"
+    "osm": "node/13004255991",
+    "email": "info-petange@carfit.lu"
   },
   {
     "nom": "Carglass",
@@ -7804,16 +7806,20 @@
     "osm": "way/159818949"
   },
   {
-    "nom": "Carosserie Palancar",
+    "nom": "Carrosserie Palanca",
     "groupe": "auto-transport",
     "metier": "garage",
     "ville": "Ehlerange",
     "adresse": "36 Zone d'Activité Régionale Économique Ouest",
     "code_postal": "L-4384",
     "site": "https://www.carrosseriepalanca.lu/",
-    "description": "Garage à Ehlerange.",
+    "description": "Carrosserie d'Ehlerange pour voitures et camionnettes de toutes marques : peinture, débosselage, vitrage, jantes et redressage de châssis. L'atelier fait aussi la mécanique, l'entretien, les pneus et la préparation au contrôle technique, avec véhicule de remplacement. Samedi sur rendez-vous.",
     "source": "OpenStreetMap",
-    "osm": "way/79257910"
+    "osm": "way/79257910",
+    "slug": "carosserie-palancar-ehlerange",
+    "telephone": "+352 57 37 37",
+    "email": "info@palanca.lu",
+    "horaires": "Lun 08:00-12:00, 13:00-17:30 ; Mar-Ven 07:00-12:00, 13:00-17:30"
   },
   {
     "nom": "Carpe Diem",
@@ -7872,9 +7878,10 @@
     "telephone": "+352 78 06 27",
     "site": "https://www.schintgen.lu/",
     "horaires": "Lun-Ven 07:30-12:00, 13:00-18:00 ; Sam 09:00-11:30",
-    "description": "Garage à Gonderange.",
+    "description": "Carrosserie, peinture et débosselage à Gonderange. L'atelier s'occupe aussi de la mécanique, de la géométrie et du remplacement de pare-brise et de vitres, pour toutes les marques. Il ouvre le samedi matin.",
     "source": "OpenStreetMap",
-    "osm": "way/50094178"
+    "osm": "way/50094178",
+    "email": "carschin@pt.lu"
   },
   {
     "nom": "Carrosserie Carolux",
@@ -7899,9 +7906,12 @@
     "adresse": "20 Zone d'Activité Régionale Économique Ouest",
     "code_postal": "L-4384",
     "site": "https://www.michels-thielen.lu/",
-    "description": "Garage à Ehlerange.",
+    "description": "Carrosserie et peinture à Ehlerange pour voitures et camionnettes de toutes marques : débosselage sans peinture, pare-brise, jantes, redressement de châssis et restauration de véhicules anciens. Langues parlées : français, anglais, allemand et luxembourgeois.",
     "source": "OpenStreetMap",
-    "osm": "way/92054630"
+    "osm": "way/92054630",
+    "telephone": "+352 27 62 42 42",
+    "gsm": "+352 621 481 506",
+    "horaires": "Lun-Ven 07:00-17:30"
   },
   {
     "nom": "Carrosserie Tricar",
@@ -15054,11 +15064,12 @@
     "ville": "Roodt-sur-Syre",
     "adresse": "6A Route de Luxembourg",
     "code_postal": "L-6910",
-    "telephone": "+352 770270",
+    "telephone": "+352 77 02 70 32",
     "site": "https://www.schweitzer.lu/",
-    "description": "Garage à Roodt-sur-Syre.",
+    "description": "Garage toutes marques à Roodt-sur-Syre, actif depuis 1978, pour les véhicules à partir de 1995. Entretien, diagnostic électronique, moteur, boîte de vitesses, freins, pneus et carrosserie. Langues parlées : luxembourgeois, allemand, français, anglais, polonais, hongrois et roumain.",
     "source": "OpenStreetMap",
-    "osm": "way/890368059"
+    "osm": "way/890368059",
+    "horaires": "Lun-Ven 08:30-12:30, 13:30-17:30"
   },
   {
     "nom": "Garage Weimerskirch",
@@ -18397,14 +18408,15 @@
     "groupe": "auto-transport",
     "metier": "garage",
     "ville": "Clemency",
-    "adresse": "2 Rue Longue",
+    "adresse": "2A Rue Longue",
     "code_postal": "L-4961",
     "telephone": "+352 23 65 15 57",
     "email": "info@jopneus.lu",
     "site": "https://www.jopneus.lu",
-    "description": "Garage à Clemency.",
+    "description": "Vente, montage, équilibrage et stockage de pneus à Clemency. L'atelier contrôle aussi les freins et l'huile, et vend des jantes.",
     "source": "OpenStreetMap",
-    "osm": "node/9210144187"
+    "osm": "node/9210144187",
+    "horaires": "Lun-Ven 09:00-12:00, 13:30-18:00"
   },
   {
     "nom": "Joblin",
@@ -24066,8 +24078,8 @@
     "telephone": "+352 273 381 04",
     "email": "info@ms-pneus.lu",
     "site": "https://www.ms-pneus.lu/",
-    "horaires": "Lun-Ven 09:00-12:00, 13:00-18:00 ; Sam 09:00-12:00 ; jours fériés fermé",
-    "description": "Garage à Mersch.",
+    "horaires": "Lun-Ven 09:00-12:00, 13:00-18:00",
+    "description": "Pneus, entretien et réparation toutes marques à Mersch : vidange, freins, amortisseurs, géométrie et climatisation. Le garage présente aussi les véhicules au contrôle technique, loue des voitures et des utilitaires, et annonce un dépannage 24 h/24.",
     "source": "OpenStreetMap",
     "osm": "way/153919523"
   },
@@ -25032,9 +25044,11 @@
     "adresse": "30 Route d'Ettelbruck",
     "code_postal": "L-9230",
     "site": "https://nordcar.lu/",
-    "description": "Garage à Diekirch.",
+    "description": "Carrosserie, peinture et mécanique pour toutes les marques, route d'Ettelbruck à Diekirch. L'entreprise vend aussi des pièces détachées neuves.",
     "source": "OpenStreetMap",
-    "osm": "way/836918641"
+    "osm": "way/836918641",
+    "telephone": "+352 80 97 41",
+    "email": "nordcar@pt.lu"
   },
   {
     "nom": "North Bay",
@@ -27172,9 +27186,11 @@
     "adresse": "19 Avenue du 10 septembre",
     "code_postal": "L-2551",
     "site": "https://www.garagepianaro.lu/fr/",
-    "description": "Garage à Luxembourg.",
+    "description": "Garage du réseau Bosch Car Service, avenue du Dix-Septembre à Luxembourg. Il travaille sur toutes les marques, véhicules électriques et hybrides compris : réparation, freins, pneus, climatisation, batterie et montage d'attelage.",
     "source": "OpenStreetMap",
-    "osm": "node/2179100793"
+    "osm": "node/2179100793",
+    "telephone": "+352 45 24 14",
+    "email": "garage@pianaro.lu"
   },
   {
     "nom": "Pianos Kelly",
