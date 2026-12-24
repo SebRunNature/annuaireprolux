@@ -27,7 +27,7 @@
       "detail": "Un article ou une liste thématique qui présente votre entreprise ou celle de votre client.",
       "inclus": [
         "Article publié sur le site, signalé « Article sponsorisé »",
-        "2 ancres optimisées : un lien en nofollow et un lien en dofollow",
+        "2 liens vers votre site, balisés « sponsored »",
         "Texte rédigé par nous ou relu avant publication"
       ],
       "prix_simple": 10

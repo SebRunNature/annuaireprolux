@@ -220,21 +220,6 @@ def rel_lien(href, rel, annonceur=None, rel_autres="noopener"):
     return rel_autres
 
 
-def liens_formule(h, a):
-    """Offre article (17 déc. 2026) : `liens_annonceur: dofollow` dans l'en-tête -> le 1er lien vers l'annonceur en dofollow,
-    les suivants en nofollow (au lieu de sponsored)."""
-    for d in [x.strip() for x in a.get("liens_dofollow", "").split(",") if x.strip()]:
-        # `liens_dofollow: domaine` : 1er lien vers ce domaine en dofollow, les suivants gardent leur rel
-        h = re.sub(r'(<a href="https?://(?:www\.)?' + re.escape(d) + r'(?:/[^"]*)?" rel=")[^"]*(")', r"\1noopener\2", h, count=1)
-    if not a.get("sponsorise") or a.get("liens_annonceur", "").lower() != "dofollow":
-        return h
-    n = [0]
-    def f(m):
-        n[0] += 1
-        return 'rel="noopener"' if n[0] == 1 else 'rel="nofollow noopener"'
-    return re.sub(r'rel="sponsored noopener"', f, h)
-
-
 def md_html(texte, rel, annonceur=None, rel_autres="noopener", seul=False):
     """Mini-Markdown : ## et ### titres, - listes, 1. listes numérotées, <a id="…"></a> seul (ancre du titre suivant), **gras**, [texte](url), ![alt](fichier) seul dans son paragraphe. Les liens externes reçoivent `rel`
     (ou, si `annonceur` est donné, seuls les liens vers l'annonceur : les autres reçoivent `rel_autres`).
@@ -973,13 +958,12 @@ def description_html(e, rel):
         if ancre and e.get("site"):
             if esc(ancre) not in texte:
                 raise SystemExit(f"L'ancre « {ancre} » doit figurer dans la description de {e['nom']}")
-            r1 = rel if (e.get("dofollow") or not e["premium"]) else "noopener"  # offre Premium (17 déc. 2026) : ancre 1 en dofollow
-            texte = texte.replace(esc(ancre), f'<a href="{esc(e["site"])}" rel="{r1}" target="_blank">{esc(ancre)}</a>', 1)
+            texte = texte.replace(esc(ancre), f'<a href="{esc(e["site"])}" rel="{rel}" target="_blank">{esc(ancre)}</a>', 1)
         ancre2 = e.get("ancre2", "")
         if ancre2 and e.get("site"):
             if esc(ancre2) not in texte:
                 raise SystemExit(f"L'ancre2 « {ancre2} » doit figurer dans la description de {e['nom']}")
-            texte = texte.replace(esc(ancre2), f'<a href="{esc(e["site"])}" rel="nofollow noopener" target="_blank">{esc(ancre2)}</a>', 1)
+            texte = texte.replace(esc(ancre2), f'<a href="{esc(e["site"])}" rel="{rel}" target="_blank">{esc(ancre2)}</a>', 1)
     return texte
 
 
@@ -1853,7 +1837,7 @@ def build():
         if e["indexable"]:
             urls.append(ch)
         # `dofollow: true` : lien normal (sites édités par Agence R-P Visibility, rien de payé) ; sinon sponsored (Premium) ou nofollow
-        rel = "noopener" if e.get("dofollow") else "nofollow noopener"
+        rel = "noopener" if e.get("dofollow") else ("sponsored noopener" if e["premium"] else "nofollow noopener")
         # Toutes les fiches (Premium comprises) : le téléphone et l'e-mail ne s'affichent qu'au clic ;
         # ils ne doivent pas être recopiés dans la description. Seule l'adresse du site reste visible.
         desc_brute = e.get("description") or ""
@@ -1996,7 +1980,7 @@ def build():
       <span class="det">Fiche vérifiée à la main. Plus elle est détaillée, mieux elle est placée dans les listes, après les fiches Premium.</span></label>
     <label class="formule premium-choix"><input type="radio" name="formule" value="Premium">
       <strong>Premium</strong> <span class="prix">{esc(CFG["offres"][0]["prix"])}, une seule fois</span>
-      <span class="det">Traitée en priorité, en tête des listes de votre catégorie et de votre localité avec le badge Premium. Votre logo, une bannière à vos couleurs et jusqu'à 4 images. Une description étendue de 100 à 115 mots avec 2 ancres optimisées vers votre site : un lien en nofollow et un lien en dofollow. Aucun concurrent suggéré sous votre fiche. <a href="{url('/visibilite/')}#fiche">Tout le détail</a></span></label>
+      <span class="det">Traitée en priorité, en tête des listes de votre catégorie et de votre localité avec le badge Premium. Votre logo, une bannière à vos couleurs et jusqu'à 4 images. Une description étendue de 100 à 115 mots avec 2 liens vers votre site, sur les intitulés de votre choix (liens balisés « sponsored »). Aucun concurrent suggéré sous votre fiche. <a href="{url('/visibilite/')}#fiche">Tout le détail</a></span></label>
   </fieldset>
   <label>Nom de l'entreprise <input name="nom" required></label>
   <label>Catégorie <select name="categorie" required>{options_cat}</select></label>
@@ -2012,9 +1996,9 @@ def build():
     <h2>Votre fiche Premium</h2>
     <label>Couleur de votre marque (facultatif) <input name="couleur" placeholder="Exemple : bleu foncé ou #1d3a8a"></label>
     <label>Phrase pour la bannière (facultatif) <input name="phrase_banniere" maxlength="60"></label>
-    <label>Ancre optimisée n° 1, lien en dofollow <span class="aide">(intitulé du lien, par exemple « plombier à Esch-sur-Alzette »)</span> <input name="ancre_1" maxlength="60"></label>
-    <label>Ancre optimisée n° 2, lien en nofollow <input name="ancre_2" maxlength="60"></label>
-    <p class="aide">Vos deux ancres seront placées dans votre description, chacune avec un lien vers votre site. Court et descriptif : nous pouvons refuser un intitulé trompeur ou fait uniquement de mots-clés.</p>
+    <label>Intitulé du lien n° 1 <span class="aide">(par exemple « plombier à Esch-sur-Alzette »)</span> <input name="ancre_1" maxlength="60"></label>
+    <label>Intitulé du lien n° 2 <input name="ancre_2" maxlength="60"></label>
+    <p class="aide">Vos deux intitulés seront placés dans votre description, chacun avec un lien vers votre site. Comme Google le demande pour les liens payants, ils sont balisés « sponsored ». Court et descriptif : nous pouvons refuser un intitulé trompeur ou fait uniquement de mots-clés.</p>
     <fieldset class="images-choix">
       <legend>Logo et images</legend>
       <label><input type="radio" name="images" value="J'envoie mon logo et mes images"> J'envoie mon logo et mes images (4 maximum)</label>
@@ -2131,7 +2115,7 @@ def build():
 </svg></div>
   <p class="aj-cit">« Pas de robot, pas de répondeur : juste quelqu'un qui lit votre message. »</p>
   <ul class="aj-etapes">
-    <li><strong>Articles invités :</strong> texte original, 600 mots minimum, pour le Luxembourg, la Belgique ou la France. Article signalé comme sponsorisé, avec 2 ancres vers votre site (un lien en nofollow, un lien en dofollow). 5 € écrit par vous, 10 € écrit par nous.</li>
+    <li><strong>Articles invités :</strong> texte original, 600 mots minimum, pour le Luxembourg, la Belgique ou la France. Article signalé comme sponsorisé, avec 2 liens vers votre site, balisés « sponsored ». 5 € écrit par vous, 10 € écrit par nous.</li>
     <li><strong>Fiche à corriger ?</strong> Indiquez le nom de l'entreprise et ce qui doit changer.</li>
     <li><strong>Délai :</strong> nous répondons dès que possible.</li>
   </ul>
@@ -2241,8 +2225,8 @@ def build():
     "<strong>Une bannière à vos couleurs</strong>, avec la couleur de votre marque et votre phrase",
     "<strong>Jusqu'à 4 images</strong> de votre entreprise",
     "<strong>Description étendue</strong> de 100 à 115 mots, rédigée ou relue par nos soins",
-    "<strong>2 ancres optimisées</strong> dans votre description : deux liens vers votre site, avec l'intitulé de votre choix",
-    "<strong>Un lien en nofollow et un lien en dofollow</strong> vers votre site",
+    "<strong>2 liens vers votre site</strong> dans votre description, avec l'intitulé de votre choix",
+    "Liens balisés « sponsored », comme Google le demande pour les liens payants",
     "<strong>Aucun concurrent suggéré</strong> sous votre fiche",
     "<strong>Modifiable à tout moment</strong> : écrivez-nous, nous mettons votre fiche à jour",
 ], f'<a class="btn-of plein" href="{url("/ajouter/")}?formule=premium">Passer en Premium</a>')}
@@ -2281,15 +2265,15 @@ def build():
 {carte("of-gratuit", "sd-g", "Vous avez déjà le texte", "Article écrit par vous", f'{art_vous["prix"]} €', f'par article (ou {usdc(art_vous["prix"])})', [
     "Votre texte original, 600 mots minimum",
     "Relu et mis en page par nos soins avant publication",
-    "<strong>2 ancres optimisées</strong> vers votre site, avec l'intitulé de votre choix",
-    "<strong>Un lien en nofollow et un lien en dofollow</strong>",
+    "<strong>2 liens vers votre site</strong>, avec l'intitulé de votre choix",
+    "Liens balisés « sponsored », comme Google le demande pour les liens payants",
     "Une image d'illustration fournie par nous",
 ], f'<a class="btn-of" href="{url("/contact/")}?sujet=article">Proposer mon article</a>')}
 {carte("of-premium of-nobadge", "sd-d", "Nous écrivons pour vous", "Article écrit par nous", f'{art_nous["prix"]} €', f'par article (ou {usdc(art_nous["prix"])})', [
     "Rédigé par notre équipe à partir de vos informations, sans rien inventer",
     "Vous relisez et validez avant publication",
-    "<strong>2 ancres optimisées</strong> vers votre site, avec l'intitulé de votre choix",
-    "<strong>Un lien en nofollow et un lien en dofollow</strong>",
+    "<strong>2 liens vers votre site</strong>, avec l'intitulé de votre choix",
+    "Liens balisés « sponsored », comme Google le demande pour les liens payants",
     "Une image d'illustration créée pour l'article",
 ], f'<a class="btn-of plein" href="{url("/contact/")}?offre={quote("Article écrit par nous")}">Commander mon article</a>')}
 </div>
@@ -2307,7 +2291,7 @@ def build():
 <h2>Questions fréquentes</h2>
 <details><summary>L'inscription est-elle vraiment gratuite ?</summary><p>Oui. Toutes les offres de cette page sont facultatives : <a href="{url('/ajouter/')}">ajoutez votre entreprise</a> gratuitement.</p></details>
 <details><summary>Plusieurs fiches Premium dans la même catégorie : qui passe devant ?</summary><p>Personne en particulier. Les fiches Premium se partagent la tête de la liste et leur ordre est tiré au sort à chaque visite : chacune a la même chance d'être vue la première.</p></details>
-<details><summary>Quels liens contient la fiche Premium ?</summary><p>Deux liens vers votre site, placés dans votre description sur des intitulés que vous choisissez (courts, descriptifs, jamais une simple liste de mots-clés) : l'un en nofollow, l'autre en dofollow. L'adresse complète de votre site reste affichée dans vos coordonnées.</p></details>
+<details><summary>Quels liens contient la fiche Premium ?</summary><p>Deux liens vers votre site, placés dans votre description sur des intitulés que vous choisissez (courts, descriptifs, jamais une simple liste de mots-clés). Comme Google le demande pour les liens payants, tous les liens de la fiche vers votre site sont balisés « sponsored ». L'adresse complète de votre site reste affichée dans vos coordonnées.</p></details>
 <details><summary>Cela améliore-t-il mon classement sur Google ?</summary><p>Nous ne promettons aucun classement. Vous achetez de la visibilité sur l'annuaire, des visiteurs qui cherchent votre métier et une citation de votre entreprise sur un site luxembourgeois.</p></details>
 <details><summary>Quelles entreprises acceptez-vous ?</summary><p>Des entreprises réelles, établies au Luxembourg (Luxembourg, Belgique et France pour les articles). Nous refusons, de façon non exhaustive : {activites_refusees()}.</p></details>
 <details><summary>Quel logo et quelles images envoyer ?</summary><p>Votre logo en PNG, SVG, WebP ou JPG, au moins 300 pixels de large, fond transparent de préférence. Pour les images, envoyez-en jusqu'à 4, ou demandez-nous de les préparer à partir de votre site.</p></details>
@@ -2424,7 +2408,7 @@ def build():
 <h1>{esc(a['titre'])}</h1>
 <p class="meta"><a href="{url('/blog/' + a['pays_slug'] + '/' + a['theme_slug'] + '/')}">{esc(THEME_PAR_SLUG[a['theme_slug']]['nom'])}</a>{(' · Par ' + auteur) if auteur else ''}</p>
 {img_html}
-{liens_formule(md_html(a['corps'], rel, a.get('annonceur') if a['sponsorise'] else None, 'nofollow noopener' if a.get('liens_externes','').lower()=='nofollow' else 'noopener', seul=a['sponsorise'] and not a.get('liens_externes')), a)}
+{md_html(a['corps'], rel, a.get('annonceur') if a['sponsorise'] else None, 'nofollow noopener' if a.get('liens_externes','').lower()=='nofollow' else 'noopener', seul=a['sponsorise'] and not a.get('liens_externes'))}
 </article>
 {bio_auteur(a.get('bio'), a.get('auteur'), liens=not a['sponsorise'])}
 {lire_aussi}

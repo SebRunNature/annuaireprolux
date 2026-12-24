@@ -8,9 +8,7 @@ resume: Que boire avant et pendant une sortie longue ? Découvrez le Preworkout 
 image: runfinity-hydratation-endurance.svg
 image_alt: Flasque de sport, chronomètre et gouttes d’eau stylisés, avec le titre Hydratation et endurance
 sponsorise: oui
-annonceur: runfinity.fr
-liens_annonceur: dofollow
-liens_dofollow: run-nature.com
+annonceur: runfinity.fr, run-nature.com
 liens_externes: nofollow
 ---
 Avant de créer **Runfinity**, j’étais moi-même un grand amateur de preworkouts. J’adorais cette sensation d’avoir une énergie presque infinie.
