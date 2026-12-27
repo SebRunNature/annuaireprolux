@@ -3884,17 +3884,28 @@
     "osm": "way/246033152"
   },
   {
-    "nom": "Bio-Haff an Dudel",
-    "groupe": "commerces",
-    "metier": "alimentation",
+    "nom": "Dudel-Magie",
+    "groupe": "industrie",
+    "metier": "agriculture",
+    "categories_sup": [
+      [
+        "commerces",
+        "alimentation"
+      ]
+    ],
     "ville": "Sprinkange",
-    "adresse": "Rue de la Croix",
+    "adresse": "1 Rue de la Croix",
     "code_postal": "L-4998",
+    "gsm": "+352 691 370 886",
+    "email": "info@dudelmagie.lu",
     "site": "https://www.dudelmagie.lu/",
     "horaires": "Sam 09:30-12:30",
-    "description": "Commerce d'alimentation à Sprinkange.",
-    "source": "OpenStreetMap",
-    "osm": "way/1306851459"
+    "description": "Dudel-Magie S.àr.l. vend les poulets et les pâtes bio de la ferme Bio-Haff an Dudel, à Sprinkange. Marc Emering a repris cette ferme familiale en 1995 et l'a convertie au bio en 1999. L'exploitation laitière s'est arrêtée en 2007 pour laisser la place à l'élevage de poulets, devenu l'activité principale. Les pâtes, faites à la main avec des œufs bio et de la semoule d'épeautre bio, sont arrivées à l'automne 2013.\n\nL'entreprise, créée en février 2013, appartient à Marc et Ginette Emering-Muller, à Joëlle Weimerskirch-Emering et au réseau Oikopolis. Elle a reçu le Bio Agrar-Präis en 2014. Ses produits portent les marques Dudel-Magie, Biog et Coq des Prés. La ferme suit le cahier des charges de Bio-Lëtzebuerg et se chauffe aux copeaux de bois, avec des panneaux solaires et photovoltaïques.\n\nLe magasin à la ferme ouvre le samedi matin. Il peut fermer pendant les congés d'été : un coup de fil avant de venir évite un trajet pour rien.",
+    "source": "Rédaction",
+    "osm": "way/1306851459",
+    "ajout": "2026-12-27",
+    "titre_seo": "Dudel-Magie à Sprinkange : poulets et pâtes bio",
+    "desc_seo": "Ferme bio à Sprinkange : poulets Coq des Prés et pâtes à l'épeautre faites à la main. Magasin à la ferme ouvert le samedi matin, adresse et contact."
   },
   {
     "nom": "Bio-Planet",
