@@ -2447,6 +2447,10 @@ def build():
               "publisher": {"@type": "Organization", "name": SITE_NAME}}
         if a.get("auteur"):
             ld["author"] = {"@type": "Person", "name": a["auteur"].split(",")[0]}  # « Nom, fonction » : le nom seul
+        if a.get("auteur_code"):  # personne citée comme auteur dans les données structurées ; la signature visible reste `auteur`
+            ld["author"] = {"@type": "Person", "name": a["auteur_code"]}
+            if a.get("auteur"):
+                ld["author"]["worksFor"] = {"@type": "Organization", "name": a["auteur"], **({"url": a["auteur_url"]} if a.get("auteur_url") else {})}
         img_html, partage = "", {"titre": a["titre"], "type_og": "article"}
         if a.get("image"):
             if not os.path.isfile(os.path.join(ROOT, "assets", "blog", a["image"])):

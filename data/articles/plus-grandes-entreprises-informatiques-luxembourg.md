@@ -1,8 +1,9 @@
 titre: Quelles sont les plus grandes entreprises informatiques au Luxembourg ?
 titre_seo: Les 5 plus grandes entreprises informatiques au Luxembourg
-date: 2026-12-29
+date: 2026-12-28
 auteur: Agence R-P Visibility
 auteur_url: https://agence-r-p-visibility.eu/
+auteur_code: Sébastien
 pays: Luxembourg
 theme: Économie
 resume: ARHS, Proximus Luxembourg, NSI, DEEP et Sogeti : le top 5 des entreprises informatiques au Luxembourg par effectif, avec chiffres, sources et limites.
