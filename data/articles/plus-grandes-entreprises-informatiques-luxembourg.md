@@ -43,7 +43,9 @@ Seules les sociétés dont l'informatique est un métier vendu à des clients on
 
 ARHS, qui s'écrit aussi Arηs, a été fondée en 2003 et appartient au groupe Accenture depuis juillet 2024. Elle développe des logiciels, surtout pour des institutions européennes et des administrations.
 
-**Pourquoi cette place :** le STATEC compte 540 salariés chez Arhs Developments et 260 chez Arhs Cube, soit 800 au total. Le groupe annonçait plus de 2 330 personnes lors de son rachat, mais ce nombre inclut la Belgique, la Grèce et d'autres pays. La fiche d'[ARHS Developments à Belvaux](/entreprise/arhs-developments-belvaux/) figure dans l'annuaire.
+**Pourquoi cette place :** le STATEC compte 540 salariés chez Arhs Developments et 260 chez Arhs Cube, soit 800 au total. Le groupe annonçait plus de 2 330 personnes lors de son rachat, mais ce nombre inclut la Belgique, la Grèce et d'autres pays.
+
+**Coordonnées :** [fiche de ARHS Developments dans l'annuaire](/entreprise/arhs-developments-belvaux/).
 
 ### 2. Proximus Luxembourg, à Bertrange
 
@@ -51,11 +53,15 @@ Beaucoup la connaissent encore sous le nom de Telindus, devenu Proximus NXT pour
 
 **Pourquoi cette place :** le STATEC lui attribue 800 salariés, autant qu'à ARHS. Elle passe derrière parce que ce total comprend aussi des activités de téléphonie, que le STATEC retient d'ailleurs comme activité principale.
 
+**Coordonnées :** [fiche de Proximus Luxembourg dans l'annuaire](/entreprise/proximus-luxembourg-bertrange/).
+
 ### 3. NSI Luxembourg, du groupe Cegeka
 
 NSI Luxembourg PSF a fusionné en janvier 2025 avec CTG Luxembourg PSF, un nom bien connu du secteur. L'ensemble dépend du groupe belge Cegeka. Ses clients viennent surtout de la finance, de l'assurance et du secteur public.
 
 **Pourquoi cette place :** l'entreprise indiquait 610 collaborateurs en février 2026, dont environ 320 issus de CTG. C'est donc la fusion qui explique une bonne partie de ce total.
+
+**Coordonnées :** [fiche de NSI Luxembourg dans l'annuaire](/entreprise/nsi-luxembourg-esch-sur-alzette/).
 
 ### 4. DEEP, du groupe POST
 
@@ -63,11 +69,15 @@ Lancée en 2024, la marque DEEP réunit les services aux entreprises de POST Tel
 
 **Pourquoi cette place :** DEEP annonce plus de 600 experts établis au Luxembourg. Le groupe POST emploie 4 480 personnes, mais ce total compte aussi le courrier et les autres activités : il ne dit rien de la taille de sa branche informatique.
 
+**Coordonnées :** [fiche de DEEP dans l'annuaire](/entreprise/deep-luxembourg/).
+
 ### 5. Sogeti Luxembourg, à Bertrange
 
 Filiale du groupe Capgemini, Sogeti fait du conseil et de l'ingénierie informatique. Son chiffre d'affaires est passé de 75,6 M€ en 2022 à 56,2 M€ en 2025. Celui de 2024 a été réalisé aux deux tiers au Luxembourg.
 
 **Pourquoi cette place :** la presse mentionne 503 personnes fin 2024, et le STATEC en comptait 460 au 1er janvier 2025. Le nombre de 700, encore repris en ligne, date de 2020 à 2022.
+
+**Coordonnées :** [fiche de Sogeti Luxembourg dans l'annuaire](/entreprise/sogeti-luxembourg-bertrange/).
 
 ## Pourquoi certains noms connus n'y sont pas
 

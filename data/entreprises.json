@@ -1549,11 +1549,13 @@
     "ville": "Belvaux",
     "adresse": "13 Boulevard du Jazz",
     "code_postal": "L-4370",
-    "telephone": "+352 2611021",
+    "telephone": "+352 26 11 02 1",
     "site": "https://www.arhs-group.com",
-    "description": "Entreprise de services informatiques à Belvaux.",
+    "description": "Société du groupe Accenture installée à Belvaux : logiciels et données, surtout pour les institutions européennes et le secteur public.",
     "source": "OpenStreetMap",
-    "osm": "node/6659848538"
+    "osm": "node/6659848538",
+    "email": "info@arhs-dev.com",
+    "article": "plus-grandes-entreprises-informatiques-luxembourg"
   },
   {
     "nom": "Armand A. Wagner",
@@ -45269,6 +45271,60 @@
     "telephone": "+352 26 18 74 33",
     "site": "https://lu.bpi-realestate.com/",
     "description": "Promoteur créé en 2004 et installé à Leudelange : logements, bureaux et projets mixtes. Langues annoncées : français, anglais, allemand, luxembourgeois, néerlandais et portugais.",
+    "source": "Rédaction"
+  },
+  {
+    "nom": "Proximus Luxembourg",
+    "groupe": "informatique-web",
+    "metier": "services-informatiques",
+    "ville": "Bertrange",
+    "adresse": "18 Rue du Puits Romain",
+    "code_postal": "L-8070",
+    "telephone": "+352 45 09 15 1",
+    "site": "https://www.proximusnxt.lu/",
+    "description": "Cloud, cybersécurité, réseaux et téléphonie pour les entreprises, sous la marque Proximus NXT (ex-Telindus).",
+    "article": "plus-grandes-entreprises-informatiques-luxembourg",
+    "source": "Rédaction"
+  },
+  {
+    "nom": "NSI Luxembourg",
+    "groupe": "informatique-web",
+    "metier": "services-informatiques",
+    "ville": "Esch-sur-Alzette",
+    "adresse": "25 Rue Henri Koch",
+    "code_postal": "L-4354",
+    "telephone": "+352 28 83 76 500",
+    "email": "info@nsi.lu",
+    "site": "https://www.groupensi.com/fr-lu/",
+    "description": "Cloud, infrastructure, applications et cybersécurité : société du groupe Cegeka, qui a fusionné avec CTG Luxembourg PSF en 2025.",
+    "article": "plus-grandes-entreprises-informatiques-luxembourg",
+    "source": "Rédaction"
+  },
+  {
+    "nom": "DEEP",
+    "groupe": "informatique-web",
+    "metier": "services-informatiques",
+    "ville": "Luxembourg",
+    "adresse": "1 Rue Émile Bian",
+    "code_postal": "L-1235",
+    "telephone": "+352 2424 4000",
+    "email": "contact@deep.eu",
+    "site": "https://www.deep.eu/",
+    "description": "Branche du groupe POST Luxembourg pour les entreprises : cloud, centres de données, cybersécurité et télécoms.",
+    "article": "plus-grandes-entreprises-informatiques-luxembourg",
+    "source": "Rédaction"
+  },
+  {
+    "nom": "Sogeti Luxembourg",
+    "groupe": "informatique-web",
+    "metier": "services-informatiques",
+    "ville": "Bertrange",
+    "adresse": "36 Route de Longwy",
+    "code_postal": "L-8080",
+    "telephone": "+352 31 44 01",
+    "site": "https://www.sogeti.lu/",
+    "description": "Conseil et ingénierie informatique : filiale du groupe Capgemini installée à Bertrange.",
+    "article": "plus-grandes-entreprises-informatiques-luxembourg",
     "source": "Rédaction"
   }
 ]
