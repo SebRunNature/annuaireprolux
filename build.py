@@ -260,6 +260,12 @@ def md_html(texte, rel, annonceur=None, rel_autres="noopener", seul=False):
             sortie.append(f'<p><img src="{url("/blog-img/" + fichier)}" alt="{esc(alt)}" loading="lazy" style="display:block;max-width:100%;height:auto"></p>')
         elif all(l.startswith(">") for l in lignes):  # encart mis en évidence : lignes commençant par « > »
             sortie.append('<aside class="encart-aide">' + inline(" ".join(l.lstrip(">").strip() for l in lignes)) + "</aside>")
+        elif len(lignes) > 1 and all(l.startswith("|") and l.rstrip().endswith("|") for l in lignes):  # tableau : 1re ligne = titres des colonnes
+            rangs = [[c.strip() for c in l.strip().strip("|").split("|")] for l in lignes]
+            tete = rangs[0]
+            sortie.append('<table class="tab-article"><thead><tr>' + "".join(f'<th scope="col">{inline(c)}</th>' for c in tete) + "</tr></thead><tbody>" + "".join(
+                f'<tr><th scope="row">{inline(r[0])}</th>' + "".join(f'<td data-titre="{esc(t)}">{inline(c)}</td>' for t, c in zip(tete[1:], r[1:])) + "</tr>"
+                for r in rangs[1:]) + "</tbody></table>")
         elif all(l.startswith("- ") for l in lignes):
             sortie.append("<ul>" + "".join(f"<li>{inline(l[2:])}</li>" for l in lignes) + "</ul>")
         elif all(re.match(r"\d+\. ", l) for l in lignes):
@@ -492,6 +498,7 @@ ARTICLE_METIER = {
     "sante/psychotherapeute": _CNVV,
     "sante/medecin-generaliste": _CNVV,
     "commerces/alimentation": ["À lire sur le blog : ", "comment comparer les promotions des supermarchés avec moinscher.lu", "/blog/moinscher-lu-comparateur-promotions-luxembourg/", "."],
+    "informatique-web/services-informatiques": ["À lire sur le blog : ", "quelles sont les plus grandes entreprises informatiques au Luxembourg", "/blog/plus-grandes-entreprises-informatiques-luxembourg/", "."],
     "informatique-web": ["À lire sur le blog : ", "à quoi sert une agence de référencement au Luxembourg", "/blog/agence-referencement-luxembourg-a-quoi-ca-sert/", "."],
 }
 # Guide PDF « Trouver un artisan » : catégorie Bâtiment et métiers d'artisans, sans les architectes (profession libérale) (22 déc. 2026)

@@ -959,3 +959,17 @@ article h3{font-size:1rem;color:#14472f}
 .bdg-lien{color:#12372a;font-weight:600;overflow-wrap:anywhere;user-select:all}
 .of-tarifs em{font-style:normal;font-size:.72rem;color:var(--gris)}
 .guide-metier{scroll-margin-top:150px}
+
+/* Tableau dans un article du blog : une carte par ligne sur mobile */
+.tab-article{width:100%;border-collapse:collapse;margin:18px 0 22px;font-size:.92rem;line-height:1.4}
+.tab-article th,.tab-article td{padding:10px;text-align:left;vertical-align:top;border-bottom:1px solid #cfe3d9}
+.tab-article thead th{background:#1b6144;color:#fff}
+.tab-article tbody tr:nth-child(even){background:#f1f7f4}
+@media (max-width:560px){
+.tab-article,.tab-article tbody,.tab-article tr,.tab-article tbody th,.tab-article td{display:block;width:auto}
+.tab-article thead{display:none}
+.tab-article tbody tr{border:1px solid #cfe3d9;border-radius:10px;margin:0 0 12px;padding:10px 12px;background:#fff}
+.tab-article tbody th,.tab-article td{border:0;padding:3px 0}
+.tab-article tbody th{font-size:1.05rem;color:#1b6144}
+.tab-article td::before{content:attr(data-titre) " : ";font-weight:700}
+}
