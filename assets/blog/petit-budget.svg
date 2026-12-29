@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" role="img" aria-label="Un mégaphone à côté de deux petites piles de pièces">
+  <title>Petit budget</title>
+  <rect width="1200" height="630" fill="#21724e"/>
+  <rect x="0" y="470" width="1200" height="160" fill="#14472f"/>
+  <!-- Mégaphone -->
+  <path d="M225 285h62l28 100a18 18 0 0 1-17 23h-34a18 18 0 0 1-17-13z" fill="#C9D6CF"/>
+  <path d="M300 185L500 95V375L300 285z" fill="#FFFFFF"/>
+  <rect x="170" y="185" width="140" height="100" rx="26" fill="#FFFFFF"/>
+  <rect x="288" y="185" width="12" height="100" fill="#6FA58A"/>
+  <rect x="490" y="80" width="30" height="310" rx="15" fill="#C9D6CF"/>
+  <g fill="none" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round"><path d="M560 235h70"/><path d="M553 165l60-36"/><path d="M553 305l60 36"/></g>
+  <!-- Pièces -->
+  <rect x="770" y="365" width="130" height="30" rx="15" fill="#FFFFFF"/><rect x="792" y="376" width="86" height="8" rx="4" fill="#C9D6CF"/><rect x="770" y="327" width="130" height="30" rx="15" fill="#FFFFFF"/><rect x="792" y="338" width="86" height="8" rx="4" fill="#C9D6CF"/><rect x="770" y="289" width="130" height="30" rx="15" fill="#FFFFFF"/><rect x="792" y="300" width="86" height="8" rx="4" fill="#C9D6CF"/><rect x="930" y="365" width="130" height="30" rx="15" fill="#FFFFFF"/><rect x="952" y="376" width="86" height="8" rx="4" fill="#C9D6CF"/><rect x="930" y="327" width="130" height="30" rx="15" fill="#FFFFFF"/><rect x="952" y="338" width="86" height="8" rx="4" fill="#C9D6CF"/><rect x="930" y="289" width="130" height="30" rx="15" fill="#FFFFFF"/><rect x="952" y="300" width="86" height="8" rx="4" fill="#C9D6CF"/><rect x="930" y="251" width="130" height="30" rx="15" fill="#FFFFFF"/><rect x="952" y="262" width="86" height="8" rx="4" fill="#C9D6CF"/><rect x="930" y="213" width="130" height="30" rx="15" fill="#FFFFFF"/><rect x="952" y="224" width="86" height="8" rx="4" fill="#C9D6CF"/>
+  <!-- Titre -->
+  <text x="600" y="555" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="64" font-weight="700" fill="#FFFFFF">Petit budget</text>
+  <rect x="440" y="585" width="320" height="5" rx="2.5" fill="#FFFFFF" fill-opacity="0.7"/>
+</svg>

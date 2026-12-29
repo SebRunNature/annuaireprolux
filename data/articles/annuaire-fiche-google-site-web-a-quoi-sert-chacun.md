@@ -7,7 +7,7 @@ theme: Économie
 resume: Site web, fiche Google ou annuaire : que choisir en premier pour votre entreprise au Luxembourg ? Le rôle de chacun, expliqué simplement, selon votre cas.
 image: annuaire-fiche-google-site-web.svg
 image_alt: Trois formes stylisées, une page web, un repère de carte et une fiche, reliées entre elles, sous le titre Trois outils
-articles_lies: faut-il-inscrire-son-entreprise-sur-un-annuaire-en-ligne, recherche-ia-referencement-ce-qui-change-pour-votre-site, decrire-son-entreprise-dans-un-annuaire-que-mettre
+articles_lies: faut-il-inscrire-son-entreprise-sur-un-annuaire-en-ligne, se-faire-connaitre-luxembourg-petit-budget, recherche-ia-referencement-ce-qui-change-pour-votre-site, decrire-son-entreprise-dans-un-annuaire-que-mettre
 sponsorise: non
 bio: Un site, une fiche Google et un annuaire se partagent le travail : voici comment, sans promettre de miracle.
 ---
@@ -57,6 +57,8 @@ Il y a une limite : quelqu'un qui tape votre nom tombera en général sur votre 
 - **Vous vendez uniquement en ligne :** le site d'abord, puisque la fiche Google n'est pas pour vous.
 - **Vous avez déjà un site, mais personne n'y vient :** relisez vos pages avant de multiplier les inscriptions. Votre métier et votre ville y sont-ils écrits ?
 - **Vous avez déjà des fiches un peu partout :** ne créez rien de plus. Vérifiez qu'elles disent la même chose.
+
+Et si vous partez de zéro, vous pouvez aussi vous [faire connaître avec un petit budget](/blog/se-faire-connaitre-luxembourg-petit-budget/).
 
 ## Les mêmes coordonnées partout
 

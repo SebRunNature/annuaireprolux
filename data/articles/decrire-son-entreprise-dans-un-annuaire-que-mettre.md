@@ -7,7 +7,7 @@ theme: Communication
 resume: Une bonne description d'entreprise dans un annuaire est courte, vraie et propre à chaque plateforme. Quoi écrire, quoi éviter, avec un exemple avant et après.
 image: decrire-son-entreprise-annuaire.svg
 image_alt: Fiche d'entreprise stylisée avec quelques lignes de texte et un crayon, sous le titre Bien décrire
-articles_lies: inscrire-son-entreprise-annuaire-professionnel-luxembourg, faut-il-inscrire-son-entreprise-sur-un-annuaire-en-ligne, annuaire-fiche-google-site-web-a-quoi-sert-chacun
+articles_lies: se-faire-connaitre-luxembourg-petit-budget, inscrire-son-entreprise-annuaire-professionnel-luxembourg, faut-il-inscrire-son-entreprise-sur-un-annuaire-en-ligne, annuaire-fiche-google-site-web-a-quoi-sert-chacun
 sponsorise: non
 bio: Nous avons relu beaucoup de descriptions d'entreprises en construisant cet annuaire, et celles qui servent le lecteur ont le même défaut en moins : pas d'adjectifs creux.
 ---
