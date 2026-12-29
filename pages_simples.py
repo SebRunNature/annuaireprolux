@@ -163,3 +163,63 @@ def blog(b):
 <div class="apres" id="publier"><p>Vous voulez publier un article ici ? Nous acceptons des sujets du Luxembourg, de Belgique et de France. <a class="lien" href="{u('/visibilite/')}#article">Voir le prix et les conditions</a></p></div></div></div>"""
     return page(b, f"Blog – {b.SITE_NAME}",
                 "Articles et conseils pour les professionnels au Luxembourg : visibilité, référencement local, vie des entreprises.", "/blog/", corps)
+
+
+# ---------------------------------------------------------------- fiche d'entreprise (exemple à valider, pas encore branché dans build.py)
+JOURS = ("Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche")
+
+
+def fiche(b, e, par_metier):
+    u, esc = b.url, b.esc
+    rel = "sponsored noopener" if e["premium"] else "nofollow noopener"
+    adr = ", ".join(x for x in (e.get("adresse"), f"{e.get('code_postal', '')} {e['ville']}".strip()) if x)
+    itin = f"https://www.google.com/maps/dir/?api=1&destination={b.urlquote(adr + ', Luxembourg')}" if e.get("adresse") else ""
+    metier_url = u(f"/categorie/{e['groupe']}/{e['metier']}/") if (e["groupe"], e["metier"]) in b.PAGES_METIER else ""
+    lien = lambda h, t: f'<a href="{h}">{t}</a>' if h else t
+    fil = " › ".join((lien(u("/"), "Accueil"), lien(u(f"/categorie/{e['groupe']}/"), esc(e["groupe_nom"])), lien(metier_url, esc(e["metier_nom"])),
+                      lien(u(f"/ville/{e['ville_slug']}/") if e["ville_slug"] in b.PAGES_VILLE else "", esc(e["ville"]))))
+    tel = e.get("telephone") or e.get("gsm")
+    agir = (b.bouton_contact("t", tel, e["nom"]) if tel else "") + (f'<a class="btn d" href="{itin}" rel="nofollow noopener" target="_blank">Itinéraire</a>' if itin else "")
+    site = re.sub(r"^https?://(www\.)?|/$", "", e.get("site") or "")
+    if site:
+        agir += f'<a class="btn d" href="{esc(e["site"])}" rel="{rel}" target="_blank">Site web</a>'
+    infos = [("Adresse", esc(adr))]
+    if tel:
+        infos.append(("Téléphone", b.bouton_contact("t", tel, e["nom"])))
+    if e.get("telephone") and e.get("gsm"):
+        infos.append(("GSM", b.bouton_contact("g", e["gsm"], e["nom"])))
+    if e.get("email"):
+        infos.append(("E-mail", b.bouton_contact("m", e["email"], e["nom"])))
+    if site:
+        infos.append(("Site web", f'<a href="{esc(e["site"])}" rel="{rel}" target="_blank">{esc(site)}</a>'))
+    dl = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in infos)
+    sem = b.horaires.semaine(e.get("horaires"))
+    hm = lambda m: f"{m // 60 % 24:02d}:{m % 60:02d}"
+    if sem:
+        lignes = "".join(f'<tr data-j="{i}"><th scope="row">{j}</th><td>{"<br>".join(f"{hm(d)} à {hm(f)}" for d, f in sem[i]) or "Fermé"}</td></tr>' for i, j in enumerate(JOURS))
+        heures = f'<section><h2>Horaires</h2><table class="heures">{lignes}</table></section>'
+    else:
+        heures = f'<section><h2>Horaires</h2><p>{esc(e["horaires"])}</p></section>' if e.get("horaires") else ""
+    carte = b.carte_fiche(e, adr)
+    plan = carte[carte.index("<svg"):carte.index("</svg>") + 6] if carte else ""
+    if b._distance(e["ville"], "Luxembourg") < 15:  # trop près : le nom de la capitale serait sous le repère
+        plan = re.sub(r"<circle[^>]*r=\"4\"[^>]*/><text.*?</text>", "", plan)
+    sug = re.sub(r"<h2>.*?</h2>", f"<h2>{esc(e['metier_nom'])} à proximité</h2>", b.suggestions_fiche(e, par_metier)).replace("<em>Voir la fiche →</em>", "").replace(f"<span>{esc(e['metier_nom'])} · ", "<span>")
+    comp = ""
+    if not e["premium"] and e["groupe"] != "organismes-publics":
+        comp = (f'<section class="avous"><div><h2>C\'est votre entreprise ?</h2><p>Complétez ou corrigez votre fiche, c\'est gratuit. Pour la supprimer, <a class="lien" href="{u("/contact/")}">écrivez-nous</a>.</p></div>'
+                + re.search(r'<a class="btn-completer".*?</a>', b.encart_completer(e), re.S)[0].replace("btn-completer", "btn n") + "</section>")
+    dedans, dessous = ("", sug) if heures or len(e["description"]) > 250 else (sug, "")  # fiche courte : les voisins remplissent la colonne
+    corps = f"""<div class="f"><div class="ftete"><div class="w">
+<p class="fil">{fil}</p>
+<h1>{esc(e['nom'])}</h1>
+<p class="sous">{esc(e['metier_nom'])} · {esc(e['ville'])}</p>
+{b.badge_ouvert(e)}
+<div class="agir">{agir}</div></div></div>
+<div class="w"><div class="fcols"><div class="ftexte"><section><h2>Présentation</h2><p>{b.description_html(e, rel)}</p></section>{heures}{dedans}</div>
+<aside class="carte"><h2>Coordonnées</h2><dl>{dl}</dl>{plan}</aside></div>
+{dessous}{comp}</div></div>"""
+    jour = ('<script>(function(){var j=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Luxembourg",weekday:"short"}).format(new Date()),'
+            't=document.querySelector(\'.heures [data-j="\'+["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].indexOf(j)+\'"]\');if(t)t.className="jour"})()</script>\n') if sem else ""
+    return page(b, f"{e['nom']} – {e['metier_nom']} à {e['ville']}", e["description"][:155], f"/entreprise/{e['slug']}/", corps,
+                jour + f'<script src="{u("/contact.js")}?v={b.ASSET_V}" defer></script>\n')
