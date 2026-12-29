@@ -1,5 +1,5 @@
 titre: Annuaire Pro Luxembourg sur mobile : pas une app, presque
-date: 2027-01-18
+date: 2027-02-15
 auteur: Agence R-P Visibility
 auteur_url: https://agence-r-p-visibility.eu/
 pays: Luxembourg
@@ -12,7 +12,7 @@ sponsorise: non
 liens_externes: nofollow
 bio: Une icône sur l'écran d'accueil, quelques petits fichiers derrière : la magie est plus modeste qu'elle n'en a l'air.
 ---
-L'Annuaire Pro Luxembourg peut désormais s'installer sur l'écran d'accueil d'un téléphone, avec sa propre icône, comme une application. Ce n'en est pourtant pas une au sens des magasins d'applications : c'est le site lui-même, installé depuis le navigateur. Le terme technique est « application web progressive », ou PWA en anglais.
+L'Annuaire Pro Luxembourg peut désormais s'installer sur l'écran d'accueil d'un téléphone, avec sa propre icône, comme une application. Ce n'en est pourtant pas une au sens des magasins d'applications : c'est le site lui-même, installé depuis le navigateur.
 
 ## En bref
 
@@ -21,11 +21,9 @@ L'Annuaire Pro Luxembourg peut désormais s'installer sur l'écran d'accueil d'u
 - Les pages restent celles du site : le contenu est toujours le même qu'en ligne.
 - Sur iPhone, l'installation est manuelle ; sur Android, Chrome la propose.
 
-## Une PWA, c'est quoi ?
+## Une app sans magasin d'applications
 
-D'après la [documentation de MDN](https://developer.mozilla.org/fr/docs/Web/Progressive_web_apps), une application web progressive est construite avec les technologies du web, mais offre une expérience proche de celle d'une application classique : elle peut s'installer sur l'appareil, et même fonctionner hors ligne. Une seule base de code sert tous les appareils.
-
-Pour l'annuaire, cela veut dire un site qui reste un site, avec une icône en plus et quelques réglages pour que le téléphone le traite comme une application.
+Votre téléphone peut garder un site sous forme d'icône et l'ouvrir en plein écran, comme une application. Les informaticiens appellent ça une « application web progressive », ou PWA. Vous pouvez oublier le mot, l'icône suffit. Pour les curieux, [MDN l'explique en détail](https://developer.mozilla.org/fr/docs/Web/Progressive_web_apps).
 
 ## Comment l'installer
 

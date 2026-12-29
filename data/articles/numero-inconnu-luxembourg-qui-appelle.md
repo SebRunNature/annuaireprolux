@@ -1,5 +1,5 @@
 titre: Numéro inconnu au Luxembourg : comment savoir qui appelle
-date: 2027-01-25
+date: 2027-02-01
 auteur: Agence R-P Visibility
 auteur_url: https://agence-r-p-visibility.eu/
 pays: Luxembourg
@@ -37,7 +37,7 @@ Depuis n'importe quelle page, le bouton « Qui m'a contacté ? » y mène direct
 
 ## Ce que le numéro dit déjà
 
-Avant toute recherche, les premiers chiffres donnent un indice. D'après le [plan de numérotation de l'ILR](https://www.ilr.lu/secteurs-activites/communications-electroniques/numerotation/plan-national-numerotation/), l'Institut Luxembourgeois de Régulation ([sa fiche](/entreprise/institut-luxembourgeois-de-regulation-ilr-luxembourg/)), un mobile commence par 6 et compte neuf chiffres. Un numéro en 800 est gratuit, un 801 est à coûts partagés, et les 900, 901 et 905 sont surtaxés.
+Avant toute recherche, les premiers chiffres donnent un indice. D'après le [plan de numérotation de l'ILR](https://www.ilr.lu/secteurs-activites/communications-electroniques/numerotation/plan-national-numerotation/), l'Institut Luxembourgeois de Régulation ([sa fiche](/entreprise/institut-luxembourgeois-de-regulation-ilr-luxembourg/)), un mobile commence par 6 et compte neuf chiffres. Un appel vers un 800 est gratuit. Un 801 ne coûte pas plus cher qu'un appel vers un fixe. Les 900, 901 et 905, eux, peuvent coûter nettement plus ([règles de l'ILR](https://www.ilr.lu/wp-content/uploads/consultation/ilr-com-cp-2014-02-14-Regles_numerotation.pdf)).
 
 Le début d'un numéro mobile ne permet plus d'en déduire l'opérateur avec certitude : on peut changer d'opérateur en gardant son numéro.
 
@@ -54,7 +54,7 @@ Un annuaire inversé a peu d'inconvénients pour celui qui cherche. Il a en reva
 
 La liste n'est jamais complète. Beaucoup de lignes directes, de mobiles et de numéros privés ne sont publiés nulle part.
 
-Le numéro affiché peut être usurpé. La [Police grand-ducale](https://police.public.lu/fr/prevention/arnaques/faux-appels.html) signale que des fraudeurs font apparaître un numéro de GSM luxembourgeois, ou celui d'une autorité, pour paraître crédibles. L'annuaire identifie alors le titulaire du numéro affiché, qui n'a rien à voir avec l'appel.
+Le numéro affiché peut être usurpé. La [Police grand-ducale](https://police.public.lu/fr/prevention/arnaques/faux-appels.html) signale que des fraudeurs font apparaître un numéro de GSM luxembourgeois, ou celui d'une autorité, pour paraître crédibles. L'annuaire identifie alors le titulaire du numéro affiché, qui n'a rien à voir avec l'appel. Pour l'usurpation de numéros luxembourgeois, le Gouvernement indique [55 cas en 2023, 98 en 2024 et 32 en 2025](https://wdocs-pub.chd.lu/docs/exped/2026/04/QP_62911_1776257298884.pdf). Les opérateurs peuvent bloquer ces appels, mais [ils n'y sont pas obligés](https://wdocs-pub.chd.lu/docs/exped/2026/03/QP_62745_1774621682130.pdf) (réponse du 27 mars 2026).
 
 Enfin, un numéro de particulier est une donnée personnelle. Chacun peut demander à ne pas figurer dans un annuaire, auprès de son opérateur ou du service concerné.
 
@@ -73,10 +73,12 @@ En cas de préjudice financier, déposez plainte auprès de la [Police grand-duc
 
 La recherche marche dans les deux sens. Quand vous appelez un prospect qui ne décroche pas, il peut chercher votre numéro. S'il tombe sur votre fiche, il sait qui rappeler et pourquoi.
 
-Vérifiez que le numéro que vous utilisez réellement, fixe ou GSM, est bien celui qui est publié. Si votre entreprise n'est pas encore dans l'annuaire, vous pouvez [l'ajouter gratuitement](/ajouter/).
+Vérifiez que le numéro que vous utilisez réellement, fixe ou GSM, est bien celui qui est publié, et le même partout : [site, fiche Google et annuaire](/blog/annuaire-fiche-google-site-web-a-quoi-sert-chacun/). Si votre entreprise n'est pas encore dans l'annuaire, vous pouvez [l'ajouter gratuitement](/ajouter/).
 
 ## Sources
 
 - ILR, [Plan national de numérotation](https://www.ilr.lu/secteurs-activites/communications-electroniques/numerotation/plan-national-numerotation/).
 - Police grand-ducale, [Faux appels](https://police.public.lu/fr/prevention/arnaques/faux-appels.html).
+- ILR, [Règles de numérotation, projet soumis à consultation en 2014](https://www.ilr.lu/wp-content/uploads/consultation/ilr-com-cp-2014-02-14-Regles_numerotation.pdf).
+- Chambre des députés, réponses du Gouvernement du [27 mars 2026](https://wdocs-pub.chd.lu/docs/exped/2026/03/QP_62745_1774621682130.pdf) et du [15 avril 2026](https://wdocs-pub.chd.lu/docs/exped/2026/04/QP_62911_1776257298884.pdf).
 - Editus.lu, [Annuaire inversé](https://www.editus.lu/fr/annuaire-inverse).

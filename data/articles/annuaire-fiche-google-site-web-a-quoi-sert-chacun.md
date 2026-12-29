@@ -4,53 +4,82 @@ auteur: Agence R-P Visibility
 auteur_url: https://agence-r-p-visibility.eu/
 pays: Luxembourg
 theme: Économie
-resume: Site web, fiche Google Business Profile et annuaire n'ont pas le même rôle. Ce que fait chacun, comment ils se complètent, et par où commencer.
+resume: Site web, fiche Google ou annuaire : que choisir en premier pour votre entreprise au Luxembourg ? Le rôle de chacun, expliqué simplement, selon votre cas.
 image: annuaire-fiche-google-site-web.svg
 image_alt: Trois formes stylisées, une page web, un repère de carte et une fiche, reliées entre elles, sous le titre Trois outils
 articles_lies: faut-il-inscrire-son-entreprise-sur-un-annuaire-en-ligne, recherche-ia-referencement-ce-qui-change-pour-votre-site, decrire-son-entreprise-dans-un-annuaire-que-mettre
 sponsorise: non
 bio: Un site, une fiche Google et un annuaire se partagent le travail : voici comment, sans promettre de miracle.
 ---
-Un site web, une fiche Google Business Profile et une fiche d'annuaire se complètent plutôt qu'ils ne se remplacent. Le site est chez vous et vous en maîtrisez tout. La fiche Google montre vos informations pratiques à ceux qui vous cherchent. L'annuaire ajoute une vitrine, là où des clients viennent chercher un professionnel.
+Les trois ne font pas le même travail. Votre site explique ce que vous faites. Votre fiche Google dit où vous êtes, quand vous êtes ouvert et comment vous appeler. L'annuaire vous montre à des gens qui cherchent un métier, sans connaître votre nom.
+
+Si vous venez de créer votre entreprise, vous n'avez pas besoin de tout faire cette semaine. Voici par quoi commencer, selon votre cas.
 
 ## En bref
 
-- Le site : votre espace, où vous expliquez votre offre en détail.
-- La fiche Google Business Profile : les informations pratiques (adresse, horaires, téléphone), pour ceux qui vous cherchent à proximité.
-- L'annuaire : une vitrine de plus, avec des coordonnées cohérentes.
-- Aucun des trois ne garantit des clients ni une position précise sur Google.
-- L'essentiel est que les informations soient identiques partout.
+- **Le site :** votre maison. Vous y écrivez ce que vous voulez.
+- **La fiche Google :** votre plaque sur la porte. Adresse, horaires, téléphone.
+- **L'annuaire :** votre nom dans la liste des gens du métier.
+- **Le plus important :** les mêmes coordonnées partout.
 
-## Le site web : ce qui vous appartient
+## Les trois, côte à côte
 
-C'est le seul des trois où vous décidez de tout : les textes, les langues, la présentation de vos offres, la façon de vous contacter. Au Luxembourg, où les clients cherchent en français, en allemand, en luxembourgeois ou en anglais, c'est aussi l'endroit pour parler à chacun dans sa langue. En contrepartie, un site demande du travail : des pages utiles, mises à jour, que les moteurs peuvent explorer. Si vous voulez savoir à quoi ressemble ce travail, lisez [Agence de référencement au Luxembourg : à quoi ça sert ?](/blog/agence-referencement-luxembourg-a-quoi-ca-sert/).
+| Question | Site web | Fiche Google | Annuaire |
+| À quoi ça sert | Expliquer votre offre | Donner les infos pratiques | Être trouvé par métier et par localité |
+| Qui décide du contenu | Vous | Vous, dans le cadre fixé par Google | Vous, dans le cadre fixé par l'annuaire |
+| Combien ça coûte | Au moins le nom de domaine, chaque année | Gratuit | Gratuit ou payant, selon l'annuaire |
+| Ce que ça demande | Du temps pour l'écrire et le tenir à jour | Une vérification, puis des horaires à jour | Quelques minutes, puis une relecture de temps en temps |
 
-## La fiche Google Business Profile : l'information pratique
+## Le site web : là où vous êtes chez vous
 
-Elle sert à afficher les informations dont un client a besoin tout de suite : où vous êtes, quand vous êtes ouvert, comment vous joindre. Elle doit être tenue à jour, surtout les horaires et le numéro de téléphone. Ce que Google en affiche, et à quel endroit, reste sa décision : vérifiez dans votre compte ce qui est proposé.
+C'est le seul endroit où vous décidez de tout : les textes, les photos, les langues. Au Luxembourg, ce dernier point compte, puisque vos clients peuvent chercher en français, en allemand, en luxembourgeois ou en anglais.
 
-## La fiche d'annuaire : une vitrine de plus
+Un site n'a pas besoin d'être grand. Votre métier, votre zone, vos services et un moyen de vous joindre, c'est déjà un bon début. Un site de quatre pages à jour vaut mieux qu'un site de vingt pages qui souhaite encore la bonne année 2023.
 
-Un annuaire local réunit les entreprises d'un pays ou d'une région, classées par métier et par localité. Il rassure le visiteur qui cherche un professionnel, mais il ne remplace ni votre site, ni votre fiche Google. Nous détaillons ses avantages et ses limites dans [Faut-il inscrire son entreprise sur un annuaire en ligne ?](/blog/faut-il-inscrire-son-entreprise-sur-un-annuaire-en-ligne/).
+## La fiche Google : les infos pratiques
 
-## Par où commencer selon votre situation
+C'est l'encadré avec la carte, les horaires et le téléphone, qui apparaît quand on cherche une entreprise sur Google ou sur Google Maps. Elle est gratuite. Trois choses à savoir avant de vous lancer :
 
-- **Vous n'avez pas de site :** la fiche Google et un annuaire permettent déjà d'afficher vos coordonnées. Le site viendra ensuite.
-- **Vous avez un site, mais peu de visites :** travaillez d'abord les pages, leurs titres et leurs textes, avant de multiplier les inscriptions.
-- **Vous avez déjà des fiches un peu partout :** vérifiez qu'elles disent toutes la même chose.
+- **Tout le monde n'y a pas droit.** Google demande que l'entreprise [rencontre ses clients en personne](https://support.google.com/business/answer/13763036). Une boutique uniquement en ligne n'est pas acceptée.
+- **Vous travaillez chez vos clients ?** Un plombier sans magasin peut avoir une fiche. Il indique sa zone de déplacement et cache son adresse.
+- **On ne peut pas acheter sa place.** Google classe les fiches selon trois choses : le rapport avec la recherche, la distance et la notoriété. Il précise qu'[aucun paiement n'améliore ce classement](https://support.google.com/business/answer/7091?hl=fr). Si quelqu'un vous appelle pour vous vendre la première place, vous savez quoi répondre.
 
-## Garder les mêmes informations partout
+## L'annuaire : être trouvé sans être connu
 
-Nom commercial, adresse, téléphone, horaires, site : une seule version, recopiée à l'identique. Une adresse ancienne dans un annuaire, un numéro différent sur le site : le visiteur hésite, et il passe à l'entreprise suivante. Prévoyez une relecture de vos fiches une ou deux fois par an, et à chaque déménagement.
+Les gens qui ouvrent un annuaire cherchent rarement un nom. Ils cherchent un électricien, un coiffeur, un comptable, si possible pas trop loin. C'est là qu'une fiche peut servir, surtout quand personne ne vous connaît encore.
+
+Il y a une limite : quelqu'un qui tape votre nom tombera en général sur votre site ou sur votre fiche Google, pas sur l'annuaire. Nous en parlons dans [Faut-il inscrire son entreprise sur un annuaire en ligne ?](/blog/faut-il-inscrire-son-entreprise-sur-un-annuaire-en-ligne/).
+
+## Par où commencer, selon votre cas
+
+- **Vous êtes artisan et vous vous déplacez :** la fiche Google d'abord, avec votre zone. Ensuite un annuaire local. Le site peut attendre un peu.
+- **Vous avez un commerce ou un cabinet :** la fiche Google aussi, avec des horaires exacts, jours fériés compris. Un client devant une porte fermée s'en souvient.
+- **Vous vendez uniquement en ligne :** le site d'abord, puisque la fiche Google n'est pas pour vous.
+- **Vous avez déjà un site, mais personne n'y vient :** relisez vos pages avant de multiplier les inscriptions. Votre métier et votre ville y sont-ils écrits ?
+- **Vous avez déjà des fiches un peu partout :** ne créez rien de plus. Vérifiez qu'elles disent la même chose.
+
+## Les mêmes coordonnées partout
+
+Écrivez une fois pour toutes votre nom commercial, votre adresse, votre téléphone, vos horaires et l'adresse de votre site. Gardez ce texte dans un coin et recopiez-le tel quel.
+
+Le jour où vous déménagez ou changez de numéro, corrigez tout en même temps. Avec deux numéros différents, votre client en essaiera un, peut-être le mauvais, puis il appellera quelqu'un d'autre.
 
 ## Questions fréquentes
 
-**Faut-il avoir les trois ?** Pas obligatoirement. Cela dépend de votre activité, de vos clients et du temps dont vous disposez. Un seul outil bien tenu vaut mieux que trois abandonnés.
+**Faut-il avoir les trois ?** Non. Un seul bien tenu vaut mieux que trois abandonnés.
 
-**Mon annuaire me fera-t-il apparaître sur Google ?** Cela peut arriver, mais rien ne le garantit. Voyez la fiche comme une vitrine de plus, pas comme une astuce de référencement.
+**Une page Facebook peut-elle remplacer un site ?** Elle peut dépanner au début. Mais les règles, la présentation et votre compte dépendent de Facebook. Sur votre site, c'est vous qui décidez.
 
-**Les assistants IA tiennent-ils compte de ces fiches ?** Les assistants qui cherchent sur le web lisent des pages que les moteurs ont indexées, fiches comprises. Nous en parlons dans [Recherche IA et référencement : ce qui change pour votre site](/blog/recherche-ia-referencement-ce-qui-change-pour-votre-site/). Aucune citation n'est garantie.
+**L'annuaire me fera-t-il monter sur Google ?** Ne comptez pas dessus. Votre fiche peut apparaître dans les résultats, mais c'est Google qui choisit.
 
-**Comment rédiger la description de ma fiche ?** Dites votre métier, votre localité et ce que vous proposez, sans adjectifs creux. Voyez [Décrire son entreprise dans un annuaire : que mettre ?](/blog/decrire-son-entreprise-dans-un-annuaire-que-mettre/).
+**Et ChatGPT ?** Quand il cherche sur le web, il lit des pages, dont des sites et des annuaires. L'agence qui édite cet annuaire raconte son essai dans [ChatGPT ne trouve pas mon entreprise : que faire ?](https://agence-r-p-visibility.eu/blog/chatgpt-ne-trouve-pas-mon-entreprise-luxembourg/).
 
-Si vous voulez essayer, vous pouvez [ajouter votre entreprise gratuitement](/ajouter/) dans l'annuaire.
+**Que mettre dans ma fiche d'annuaire ?** Votre métier, votre localité et ce que vous faites vraiment. Il y a un exemple avant et après dans [Décrire son entreprise dans un annuaire : que mettre ?](/blog/decrire-son-entreprise-dans-un-annuaire-que-mettre/).
+
+Pour commencer par l'annuaire, cherchez d'abord votre nom : votre fiche existe peut-être déjà. Sinon, [ajoutez votre entreprise gratuitement](/ajouter/).
+
+## Sources
+
+- [Améliorer son classement local sur Google](https://support.google.com/business/answer/7091?hl=fr), aide de Google.
+- [Qui a droit à une fiche d'établissement](https://support.google.com/business/answer/13763036), aide de Google.
+- [Règles pour présenter son entreprise sur Google](https://support.google.com/business/answer/3038177), aide de Google.

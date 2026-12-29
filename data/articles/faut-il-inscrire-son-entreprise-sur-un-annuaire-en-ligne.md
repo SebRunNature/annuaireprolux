@@ -7,7 +7,7 @@ theme: Communication
 resume: Inscrire son entreprise sur un annuaire en ligne, est-ce utile ? Trois raisons de le faire, les limites à connaître et comment choisir la bonne plateforme.
 image: annuaire-pro-luxembourg.svg
 image_alt: Logo Annuaire Pro Luxembourg sur fond de drapeau luxembourgeois
-articles_lies: inscrire-son-entreprise-annuaire-professionnel-luxembourg, referencement-premiers-resultats-une-ou-deux-semaines, agence-referencement-luxembourg-a-quoi-ca-sert, histoire-annuaire-pro-luxembourg-depuis-2017
+articles_lies: annuaire-fiche-google-site-web-a-quoi-sert-chacun, inscrire-son-entreprise-annuaire-professionnel-luxembourg, referencement-premiers-resultats-une-ou-deux-semaines, agence-referencement-luxembourg-a-quoi-ca-sert, histoire-annuaire-pro-luxembourg-depuis-2017
 sponsorise: non
 bio: En construisant l'Annuaire Pro Luxembourg, nous avons vu ce qui rend une fiche d'entreprise vraiment utile.
 ---
@@ -17,7 +17,7 @@ Oui, cela peut valoir la peine, surtout si votre entreprise sert une clientèle 
 
 Quand un client cherche une entreprise précise, il tombe en général sur son site principal, pas sur sa fiche d'annuaire. Tomber sur une fiche d'annuaire reste assez rare. Cela arrive pourtant : si le site d'une entreprise est mal référencé et que l'annuaire est de bonne qualité, c'est parfois la fiche de l'annuaire qui passe devant.
 
-Un annuaire ne remplace donc ni un site, ni une fiche Google tenue à jour. Il vient en complément.
+Un annuaire ne remplace donc ni un site, ni une fiche Google tenue à jour. Il vient [en complément, avec un rôle différent](/blog/annuaire-fiche-google-site-web-a-quoi-sert-chacun/).
 
 ## Trois raisons de le faire
 

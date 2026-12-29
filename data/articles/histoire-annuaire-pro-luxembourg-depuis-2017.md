@@ -1,5 +1,5 @@
 titre: Annuaire Pro Luxembourg : son histoire depuis 2017
-date: 2027-01-11
+date: 2027-02-08
 auteur: Agence R-P Visibility
 auteur_url: https://agence-r-p-visibility.eu/
 pays: Luxembourg
@@ -37,12 +37,12 @@ En 2021, le site se présentait comme un « annuaire digital pour professionnels
 
 Fin 2026, l'annuaire repart à l'adresse annuaireproluxembourg.eu. Les outils ont changé et les intelligences artificielles sont arrivées, ce qui simplifie beaucoup la fabrication. Les pages ne se montent plus une à une.
 
-La fiche de base reste gratuite, et chaque fiche est validée par un humain. Si vous voulez en faire partie, vous pouvez [ajouter votre entreprise](/ajouter/). Pour peser le pour et le contre avant, lisez [Faut-il inscrire son entreprise sur un annuaire en ligne ?](/blog/faut-il-inscrire-son-entreprise-sur-un-annuaire-en-ligne/).
+Une grande partie des fiches vient d'OpenStreetMap, une base de données ouverte. Les autres sont rédigées par nous ou envoyées par les entreprises. La fiche de base reste gratuite, et chaque inscription est relue par un humain. Si vous voulez en faire partie, vous pouvez [ajouter votre entreprise](/ajouter/). Pour peser le pour et le contre avant, lisez [Faut-il inscrire son entreprise sur un annuaire en ligne ?](/blog/faut-il-inscrire-son-entreprise-sur-un-annuaire-en-ligne/).
 
-## Un jeune site qui se fait une place
+## Un jeune site, avec des hauts et des bas
 
-Sans équipe nombreuse ni bâtiment digne de la NSA, le nouveau site s'est vite montré. Le 7 décembre 2026, en navigation privée, la recherche « annuaire numérique pour professionnel au Luxembourg » l'affichait en 2e position sur Bing. Sur Google, il suivait Editus, Pros.lu et Luxannuaire.
+Le 7 décembre 2026, en navigation privée, la recherche « annuaire numérique pour professionnel au Luxembourg » affichait l'annuaire en 2e position sur Bing. Sur Google, il suivait Editus, Pros.lu et Luxannuaire.
 
 ![Résultats Google du 7 décembre 2026 : Editus, Pros.lu, Luxannuaire puis Annuaire Pro Luxembourg](histoire-annuaire-google-2026.jpg)
 
-C'est un test d'un jour, à prendre avec des pincettes : les résultats changent selon le moment, le lieu et l'internaute. Rien ne garantit cette place demain.
+Une semaine plus tard, une bonne partie de nos pages reculait sur Google. Un site jeune, ça bouge, et une bonne place un lundi ne promet rien pour le lundi suivant. En attendant, nous complétons les fiches, une par une. Tiens, comme en 2017.
