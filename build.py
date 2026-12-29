@@ -2396,7 +2396,7 @@ def build():
 <li>E-mail : {mail}</li>
 <li>Autorisation d'établissement n° {esc(L['autorisation'])}, délivrée par le ministère de l'Économie du Luxembourg</li>
 </ul>
-<p>L'éditeur n'est pas assujetti à la TVA (régime de franchise : chiffre d'affaires annuel inférieur à 50 000 €), il n'a donc pas de numéro de TVA.</p>
+<p>L'éditeur n'est pas assujetti à la TVA (régime de franchise : chiffre d'affaires annuel inférieur à 50 000 €).</p>
 <h2>2. Hébergement</h2>
 <p>Le site est hébergé par GitHub Pages (GitHub, Inc., San Francisco, États-Unis). Le nom de domaine est enregistré chez EuroDNS.</p>
 <h2>3. Objet du site</h2>
