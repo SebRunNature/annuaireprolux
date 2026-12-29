@@ -2392,6 +2392,7 @@ def build():
 <p>Le site {esc(SITE_NAME)} est édité par {editeur}, depuis le {esc(L['lieu'])}.</p>
 <ul>
 <li>Fondateur et responsable du site : {esc(L['responsable'])}</li>
+<li>Adresse : {esc(L['adresse'])}</li>
 <li>Téléphone : <a href="tel:{esc(L['telephone'].replace(' ', ''))}">{esc(L['telephone'])}</a></li>
 <li>E-mail : {mail}</li>
 <li>Autorisation d'établissement n° {esc(L['autorisation'])}, délivrée par le ministère de l'Économie du Luxembourg</li>
