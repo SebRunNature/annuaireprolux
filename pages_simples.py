@@ -27,34 +27,53 @@ def telephone(champ, nom, ou, texte="", enseigne=""):
 
 
 # ---------------------------------------------------------------- en-tête et pied de page
-def page(b, titre, description, chemin, corps, scripts=""):
+def entete(b, chemin):
+    """Menu de tout le site."""
     u = b.url
-    liens = [(u("/categorie/"), "Catégories"), (u("/blog/"), "Blog"), (u("/annuaire-inverse/"), "Qui m'a appelé ?"), (u("/visibilite/"), "Tarifs")]
+    liens = [(u("/"), "Rechercher")] if chemin != "/" else []
+    liens += [(u("/categorie/"), "Catégories"), (u("/blog/"), "Blog"), (u("/annuaire-inverse/"), "Qui m'a appelé ?"), (u("/visibilite/"), "Tarifs")]
     menu = "".join(f'<a href="{h}"{" aria-current=page" if h == u(chemin) else ""}>{t}</a>' for h, t in liens)
-    legal = b.CFG["legal"]
-    return f"""<!DOCTYPE html>
-<html lang="fr">
-<head>
-{b.tete(titre, description, chemin, feuille="/simple.css")}
-<link rel="preload" href="{u('/onest.woff2')}" as="font" type="font/woff2" crossorigin>
-</head>
-<body>
-<header class="nav"><div class="w">
+    return f"""<header class="nav"><div class="w">
   <a class="marque" href="{u('/')}" aria-label="Annuaire Pro Luxembourg, accueil"><img src="{u('/favicon-192.png')}" alt="" width="42" height="42"><span><small>Annuaire Pro</small>Luxembourg</span></a>
   <nav id="menu-principal" aria-label="Menu principal">{menu}</nav>
   <a class="btn" href="{u('/ajouter/')}">Inscrire<span class="long">&nbsp;mon entreprise</span></a>
   <button id="menu" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-principal"><i></i><i></i></button>
-</div></header>
+</div></header>"""
+
+
+def pied(b):
+    """Pied de page de tout le site."""
+    u, legal = b.url, b.CFG["legal"]
+    return f"""<footer><div class="w">
+  <div class="l"><a href="{u('/categorie/')}">Catégories</a><a href="{u('/communes/')}">Localités</a><a href="{u('/blog/')}">Blog</a><a href="{u('/visibilite/')}">Tarifs</a><a href="{u('/contact/')}">Contact</a><a href="https://www.facebook.com/AnnuaireProLuxembourg/" rel="me noopener" target="_blank">Facebook</a><a href="{u('/mentions-legales/')}">Mentions légales</a><a href="{u('/confidentialite/')}">Confidentialité</a></div>
+  <p>Annuaire gratuit des entreprises et des professionnels au Luxembourg, édité par <a href="{b.esc(legal['editeur_url'])}" rel="nofollow noopener">{b.esc(legal['editeur'])}</a>. Une grande partie des fiches vient d'OpenStreetMap et peut être incomplète. Une erreur ? <a href="{u('/contact/')}">Écrivez-nous</a>, nous corrigeons.</p>
+</div></footer>"""
+
+
+def bas(b, scripts=""):
+    u = b.url
+    return f"""{scripts}<script src="{u('/simple.js')}?v={b.ASSET_V}" defer></script>
+<script>window.SW_URL = "{u('/sw.js')}";</script>
+<script src="{u('/pwa.js')}?v={b.ASSET_V}" defer></script>"""
+
+
+def page(b, titre, description, chemin, corps, scripts="", noindex=False, partage=None, extra_head=""):
+    if not noindex:
+        extra_head += b.ariane_ld(corps, chemin)
+    return f"""<!DOCTYPE html>
+<html lang="fr">
+<head>
+{b.tete(titre, description, chemin, noindex, partage, feuille="/simple.css")}
+<link rel="preload" href="{b.url('/onest.woff2')}" as="font" type="font/woff2" crossorigin>
+{extra_head}
+</head>
+<body>
+{entete(b, chemin)}
 <main>
 {corps}
 </main>
-<footer><div class="w">
-  <div class="l"><a href="{u('/categorie/')}">Catégories</a><a href="{u('/communes/')}">Localités</a><a href="{u('/blog/')}">Blog</a><a href="{u('/visibilite/')}">Tarifs</a><a href="{u('/contact/')}">Contact</a><a href="https://www.facebook.com/AnnuaireProLuxembourg/" rel="me noopener" target="_blank">Facebook</a><a href="{u('/mentions-legales/')}">Mentions légales</a><a href="{u('/confidentialite/')}">Confidentialité</a></div>
-  <p>Annuaire gratuit des entreprises et des professionnels au Luxembourg, édité par <a href="{b.esc(legal['editeur_url'])}" rel="nofollow noopener">{b.esc(legal['editeur'])}</a>. Une grande partie des fiches vient d'OpenStreetMap et peut être incomplète. Une erreur ? <a href="{u('/contact/')}">Écrivez-nous</a>, nous corrigeons.</p>
-</div></footer>
-{scripts}<script src="{u('/simple.js')}?v={b.ASSET_V}" defer></script>
-<script>window.SW_URL = "{u('/sw.js')}";</script>
-<script src="{u('/pwa.js')}?v={b.ASSET_V}" defer></script>
+{pied(b)}
+{bas(b, scripts)}
 </body>
 </html>
 """
@@ -165,13 +184,13 @@ def blog(b):
                 "Articles et conseils pour les professionnels au Luxembourg : visibilité, référencement local, vie des entreprises.", "/blog/", corps)
 
 
-# ---------------------------------------------------------------- fiche d'entreprise (exemple à valider, pas encore branché dans build.py)
+# ---------------------------------------------------------------- fiche d'entreprise
 JOURS = ("Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche")
 
 
-def fiche(b, e, par_metier):
+def fiche(b, e, par_metier, rel, banniere="", galerie="", noindex=False, extra_head=""):
+    """Fiche sobre (validée le 30 déc. 2026) : boutons d'action, présentation, horaires par jour, coordonnées, voisins du même métier."""
     u, esc = b.url, b.esc
-    rel = "sponsored noopener" if e["premium"] else "nofollow noopener"
     adr = ", ".join(x for x in (e.get("adresse"), f"{e.get('code_postal', '')} {e['ville']}".strip()) if x)
     itin = f"https://www.google.com/maps/dir/?api=1&destination={b.urlquote(adr + ', Luxembourg')}" if e.get("adresse") else ""
     metier_url = u(f"/categorie/{e['groupe']}/{e['metier']}/") if (e["groupe"], e["metier"]) in b.PAGES_METIER else ""
@@ -184,14 +203,20 @@ def fiche(b, e, par_metier):
     if site:
         agir += f'<a class="btn d" href="{esc(e["site"])}" rel="{rel}" target="_blank">Site web</a>'
     infos = [("Adresse", esc(adr))]
+    if e.get("commune"):
+        infos.append(("Commune", esc(e["commune"])))
     if tel:
-        infos.append(("Téléphone", b.bouton_contact("t", tel, e["nom"])))
+        infos.append(("Téléphone fixe" if e.get("telephone") and e.get("gsm") else "Téléphone" if e.get("telephone") else "GSM", b.bouton_contact("t", tel, e["nom"])))
     if e.get("telephone") and e.get("gsm"):
         infos.append(("GSM", b.bouton_contact("g", e["gsm"], e["nom"])))
+    if e.get("fax"):
+        infos.append(("Fax", esc(e["fax"])))
     if e.get("email"):
         infos.append(("E-mail", b.bouton_contact("m", e["email"], e["nom"])))
     if site:
         infos.append(("Site web", f'<a href="{esc(e["site"])}" rel="{rel}" target="_blank">{esc(site)}</a>'))
+    elif e.get("site_texte"):
+        infos.append(("Site web", esc(e["site_texte"])))
     dl = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in infos)
     sem = b.horaires.semaine(e.get("horaires"))
     hm = lambda m: f"{m // 60 % 24:02d}:{m % 60:02d}"
@@ -205,21 +230,30 @@ def fiche(b, e, par_metier):
     if b._distance(e["ville"], "Luxembourg") < 15:  # trop près : le nom de la capitale serait sous le repère
         plan = re.sub(r"<circle[^>]*r=\"4\"[^>]*/><text.*?</text>", "", plan)
     sug = re.sub(r"<h2>.*?</h2>", f"<h2>{esc(e['metier_nom'])} à proximité</h2>", b.suggestions_fiche(e, par_metier)).replace("<em>Voir la fiche →</em>", "").replace(f"<span>{esc(e['metier_nom'])} · ", "<span>")
-    comp = ""
+    loin = b.lien_page_enseigne(e).replace(" →</a>", "</a>").replace(' class="v2-enseigne"', "") + b.article_fiche(e)
+    loin = f'<div class="plus-loin">{loin}</div>' if loin else ""
+    utiles = b.LIENS_SANTE if b.liens_sante(e) else [x[:3] for x in b.LIENS_ALIMENTATION] if e.get("liens_utiles") else []
+    if utiles:
+        utiles = ('<section class="utiles"><h2>Liens utiles</h2><ul>' + "".join(
+            f'<li><a href="{h}" rel="nofollow noopener" target="_blank">{esc(n)}</a><span>{esc(t)}</span></li>' for n, h, t in utiles) + "</ul></section>")
+    comp = f'<p class="corrige">Une information est incorrecte ? <a class="lien" href="{u("/contact/")}">Écrivez-nous</a> pour la corriger ou la supprimer.</p>'
     if not e["premium"] and e["groupe"] != "organismes-publics":
         comp = (f'<section class="avous"><div><h2>C\'est votre entreprise ?</h2><p>Complétez ou corrigez votre fiche, c\'est gratuit. Pour la supprimer, <a class="lien" href="{u("/contact/")}">écrivez-nous</a>.</p></div>'
                 + re.search(r'<a class="btn-completer".*?</a>', b.encart_completer(e), re.S)[0].replace("btn-completer", "btn n") + "</section>")
-    dedans, dessous = ("", sug) if heures or len(e["description"]) > 250 else (sug, "")  # fiche courte : les voisins remplissent la colonne
+    dedans, dessous = ("", sug) if heures or e.get("page_enseigne") or len(e["description"]) > 250 else (sug, "")  # fiche courte : les voisins remplissent la colonne
     corps = f"""<div class="f"><div class="ftete"><div class="w">
-<p class="fil">{fil}</p>
-<h1>{esc(e['nom'])}</h1>
+<p class="crumbs">{fil}</p>
+{b.logo_html(e, "flogo")}
+<h1>{esc(e['nom'])}{' <span class="badge">Premium</span>' if e['premium'] else ''}</h1>
 <p class="sous">{esc(e['metier_nom'])} · {esc(e['ville'])}</p>
 {b.badge_ouvert(e)}
 <div class="agir">{agir}</div></div></div>
-<div class="w"><div class="fcols"><div class="ftexte"><section><h2>Présentation</h2><p>{b.description_html(e, rel)}</p></section>{heures}{dedans}</div>
+<div class="w"><div class="fcols"><div class="ftexte">{banniere}<section><h2>Présentation</h2><p>{b.description_html(e, rel)}</p>{loin}{galerie}</section>{heures}{dedans}</div>
 <aside class="carte"><h2>Coordonnées</h2><dl>{dl}</dl>{plan}</aside></div>
-{dessous}{comp}</div></div>"""
+{b.encart_comparatif(e)}{b.corps_enseigne(e)}{utiles or ""}{dessous}{comp}</div></div>"""
     jour = ('<script>(function(){var j=new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Luxembourg",weekday:"short"}).format(new Date()),'
             't=document.querySelector(\'.heures [data-j="\'+["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].indexOf(j)+\'"]\');if(t)t.className="jour"})()</script>\n') if sem else ""
-    return page(b, f"{e['nom']} – {e['metier_nom']} à {e['ville']}", e["description"][:155], f"/entreprise/{e['slug']}/", corps,
-                jour + f'<script src="{u("/contact.js")}?v={b.ASSET_V}" defer></script>\n')
+    scripts = jour + (f'<script src="{u("/contact.js")}?v={b.ASSET_V}" defer></script>\n' if tel or e.get("email") else "")
+    return page(b, e.get("titre_seo") or f"{e['nom']} – {e['metier_nom']} à {e['ville']}",
+                e.get("desc_seo") or f"{e['nom']} : {e['metier_nom'].lower()} à {e['ville']}. Adresse, téléphone et site web.",
+                f"/entreprise/{e['slug']}/", corps, scripts, noindex, b.partage_fiche(e), extra_head)

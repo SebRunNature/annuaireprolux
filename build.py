@@ -438,12 +438,6 @@ def suggestions_fiche(e, par_metier):
     return f'<section class="sug"><h2>D\'autres adresses qui pourraient vous intéresser</h2><ul>{"".join(cartes)}</ul></section>'
 
 
-def pub_fiche(e):
-    """Emplacement d'une publicité maison (assets/pub.js). Montre de Vie n’apparaît pas sur les fiches de santé."""
-    sans = ' data-sans="mv"' if e["groupe"] == "sante" else ""
-    return f'<div class="pub-maison"{sans}></div>'
-
-
 # ---------------------------------------------------------------- pages d'enseigne (pilote Lidl, déc. 2026)
 # Une fiche avec `page_enseigne: "<enseigne>"` devient la page de l'enseigne : elle liste toutes les fiches
 # `enseigne_magasin: "<enseigne>"`, et chacune de ces fiches renvoie vers elle. Textes : data/enseignes.json.
@@ -613,7 +607,6 @@ def ico(nom):
 
 # Repli des apparitions au défilement de l'accueil pour les navigateurs sans animation-timeline (Safari, Firefox)
 # Ligne du copyright : apparaît 1 s après l'arrivée en bas de page (sans JS ou avec moins d'animations : visible tout de suite)
-SCRIPT_FOOT = """<script>(function(){var b=document.querySelector('.foot-bar');if(!b||!window.IntersectionObserver||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;b.classList.add('fb-att');var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){b.classList.add('vu');o.disconnect();}},{threshold:.5});o.observe(b);})();</script>"""
 
 
 
@@ -765,13 +758,8 @@ def encart_completer(e):
 
 
 
-# ---------------------------------------------------------------- fiche, nouvelle mise en page (essai du 17 déc. 2026)
-# Croquis du user : 1 infos | 2 carte, 3 liens utiles, 4 suggestions (x3) | 5 « C'est votre entreprise ? », 6 publicité.
-# Validée sur Lidl Pétange puis appliquée à toutes les fiches le 17 déc. 2026.
 
-# Plusieurs fiches Premium dans une même liste : elles se partagent la tête, dans un ordre tiré au sort à chaque visite.
 SCRIPT_PREMIUM = """<script>(function(){document.querySelectorAll('ul.list').forEach(function(u){var p=[],c=u.firstElementChild;while(c&&c.classList.contains('premium')){p.push(c);c=c.nextElementSibling;}if(p.length<2)return;for(var i=p.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=p[i];p[i]=p[j];p[j]=t;}p.forEach(function(x){u.insertBefore(x,c);});});})();</script>"""
-SCRIPT_V2 = """<script>(function(){var r=document.querySelectorAll('.v2 .sd');if(!r.length)return;if(window.CSS&&CSS.supports&&CSS.supports('animation-timeline','view()'))return;if(!window.IntersectionObserver||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){return;}document.documentElement.classList.add('v2-io');var o=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('vu');o.unobserve(x.target);}});},{rootMargin:'0px 0px -10% 0px'});r.forEach(function(x){o.observe(x);});})();</script>"""
 
 
 def metier_crumb(e):
@@ -779,56 +767,6 @@ def metier_crumb(e):
     if (e["groupe"], e["metier"]) not in PAGES_METIER:
         return ""
     return f'<a href="{url("/categorie/" + e["groupe"] + "/" + e["metier"] + "/")}">{esc(e["metier_nom"])}</a> › '
-
-
-def corps_fiche_v2(e, rel, lignes, adr, retour, ville_crumb, banniere, galerie, par_metier, barre_actions):
-    sens = ["g", "h", "b", "d", "d"]
-    liens = ""
-    source = LIENS_SANTE if liens_sante(e) else ([(n, u, t) for n, u, t, k in LIENS_ALIMENTATION] if e.get("liens_utiles") else [])
-    if source:
-        lis = "".join(f'<li class="sd sd-{sens[i] if len(source) == 4 else ("g" if i == 0 else "d" if i == len(source) - 1 else "h" if i % 2 else "b")}">'
-                      f'<a href="{u}" rel="nofollow noopener" target="_blank"><b>{esc(n)}</b><span>{esc(t)}</span><i aria-hidden="true">↗</i></a></li>'
-                      for i, (n, u, t) in enumerate(source))
-        titre = "Liens utiles santé" if liens_sante(e) else "Liens utiles"
-        liens = f'<section class="v2-liens" aria-labelledby="v2-lu"><h2 id="v2-lu">{titre}</h2><ul class="n{len(source)}">{lis}</ul></section>'
-    sug = suggestions_fiche(e, par_metier).replace('<section class="sug">', '<section class="v2-sug">')
-    comp = ""
-    if not e["premium"] and e["groupe"] != "organismes-publics":
-        comp = encart_completer(e).replace('<aside class="completer">', '<aside class="v2-comp sd sd-d">').replace(
-            '>Compléter ma fiche</a>', '><span class="q">C\'est la vôtre ?</span><span class="r">Compléter ma fiche →</span></a>')
-    ligne = "" if comp else encart_completer(e)  # Premium et organismes publics : simple ligne de correction
-    carte = carte_fiche(e, adr)
-    classes = (" sans-sug" if not sug else "") + (" sans-comp" if not comp else "")
-    bas = f'<div class="v2-bas{classes}">{sug}{comp}</div>' if (sug or comp) else ""
-    return f"""
-<div class="v2">
-<p class="retour v2-retour">{retour}</p>
-<div class="v2-haut{'' if carte else ' sans-carte'}">
-<section class="v2-info">
-<p class="crumbs"><a href="{url('/')}">Accueil</a> › <a href="{url('/categorie/' + e['groupe'] + '/')}">{esc(e['groupe_nom'])}</a> › {metier_crumb(e)}{ville_crumb}</p>
-<div class="entete">{logo_html(e, "logo-box")}<div>
-<h1>{esc(e['nom'])}{' <span class="badge">Premium</span>' if e['premium'] else ''}</h1>
-<p class="meta">{esc(e['metier_nom'])} · {esc(e['ville'])}</p>
-{badge_ouvert(e)}
-</div></div>
-{banniere}
-<p class="v2-desc">{description_html(e, rel)}</p>
-{galerie}
-<dl class="infos">{''.join(lignes)}</dl>
-{lien_page_enseigne(e)}{article_fiche(e)}{ligne}
-</section>
-{f'<div class="v2-carte">{carte}</div>' if carte else ''}
-</div>
-{encart_comparatif(e)}
-{corps_enseigne(e)}
-{liens}
-{bas}
-<div class="v2-pub sd">{pub_fiche(e)}</div>
-</div>
-{barre_actions}
-{SCRIPT_V2}
-{SCRIPT_PREMIUM}
-"""
 
 
 def ariane_ld(corps, chemin):
@@ -872,23 +810,11 @@ def tete(titre, description, chemin, noindex=False, partage=None, feuille="/styl
 
 
 def page(titre, description, chemin, corps, extra_head="", noindex=False, classe_body="", partage=None):
-    recherche_entete = "" if chemin == "/" else (
-        f'<form class="hsearch" role="search" action="{url("/")}" method="get" autocomplete="off">'
-        f'<input type="search" name="q" placeholder="Un métier, une ville…" aria-label="Rechercher une entreprise, un métier ou une ville">'
-        f'<ul class="hs-list" hidden></ul></form>')
-    script_entete = "" if chemin == "/" else (
-        f'<script>window.SITE_SEARCH = "{url("/search.json")}";</script>\n<script src="{url("/recherche-entete.js")}?v={ASSET_V}" defer></script>\n')
     if not noindex:  # inutile sur une page que Google n'affiche pas
         extra_head = "\n".join(x for x in (extra_head, ariane_ld(corps, chemin)) if x)
     # Box « Aimer notre page Facebook » : partout sauf sur les pages où le visiteur doit agir (inscription, annonce, Premium, contact) et les pages techniques.
     pub_js = f'<script src="{url("/pub.js")}?v={ASSET_V}" defer></script>\n' if 'class="pub-maison"' in corps else ""
     box_fb = "" if chemin.startswith(BOX_FB_EXCLUS) else f'<script src="{url("/box-facebook.js")}?v={ASSET_V}" defer></script>\n'
-    foot_cats = "".join(
-        f'<li><a href="{url("/categorie/" + g + "/")}">{esc(GROUPES[g]["nom"])}</a></li>'
-        for g in sorted(GROUPES, key=lambda g: (-len(PAR_GROUPE.get(g, [])), GROUPES[g]["nom"]))[:7])
-    foot_villes = "".join(
-        (f'<li><a href="{url("/ville/" + v + "/")}">{esc(VILLES[v])}</a></li>' if v in PAGES_VILLE else f'<li><span>{esc(VILLES[v])}</span></li>')
-        for v in sorted(PAR_VILLE, key=lambda v: (-len(PAR_VILLE[v]), VILLES[v]))[:7])
     return f"""<!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -896,55 +822,12 @@ def page(titre, description, chemin, corps, extra_head="", noindex=False, classe
 {extra_head}
 </head>
 <body{(f' class="{classe_body}"' if classe_body else "")}>
-<header class="top{' top-accueil' if chemin == '/' else ''}">
-  <div class="wrap">
-    <a class="brand" href="{url('/')}"><img src="{url('/logo-annuaire-pro-luxembourg.png')}" alt="Annuaire Pro Luxembourg, annuaire des entreprises et des professionnels" width="265" height="52"></a>
-    {recherche_entete}
-    <a href="{url('/ajouter/')}" class="cta-top">{ico("plus")}<span>Référencer <span class="cta-long">mon entreprise</span></span></a>
-    <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-principal"><span></span><span></span><span></span></button>
-    <nav id="menu-principal">
-      <a href="{url('/')}" class="nav-acc">{ico("maison")}Accueil</a>
-      <a href="{url('/blog/')}" class="blog">{ico("blog")}Blog</a>
-      <a href="https://agence-r-p-visibility.eu/" rel="nofollow noopener" target="_blank" class="nav-boost">{ico("visi")}Booster mon business</a>
-      <form class="hinv" action="{url('/annuaire-inverse/')}" method="get" role="search">
-        <a class="hinv-lien" href="{url('/annuaire-inverse/')}">{ico("tel")}Qui m'a contacté ?</a>
-        <input id="hinv-n" name="n" aria-label="Numéro à chercher" type="tel" inputmode="tel" placeholder="Entrer un numéro" required>
-        <button type="submit" aria-label="Chercher ce numéro">→</button>
-      </form>
-    </nav>
-  </header>
-<script>(function(){{var b=document.querySelector('.burger'),h=document.querySelector('.top');if(!b)return;
-b.addEventListener('click',function(){{var o=h.classList.toggle('menu-ouvert');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu');}});}})();</script>
+{pages_simples.entete(ICI, chemin)}
 <main class="wrap">
 {corps}
 </main>
-{script_entete}<footer class="foot">
-  <div class="wrap">
-    <div class="foot-punch">
-      <p>Au Luxembourg, le bouche-à-oreille a maintenant <em>une adresse</em>.</p>
-      <a href="{url('/ajouter/')}">Référencer mon entreprise</a>
-    </div>
-    <div class="foot-cols">
-      <div><h2>L'annuaire</h2><ul>
-        <li><a href="{url('/visibilite/')}">Offres et tarifs</a></li>
-        <li><a href="{url('/contact/')}">Contact</a></li>
-        <li><a href="{url('/blog/')}">Blog</a></li>
-      </ul></div>
-      <div><h2><a class="foot-titre" href="{url('/categorie/')}">Catégories</a></h2><ul>{foot_cats}</ul></div>
-      <div><h2><a class="foot-titre" href="{url('/communes/')}">Localités</a></h2><ul>{foot_villes}</ul></div>
-      <div><h2>Agence R-P Visibility</h2><ul>
-        <li><a href="https://agence-r-p-visibility.eu/site-vitrine/" rel="nofollow noopener">Création de site vitrine</a></li>
-        <li><a href="https://agence-r-p-visibility.eu/landing-page/" rel="nofollow noopener">Création de landing page</a></li>
-      </ul></div>
-    </div>
-    <p class="foot-legal"><a href="{url('/mentions-legales/')}">Mentions légales</a> · <a href="{url('/confidentialite/')}">Confidentialité</a></p>
-    <p class="foot-promesse">Une erreur sur une fiche ? Écrivez-nous, un vrai humain vous répond (café inclus).</p>
-    <p class="foot-bar">© {date.today().year} {esc(SITE_NAME)} · Édité par <a href="{esc(CFG["legal"]["editeur_url"])}" rel="nofollow noopener">{esc(CFG["legal"]["editeur"])}</a> · <a class="foot-fb" href="https://www.facebook.com/AnnuaireProLuxembourg/" rel="me noopener" target="_blank"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>Suivez-nous sur Facebook</a></p>
-  </div>
-</footer>
-{SCRIPT_FOOT}
-<script>window.SW_URL = "{url('/sw.js')}";</script>
-<script src="{url('/pwa.js')}?v={ASSET_V}" defer></script>
+{pages_simples.pied(ICI)}
+{pages_simples.bas(ICI)}
 {pub_js}{box_fb}</body>
 </html>
 """
@@ -1285,7 +1168,7 @@ ANNONCES = charger_annonces()
 def _version_assets():
     import hashlib
     h = hashlib.md5()
-    for f in ("style.css", "recherche-commune.js", "search.js", "recherche-entete.js", "contact.js", "pwa.js", "box-facebook.js", "pub.js", "ouvert.js", "badge.js", "simple.css", "simple.js"):
+    for f in ("style.css", "recherche-commune.js", "search.js", "recherche-entete.js", "contact.js", "pwa.js", "box-facebook.js", "pub.js", "ouvert.js", "badge.js", "simple.css", "commun.css", "simple.js", "onest.woff2"):
         p = os.path.join(ROOT, "assets", f)
         if os.path.isfile(p):
             h.update(open(p, "rb").read())
@@ -1533,8 +1416,11 @@ def build():
     urls = ["/"]
 
     # CSS + recherche
-    shutil.copy(os.path.join(ROOT, "assets", "style.css"), os.path.join(OUT, "style.css"))
-    for f in ("simple.css", "simple.js", "onest.woff2", "skyline.svg"):  # accueil, inscription, tarifs
+    commun = open(os.path.join(ROOT, "assets", "commun.css"), encoding="utf-8").read()
+    for f in ("style.css", "simple.css"):  # menu et pied de page communs
+        with open(os.path.join(ROOT, "assets", f), encoding="utf-8") as src, open(os.path.join(OUT, f), "w", encoding="utf-8") as dst:
+            dst.write(src.read() + commun)
+    for f in ("simple.js", "onest.woff2", "skyline.svg"):  # accueil, inscription, tarifs
         shutil.copy(os.path.join(ROOT, "assets", f), os.path.join(OUT, f))
     shutil.copy(os.path.join(ROOT, "assets", "logo-annuaire-pro-luxembourg.png"), os.path.join(OUT, "logo-annuaire-pro-luxembourg.png"))
     # Les deux recherches partagent la même règle de correspondance (assets/recherche-commune.js).
@@ -1775,30 +1661,6 @@ def build():
         numeros = [re.sub(r"\D", "", e.get(k) or "") for k in ("telephone", "gsm")]
         if any(len(c) >= 8 and c in re.sub(r"\D", "", desc_brute) for c in numeros):
             raise SystemExit(f"Téléphone recopié dans la description : {e['nom']} (il s'affiche déjà via « Voir le numéro »)")
-        lignes = []
-        adr = ", ".join(x for x in [e.get("adresse"), f"{e.get('code_postal', '')} {e['ville']}".strip()] if x)
-        itin = ""
-        if e.get("adresse"):
-            q = urlquote(f"{adr}, Luxembourg")
-            itin = f' · <a href="https://www.google.com/maps/search/?api=1&query={q}" rel="nofollow noopener" target="_blank">Itinéraire</a>'
-        lignes.append(f"<dt>Adresse</dt><dd>{esc(adr)}{itin}</dd>")
-        if e.get("commune"):
-            lignes.append(f"<dt>Commune</dt><dd>{esc(e['commune'])}</dd>")
-        if e.get("fax"):
-            lignes.append(f"<dt>Fax</dt><dd>{esc(e['fax'])}</dd>")
-        if e.get("horaires"):
-            lignes.append(f"<dt>Horaires</dt><dd>{esc(e['horaires'])}</dd>")
-        if e.get("telephone"):
-            libelle_tel = "Téléphone fixe" if e.get("gsm") else "Téléphone"
-            lignes.append(f'<dt>{libelle_tel}</dt><dd>{bouton_contact("t", e["telephone"], e["nom"])}</dd>')
-        if e.get("gsm"):
-            lignes.append(f'<dt>GSM</dt><dd>{bouton_contact("g", e["gsm"], e["nom"])}</dd>')
-        if e.get("email"):
-            lignes.append(f'<dt>E-mail</dt><dd>{bouton_contact("m", e["email"], e["nom"])}</dd>')
-        if e.get("site"):
-            lignes.append(f'<dt>Site web</dt><dd><a href="{esc(e["site"])}" rel="{rel}" target="_blank">{esc(e["site"])}</a></dd>')
-        elif e.get("site_texte"):  # adresse affichée en simple texte, sans lien (domaine pas encore actif)
-            lignes.append(f'<dt>Site web</dt><dd>{esc(e["site_texte"])}</dd>')
         ld = {
             "@context": "https://schema.org", "@type": "LocalBusiness", "name": e["nom"],
             "address": {"@type": "PostalAddress", "streetAddress": e.get("adresse", ""),
@@ -1813,21 +1675,6 @@ def build():
                   "itemListElement": [{"@type": "ListItem", "position": i, "name": a["nom"], "url": f'{SITE_URL}/entreprise/{a["slug"]}/'}
                                       for i, a in enumerate(magasins_enseigne(e["page_enseigne"]), 1)]}
         extra = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'
-        if e.get("telephone") or e.get("gsm") or e.get("email"):
-            extra += f'\n<script src="{url("/contact.js")}?v={ASSET_V}" defer></script>'
-        ville_crumb = (f'<a href="{url("/ville/" + e["ville_slug"] + "/")}">{esc(e["ville"])}</a>'
-                       if e["ville_slug"] in PAGES_VILLE else esc(e["ville"]))
-        # Barre d'actions fixée en bas de l'écran sur mobile : Itinéraire (gauche) et Appeler (droite), chacun seulement s'il y a la donnée.
-        # Le numéro reste inversé puis encodé en base64 : contact.js compose le numéro au clic (jamais écrit en clair dans la page).
-        actions = []
-        if e.get("adresse"):
-            q_dir = urlquote(f"{adr}, Luxembourg")
-            actions.append(f'<a class="btn-act btn-itin" href="https://www.google.com/maps/dir/?api=1&destination={q_dir}" rel="nofollow noopener" target="_blank">{ICO_ITIN}<span>Itinéraire</span></a>')
-        numero_appel = e.get("telephone") or e.get("gsm")  # le fixe en priorité
-        if numero_appel:
-            code_tel = base64.b64encode(numero_appel[::-1].encode("utf-8")).decode()
-            actions.append(f'<button type="button" class="btn-act btn-appel reveal-appel" data-v="{code_tel}" aria-label="Appeler {esc(e["nom"])}">{ICO_TEL}<span>Appeler</span></button>')
-        barre_actions = (f'<nav class="actions-mobile" aria-label="Actions rapides">{"".join(actions)}</nav>' if actions else "")
         banniere = ""
         if e["premium"]:
             fichier = e.get("banniere")
@@ -1849,37 +1696,7 @@ def build():
                 src = url("/photos/" + ph["fichier"])
                 vignettes.append(f'<a href="{src}"><img src="{src}" alt="{esc(ph["alt"])}" width="700" height="400" loading="lazy"></a>')
             galerie = f'<div class="galerie">{"".join(vignettes)}</div>'
-        if (e["groupe"], e["metier"]) in PAGES_METIER:
-            retour = f'<a class="btn-retour" href="{url("/categorie/" + e["groupe"] + "/" + e["metier"] + "/")}">← Retour à la liste : {esc(e["metier_nom"])}</a>'
-        else:
-            retour = f'<a class="btn-retour" href="{url("/categorie/" + e["groupe"] + "/")}">← Retour à la liste : {esc(e["groupe_nom"])}</a>'
-        corps = f"""
-<p class="retour">{retour}</p>
-<p class="crumbs"><a href="{url('/')}">Accueil</a> › <a href="{url('/categorie/' + e['groupe'] + '/')}">{esc(e['groupe_nom'])}</a> › {metier_crumb(e)}{ville_crumb}</p>
-<div class="entete">{logo_html(e, "logo-box")}<div>
-<h1>{esc(e['nom'])}{' <span class="badge">Premium</span>' if e['premium'] else ''}</h1>
-<p class="meta">{esc(e['metier_nom'])} · {esc(e['ville'])}</p>
-{badge_ouvert(e)}
-</div></div>
-{banniere}
-<div class="fiche-bloc">
-<p>{description_html(e, rel)}</p>
-{galerie}
-<dl class="infos">{''.join(lignes)}</dl>
-{article_fiche(e)}{encart_completer(e)}
-{liens_sante(e)}{liens_utiles(e)}
-</div>
-{carte_fiche(e, adr)}
-{suggestions_fiche(e, par_metier)}
-{pub_fiche(e)}
-{barre_actions}
-"""
-        if True:  # nouvelle mise en page sur toutes les fiches (17 déc. 2026)
-            corps = corps_fiche_v2(e, rel, lignes, adr, retour, ville_crumb, banniere, galerie, par_metier, barre_actions)
-        ecrire(ch, page(e.get("titre_seo") or f"{e['nom']} – {e['metier_nom']} à {e['ville']}",
-                        e.get("desc_seo") or f"{e['nom']} : {e['metier_nom'].lower()} à {e['ville']}. Adresse, téléphone et site web.",
-                        ch, corps, extra_head=extra, noindex=not e["indexable"],
-                        classe_body="avec-actions" if actions else "", partage=partage_fiche(e)))
+        ecrire(ch, pages_simples.fiche(ICI, e, par_metier, rel, banniere, galerie, not e["indexable"], extra))
 
     # Page « Médecins » (fourre-tout de l'import) : remplacée par « Médecins généralistes » (24 déc. 2026)
     if ("sante", "medecin") not in PAGES_METIER:

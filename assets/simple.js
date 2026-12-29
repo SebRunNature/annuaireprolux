@@ -1,6 +1,6 @@
 /* Accueil, inscription et tarifs : menu, téléphone de l'accueil, formulaire d'inscription. */
 {
-const $=i=>document.getElementById(i),nav=document.querySelector('.nav'),mn=$('menu');
+const $=i=>document.getElementById(i),nav=document.querySelector('header.nav'),mn=$('menu');
 const ouvre=o=>{nav.classList.toggle('o',o);mn.setAttribute('aria-expanded',o);mn.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu')};
 mn.addEventListener('click',()=>ouvre(!nav.classList.contains('o')));
 nav.querySelector('nav').addEventListener('click',()=>ouvre(false));
