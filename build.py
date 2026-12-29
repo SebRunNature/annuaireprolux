@@ -698,7 +698,7 @@ def corps_inverse(nb):
 </ul>
 
 <h2>Professionnels : soyez reconnu quand vous appelez</h2>
-<p>Si votre numéro figure sur votre fiche, la personne qui a manqué votre appel peut vous retrouver ici. L'inscription est gratuite et chaque fiche est validée par un humain.</p>
+<p>Si votre numéro figure sur votre fiche, la personne qui a manqué votre appel peut vous retrouver ici. L'inscription est gratuite et chaque demande est relue par un humain avant publication.</p>
 <p><a class="btn" href="{url('/ajouter/')}">Référencer mon entreprise</a></p>
 
 <h2>Questions fréquentes</h2>
@@ -1084,9 +1084,9 @@ def intro_metier(g, m):
     if osm == n:
         t4 = "Les informations viennent d'OpenStreetMap et peuvent être incomplètes ou dépassées."
     elif osm == 0:
-        t4 = "Ces fiches viennent d'inscriptions faites sur le site."
+        t4 = "Ces fiches ont été rédigées par nous ou envoyées par les entreprises."
     else:
-        t4 = f"{osm} de ces fiches viennent d'OpenStreetMap, les autres d'inscriptions faites sur le site."
+        t4 = f"{osm} de ces fiches viennent d'OpenStreetMap, les autres ont été rédigées par nous ou envoyées par les entreprises."
     autres = [mm for mm in GROUPES[g]["metiers"] if mm != m and (g, mm) in PAGES_METIER][:3]
     voisins = _liste_fr([f'<a href="{url("/categorie/" + g + "/" + mm + "/")}">{esc(GROUPES[g]["metiers"][mm].lower())}</a>' for mm in autres])
     t5 = (f"Une information est fausse ou manquante ? Signalez-la à l'éditeur, ou {ajout} si vous exercez ce métier. "
@@ -1123,9 +1123,9 @@ def intro_ville(vs):
     if osm == n:
         t4 = "Les informations viennent d'OpenStreetMap et peuvent être incomplètes ou dépassées."
     elif osm == 0:
-        t4 = "Ces fiches viennent d'inscriptions faites sur le site."
+        t4 = "Ces fiches ont été rédigées par nous ou envoyées par les entreprises."
     else:
-        t4 = f"{osm} de ces fiches viennent d'OpenStreetMap, les autres d'inscriptions faites sur le site."
+        t4 = f"{osm} de ces fiches viennent d'OpenStreetMap, les autres ont été rédigées par nous ou envoyées par les entreprises."
     t5 = (f'Vous exercez à {nom} et votre entreprise manque ? <a href="{url("/ajouter/")}">Ajoutez-la gratuitement</a>. '
           f'Pour comparer avec d\'autres localités, consultez la <a href="{url("/communes/")}">liste des localités</a>.')
     return f'<p class="intro">{t1} {t2} {t3} {t4}</p><p class="intro">{t5}</p>'
@@ -1754,6 +1754,9 @@ def build():
                     ((0, 46, 96), (58, 34, 124), (150, 50, 108), (262, 40, 90), (352, 30, 132), (462, 54, 100), (560, 36, 118),
                      (640, 48, 94), (720, 32, 136), (850, 44, 104), (934, 30, 140), (1020, 56, 98), (1110, 38, 128)))
     lointain = f'<svg viewBox="0 0 1200 250" preserveAspectRatio="xMidYMax slice"><path d="{blocs}" fill="#fff" fill-opacity=".28"/></svg>'
+    # Chiffres comptés au build, jamais estimés
+    nb_fiches = f"{len(ENTREPRISES):,}".replace(",", "\u00a0")
+    nb_osm = f"{_part_osm(ENTREPRISES):,}".replace(",", "\u00a0")
     corps = f"""
 {bandeau_article}<section class="hero hero-plx">
 <div class="plx" aria-hidden="true">
@@ -1784,7 +1787,7 @@ def build():
 <section class="about">
   <h2>L'annuaire des entreprises et des professionnels au Luxembourg</h2>
   <p>{esc(SITE_NAME)} est un annuaire gratuit qui permet de trouver rapidement une entreprise, un artisan ou un prestataire de services au Luxembourg. Chaque fiche rassemble les informations utiles : adresse, numéro de téléphone, adresse e-mail et site web.</p>
-  <p>Chaque fiche est relue et validée par un humain. Oui, oui, il en reste, derrière un écran.</p>
+  <p>Sur {nb_fiches} fiches, {nb_osm} viennent d'<a href="https://www.openstreetmap.org/copyright" rel="nofollow noopener" target="_blank">OpenStreetMap</a>, une base de données ouverte : elles peuvent être incomplètes ou dépassées. Les autres ont été rédigées par nous ou envoyées par les entreprises. Chaque inscription reçue est relue par un humain avant publication (oui, oui, il en reste, derrière un écran). Une erreur sur une fiche ? Nous la corrigeons ou la supprimons <a href="{url('/contact/')}">sur simple demande</a>.</p>
   <p>Utilisez la barre de recherche ou parcourez les catégories : <a href="{url('/categorie/sante/')}">santé et bien-être</a>, <a href="{url('/categorie/batiment/')}">bâtiment et artisans</a> (plombiers, électriciens, chauffagistes), <a href="{url('/categorie/restauration/')}">restauration et hôtellerie</a>, <a href="{url('/categorie/droit-finance/')}">droit, comptabilité et finance</a> (avocats, comptables, fiduciaires), <a href="{url('/categorie/immobilier/')}">immobilier</a>, <a href="{url('/categorie/informatique-web/')}">informatique et web</a>, <a href="{url('/categorie/auto-transport/')}">auto et transport</a>, <a href="{url('/categorie/commerces/')}">commerces et magasins</a>, <a href="{url('/categorie/beaute-loisirs/')}">beauté, mode et loisirs</a>, <a href="{url('/categorie/services-entreprises/')}">services aux entreprises</a>, <a href="{url('/categorie/education/')}">éducation et enfance</a>, <a href="{url('/categorie/industrie/')}">industrie</a> et <a href="{url('/categorie/organismes-publics/')}">organismes publics</a>. Vous pouvez aussi filtrer par localité, ou ne garder que les entreprises qui ont un site web, un e-mail ou un téléphone.</p>
   <p>Un numéro inconnu vous a appelé ? Cherchez-le dans l'<a href="{url('/annuaire-inverse/')}">annuaire inversé des professionnels</a> : si l'entreprise est référencée, sa fiche s'affiche.</p>
   <p>Vous dirigez une entreprise au Luxembourg ? <a href="{url('/ajouter/')}">L'inscription est 100 % gratuite</a>. Pour gagner en visibilité auprès des clients du Luxembourg, de la France et de la Belgique, découvrez la <a href="{url('/visibilite/')}">fiche Premium et les articles sponsorisés</a>.</p>
@@ -2028,7 +2031,7 @@ def build():
     ) + '<optgroup label="Autre"><option value="Autre (précisé dans la description)">Autre (précisez dans la description)</option></optgroup>'
     corps = f"""
 <h1>Référencer mon entreprise</h1>
-<p>L'inscription est <strong>gratuite</strong>. Chaque fiche est vérifiée manuellement avant publication, pour garantir des informations fiables et un annuaire de qualité. La validation prend 48 h maximum. Avant de remplir la description, vous pouvez lire <a href="{url('/blog/decrire-son-entreprise-dans-un-annuaire-que-mettre/')}">comment bien décrire votre entreprise</a>.</p>
+<p>L'inscription est <strong>gratuite</strong>. Chaque demande est vérifiée manuellement avant publication. La validation prend 48 h maximum. Avant de remplir la description, vous pouvez lire <a href="{url('/blog/decrire-son-entreprise-dans-un-annuaire-que-mettre/')}">comment bien décrire votre entreprise</a>.</p>
 <div class="aj-grid">
 <div class="aj-form">
 <form action="{esc(FORM_ACTION)}" method="POST" class="form">
