@@ -1,52 +1,63 @@
-// Recherche côté navigateur sur search.json (aucun serveur nécessaire).
+// Recherche de l'accueil, dans le navigateur, sur search.json (aucun serveur nécessaire).
 (function () {
-  var q = document.getElementById("q");
-  var fw = document.getElementById("f-web");
-  var fm = document.getElementById("f-mail");
-  var ft = document.getElementById("f-tel");
-  var out = document.getElementById("results");
-  if (!q || !out) return;
-  var data = [];
+  var q = document.getElementById("q"), res = document.getElementById("res"), hero = document.querySelector(".hero");
+  if (!q || !res) return;
+  var attente = null, complet = false;
 
-  function message(texte) {
-    var li = document.createElement("li");
-    li.className = "card res-info";
-    li.textContent = texte;
-    return li.outerHTML;
+  function charger() {
+    if (!attente) attente = fetch(window.SITE_SEARCH).then(function (r) { return r.json(); })
+      .catch(function (e) { attente = null; throw e; });
+    return attente;
   }
 
-  function render() {
+  function fermer() { res.hidden = true; complet = false; res.classList.remove("complet"); hero.classList.remove("liste"); }
+
+  function element(balise, texte) { var x = document.createElement(balise); x.textContent = texte; return x; }
+
+  // 5 fiches pendant la frappe ; la liste (50 au plus) après « Chercher » ou « Voir tout ».
+  function afficher(tout) {
     var saisie = q.value.trim();
-    if (!saisie && !fw.checked && !fm.checked && !ft.checked) { out.innerHTML = ""; return; }
-    var res = RECHERCHE.chercher(data, saisie).filter(function (e) {
-      return !(fw.checked && !e.w) && !(fm.checked && !e.m) && !(ft.checked && !e.t);
+    if (saisie.length < 2) { fermer(); return; }
+    charger().then(function (data) {
+      if (q.value.trim() !== saisie) return;
+      var l = RECHERCHE.chercher(data, saisie), max = tout ? 50 : 5;
+      complet = tout;
+      res.replaceChildren();
+      res.appendChild(element("p", !l.length ? "Aucun résultat. Essayez avec moins de mots ou une localité voisine."
+        : l.length === 1 ? "1 résultat"
+        : l.length + " résultats" + (tout && l.length > max ? ", les 50 premiers sont affichés. Ajoutez un mot pour affiner." : "")));
+      l.slice(0, max).forEach(function (e) {
+        var a = document.createElement("a");
+        a.href = e.u;
+        a.appendChild(element("b", e.n));
+        a.appendChild(element("span", e.c.split(" · ").pop() + ", " + e.v));
+        res.appendChild(a);
+      });
+      if (!tout && l.length > max) {
+        var b = element("button", "Voir tous les résultats");
+        b.type = "button"; b.className = "tout";
+        b.addEventListener("click", function (ev) { ev.stopPropagation(); afficher(true); });
+        res.appendChild(b);
+      }
+      res.classList.toggle("complet", tout);
+      hero.classList.toggle("liste", tout);
+      res.hidden = false;
+      if (tout) q.form.scrollIntoView({ block: "start" });
+    }, function () {
+      res.replaceChildren(element("p", "La recherche ne répond pas. Vérifiez votre connexion, puis réessayez."));
+      res.hidden = false;
     });
-    if (!res.length) {
-      out.innerHTML = message("Aucun résultat. Essayez avec moins de mots ou une localité voisine.");
-      return;
-    }
-    var total = res.length > 50 ? message(res.length + " résultats, les 50 premiers sont affichés. Ajoutez un mot pour affiner.")
-      : message(res.length + (res.length > 1 ? " résultats" : " résultat"));
-    out.innerHTML = total + res.slice(0, 50).map(function (e) {
-      var li = document.createElement("li");
-      li.className = "card";
-      var h = document.createElement("h3");
-      var a = document.createElement("a");
-      a.href = e.u; a.textContent = e.n; h.appendChild(a);
-      var p = document.createElement("p");
-      p.className = "meta"; p.textContent = e.c + " · " + e.v;
-      li.appendChild(h); li.appendChild(p);
-      return li.outerHTML;
-    }).join("");
   }
 
-  fetch(window.SITE_SEARCH).then(function (r) { return r.json(); }).then(function (d) {
-    data = d;
-    var pre = new URLSearchParams(location.search).get("q");
-    if (pre) { q.value = pre; render(); }
-    // Pas de « change » sur le champ texte : il se déclenche quand on quitte le champ, donc au moment du clic
-    // sur un résultat, et redessiner la liste à cet instant fait perdre le clic.
-    q.addEventListener("input", render);
-    [fw, fm, ft].forEach(function (el) { el.addEventListener("change", render); });
+  q.addEventListener("focus", function () { charger().catch(function () {}); });
+  q.addEventListener("input", function () { afficher(false); });
+  q.form.addEventListener("submit", function (ev) { ev.preventDefault(); afficher(true); });
+  document.querySelectorAll(".essais button").forEach(function (b) {
+    b.addEventListener("click", function () { q.value = b.textContent; afficher(true); });
   });
+  document.addEventListener("click", function (ev) { if (!complet && !ev.target.closest(".cherche,.essais")) fermer(); });
+  document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") fermer(); });
+
+  var pre = new URLSearchParams(location.search).get("q"); // venu de la recherche de l'en-tête
+  if (pre) { q.value = pre; afficher(true); }
 })();

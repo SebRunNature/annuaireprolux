@@ -2,6 +2,14 @@
 
 Site : https://annuaireproluxembourg.eu (GitHub Pages, branche main, dossier /docs). Générateur : `python3 build.py` (lit data/*.json, écrit docs/). Ne jamais éditer docs/ à la main.
 
+## Site simplifié (30 déc. 2026, demande du user : « faire les choses simples »)
+- Accueil, /ajouter/, /visibilite/ et /blog/ sont dans `pages_simples.py`, avec leur propre style (`assets/simple.css`, `assets/simple.js`, police Onest en local, fond vert sombre #0b2a1f, accent abricot #ffb566), dans l'esprit du site de l'agence. Les autres pages (fiches, listes, articles) gardent `page()` et `style.css`. **Cette section remplace toute règle contraire plus bas** pour ces quatre pages.
+- Accueil : recherche, 13 catégories, 10 localités, inscription. Ne pas y remettre de publicité, de bandeau d'article, de « Nouveaux », de filtres ni de long texte. La recherche (`assets/search.js`) montre 5 fiches pendant la frappe, 50 après « Chercher » ; `/?q=…` ouvre la liste complète.
+- Inscription : 7 cases, puis « GSM ou horaires » replié. Mêmes noms de champs Formspree qu'avant, sauf `adresse`, qui contient aussi le code postal et la ville. Envoi direct, avec repli sur l'envoi classique. `?formule=premium` et `?fiche=<slug>` sont lus par `assets/simple.js`.
+- Tarifs : **deux offres seulement, gratuit et Premium** (choix du user) ; l'article de blog tient en une ligne, le pack agences dans les questions. Publicité et sponsors or, argent, bronze ne sont plus affichés (prix conservés dans data/config.json) ; la place libre de la colonne « Annonces » mène au formulaire de contact.
+- Blog : **une seule liste, sans choix de pays ni de thème** (choix du user). « France » ou « Belgique » n'est écrit que sur les articles concernés. Les anciennes pages /blog/<pays>/ et /blog/<pays>/<thème>/ renvoient vers /blog/, hors sitemap. Les adresses des articles ne changent pas ; `pays:` et `theme:` restent obligatoires dans l'en-tête des articles.
+- Ne pas écrire que chaque fiche est relue par un humain : seules les inscriptions reçues le sont, la plupart des fiches viennent d'OpenStreetMap.
+
 ## Décisions validées
 - 13 groupes de catégories (data/categories.json), métiers à l'intérieur. Ne pas en ajouter sans accord.
 - Groupe « Organismes publics » (`organismes-publics` / `organisme-public`, demandé le 13 déc. 2026) : administrations et établissements publics (CNS en premier). Un seul métier, sans détail ; textes propres dans `intro_groupe()` et `bas_groupe()`. Fiches saisies à la main (13 déc. 2026) : coordonnées du siège seulement, `index: true`, pas d'e-mail ni de téléphone devinés ; hôpitaux, université et Spuerkeess restent dans leur métier avec `categories_sup`. Exclus de « Nouveaux sur l'annuaire » (vitrine réservée aux entreprises).

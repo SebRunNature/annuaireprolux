@@ -15,10 +15,13 @@ import subprocess
 import os
 import re
 import shutil
+import sys
 import unicodedata
 from urllib.parse import quote as urlquote, urlparse
 from collections import defaultdict
 from datetime import date
+
+import pages_simples
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(ROOT, "docs")
@@ -199,16 +202,6 @@ ACTIVITES_REFUSEES = [
 def activites_refusees():
     """Liste (non exhaustive) des activités refusées, en une phrase : même texte partout sur le site."""
     return "; ".join(ACTIVITES_REFUSEES)
-
-
-def encart_conditions():
-    """Encart « Avant de vous inscrire » (page Référencer mon entreprise)."""
-    return ('<div class="aj-conditions" id="conditions"><h2>Avant de vous inscrire</h2>'
-            "<ul><li><strong>Entreprises établies au Luxembourg uniquement.</strong> Toute demande d'une entreprise d'un autre pays est supprimée.</li>"
-            "<li><strong>Activités refusées</strong> (liste non exhaustive) :<ul class=\"refus\">"
-            + "".join(f"<li>{x[0].upper() + x[1:]}</li>" for x in ACTIVITES_REFUSEES) + "</ul></li>"
-            "<li>Nous nous réservons le droit de refuser ou de supprimer toute fiche, sans préavis.</li></ul></div>")
-
 
 
 def rel_lien(href, rel, annonceur=None, rel_autres="noopener"):
@@ -621,8 +614,6 @@ def ico(nom):
 # Repli des apparitions au défilement de l'accueil pour les navigateurs sans animation-timeline (Safari, Firefox)
 # Ligne du copyright : apparaît 1 s après l'arrivée en bas de page (sans JS ou avec moins d'animations : visible tout de suite)
 SCRIPT_FOOT = """<script>(function(){var b=document.querySelector('.foot-bar');if(!b||!window.IntersectionObserver||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;b.classList.add('fb-att');var o=new IntersectionObserver(function(es){if(es[0].isIntersecting){b.classList.add('vu');o.disconnect();}},{threshold:.5});o.observe(b);})();</script>"""
-SCRIPT_SCROLL = """<script>(function(){if(!window.IntersectionObserver||(window.CSS&&CSS.supports&&CSS.supports('animation-timeline','view()'))||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vu');o.unobserve(e.target);}});},{rootMargin:'0px 0px -12% 0px'});document.querySelectorAll('.categories-picto,.nouveaux').forEach(function(s){var r=s.getBoundingClientRect();if(r.top<innerHeight*.88)return;s.classList.add('sd-io');o.observe(s);});})();</script>"""
-SCRIPT_PLX = """<script>(function(){var l=document.querySelectorAll('.plx-l');if(!l.length||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;var t=false;function m(){t=false;var y=window.scrollY||0;for(var i=0;i<l.length;i++){l[i].style.transform='translate3d(0,'+(y*l[i].getAttribute('data-vitesse')).toFixed(1)+'px,0)';}}window.addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(m);}},{passive:true});})();</script>"""
 
 
 
@@ -773,24 +764,6 @@ def encart_completer(e):
             'Compléter ma fiche</a></aside>')
 
 
-# Sur /ajouter/?fiche=… : mode « mise à jour », champs déjà connus préremplis.
-SCRIPT_COMPLETER = """<script>(function(){
-var slug = new URLSearchParams(location.search).get("fiche");
-var f = document.querySelector(".aj-form form");
-if (!slug || !f) return;
-var d = null;
-try { d = JSON.parse(sessionStorage.getItem("apl_fiche")); } catch (e) {}
-function cache(nom, valeur) {
-  var i = document.createElement("input"); i.type = "hidden"; i.name = nom; i.value = valeur; f.appendChild(i);
-}
-cache("fiche_a_completer", slug);
-cache("_subject", "Mise à jour de fiche : " + ((d && d.nom) || slug));
-document.querySelector("h1").textContent = "Compléter ma fiche";
-if (!d) return;
-["nom", "adresse", "ville", "categorie"].forEach(function (k) { if (d[k] && f.elements[k]) f.elements[k].value = d[k]; });
-})();</script>
-"""
-
 
 # ---------------------------------------------------------------- fiche, nouvelle mise en page (essai du 17 déc. 2026)
 # Croquis du user : 1 infos | 2 carte, 3 liens utiles, 4 suggestions (x3) | 5 « C'est votre entreprise ? », 6 publicité.
@@ -878,16 +851,33 @@ def ariane_ld(corps, chemin):
     return '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False).replace("</", "<\\/") + "</script>"
 
 
-def page(titre, description, chemin, corps, extra_head="", noindex=False, classe_body="", partage=None):
+def tete(titre, description, chemin, noindex=False, partage=None, feuille="/style.css"):
+    """Contenu commun de <head>, pour page() et pages_simples.page()."""
     canon = f"{SITE_URL}{chemin}"
     meta_partage = balises_partage(**{"titre": titre, "description": description, "canon": canon, **(partage or {})})
+    robots = '<meta name="robots" content="noindex,follow">' if noindex else ""
+    return f"""<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(titre)}</title>
+<meta name="description" content="{esc(description)}">
+<link rel="canonical" href="{esc(canon)}">
+{meta_partage}
+{robots}
+<link rel="icon" href="{url('/favicon.ico')}" sizes="any">
+<link rel="icon" href="{url('/favicon-192.png')}" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="{url('/apple-touch-icon.png')}">
+<link rel="manifest" href="{url('/manifest.webmanifest')}">
+<meta name="theme-color" content="#21724e">
+<link rel="stylesheet" href="{url(feuille)}?v={ASSET_V}">"""
+
+
+def page(titre, description, chemin, corps, extra_head="", noindex=False, classe_body="", partage=None):
     recherche_entete = "" if chemin == "/" else (
         f'<form class="hsearch" role="search" action="{url("/")}" method="get" autocomplete="off">'
         f'<input type="search" name="q" placeholder="Un métier, une ville…" aria-label="Rechercher une entreprise, un métier ou une ville">'
         f'<ul class="hs-list" hidden></ul></form>')
     script_entete = "" if chemin == "/" else (
         f'<script>window.SITE_SEARCH = "{url("/search.json")}";</script>\n<script src="{url("/recherche-entete.js")}?v={ASSET_V}" defer></script>\n')
-    robots = '<meta name="robots" content="noindex,follow">' if noindex else ""
     if not noindex:  # inutile sur une page que Google n'affiche pas
         extra_head = "\n".join(x for x in (extra_head, ariane_ld(corps, chemin)) if x)
     # Box « Aimer notre page Facebook » : partout sauf sur les pages où le visiteur doit agir (inscription, annonce, Premium, contact) et les pages techniques.
@@ -902,19 +892,7 @@ def page(titre, description, chemin, corps, extra_head="", noindex=False, classe
     return f"""<!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{esc(titre)}</title>
-<meta name="description" content="{esc(description)}">
-<link rel="canonical" href="{esc(canon)}">
-{meta_partage}
-{robots}
-<link rel="icon" href="{url('/favicon.ico')}" sizes="any">
-<link rel="icon" href="{url('/favicon-192.png')}" type="image/png" sizes="192x192">
-<link rel="apple-touch-icon" href="{url('/apple-touch-icon.png')}">
-<link rel="manifest" href="{url('/manifest.webmanifest')}">
-<meta name="theme-color" content="#21724e">
-<link rel="stylesheet" href="{url('/style.css')}?v={ASSET_V}">
+{tete(titre, description, chemin, noindex, partage)}
 {extra_head}
 </head>
 <body{(f' class="{classe_body}"' if classe_body else "")}>
@@ -922,7 +900,7 @@ def page(titre, description, chemin, corps, extra_head="", noindex=False, classe
   <div class="wrap">
     <a class="brand" href="{url('/')}"><img src="{url('/logo-annuaire-pro-luxembourg.png')}" alt="Annuaire Pro Luxembourg, annuaire des entreprises et des professionnels" width="265" height="52"></a>
     {recherche_entete}
-    <a href="{url('/visibilite/')}" class="cta-top">{ico("plus")}<span>Référencer <span class="cta-long">mon entreprise</span></span></a>
+    <a href="{url('/ajouter/')}" class="cta-top">{ico("plus")}<span>Référencer <span class="cta-long">mon entreprise</span></span></a>
     <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-principal"><span></span><span></span><span></span></button>
     <nav id="menu-principal">
       <a href="{url('/')}" class="nav-acc">{ico("maison")}Accueil</a>
@@ -948,8 +926,7 @@ b.addEventListener('click',function(){{var o=h.classList.toggle('menu-ouvert');b
     </div>
     <div class="foot-cols">
       <div><h2>L'annuaire</h2><ul>
-        <li><a href="{url('/visibilite/')}#publicite">Ajouter mon annonce</a></li>
-        <li><a href="{url('/visibilite/')}">Boostez votre visibilité</a></li>
+        <li><a href="{url('/visibilite/')}">Offres et tarifs</a></li>
         <li><a href="{url('/contact/')}">Contact</a></li>
         <li><a href="{url('/blog/')}">Blog</a></li>
       </ul></div>
@@ -1308,7 +1285,7 @@ ANNONCES = charger_annonces()
 def _version_assets():
     import hashlib
     h = hashlib.md5()
-    for f in ("style.css", "recherche-commune.js", "search.js", "recherche-entete.js", "contact.js", "pwa.js", "box-facebook.js", "pub.js", "ouvert.js", "badge.js"):
+    for f in ("style.css", "recherche-commune.js", "search.js", "recherche-entete.js", "contact.js", "pwa.js", "box-facebook.js", "pub.js", "ouvert.js", "badge.js", "simple.css", "simple.js"):
         p = os.path.join(ROOT, "assets", f)
         if os.path.isfile(p):
             h.update(open(p, "rb").read())
@@ -1350,7 +1327,7 @@ def annonces_html(items=None, bandeau=False):
                       f'{lignes}<a class="u" href="{esc(a["url"])}" rel="sponsored noopener" target="_blank">{esc(site)}</a></div>')
         else:
             blocs += (f'<div class="annonce libre-place"><p class="libre">Cet emplacement est disponible pour votre entreprise.</p>'
-                      f'<a class="plus-place" href="{url("/visibilite/")}#publicite">Affichez votre annonce ici »</a></div>')
+                      f'<a class="plus-place" href="{url("/contact/")}?offre=Annonce%20colonne%20de%20droite">Affichez votre annonce ici »</a></div>')
     classe = "annonces annonces-bandeau" if bandeau else "annonces"
     return (f'<aside class="{classe}" aria-label="Annonces sponsorisées"><h2>Annonces</h2><p class="spons">Contenus sponsorisés</p>'
             f'<div class="places">{blocs}</div></aside>')
@@ -1546,6 +1523,9 @@ def ecrire(chemin, contenu):
 
 
 # ---------------------------------------------------------------- pages
+ICI = sys.modules[__name__]  # donné à pages_simples.py
+
+
 def build():
     if os.path.isdir(OUT):
         shutil.rmtree(OUT)
@@ -1554,7 +1534,8 @@ def build():
 
     # CSS + recherche
     shutil.copy(os.path.join(ROOT, "assets", "style.css"), os.path.join(OUT, "style.css"))
-    shutil.copy(os.path.join(ROOT, "assets", "hero-pont-adolphe.webp"), os.path.join(OUT, "hero-pont-adolphe.webp"))
+    for f in ("simple.css", "simple.js", "onest.woff2", "skyline.svg"):  # accueil, inscription, tarifs
+        shutil.copy(os.path.join(ROOT, "assets", f), os.path.join(OUT, f))
     shutil.copy(os.path.join(ROOT, "assets", "logo-annuaire-pro-luxembourg.png"), os.path.join(OUT, "logo-annuaire-pro-luxembourg.png"))
     # Les deux recherches partagent la même règle de correspondance (assets/recherche-commune.js).
     commune = open(os.path.join(ROOT, "assets", "recherche-commune.js"), encoding="utf-8").read()
@@ -1642,20 +1623,19 @@ def build():
             return f'<li><a href="{url("/ville/" + v + "/")}">{esc(VILLES[v])}</a>{nb}</li>'
         return f"<li>{esc(VILLES[v])}{nb}</li>"
 
-    def carte_blog(a, avec_pays=False):
+    def carte_blog(a):
         th = THEME_PAR_SLUG[a["theme_slug"]]
         pays = PAYS_PAR_SLUG[a["pays_slug"]]
         vign = ""
         if a.get("image"):
             vign = f'<a class="vign" href="{url(a["_ch"])}" tabindex="-1" aria-hidden="true"><img src="{url("/blog-img/" + a["image"])}" alt="" width="240" height="126" loading="lazy"></a>'
-        etiq = (f'<a href="{url("/blog/" + pays["slug"] + "/")}">{esc(pays["nom"])}</a> · ' if avec_pays else "")
-        return (f'<li class="card carte-blog">{vign}<div><p class="th">{etiq}<a href="{url("/blog/" + pays["slug"] + "/" + th["slug"] + "/")}">{esc(th["nom"])}</a>'
+        return (f'<li class="card carte-blog">{vign}<div><p class="th">{esc(th["nom"])}{"" if a["pays_slug"] == "luxembourg" else " · " + esc(pays["nom"])}'
                 + (' <span class="badge">Sponsorisé</span>' if a["sponsorise"] else "")
                 + f'</p><h3><a href="{url(a["_ch"])}">{esc(a["titre"])}</a></h3><p>{esc(a["resume"])}</p>'
                 + (f'<p class="meta">Par {esc(a["_auteur_txt"])}</p>' if a["_auteur_txt"] else "") + '</div></li>')
 
-    def liste_cartes(arts, avec_pays=False):
-        return ('<ul class="list">' + "".join(carte_blog(a, avec_pays) for a in arts) + "</ul>") if arts else "<p>Les premiers articles arrivent bientôt.</p>"
+    def liste_cartes(arts):
+        return ('<ul class="list">' + "".join(carte_blog(a) for a in arts) + "</ul>") if arts else "<p>Les premiers articles arrivent bientôt.</p>"
 
     def articles_proches(a, n=3):
         """Encart « À lire aussi » : d'abord les articles choisis à la main (`articles_lies:`), puis même pays + même thème,
@@ -1677,49 +1657,7 @@ def build():
                     choix.append(x)
         return choix[:n]
 
-    # Accueil
-    # Bandeau article : un article publié tiré au sort à chaque visite (le premier sans JavaScript)
-    arts_bandeau = [{"t": a["titre"], "u": url(a["_ch"]), "i": url("/blog-img/" + a["image"]), "s": bool(a["sponsorise"])}
-                    for a in ARTICLES if a.get("image")]
-    bandeau_article = ""
-    if arts_bandeau:
-        p0 = arts_bandeau[0]
-        donnees = json.dumps(arts_bandeau, ensure_ascii=False).replace("<", "\\u003c")
-        bandeau_article = (
-            f'<aside class="bandeau-art" aria-label="Un article du blog"><img id="ba-img" src="{esc(p0["i"])}" alt="" width="120" height="63">'
-            f'<p><span id="ba-etq">{"Article sponsorisé" if p0["s"] else "À lire sur le blog"}</span><strong id="ba-titre">{esc(p0["t"])}</strong></p>'
-            f'<a id="ba-lien" href="{esc(p0["u"])}">Lire l\'article</a></aside>\n'
-            f'<script>(function(){{var l={donnees},d=-1;try{{d=+localStorage.getItem("ba")}}catch(e){{}}'
-            'var n=Math.floor(Math.random()*l.length);if(n===d)n=(n+1)%l.length;try{localStorage.setItem("ba",n)}catch(e){}'
-            'var a=l[n],g=function(i){return document.getElementById(i)};g("ba-img").src=a.i;g("ba-titre").textContent=a.t;'
-            'g("ba-etq").textContent=a.s?"Article sponsorisé":"À lire sur le blog";g("ba-lien").href=a.u;})();</script>\n')
-    # Nouveaux sur l'annuaire : fiches avec `ajout` (AAAA-MM-JJ), les plus récentes d'abord, une localité différente tant que possible
-    # les organismes publics ne sont pas mis en avant ici : la vitrine est réservée aux entreprises
-    recents = sorted((e for e in ENTREPRISES if e.get("ajout") and e["groupe"] != "organismes-publics"),
-                     key=lambda e: e["ajout"], reverse=True)
-    choix, villes_vues = [], set()
-    for e in recents:
-        if e["ville"] not in villes_vues:
-            choix.append(e)
-            villes_vues.add(e["ville"])
-    choix = (choix + [e for e in recents if e not in choix])[:3]
-
-    def carte_nouveau(e):
-        # `vignette` : dessin SVG propre à la société (assets/vignettes/) ; sinon pictogramme de sa catégorie
-        if e.get("vignette"):
-            with open(os.path.join(ROOT, "assets", "vignettes", e["vignette"]), encoding="utf-8") as f:
-                dessin = f.read().strip()
-        else:
-            dessin = ('<svg viewBox="-24 -6 72 36" fill="none" stroke="#12372a" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">'
-                      f'<circle cx="12" cy="12" r="15" fill="#fff" stroke="none"/>{ICONES_GROUPES.get(e["groupe"], "")}</svg>')
-        texte = re.split(r"(?<=\.)\s", (e.get("description") or "").strip())[0]
-        return (f'<li><a href="{url("/entreprise/" + e["slug"] + "/")}"><span class="vig" aria-hidden="true">{dessin}</span>'
-                f'<span class="corps"><span class="met">{esc(GROUPES[e["groupe"]]["metiers"][e["metier"]])} · {esc(e["ville"])}</span>'
-                f'<strong>{esc(e["nom"])}</strong>' + (f'<span class="txt">{esc(texte)}</span>' if texte else "")
-                + '<span class="voir">Voir la fiche →</span></span></a></li>')
-
-    bloc_nouveaux = ("<section class=\"nouveaux\"><h2>Nouveaux sur l'annuaire</h2><ul>"
-                     + "".join(carte_nouveau(e) for e in choix) + "</ul></section>\n") if choix else ""
+    # Accueil : voir pages_simples.py
     # Qui m'a appelé ? Les numéros ne sont pas écrits en clair : le fichier ne contient que leurs empreintes SHA-256
     appels = {}
     for e in ENTREPRISES:
@@ -1737,66 +1675,7 @@ def build():
     ecrire("/annuaire-inverse/", page("Annuaire inversé Luxembourg : qui m'a appelé ?",
                                       "Retrouvez le professionnel derrière un numéro luxembourgeois (+352). Recherche inversée gratuite, sans compte, avec les limites expliquées clairement.",
                                       "/annuaire-inverse/", corps_inverse(len(appels))))
-    pictos = "".join(
-        f'<li style="--i:{i}"><a href="{url("/categorie/" + g + "/")}"><span class="ico"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONES_GROUPES.get(g, "")}</svg></span>'
-        f'<span class="lab">{esc(GROUPES[g]["nom"])}</span></a></li>'
-        # six catégories parmi les plus recherchées (choix éditorial) ; les 12 sont liées dans le texte « à propos »
-        for i, g in enumerate(("restauration", "sante", "batiment", "auto-transport", "beaute-loisirs", "immobilier"))
-    )
-    autres_cats = "".join(f'<li><a href="{url("/categorie/" + g + "/")}">{esc(GROUPES[g]["nom"])}</a></li>'
-                          for g in ("commerces", "droit-finance", "informatique-web", "services-entreprises", "education", "industrie", "organismes-publics") if PAR_GROUPE.get(g))
-    top_villes = sorted(PAR_VILLE, key=lambda v: (-len(PAR_VILLE[v]), VILLES[v]))[:10]
-    par_ville = "".join(lien_ville(v, False) for v in sorted(top_villes, key=lambda v: VILLES[v]))
-    with open(os.path.join(ROOT, "assets", "skyline.svg"), encoding="utf-8") as f:
-        skyline = f.read()
-    # Arrière-plan lointain de la skyline : silhouettes pâles qui défilent moins vite que le premier plan
-    blocs = "".join(f"M{x} 250V{250 - h}h{w * .5:.0f}l{w * .5:.0f} 8V250z" for x, w, h in
-                    ((0, 46, 96), (58, 34, 124), (150, 50, 108), (262, 40, 90), (352, 30, 132), (462, 54, 100), (560, 36, 118),
-                     (640, 48, 94), (720, 32, 136), (850, 44, 104), (934, 30, 140), (1020, 56, 98), (1110, 38, 128)))
-    lointain = f'<svg viewBox="0 0 1200 250" preserveAspectRatio="xMidYMax slice"><path d="{blocs}" fill="#fff" fill-opacity=".28"/></svg>'
-    corps = f"""
-{bandeau_article}<section class="hero hero-plx">
-<div class="plx" aria-hidden="true">
-  <div class="plx-l plx-photo" data-vitesse="0.30"></div>
-  <div class="plx-l" data-vitesse="0.05">{lointain}</div>
-  <div class="plx-l" data-vitesse="0.14">{skyline}</div>
-</div>
-  <h1>Trouvez le <mark>bon pro</mark> au Luxembourg</h1>
-  <div class="searchbox">
-    <span class="fleche" aria-hidden="true"><span class="fl-txt">Un métier,<br>une ville…</span><svg viewBox="0 0 150 110" width="150" height="110" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M92 6C128 18 144 48 124 76C108 98 68 100 22 88"/><path d="M44 72C36 78 28 84 20 88C30 92 38 98 44 106"/></svg></span>
-    <svg class="loupe" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-    <input id="q" type="search" placeholder="Métier, nom ou ville…" aria-label="Rechercher une entreprise, un métier ou une ville" autocomplete="off">
-  </div>
-  <div class="filters">
-    <label><input id="f-web" type="checkbox"> Avec site web</label>
-    <label><input id="f-mail" type="checkbox"> Avec e-mail</label>
-    <label><input id="f-tel" type="checkbox"> Avec téléphone</label>
-  </div>
-  <ul id="results" class="list"></ul>
-  <p class="inscrire">Votre entreprise n'y est pas ? <a href="{url('/ajouter/')}">Inscription gratuite</a>.</p>
-</section>
-<section class="categories-picto" aria-label="Catégories"><ul class="picto-grid">{pictos}</ul></section>
-<div class="pub-maison"></div>
-{bloc_nouveaux}<section class="parcourir parcourir-2">
-  <div class="boite"><h2>Parcourir par catégorie</h2><ul class="villes-ligne">{autres_cats}</ul><p><a class="btn-toutes" href="{url('/categorie/')}">Toutes les catégories →</a></p></div>
-  <div class="boite"><h2>Parcourir par localité</h2><ul class="villes-ligne">{par_ville}</ul><p><a class="btn-toutes" href="{url('/communes/')}">Toutes les localités →</a></p></div>
-</section>
-<section class="about">
-  <h2>L'annuaire des entreprises et des professionnels au Luxembourg</h2>
-  <p>{esc(SITE_NAME)} est un annuaire gratuit qui permet de trouver rapidement une entreprise, un artisan ou un prestataire de services au Luxembourg. Chaque fiche rassemble les informations utiles : adresse, numéro de téléphone, adresse e-mail et site web.</p>
-  <p>Chaque fiche est relue et validée par un humain. Oui, oui, il en reste, derrière un écran.</p>
-  <p>Utilisez la barre de recherche ou parcourez les catégories : <a href="{url('/categorie/sante/')}">santé et bien-être</a>, <a href="{url('/categorie/batiment/')}">bâtiment et artisans</a> (plombiers, électriciens, chauffagistes), <a href="{url('/categorie/restauration/')}">restauration et hôtellerie</a>, <a href="{url('/categorie/droit-finance/')}">droit, comptabilité et finance</a> (avocats, comptables, fiduciaires), <a href="{url('/categorie/immobilier/')}">immobilier</a>, <a href="{url('/categorie/informatique-web/')}">informatique et web</a>, <a href="{url('/categorie/auto-transport/')}">auto et transport</a>, <a href="{url('/categorie/commerces/')}">commerces et magasins</a>, <a href="{url('/categorie/beaute-loisirs/')}">beauté, mode et loisirs</a>, <a href="{url('/categorie/services-entreprises/')}">services aux entreprises</a>, <a href="{url('/categorie/education/')}">éducation et enfance</a>, <a href="{url('/categorie/industrie/')}">industrie</a> et <a href="{url('/categorie/organismes-publics/')}">organismes publics</a>. Vous pouvez aussi filtrer par localité, ou ne garder que les entreprises qui ont un site web, un e-mail ou un téléphone.</p>
-  <p>Un numéro inconnu vous a appelé ? Cherchez-le dans l'<a href="{url('/annuaire-inverse/')}">annuaire inversé des professionnels</a> : si l'entreprise est référencée, sa fiche s'affiche.</p>
-  <p>Vous dirigez une entreprise au Luxembourg ? <a href="{url('/ajouter/')}">L'inscription est 100 % gratuite</a>. Pour gagner en visibilité auprès des clients du Luxembourg, de la France et de la Belgique, découvrez la <a href="{url('/visibilite/')}">fiche Premium et les articles sponsorisés</a>.</p>
-</section>
-<script>window.SITE_SEARCH = "{url('/search.json')}";</script>
-<script src="{url('/search.js')}?v={ASSET_V}" defer></script>
-{SCRIPT_PLX}
-{SCRIPT_SCROLL}
-"""
-    ecrire("/", page(f"{SITE_NAME} – L'annuaire des professionnels au Luxembourg",
-                     "Trouvez une entreprise au Luxembourg par métier ou par localité : coordonnées, site web et e-mail.",
-                     "/", corps))
+    ecrire("/", pages_simples.accueil(ICI))
 
     # Page « Toutes les catégories » (liste simple, comme /communes/)
     items_cat = ""
@@ -2026,111 +1905,8 @@ def build():
         + "</optgroup>"
         for info in GROUPES.values()
     ) + '<optgroup label="Autre"><option value="Autre (précisé dans la description)">Autre (précisez dans la description)</option></optgroup>'
-    corps = f"""
-<h1>Référencer mon entreprise</h1>
-<p>L'inscription est <strong>gratuite</strong>. Chaque fiche est vérifiée manuellement avant publication, pour garantir des informations fiables et un annuaire de qualité. La validation prend 48 h maximum. Avant de remplir la description, vous pouvez lire <a href="{url('/blog/decrire-son-entreprise-dans-un-annuaire-que-mettre/')}">comment bien décrire votre entreprise</a>.</p>
-<div class="aj-grid">
-<div class="aj-form">
-<form action="{esc(FORM_ACTION)}" method="POST" class="form">
-  <fieldset class="formules">
-    <legend>Choisissez votre fiche</legend>
-    <label class="formule"><input type="radio" name="formule" value="Gratuite" checked>
-      <strong>Gratuite</strong> <span class="prix">0 €</span>
-      <span class="det">Fiche vérifiée à la main. Plus elle est détaillée, mieux elle est placée dans les listes, après les fiches Premium.</span></label>
-    <label class="formule premium-choix"><input type="radio" name="formule" value="Premium">
-      <strong>Premium</strong> <span class="prix">{esc(CFG["offres"][0]["prix"])}, une seule fois</span>
-      <span class="det">Traitée en priorité, en tête des listes de votre catégorie et de votre localité avec le badge Premium. Votre logo, une bannière à vos couleurs et jusqu'à 4 images. Une description étendue de 100 à 115 mots avec 2 liens vers votre site, sur les intitulés de votre choix (liens balisés « sponsored »). Aucun concurrent suggéré sous votre fiche. <a href="{url('/visibilite/')}#fiche">Tout le détail</a></span></label>
-  </fieldset>
-  <label>Nom de l'entreprise <input name="nom" required></label>
-  <label>Catégorie <select name="categorie" required>{options_cat}</select></label>
-  <label>Adresse <input name="adresse" required></label>
-  <label>Code postal et ville <input name="ville" required></label>
-  <label>Téléphone fixe <input name="telephone" type="tel"></label>
-  <label>GSM <input name="gsm" type="tel"></label>
-  <label>E-mail <input name="email" type="email" required></label>
-  <label>Site web <input name="site" type="url" placeholder="https://"></label>
-  <label>Horaires <span class="aide">(facultatif)</span> <input name="horaires" placeholder="Exemple : lundi au vendredi, 8 h à 18 h"></label>
-  <label>Description <span class="aide">(2 phrases ; 100 à 115 mots en Premium)</span> <textarea name="description" rows="4"></textarea></label>
-  <div class="champs-premium">
-    <h2>Votre fiche Premium</h2>
-    <label>Couleur de votre marque (facultatif) <input name="couleur" placeholder="Exemple : bleu foncé ou #1d3a8a"></label>
-    <label>Phrase pour la bannière (facultatif) <input name="phrase_banniere" maxlength="60"></label>
-    <label>Intitulé du lien n° 1 <span class="aide">(par exemple « plombier à Esch-sur-Alzette »)</span> <input name="ancre_1" maxlength="60"></label>
-    <label>Intitulé du lien n° 2 <input name="ancre_2" maxlength="60"></label>
-    <p class="aide">Vos deux intitulés seront placés dans votre description, chacun avec un lien vers votre site. Comme Google le demande pour les liens payants, ils sont balisés « sponsored ». Court et descriptif : nous pouvons refuser un intitulé trompeur ou fait uniquement de mots-clés.</p>
-    <fieldset class="images-choix">
-      <legend>Logo et images</legend>
-      <label><input type="radio" name="images" value="J'envoie mon logo et mes images"> J'envoie mon logo et mes images (4 maximum)</label>
-      <label><input type="radio" name="images" value="Faites-le pour moi"> Faites-le pour moi : 4 captures de mon site et la bannière</label>
-    </fieldset>
-    <p class="aide">Vos fichiers sont à envoyer à {esc(CFG["legal"]["contact"])}. Aucun paiement en ligne : après vérification de votre demande, nous vous indiquons comment régler (Wero, Bitcoin ou USDC).</p>
-  </div>
-  <button type="submit">Envoyer</button>
-</form>
-</div>
-<aside class="aj-fun">
-  {encart_conditions()}
-  <div class="aj-svg"><svg viewBox="0 0 680 380" role="img" aria-labelledby="aj-t aj-d"><title id="aj-t">Deux boutiques côte à côte</title><desc id="aj-d">À gauche, une boutique grise au visage perplexe, avec un point d'interrogation. À droite, une boutique verte souriante, présente dans l'annuaire, avec une épingle de localisation et des pots de fleurs.</desc>
-<rect x="14" y="330" width="652" height="6" rx="3" fill="#cfd8d3"/>
-<rect x="52" y="150" width="260" height="180" rx="14" fill="#f1f1ef" stroke="#7c817e" stroke-width="3"/>
-<rect x="40" y="126" width="284" height="30" rx="10" fill="#7c817e"/>
-<rect x="87" y="76" width="190" height="40" rx="12" fill="#e3e4e2" stroke="#7c817e" stroke-width="2"/>
-<text x="182.0" y="103" text-anchor="middle" font-size="21" font-weight="600" fill="#5b605d">Votre entreprise</text>
-<line x1="122" y1="116" x2="122" y2="128" stroke="#7c817e" stroke-width="3"/><line x1="242" y1="116" x2="242" y2="128" stroke="#7c817e" stroke-width="3"/>
-<path d="M52.0 156 h43.3 v26 a21.7 21.7 0 0 1 -43.3 0 z" fill="#c9ccca" stroke="#7c817e" stroke-width="2"/>
-<path d="M95.3 156 h43.3 v26 a21.7 21.7 0 0 1 -43.3 0 z" fill="#ffffff" stroke="#7c817e" stroke-width="2"/>
-<path d="M138.7 156 h43.3 v26 a21.7 21.7 0 0 1 -43.3 0 z" fill="#c9ccca" stroke="#7c817e" stroke-width="2"/>
-<path d="M182.0 156 h43.3 v26 a21.7 21.7 0 0 1 -43.3 0 z" fill="#ffffff" stroke="#7c817e" stroke-width="2"/>
-<path d="M225.3 156 h43.3 v26 a21.7 21.7 0 0 1 -43.3 0 z" fill="#c9ccca" stroke="#7c817e" stroke-width="2"/>
-<path d="M268.7 156 h43.3 v26 a21.7 21.7 0 0 1 -43.3 0 z" fill="#ffffff" stroke="#7c817e" stroke-width="2"/>
-<circle cx="130" cy="244" r="30" fill="#fff" stroke="#7c817e" stroke-width="3"/>
-<circle cx="122" cy="248" r="9" fill="#5b605d"/>
-<circle cx="234" cy="244" r="30" fill="#fff" stroke="#7c817e" stroke-width="3"/>
-<circle cx="226" cy="248" r="9" fill="#5b605d"/>
-<path d="M104 206 L148 214" stroke="#5b605d" stroke-width="4" stroke-linecap="round"/><path d="M260 206 L216 214" stroke="#5b605d" stroke-width="4" stroke-linecap="round"/>
-<path d="M152.0 300 q10 -10 20 0 t20 0 t20 0" fill="none" stroke="#5b605d" stroke-width="4" stroke-linecap="round"/>
-<text x="276" y="226" font-size="34" font-weight="600" fill="#7c817e">?</text>
-<rect x="82" y="326" width="200" height="8" rx="4" fill="#c9ccca"/>
-<rect x="376" y="150" width="260" height="180" rx="14" fill="#eef6f1" stroke="#21724e" stroke-width="3"/>
-<rect x="364" y="126" width="284" height="30" rx="10" fill="#21724e"/>
-<rect x="411" y="76" width="190" height="40" rx="12" fill="#f2a65a" stroke="#21724e" stroke-width="2"/>
-<text x="506.0" y="103" text-anchor="middle" font-size="21" font-weight="600" fill="#12372a">Le concurrent</text>
-<line x1="446" y1="116" x2="446" y2="128" stroke="#21724e" stroke-width="3"/><line x1="566" y1="116" x2="566" y2="128" stroke="#21724e" stroke-width="3"/>
-<path d="M376.0 156 h43.3 v26 a21.7 21.7 0 0 1 -43.3 0 z" fill="#21724e" stroke="#21724e" stroke-width="2"/>
-<path d="M419.3 156 h43.3 v26 a21.7 21.7 0 0 1 -43.3 0 z" fill="#ffffff" stroke="#21724e" stroke-width="2"/>
-<path d="M462.7 156 h43.3 v26 a21.7 21.7 0 0 1 -43.3 0 z" fill="#21724e" stroke="#21724e" stroke-width="2"/>
-<path d="M506.0 156 h43.3 v26 a21.7 21.7 0 0 1 -43.3 0 z" fill="#ffffff" stroke="#21724e" stroke-width="2"/>
-<path d="M549.3 156 h43.3 v26 a21.7 21.7 0 0 1 -43.3 0 z" fill="#21724e" stroke="#21724e" stroke-width="2"/>
-<path d="M592.7 156 h43.3 v26 a21.7 21.7 0 0 1 -43.3 0 z" fill="#ffffff" stroke="#21724e" stroke-width="2"/>
-<circle cx="454" cy="244" r="30" fill="#fff" stroke="#21724e" stroke-width="3"/>
-<circle cx="454" cy="244" r="11" fill="#12372a"/><circle cx="458" cy="240" r="3.5" fill="#fff"/>
-<circle cx="558" cy="244" r="30" fill="#fff" stroke="#21724e" stroke-width="3"/>
-<circle cx="558" cy="244" r="11" fill="#12372a"/><circle cx="562" cy="240" r="3.5" fill="#fff"/>
-<path d="M464.0 288 Q506.0 322 548.0 288" fill="none" stroke="#12372a" stroke-width="5" stroke-linecap="round"/>
-<circle cx="406" cy="276" r="9" fill="#f2a65a" opacity=".55"/><circle cx="606" cy="276" r="9" fill="#f2a65a" opacity=".55"/>
-<rect x="406" y="326" width="200" height="8" rx="4" fill="#7fb99d"/>
-<rect x="354" y="302" width="18" height="28" rx="4" fill="#d98a4a"/><path d="M363 302 q-14 -20 -4 -34 q10 12 4 34 q14 -22 4 -36 q-6 14 -4 36" fill="#21724e" stroke="#21724e" stroke-width="2" stroke-linejoin="round"/>
-<rect x="640" y="302" width="18" height="28" rx="4" fill="#d98a4a"/><path d="M649 302 q-14 -20 -4 -34 q10 12 4 34 q14 -22 4 -36 q-6 14 -4 36" fill="#21724e" stroke="#21724e" stroke-width="2" stroke-linejoin="round"/>
-<g transform="translate(636 10)"><path d="M0 8 C-18 8 -30 22 -30 38 C-30 58 0 84 0 84 C0 84 30 58 30 38 C30 22 18 8 0 8 Z" fill="#21724e"/><circle cx="0" cy="36" r="10" fill="#fff"/></g>
-<rect x="318" y="230" width="52" height="26" rx="13" fill="#fff" stroke="#21724e" stroke-width="1.5"/>
-<text x="344" y="248" text-anchor="middle" font-size="16" fill="#12372a">chut…</text>
-<text x="182" y="364" text-anchor="middle" font-size="18" fill="#5b605d">Pas encore</text>
-<text x="506" y="364" text-anchor="middle" font-size="18" fill="#5b605d">Dans l'annuaire</text>
-</svg></div>
-  <p class="aj-cit">« Votre concurrent est déjà dans l'annuaire. Il ne dira rien, mais il sourit. »</p>
-  <ol class="aj-etapes">
-    <li><strong>Vous remplissez le formulaire</strong> (2 minutes).</li>
-    <li><strong>Nous vérifions votre fiche.</strong></li>
-    <li><strong>Votre entreprise est en ligne.</strong></li>
-  </ol>
-</aside>
-</div>
-"""
-    corps += """<script>if(/[?&]formule=premium/i.test(location.search)){var r=document.querySelector('input[name=formule][value=Premium]');if(r){r.checked=true;}}</script>"""
     urls.append("/ajouter/")
-    ecrire("/ajouter/", page(f"Référencer mon entreprise – {SITE_NAME}",
-                             "Inscrivez gratuitement votre entreprise dans l'annuaire des professionnels au Luxembourg.",
-                             "/ajouter/", corps + SCRIPT_COMPLETER))
+    ecrire("/ajouter/", pages_simples.ajouter(ICI, options_cat))
 
     # Contact (page fun, formulaire Formspree ; ?sujet=article présélectionne l'article invité)
     corps = f"""
@@ -2213,161 +1989,14 @@ def build():
     with open(os.path.join(OUT, "404.html"), "w", encoding="utf-8") as f:
         f.write(page(f"Page introuvable – {SITE_NAME}", "Cette page n'existe pas.", "/404/", corps404, noindex=True))
 
-    # Visibilité (offres payantes) — tarifs et contenu dans data/config.json
-    from urllib.parse import quote
-    contact = CFG["legal"]["contact"]
-
-    def cta(nom):
-        # Formulaire de contact prérempli (un lien mailto ne fait rien sans logiciel de messagerie)
-        return f'<a class="btn" href="{url("/contact/")}?offre={quote(nom)}">Commander</a>'
-
-    durees = CFG["annonce"]["durees"]
-    def usdc(eur):
-        # Équivalent indicatif en USDC (taux de référence dans data/config.json), arrondi au demi-dollar
-        v = round(eur * CFG["usdc_par_euro"] * 2) / 2
-        return (f"{v:.1f}".replace(".", ",") if v % 1 else f"{int(v)}") + " USDC"
-    def _lib(m):
-        return "1 mois" if m == 1 else f"{m} mois"
-
-    # Page unique des offres (17 déc. 2026) : 1 fiche, 2 publicité, 3 sponsor de catégorie, 4 article, pack agences.
-    prem = CFG["offres"][0]
-    art = CFG["offres"][1]
-    art_vous, art_nous = CFG["article"]["vous"], CFG["article"]["nous"]
-    pack = CFG["offres"][2]
-    pa = CFG["pub_accueil"]
-    sp = CFG["sponsor_categorie"]
-
-    def lis(items):
-        return '<ul class="of-liste">' + "".join(f"<li>{x}</li>" for x in items) + "</ul>"
-
-    def carte(classe, sd, etiquette, titre, prix, sous_prix, items, bouton):
-        return (f'<article class="of-carte {classe} sd {sd}"><p class="of-etiq">{etiquette}</p><h3>{titre}</h3>'
-                f'<p class="of-prix">{prix}</p><p class="of-sous">{sous_prix}</p>{lis(items)}<p class="of-cta">{bouton}</p></article>')
-
-    lignes_annonce = "".join(f'<li><span>{_lib(d["mois"])}</span><strong>{d["prix"]} €</strong><em>{usdc(d["prix"])}</em></li>' for d in durees)
-    lignes_pa = "".join(f'<li><span>{_lib(d["mois"])}</span><strong>{d["prix"]} €</strong><em>{usdc(d["prix"])}</em></li>' for d in pa["durees"])
-
-    podium = "".join(
-        f'<article class="of-carte of-{t["cle"]} sd {sd}"><p class="of-medaille" aria-hidden="true"></p>'
-        f'<h3>{esc(t["nom"])}</h3><p class="of-prix">{t["prix"]} €<small> / mois</small></p><p class="of-sous">ou {usdc(t["prix"])}</p>'
-        f'<p class="of-sous">{esc(t["ou"])}</p><p class="of-cta">{cta("Sponsor de catégorie " + t["nom"])}</p></article>'
-        for t, sd in zip(sp["niveaux"], ("sd-g", "sd-b", "sd-d")))
-
-    corps = f"""
-<div class="v2 offres">
-<header class="of-tete">
-<h1>Offres et tarifs : qui paie quoi ?</h1>
-<p class="lead">Figurer dans l'annuaire est <strong>gratuit</strong>, et le restera. Tout le reste est facultatif et tient en quatre familles, présentées ici dans l'ordre : votre fiche, la publicité, le sponsoring d'une catégorie et l'article sur le blog. Vous prenez ce qui vous sert, rien de plus.</p>
-<ol class="of-sommaire">
-  <li class="sd sd-h"><a href="#fiche"><span>1</span><strong>Votre fiche</strong><em>0 € ou {esc(str(prem["prix_simple"]))} € une fois</em></a></li>
-  <li class="sd sd-h"><a href="#publicite"><span>2</span><strong>Publicité</strong><em>dès {durees[0]["prix"]} € par mois</em></a></li>
-  <li class="sd sd-h"><a href="#sponsor"><span>3</span><strong>Sponsor de catégorie</strong><em>or, argent, bronze</em></a></li>
-  <li class="sd sd-h"><a href="#article"><span>4</span><strong>Article sur le blog</strong><em>{art_vous["prix"]} € ou {art_nous["prix"]} € l'article</em></a></li>
-</ol>
-</header>
-
-<section id="fiche" class="of-etape">
-<p class="of-num">Étape 1</p>
-<h2>Votre fiche entreprise</h2>
-<p>C'est la base : votre entreprise, ses coordonnées et un lien vers votre site. La fiche gratuite suffit pour exister. La fiche Premium sert à passer devant, avec une vraie vitrine.</p>
-<div class="of-duo">
-{carte("of-gratuit", "sd-g", "Pour tout le monde", "Fiche gratuite", "0 €", "Gratuite, sans engagement", [
-    "Fiche vérifiée à la main, en ligne sous 48 h maximum",
-    "Nom, adresse, téléphone, e-mail, horaires et carte",
-    "Lien vers votre site (en nofollow)",
-    "Placée après les fiches Premium, les fiches les plus détaillées en premier",
-], f'<a class="btn-of" href="{url("/ajouter/")}">Référencer mon entreprise</a>')}
-{carte("of-premium", "sd-d", "Le plus complet", "Fiche Premium", f'{esc(str(prem["prix_simple"]))} €', f'payé une seule fois, pour toute la durée de vie de l\'annuaire (ou {usdc(prem["prix_simple"])})', [
-    "<strong>Traitée en priorité</strong>, avant les fiches gratuites",
-    "<strong>En tête des listes</strong> de votre catégorie et de votre localité, avec le badge Premium. S'il y a plusieurs fiches Premium, elles se partagent la tête de liste, dans un ordre tiré au sort à chaque visite",
-    "<strong>Votre logo</strong> sur la fiche et dans les listes",
-    "<strong>Une bannière à vos couleurs</strong>, avec la couleur de votre marque et votre phrase",
-    "<strong>Jusqu'à 4 images</strong> de votre entreprise",
-    "<strong>Description étendue</strong> de 100 à 115 mots, rédigée ou relue par nos soins",
-    "<strong>2 liens vers votre site</strong> dans votre description, avec l'intitulé de votre choix",
-    "Liens balisés « sponsored », comme Google le demande pour les liens payants",
-    "<strong>Aucun concurrent suggéré</strong> sous votre fiche",
-    "<strong>Modifiable à tout moment</strong> : écrivez-nous, nous mettons votre fiche à jour",
-], f'<a class="btn-of plein" href="{url("/ajouter/")}?formule=premium">Passer en Premium</a>')}
-</div>
-<p class="of-note sd sd-b"><strong>Vous gérez plusieurs entreprises ?</strong> Agences, freelances, solopreneurs : {esc(pack["prix"])}. Un seul interlocuteur, et la liste des pages publiées à la livraison. {cta(pack["nom"])}</p>
-</section>
-
-<section id="publicite" class="of-etape">
-<p class="of-num">Étape 2</p>
-<h2>Publicité sur le site</h2>
-<p>Vous voulez être vu ailleurs que sur votre fiche ? Deux emplacements, signalés comme publicité, avec un lien vers votre site.</p>
-<div class="of-duo">
-<article class="of-carte sd sd-g"><p class="of-etiq">Colonne de droite</p><h3>Annonce « Annonces »</h3>
-<p>Votre annonce (un titre, deux lignes de texte et votre site) dans la colonne de droite des pages de catégories, de métiers, de localités et du blog. Trois annonces au plus en même temps.</p>
-<ul class="of-tarifs">{lignes_annonce}</ul><p class="of-sous">Prix pour toute la durée, équivalent en USDC sous chaque prix</p>
-<p class="of-cta">{cta("Annonce colonne de droite")}</p></article>
-<article class="of-carte sd sd-d"><p class="of-etiq">Un seul annonceur à la fois</p><h3>Publicité en page d'accueil</h3>
-<p>Le grand encart illustré de la page d'accueil, sous les catégories, à votre image : votre logo, votre phrase et un bouton vers votre site. Aujourd'hui, il affiche nos propres sites : le premier annonceur prend leur place.</p>
-<ul class="of-tarifs">{lignes_pa}</ul><p class="of-sous">Prix pour toute la durée, équivalent en USDC sous chaque prix</p>
-<p class="of-cta">{cta("Publicité page d'accueil")}</p></article>
-</div>
-</section>
-
-<section id="sponsor" class="of-etape">
-<p class="of-num">Étape 3</p>
-<h2>Sponsor de catégorie : or, argent, bronze</h2>
-<p>Vous voulez être le premier nom que l'on voit en ouvrant « Plombiers », « Restaurants » ou « Agences web » ? Chaque catégorie a trois places de sponsor, une par niveau, et une seule entreprise par place.</p>
-<div class="of-podium">{podium}</div>
-</section>
-
-<section id="article" class="of-etape">
-<p class="of-num">Étape 4</p>
-<h2>Article sur le blog</h2>
-<p>Un article qui présente votre entreprise, votre métier ou celui de votre client, signalé « Article sponsorisé ». Vous l'écrivez, ou nous l'écrivons pour vous. Sujets acceptés : entreprises du Luxembourg, de Belgique et de France.</p>
-<div class="of-duo">
-{carte("of-gratuit", "sd-g", "Vous avez déjà le texte", "Article écrit par vous", f'{art_vous["prix"]} €', f'par article (ou {usdc(art_vous["prix"])})', [
-    "Votre texte original, 600 mots minimum",
-    "Relu et mis en page par nos soins avant publication",
-    "<strong>2 liens vers votre site</strong>, avec l'intitulé de votre choix",
-    "Liens balisés « sponsored », comme Google le demande pour les liens payants",
-    "Une image d'illustration fournie par nous",
-], f'<a class="btn-of" href="{url("/contact/")}?sujet=article">Proposer mon article</a>')}
-{carte("of-premium of-nobadge", "sd-d", "Nous écrivons pour vous", "Article écrit par nous", f'{art_nous["prix"]} €', f'par article (ou {usdc(art_nous["prix"])})', [
-    "Rédigé par notre équipe à partir de vos informations, sans rien inventer",
-    "Vous relisez et validez avant publication",
-    "<strong>2 liens vers votre site</strong>, avec l'intitulé de votre choix",
-    "Liens balisés « sponsored », comme Google le demande pour les liens payants",
-    "Une image d'illustration créée pour l'article",
-], f'<a class="btn-of plein" href="{url("/contact/")}?offre={quote("Article écrit par nous")}">Commander mon article</a>')}
-</div>
-</section>
-
-<section class="of-etape of-fin">
-<h2>Comment ça marche</h2>
-<ol class="of-pas">
-  <li class="sd sd-b"><strong>Vous choisissez</strong> une offre et vous nous écrivez (bouton de l'offre).</li>
-  <li class="sd sd-b"><strong>Nous confirmons</strong> le contenu et le prix, puis nous envoyons les informations de paiement.</li>
-  <li class="sd sd-b"><strong>C'est en ligne</strong> à réception du paiement, et vous recevez le lien.</li>
-</ol>
-<p>Prix en euros, nets : TVA non applicable. Paiement par <strong>Wero</strong>, <strong>virement</strong> (IBAN fourni sur demande), <strong>USDC</strong> ou <strong>Bitcoin</strong>. Les montants en USDC sont indicatifs (taux du {CFG["usdc_taux_date"]}) : pour une cryptomonnaie, le montant exact est calculé le jour de notre confirmation ; respectez le réseau indiqué, un envoi sur un mauvais réseau est perdu.</p>
-
-<h2>Questions fréquentes</h2>
-<details><summary>L'inscription est-elle vraiment gratuite ?</summary><p>Oui. Toutes les offres de cette page sont facultatives : <a href="{url('/ajouter/')}">ajoutez votre entreprise</a> gratuitement.</p></details>
-<details><summary>Plusieurs fiches Premium dans la même catégorie : qui passe devant ?</summary><p>Personne en particulier. Les fiches Premium se partagent la tête de la liste et leur ordre est tiré au sort à chaque visite : chacune a la même chance d'être vue la première.</p></details>
-<details><summary>Quels liens contient la fiche Premium ?</summary><p>Deux liens vers votre site, placés dans votre description sur des intitulés que vous choisissez (courts, descriptifs, jamais une simple liste de mots-clés). Comme Google le demande pour les liens payants, tous les liens de la fiche vers votre site sont balisés « sponsored ». L'adresse complète de votre site reste affichée dans vos coordonnées.</p></details>
-<details><summary>Cela améliore-t-il mon classement sur Google ?</summary><p>Nous ne promettons aucun classement. Vous achetez de la visibilité sur l'annuaire, des visiteurs qui cherchent votre métier et une citation de votre entreprise sur un site luxembourgeois.</p></details>
-<details><summary>Quelles entreprises acceptez-vous ?</summary><p>Des entreprises réelles, établies au Luxembourg (Luxembourg, Belgique et France pour les articles). Nous refusons, de façon non exhaustive : {activites_refusees()}.</p></details>
-<details><summary>Quel logo et quelles images envoyer ?</summary><p>Votre logo en PNG, SVG, WebP ou JPG, au moins 300 pixels de large, fond transparent de préférence. Pour les images, envoyez-en jusqu'à 4, ou demandez-nous de les préparer à partir de votre site.</p></details>
-<details><summary>Puis-je combiner plusieurs offres ?</summary><p>Oui. Une fiche Premium et une place de sponsor de catégorie, par exemple, se complètent : l'une vous met en tête de la liste, l'autre au-dessus.</p></details>
-</section>
-</div>
-"""
     # /annonce/ fusionnée dans /visibilite/ (17 déc. 2026) : simple redirection, hors sitemap
     ecrire("/annonce/", f'<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Offres et tarifs</title>'
            f'<meta name="robots" content="noindex"><link rel="canonical" href="{SITE_URL}/visibilite/">'
-           f'<meta http-equiv="refresh" content="0; url={url("/visibilite/")}#publicite"></head>'
-           f'<body><p><a href="{url("/visibilite/")}#publicite">Offres et tarifs</a></p></body></html>')
+           f'<meta http-equiv="refresh" content="0; url={url("/visibilite/")}"></head>'
+           f'<body><p><a href="{url("/visibilite/")}">Offres et tarifs</a></p></body></html>')
 
     urls.append("/visibilite/")
-    ecrire("/visibilite/", page(f"Offres et tarifs : fiche Premium, publicité, sponsor, article – {SITE_NAME}",
-                                "Qui paie quoi ? Fiche gratuite ou Premium, publicité, sponsor de catégorie or, argent, bronze et article sur le blog : toutes les offres sur une seule page.",
-                                "/visibilite/", corps))
+    ecrire("/visibilite/", pages_simples.tarifs(ICI))
 
     # Guide PDF « Trouver un artisan » (22 déc. 2026)
     urls.append(GUIDE_CH)
@@ -2434,7 +2063,6 @@ def build():
     # blog
     L = CFG["legal"]
     mail_contact = L["contact"]
-    blog_indexe = bool(ARTICLES)
     cartes = ""
     for a in ARTICLES:
         ch = f"/blog/{a['slug']}/"
@@ -2469,13 +2097,13 @@ def build():
             img_html = f'<p><img class="art-img" src="{url("/blog-img/" + a["image"])}" alt="{alt}" width="1200" height="630"></p>'
             partage.update(image=f"/blog-img/{og}", image_alt=a.get("image_alt", a["titre"]))
         proches = articles_proches(a)
-        lire_aussi = (f'<section class="a-lire-aussi"><h2>À lire aussi</h2>{liste_cartes(proches, True)}</section>' if proches else "")
+        lire_aussi = (f'<section class="a-lire-aussi"><h2>À lire aussi</h2>{liste_cartes(proches)}</section>' if proches else "")
         corps = f"""
-<p class="meta"><a href="{url('/blog/')}">Blog</a> › <a href="{url('/blog/' + a['pays_slug'] + '/')}">{esc(PAYS_PAR_SLUG[a['pays_slug']]['nom'])}</a> › {esc(a['titre'])}</p>
+<p class="meta"><a href="{url('/blog/')}">Blog</a> › {esc(a['titre'])}</p>
 <article>
 {bandeau}
 <h1>{esc(a['titre'])}</h1>
-<p class="meta"><a href="{url('/blog/' + a['pays_slug'] + '/' + a['theme_slug'] + '/')}">{esc(THEME_PAR_SLUG[a['theme_slug']]['nom'])}</a>{(' · Par ' + auteur) if auteur else ''}</p>
+<p class="meta">{esc(THEME_PAR_SLUG[a['theme_slug']]['nom'])}{(' · Par ' + auteur) if auteur else ''}</p>
 {img_html}
 {md_html(a['corps'], rel, a.get('annonceur') if a['sponsorise'] else None, 'nofollow noopener' if a.get('liens_externes','').lower()=='nofollow' else 'noopener', seul=a['sponsorise'] and not a.get('liens_externes'))}
 </article>
@@ -2491,84 +2119,16 @@ def build():
         urls.append(ch)
         a["_ch"] = ch
         a["_auteur_txt"] = a.get("auteur", "")
-    def nb_pays(ps):
-        return sum(1 for a in ARTICLES if a["pays_slug"] == ps)
-
-    def menu_pays(actif=None):
-        pastilles = []
-        for p in PAYS_BLOG:
-            n = nb_pays(p["slug"])
-            lib = f'{esc(p["nom"])} ({n})'
-            pastilles.append(f'<a class="chip{" on" if actif == p["slug"] else ""}" href="{url("/blog/" + p["slug"] + "/")}">{lib}</a>')
-        return '<nav class="chips pays" aria-label="Blogs par pays">' + " ".join(pastilles) + "</nav>"
-
-    def menu_themes(ps, actif=None):
-        n = defaultdict(int)
-        for a in ARTICLES:
-            if a["pays_slug"] == ps:
-                n[a["theme_slug"]] += 1
-        pastilles = [f'<a class="chip{" on" if actif is None else ""}" href="{url("/blog/" + ps + "/")}">Tous les articles ({nb_pays(ps)})</a>']
-        for t in THEMES:
-            if n[t["slug"]]:
-                pastilles.append(f'<a class="chip{" on" if actif == t["slug"] else ""}" href="{url("/blog/" + ps + "/" + t["slug"] + "/")}">{esc(t["nom"])} ({n[t["slug"]]})</a>')
-            else:
-                pastilles.append(f'<span class="chip off">{esc(t["nom"])}</span>')
-        return '<nav class="chips themes" aria-label="Thèmes du blog">' + " ".join(pastilles) + "</nav>"
-
-    tuiles_pays = "".join(
-        f'<li><a href="{url("/blog/" + p["slug"] + "/")}"><strong>Blog {esc(p["nom"])}</strong></a><br>{esc(p["intro"])}<br><span class="small">{nb_pays(p["slug"])} article{"s" if nb_pays(p["slug"]) > 1 else ""}</span><span class="tuile-btn"><a class="btn" href="{url("/blog/" + p["slug"] + "/")}">Voir le blog {esc(p["nom"])} →</a></span></li>'
-        for p in PAYS_BLOG)
-    sujet = urlquote("Proposition d'article invité")
-    corps = f"""
-<h1>Blog : actualités et conseils pour les professionnels au Luxembourg</h1>
-<p>Articles sur la vie des entreprises, le référencement local et la visibilité en ligne au Luxembourg, la Belgique et la France.</p>
-<div class="v2"><aside class="encart-invite sd sd-b" id="publier">
-<p class="of-num">Blog invité</p>
-<h2>Publier un article invité</h2>
-<p>Vous êtes une entreprise, une agence ou un indépendant et souhaitez publier un article sur {esc(SITE_NAME)} ? Nous acceptons des articles utiles pour nos lecteurs, sur des sujets en lien avec les entreprises, les métiers et les services au Luxembourg.</p>
-<p class="invite-pays"><strong>Pays acceptés</strong> : Luxembourg, Belgique et France.</p>
-<p><a class="btn-of plein" href="{url('/visibilite/')}#article">Proposer un article</a></p>
-</aside></div>
-<h2>Trois blogs, un par pays</h2>
-<ul class="tiles pays-tiles">{tuiles_pays}</ul>
-<h2>Derniers articles</h2>
-{liste_cartes(ARTICLES, True)}
-"""
-    if blog_indexe:
-        urls.append("/blog/")
-    corps = f'<div class="mise-en-page"><div class="col-liste">{corps}</div>{annonces_html()}</div>'
-    ecrire("/blog/", page(f"Blog – {SITE_NAME}",
-                          "Articles et conseils pour les professionnels au Luxembourg : visibilité, référencement local, vie des entreprises.",
-                          "/blog/", corps, noindex=not blog_indexe, classe_body="liste"))
-
+    # Une seule liste pour tout le blog (demande du user, 30 déc. 2026). Les anciennes pages par pays et par thème y renvoient, hors sitemap.
+    urls.append("/blog/")
+    ecrire("/blog/", pages_simples.blog(ICI))
     for p in PAYS_BLOG:
-        arts_p = [a for a in ARTICLES if a["pays_slug"] == p["slug"]]
-        ch = f"/blog/{p['slug']}/"
-        corps = f"""
-<p class="meta"><a href="{url('/blog/')}">Blog</a> › {esc(p['nom'])}</p>
-<h1>Blog {esc(p['nom'])} : actualités et conseils pour les professionnels</h1>
-<p>{esc(p['intro'])}</p>
-{menu_pays(p['slug'])}
-{menu_themes(p['slug'])}
-{liste_cartes(arts_p)}
-"""
-        ecrire(ch, page(f"Blog {p['nom']} – {SITE_NAME}", f"Articles et conseils pour les professionnels en {p['nom'] if p['slug'] != 'france' else 'France'} : {SITE_NAME}.", ch, corps, noindex=not arts_p))
-        if arts_p:
-            urls.append(ch)
-        for t in THEMES:
-            arts = [a for a in arts_p if a["theme_slug"] == t["slug"]]
-            if not arts:
-                continue
-            ch = f"/blog/{p['slug']}/{t['slug']}/"
-            corps = f"""
-<p class="meta"><a href="{url('/blog/')}">Blog</a> › <a href="{url('/blog/' + p['slug'] + '/')}">{esc(p['nom'])}</a> › {esc(t['nom'])}</p>
-<h1>Blog {esc(p['nom'])} : {esc(t['nom'])}</h1>
-<p>{len(arts)} article{'s' if len(arts) > 1 else ''} dans le thème « {esc(t['nom'])} ».</p>
-{menu_themes(p['slug'], t['slug'])}
-{liste_cartes(arts)}
-"""
-            ecrire(ch, page(f"Blog {p['nom']} : {t['nom']} – {SITE_NAME}", f"Articles du blog {p['nom']} de {SITE_NAME} sur le thème {t['nom']}.", ch, corps))
-            urls.append(ch)
+        for t in [None] + THEMES:
+            if t is None or any(a["pays_slug"] == p["slug"] and a["theme_slug"] == t["slug"] for a in ARTICLES):
+                ecrire(f"/blog/{p['slug']}/" + (f"{t['slug']}/" if t else ""),
+                       f'<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Blog</title>'
+                       f'<link rel="canonical" href="{SITE_URL}/blog/"><meta http-equiv="refresh" content="0; url={url("/blog/")}"></head>'
+                       f'<body><p><a href="{url("/blog/")}">Voir le blog</a></p></body></html>')
 
     # sitemap + robots
     today = date.today().isoformat()
