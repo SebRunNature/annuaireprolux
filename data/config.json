@@ -49,7 +49,11 @@
     "editeur_url": "https://agence-r-p-visibility.eu/",
     "lieu": "Luxembourg",
     "contact": "rpvisibility@proton.me",
-    "maj": "novembre 2026"
+    "responsable": "Sébastien Salomon",
+    "telephone": "+352 26 33 11 04",
+    "autorisation": "10071237 / 0",
+    "maj": "novembre 2026",
+    "maj_mentions": "30 décembre 2026"
   },
   "seuil_pages": 3,
   "seuil_index": 3,

@@ -2389,8 +2389,14 @@ def build():
     corps = f"""
 <h1>Mentions légales</h1>
 <h2>1. Éditeur du site</h2>
-<p>Le site {esc(SITE_NAME)} est édité par {editeur}, depuis le {esc(L['lieu'])}. Pour toute question, écrivez à {mail}.</p>
-<p>L'éditeur dispose d'une autorisation d'établissement délivrée par le ministère de l'Économie du Luxembourg. Il n'est pas assujetti à la TVA (régime de franchise, sous le seuil de chiffre d'affaires applicable).</p>
+<p>Le site {esc(SITE_NAME)} est édité par {editeur}, depuis le {esc(L['lieu'])}.</p>
+<ul>
+<li>Fondateur et responsable du site : {esc(L['responsable'])}</li>
+<li>Téléphone : <a href="tel:{esc(L['telephone'].replace(' ', ''))}">{esc(L['telephone'])}</a></li>
+<li>E-mail : {mail}</li>
+<li>Autorisation d'établissement n° {esc(L['autorisation'])}, délivrée par le ministère de l'Économie du Luxembourg</li>
+</ul>
+<p>L'éditeur n'est pas assujetti à la TVA (régime de franchise, sous le seuil de chiffre d'affaires applicable).</p>
 <h2>2. Hébergement</h2>
 <p>Le site est hébergé par GitHub Pages (GitHub, Inc., San Francisco, États-Unis). Le nom de domaine est enregistré chez EuroDNS.</p>
 <h2>3. Objet du site</h2>
@@ -2408,7 +2414,7 @@ def build():
 <p>L'éditeur ne peut être tenu responsable des décisions prises à partir des informations de l'annuaire, ni du contenu des sites externes vers lesquels les fiches renvoient. Ces liens sont fournis à titre indicatif, sans contrôle de l'éditeur sur leur contenu.</p>
 <h2>8. Contact</h2>
 <p>{mail}</p>
-<p class="small">Dernière mise à jour : {esc(L['maj'])}.</p>
+<p class="small">Dernière mise à jour : {esc(L['maj_mentions'])}.</p>
 """
     ecrire("/mentions-legales/", page(f"Mentions légales – {SITE_NAME}", "Mentions légales de l'annuaire.", "/mentions-legales/", corps, noindex=True))
     corps = f"""
