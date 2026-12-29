@@ -45,4 +45,17 @@ Le 7 décembre 2026, en navigation privée, la recherche « annuaire numérique 
 
 ![Résultats Google du 7 décembre 2026 : Editus, Pros.lu, Luxannuaire puis Annuaire Pro Luxembourg](histoire-annuaire-google-2026.jpg)
 
-Une semaine plus tard, une bonne partie de nos pages reculait sur Google. Un site jeune, ça bouge, et une bonne place un lundi ne promet rien pour le lundi suivant. En attendant, nous complétons les fiches, une par une. Tiens, comme en 2017.
+Les chiffres suivaient. Du 7 au 13 décembre, nos pages apparaissaient environ 1 000 fois par jour dans les résultats de Google. Le 13, nous en étions à 1 266, un record.
+
+Deux jours plus tard : 22. Non, il ne manque pas de zéro.
+
+| Date | Apparitions dans Google |
+| 7 décembre | 947 |
+| 11 décembre | 1 044 |
+| 13 décembre | 1 266 |
+| 14 décembre | 479 |
+| 15 décembre | 22 |
+
+Le site fonctionnait, les pages étaient toujours dans l'index de Google, elles étaient simplement passées loin derrière. Pourquoi exactement ? Nous n'en avons pas la preuve, et Google n'envoie pas de lettre d'explication.
+
+Fin décembre, nous en étions à une vingtaine d'apparitions par jour. Ça remonte, tout doucement : il faut un peu plisser les yeux pour le voir sur la courbe. En attendant, nous complétons les fiches, une par une. Tiens, comme en 2017.
