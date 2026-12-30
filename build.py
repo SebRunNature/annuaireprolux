@@ -827,7 +827,7 @@ def page(titre, description, chemin, corps, extra_head="", noindex=False, classe
 {corps}
 </main>
 {pages_simples.pied(ICI)}
-{pages_simples.bas(ICI)}
+{pages_simples.bas(ICI, chemin)}
 {pub_js}{box_fb}</body>
 </html>
 """

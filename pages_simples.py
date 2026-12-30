@@ -27,6 +27,11 @@ def telephone(champ, nom, ou, texte="", enseigne=""):
 
 
 # ---------------------------------------------------------------- en-tête et pied de page
+def avec_barre(chemin):
+    """Deuxième barre (recherche) : partout sauf sur l'accueil, qui a la sienne, et sur le blog, où l'on vient lire (30 déc. 2026)."""
+    return chemin != "/" and not chemin.startswith("/blog/")
+
+
 def entete(b, chemin):
     """Menu de tout le site."""
     u = b.url
@@ -34,7 +39,7 @@ def entete(b, chemin):
     menu = "".join(f'<a href="{h}"{" aria-current=page" if h == u(chemin) else ""}>{t}</a>' for h, t in liens)
     menu += f'<a class="m-ins" href="{u("/ajouter/")}">Inscrire mon entreprise</a>'
     loupe = barre = ""
-    if chemin != "/":  # deuxième barre : la recherche, sur toutes les pages sauf l'accueil (30 déc. 2026)
+    if avec_barre(chemin):
         loupe = f'<button id="loupe" class="btn" type="button" aria-label="Chercher une entreprise">{LOUPE.replace("#21724e", "currentColor")}<span>Chercher</span></button>'
         barre = f"""
 <div class="w barre"><div class="cherche"><form role="search" action="{u('/')}" method="get">{LOUPE}<input id="q" name="q" type="search" autocomplete="off" aria-label="Rechercher une entreprise, un métier ou une ville" placeholder="Métier, nom ou ville"><button>Chercher</button></form><div id="res" aria-live="polite" hidden></div></div><a href="{u('/communes/')}">Par localité</a></div>"""
@@ -55,9 +60,9 @@ def pied(b):
 </div></footer>"""
 
 
-def bas(b, scripts=""):
+def bas(b, chemin, scripts=""):
     u = b.url
-    if "/search.js" not in scripts:
+    if avec_barre(chemin):
         scripts += f'<script>window.SITE_SEARCH = "{u("/search.json")}";</script>\n<script src="{u("/search.js")}?v={b.ASSET_V}" defer></script>\n'
     return f"""{scripts}<script src="{u('/simple.js')}?v={b.ASSET_V}" defer></script>
 <script>window.SW_URL = "{u('/sw.js')}";</script>
@@ -80,7 +85,7 @@ def page(b, titre, description, chemin, corps, scripts="", noindex=False, partag
 {corps}
 </main>
 {pied(b)}
-{bas(b, scripts)}
+{bas(b, chemin, scripts)}
 </body>
 </html>
 """
