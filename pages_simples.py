@@ -69,8 +69,15 @@ def pied(b):
 </div></footer>"""
 
 
+# Pages sans le bandeau des réseaux : fiches (sobres), pages où le visiteur agit, pages légales et techniques.
+SANS_SUIVRE = ("/entreprise/", "/ajouter/", "/visibilite/", "/annonce/", "/contact/", "/annuaire-inverse/", "/badge/",
+               "/guide-artisan-luxembourg/", "/mentions-legales/", "/confidentialite/", "/404", "/offline/")
+
+
 def bas(b, chemin, scripts=""):
     u = b.url
+    if not chemin.startswith(SANS_SUIVRE):
+        scripts += f'<script src="{u("/suivre.js")}?v={b.ASSET_V}" defer></script>\n'
     if avec_barre(chemin):
         scripts += f'<script>window.SITE_SEARCH = "{u("/search.json")}";</script>\n<script src="{u("/search.js")}?v={b.ASSET_V}" defer></script>\n'
     return f"""{scripts}<script src="{u('/simple.js')}?v={b.ASSET_V}" defer></script>

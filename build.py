@@ -759,7 +759,6 @@ def balises_partage(titre, description, canon, image=None, image_alt=None, type_
     return "\n".join(f'<meta {attr}="{nom}" content="{esc(val)}">' for attr, nom, val in balises)
 
 
-BOX_FB_EXCLUS = ("/badge/", "/guide-artisan-luxembourg/", "/annuaire-inverse/", "/ajouter/", "/annonce/", "/visibilite/", "/contact/", "/404/", "/offline/")
 
 
 def badge_ouvert(e):
@@ -845,9 +844,7 @@ def tete(titre, description, chemin, noindex=False, partage=None, feuille="/styl
 def page(titre, description, chemin, corps, extra_head="", noindex=False, classe_body="", partage=None):
     if not noindex:  # inutile sur une page que Google n'affiche pas
         extra_head = "\n".join(x for x in (extra_head, ariane_ld(corps, chemin)) if x)
-    # Box « Aimer notre page Facebook » : partout sauf sur les pages où le visiteur doit agir (inscription, annonce, Premium, contact) et les pages techniques.
     pub_js = f'<script src="{url("/pub.js")}?v={ASSET_V}" defer></script>\n' if 'class="pub-maison"' in corps else ""
-    box_fb = "" if chemin.startswith(BOX_FB_EXCLUS) else f'<script src="{url("/box-facebook.js")}?v={ASSET_V}" defer></script>\n'
     return f"""<!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -861,7 +858,7 @@ def page(titre, description, chemin, corps, extra_head="", noindex=False, classe
 </main>
 {pages_simples.pied(ICI)}
 {pages_simples.bas(ICI, chemin)}
-{pub_js}{box_fb}</body>
+{pub_js}</body>
 </html>
 """
 
@@ -1201,7 +1198,7 @@ ANNONCES = charger_annonces()
 def _version_assets():
     import hashlib
     h = hashlib.md5()
-    for f in ("style.css", "recherche-commune.js", "search.js", "contact.js", "pwa.js", "box-facebook.js", "pub.js", "ouvert.js", "badge.js", "simple.css", "commun.css", "simple.js", "onest.woff2"):
+    for f in ("style.css", "recherche-commune.js", "search.js", "contact.js", "pwa.js", "suivre.js", "pub.js", "ouvert.js", "badge.js", "simple.css", "commun.css", "simple.js", "onest.woff2"):
         p = os.path.join(ROOT, "assets", f)
         if os.path.isfile(p):
             h.update(open(p, "rb").read())
@@ -1465,7 +1462,7 @@ def build():
         with open(os.path.join(ROOT, "assets", f), encoding="utf-8") as src, open(os.path.join(OUT, f), "w", encoding="utf-8") as dst:
             dst.write(commune + src.read())
     shutil.copy(os.path.join(ROOT, "assets", "contact.js"), os.path.join(OUT, "contact.js"))
-    shutil.copy(os.path.join(ROOT, "assets", "box-facebook.js"), os.path.join(OUT, "box-facebook.js"))
+    shutil.copy(os.path.join(ROOT, "assets", "suivre.js"), os.path.join(OUT, "suivre.js"))
     for f in ("ouvert.js", "pub.js", "pub-moinscher.png", "pub-agence.png", "pub-montre.png"):
         shutil.copy(os.path.join(ROOT, "assets", f), os.path.join(OUT, f))
     fav_src = os.path.join(ROOT, "assets", "favicon")

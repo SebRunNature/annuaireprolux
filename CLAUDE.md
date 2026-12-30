@@ -128,8 +128,8 @@ Site : https://annuaireproluxembourg.eu (GitHub Pages, branche main, dossier /do
 ## Blog : encart « Publier un article invité » (17 déc. 2026)
 - Carte en relief (`.encart-invite`, apparition au défilement) : titre, phrase d'accroche, pays acceptés, bouton « Proposer un article » → /visibilite/#article (étape 4). Le reste (conditions, refus) est sur /visibilite/. Colonne Annonces : moinscher.lu seule annonce, Montre de Vie retirée (2 places libres).
 
-## Box Facebook (11 déc. 2026)
-- `assets/box-facebook.js` (chargé par `page()` dans build.py) : box « Aimer la page » (facebook.com/AnnuaireProLuxembourg) en bas à droite sur ordinateur, bandeau compact en bas sur mobile (au-dessus de la barre d'actions des fiches). Apparaît après 8 s ou 30 % de défilement. Fermeture mémorisée 30 jours en `localStorage` (clé `apl_box_fb_ferme`), aucun cookie, simple lien vers Facebook (pas de plugin ni de script Facebook, donc pas de consentement). Absente des pages d'action et techniques : `BOX_FB_EXCLUS` dans build.py (/ajouter/, /annonce/, /visibilite/, /contact/, /404/, /offline/).
+## Bandeau Facebook et Instagram (30 déc. 2026, remplace la box Facebook)
+- `assets/suivre.js`, style `.suivre` dans `assets/commun.css`, chargé par `bas()` : bandeau en bas de l'écran avec les deux réseaux, après 8 s ou 30 % de défilement. Fermé : 30 jours sans le revoir (`localStorage`, clé `apl_box_fb_ferme`), aucun cookie, simples liens (pas de script des réseaux, donc pas de consentement). Caché pendant une saisie, devant les résultats de recherche et devant le pied de page. Absent des fiches, des pages d'action, légales et techniques (`SANS_SUIVRE`). Une seule pop-up ou bandeau à la fois sur le site.
 
 ## Image de partage sur les réseaux (10 déc. 2026)
 - Toutes les pages portent les balises Open Graph et Twitter (`balises_partage()` dans build.py, appliquées par `page()`) avec une image PNG ou JPG 1200×630.
