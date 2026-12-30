@@ -4,6 +4,9 @@
   "base_path": "",
   "domaine_perso": "annuaireproluxembourg.eu",
   "formulaire_action": "https://formspree.io/f/xaeozwzo",
+  "page_client": {
+    "prix": 49
+  },
   "offres": [
     {
       "nom": "Fiche Premium",

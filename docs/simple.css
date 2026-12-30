@@ -74,6 +74,10 @@ h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.045em;line-height:1.04;text-w
 .prix ul{list-style:none;padding:0;margin:26px 0 30px}.prix li{padding:9px 0 9px 36px;position:relative}
 .prix li::before{content:"";position:absolute;left:0;top:11px;width:23px;height:23px;border-radius:50%;background:var(--vert) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 12.500 3.400 3.400 6.600-7.400'/%3E%3C/svg%3E")}
 .prix .btn{margin-top:auto}.prix .or{background:var(--abri);color:#2b1705;box-shadow:0 40px 70px -40px rgba(120,66,10,.8)}.or li::before{background-color:#7a4310}
+.surmesure{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;align-items:center;margin-top:26px;padding:clamp(22px,3.4vw,42px);border-radius:28px;background:var(--foret);color:#fff}
+.surmesure h2{font-size:clamp(28px,3vw,38px);line-height:1.1;margin-bottom:14px}.surmesure p span{font-weight:700;overflow-wrap:anywhere}.surmesure .eu{margin:20px 0 4px;font-size:56px;font-weight:800;letter-spacing:-.05em;line-height:1}
+.surmesure .agir{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}.surmesure .btn{flex:1 1 auto}.apercu img{display:block;width:100%;height:auto;border-radius:14px}
+@media(max-width:820px){.surmesure{grid-template-columns:minmax(0,1fr);gap:28px}}
 .apres{margin-top:44px;max-width:44em}.apres p+p{margin-top:12px}
 
 .articles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 28px}
