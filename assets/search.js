@@ -24,6 +24,7 @@
       complet = tout;
       res.replaceChildren();
       res.appendChild(element("p", !l.length ? "Aucun résultat. Essayez avec moins de mots ou une localité voisine."
+        : l.message ? l.message
         : l.length === 1 ? "1 résultat"
         : l.length + " résultats" + (tout && l.length > max ? ", les 50 premiers sont affichés. Ajoutez un mot pour affiner." : "")));
       l.slice(0, max).forEach(function (e) {

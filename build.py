@@ -628,6 +628,37 @@ var p=document.createElement('p');p.className='small';p.textContent="Un numéro 
 }).catch(function(){base=null;dire('La recherche est indisponible pour le moment.');});});})();</script>"""
 
 
+with open(os.path.join(ROOT, "data", "recherche.json"), encoding="utf-8") as _f:
+    MOTS_RECHERCHE = json.load(_f)
+for _cle in MOTS_RECHERCHE["metiers"]:
+    if _cle.split("/")[1] not in GROUPES[_cle.split("/")[0]]["metiers"]:
+        sys.exit(f"data/recherche.json : métier inconnu {_cle}")
+
+
+def mots_metiers():
+    """{nom du métier: mots courants} pour la recherche (« voiture » trouve les garages)."""
+    return {nom: " ".join(filter(None, (MOTS_RECHERCHE["groupes"].get(g), MOTS_RECHERCHE["metiers"].get(f"{g}/{m}"))))
+            for g, d in GROUPES.items() for m, nom in d["metiers"].items()}
+
+
+def mots_fiche(e):
+    """Mots-clés d'une fiche : `mots_cles`, plus ceux que son nom ou le début de sa description justifient."""
+    debut = (e.get("description") or "")[:70].replace("Salle de sport ou piscine", "")
+    texte = unicodedata.normalize("NFD", f"{e['nom']} {debut} ".lower())
+    texte = "".join(c for c in texte if not unicodedata.combining(c))
+    mots = [e["mots_cles"]] if e.get("mots_cles") else []
+    mots += [k for k, morceaux in MOTS_RECHERCHE["fiches"].items() if any(re.search(r"(?<![a-z])" + re.escape(x), texte) for x in morceaux)]
+    if e.get("liens_utiles") and "supermarché courses" not in mots:
+        mots.append("supermarché courses")
+    if e["metier"] in ("garage", "concessionnaire"):  # marque lisible dans l'adresse du site (colle.volvocars.lu)
+        site = (e.get("site") or "").lower()
+        mots += [m for m in MOTS_RECHERCHE["marques"].split() if len(m) > 3 and m in site]
+    for g, m in e.get("categories_sup") or []:  # trouvée aussi par sa seconde catégorie
+        nom = GROUPES[g]["metiers"][m]
+        mots.append(f"{nom} {mots_metiers()[nom].split('|')[0]}")
+    return " ".join(mots)
+
+
 def corps_inverse(nb):
     """Page outil « annuaire inversé » : recherche + explication. `nb` = numéros distincts, compté au build."""
     nb_txt = f"{nb:,}".replace(",", "\u202f")
@@ -1425,6 +1456,9 @@ def build():
     shutil.copy(os.path.join(ROOT, "assets", "logo-annuaire-pro-luxembourg.png"), os.path.join(OUT, "logo-annuaire-pro-luxembourg.png"))
     # Les deux recherches partagent la même règle de correspondance (assets/recherche-commune.js).
     commune = open(os.path.join(ROOT, "assets", "recherche-commune.js"), encoding="utf-8").read()
+    commune = commune.replace("/*MOTS*/{}", json.dumps(mots_metiers(), ensure_ascii=False, separators=(",", ":"))).replace(
+        '/*MARQUES*/""', json.dumps(MOTS_RECHERCHE["marques"])).replace(
+        "/*PROCHES*/{}", json.dumps(MOTS_RECHERCHE["proches"], ensure_ascii=False, separators=(",", ":")))
     for f in ("search.js",):
         with open(os.path.join(ROOT, "assets", f), encoding="utf-8") as src, open(os.path.join(OUT, f), "w", encoding="utf-8") as dst:
             dst.write(commune + src.read())
@@ -1496,7 +1530,7 @@ def build():
             "n": e["nom"], "c": f"{e['groupe_nom']} · {e['metier_nom']}", "v": e["ville"],
             "w": bool(e.get("site")), "m": bool(e.get("email")), "t": bool(e.get("telephone") or e.get("gsm")),
             "p": e["premium"], "u": url(f"/entreprise/{e['slug']}/"),
-            **({"k": e["mots_cles"]} if e.get("mots_cles") else {}),
+            **({"k": mots_fiche(e)} if mots_fiche(e) else {}),
         }
         for e in ENTREPRISES
     ]
