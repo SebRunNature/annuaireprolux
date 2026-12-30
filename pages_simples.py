@@ -64,7 +64,7 @@ def pied(b):
     <p>Une grande partie des fiches vient d'OpenStreetMap et peut être incomplète. Une erreur ? <a href="{u('/contact/')}">Écrivez-nous</a>, nous corrigeons.</p>
     <a class="avis" href="https://fr.trustpilot.com/evaluate/annuaireproluxembourg.eu" target="_blank" rel="nofollow noopener">Donnez votre avis sur <img src="{u('/trustpilot.svg')}" alt="Trustpilot" width="98" height="24" loading="lazy"></a>
   </div>
-  <nav class="l d" aria-label="Informations"><a href="{u('/contact/')}">Contact</a><a href="{u('/mentions-legales/')}">Mentions légales</a><a href="{u('/confidentialite/')}">Confidentialité</a><a href="https://www.facebook.com/AnnuaireProLuxembourg/" rel="me noopener" target="_blank">Facebook</a></nav>
+  <nav class="l d" aria-label="Informations"><a href="{u('/contact/')}">Contact</a><a href="{u('/mentions-legales/')}">Mentions légales</a><a href="{u('/confidentialite/')}">Confidentialité</a><span class="r"><a class="fb" href="https://www.facebook.com/AnnuaireProLuxembourg/" rel="me noopener" target="_blank" aria-label="Facebook" title="Facebook"></a><a class="ig" href="https://www.instagram.com/annuaireprolux/" rel="me noopener" target="_blank" aria-label="Instagram" title="Instagram"></a></span></nav>
   <p class="e">Édité par <a href="{b.esc(legal['editeur_url'])}" rel="nofollow noopener">{b.esc(legal['editeur'])}</a></p>
 </div></footer>"""
 

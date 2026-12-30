@@ -1453,7 +1453,7 @@ def build():
     for f in ("style.css", "simple.css"):  # menu et pied de page communs
         with open(os.path.join(ROOT, "assets", f), encoding="utf-8") as src, open(os.path.join(OUT, f), "w", encoding="utf-8") as dst:
             dst.write(src.read() + commun)
-    for f in ("simple.js", "onest.woff2", "skyline.svg", "trustpilot.svg"):  # accueil, inscription, tarifs
+    for f in ("simple.js", "onest.woff2", "skyline.svg", "trustpilot.svg", "facebook.svg", "instagram.svg"):  # accueil, inscription, tarifs
         shutil.copy(os.path.join(ROOT, "assets", f), os.path.join(OUT, f))
     shutil.copy(os.path.join(ROOT, "assets", "logo-annuaire-pro-luxembourg.png"), os.path.join(OUT, "logo-annuaire-pro-luxembourg.png"))
     # Les deux recherches partagent la même règle de correspondance (assets/recherche-commune.js).
