@@ -27,9 +27,12 @@ def telephone(champ, nom, ou, texte="", enseigne=""):
 
 
 # ---------------------------------------------------------------- en-tête et pied de page
+SANS_BARRE = ("/blog/", "/contact/", "/visibilite/", "/ajouter/", "/confidentialite/", "/mentions-legales/")
+
+
 def avec_barre(chemin):
-    """Deuxième barre (recherche) : partout sauf sur l'accueil, qui a la sienne, et sur le blog, où l'on vient lire (30 déc. 2026)."""
-    return chemin != "/" and not chemin.startswith("/blog/")
+    """Deuxième barre (recherche) : partout sauf sur l'accueil, qui a la sienne, et là où l'on ne vient pas chercher (30 déc. 2026)."""
+    return chemin != "/" and not chemin.startswith(SANS_BARRE)
 
 
 def entete(b, chemin):
