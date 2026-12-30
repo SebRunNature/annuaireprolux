@@ -1488,6 +1488,8 @@ def build():
     shutil.copytree(os.path.join(ROOT, "assets", "guide"), os.path.join(OUT, "guide"))
     shutil.copytree(os.path.join(ROOT, "assets", "badge"), os.path.join(OUT, "badge"))
     shutil.copy(os.path.join(ROOT, "assets", "badge.js"), os.path.join(OUT, "badge.js"))
+    # Exemple de page sur mesure (société inventée), montré depuis /visibilite/ : noindex, hors sitemap
+    shutil.copytree(os.path.join(ROOT, "assets", "exemple-page-sur-mesure"), os.path.join(OUT, "exemple-page-sur-mesure"))
     if CFG.get("domaine_perso"):
         with open(os.path.join(OUT, "CNAME"), "w") as f:
             f.write(CFG["domaine_perso"] + "\n")

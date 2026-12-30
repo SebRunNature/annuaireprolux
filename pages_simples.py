@@ -157,26 +157,34 @@ def ajouter(b, options_cat):
 
 # ---------------------------------------------------------------- tarifs
 def tarifs(b):
-    """Deux offres seulement, gratuit et Premium (choix du user, 29 déc. 2026). Prix lus dans data/config.json."""
+    """Gratuit et Premium, puis un encart pour la page sur mesure (demande du user, 30 déc. 2026). Prix lus dans data/config.json."""
     u, cfg = b.url, b.CFG
     prix = cfg["offres"][0]["prix_simple"]
+    prix_page = cfg["page_client"]["prix"]
     li = lambda *x: "<ul>" + "".join(f"<li>{i}</li>" for i in x) + "</ul>"
-    corps = f"""<div class="page"><div class="w"><h1>Gratuit, ou {prix} €.</h1>
-<p class="sous">Être dans l'annuaire est gratuit, et le restera. Vous payez seulement si vous voulez passer devant.</p>
+    corps = f"""<div class="page"><div class="w"><h1>Gratuit, {prix}&nbsp;€ ou {prix_page}&nbsp;€.</h1>
+<p class="sous">Être dans l'annuaire est gratuit, et le restera. Vous payez seulement pour passer devant, ou pour avoir votre propre page.</p>
 <div class="prix" id="fiche"><div class="carte"><h2>Gratuit</h2><p class="eu">0 €</p><p>Pour être trouvé.</p>
 {li('Nom, adresse, téléphone, e-mail et horaires', 'Lien vers votre site', 'Carte et itinéraire', 'En ligne sous 48 h maximum')}<a class="btn c" href="{u('/ajouter/')}">Inscrire mon entreprise</a></div>
 <div class="carte or"><h2>Premium</h2><p class="eu">{prix} €</p><p>Une seule fois. Pas d'abonnement.</p>
 {li('En tête de liste, dans votre métier et votre localité', "Votre logo, une bannière et jusqu'à 4 images", 'Un texte de 100 à 115 mots, rédigé ou relu par nous', 'Aucun concurrent suggéré sous votre fiche')}<a class="btn n" href="{u('/ajouter/')}?formule=premium">Demander le Premium</a></div></div>
+<section class="surmesure" id="page-client"><div><h2>Pas de site web ? Une page rien qu'à vous.</h2>
+<p>Vos couleurs, vos photos, vos textes, à une adresse à votre nom : <span>annuaireproluxembourg.eu/votre-societe-luxembourg/</span>. Sans le menu ni la recherche de l'annuaire.</p>
+<p class="eu">{prix_page} €</p><p>Une seule fois, Premium compris. Déjà Premium ? Vous payez {prix_page - prix}&nbsp;€.</p>
+<div class="agir"><a class="btn" href="{u('/contact/')}?offre=Page%20sur%20mesure">Demander ma page</a><a class="btn d" href="{u('/exemple-page-sur-mesure/')}">Voir un exemple</a></div></div>
+<a class="apercu" href="{u('/exemple-page-sur-mesure/')}" tabindex="-1" aria-hidden="true"><img src="{u('/exemple-page-sur-mesure/apercu.webp')}" width="1000" height="760" loading="lazy" alt=""></a></section>
 <div class="apres"><p id="article">Vous préférez un article sur le blog ? C'est {cfg["article"]["vous"]["prix"]} € si vous l'écrivez, {cfg["article"]["nous"]["prix"]} € si nous l'écrivons. <a class="lien" href="{u('/contact/')}?sujet=article">Proposer un article</a></p>
 <p>Aucun paiement en ligne : nous vérifions votre demande, puis nous vous indiquons comment régler (Wero, virement, USDC ou Bitcoin). Prix nets, TVA non applicable.</p>
 <div class="faq">
 <details><summary>Plusieurs fiches Premium dans le même métier : qui passe devant ?</summary><p>Personne en particulier. Elles se partagent la tête de la liste, dans un ordre tiré au sort à chaque visite.</p></details>
 <details><summary>Et si je gère plusieurs entreprises ?</summary><p>{b.esc(cfg["offres"][2]["prix"])}. <a class="lien" href="{u('/contact/')}?offre=Pack%20agences%20et%20ind%C3%A9pendants">Écrivez-nous</a></p></details>
 <details><summary>Le Premium améliore-t-il mon classement sur Google ?</summary><p>Nous ne promettons aucun classement. Vous achetez de la visibilité sur l'annuaire. Les 2 liens vers votre site, placés dans votre texte, sont balisés « sponsored », comme Google le demande pour les liens payants.</p></details>
+<details><summary>Page sur mesure : que dois-je vous envoyer ?</summary><p>Votre logo, quelques photos et la liste de vos services. Nous écrivons les textes et les réponses aux questions de vos clients, et vous les relisez avant la mise en ligne. La page remplace votre fiche. Nous soignons les titres, les textes et les images pour Google, sans promettre de place.</p></details>
+<details><summary>Puis-je avoir mon propre nom de domaine ?</summary><p>Oui, si vous préférez une adresse comme votre-societe.lu. Le nom de domaine se paie en plus, chaque année. <a class="lien" href="{u('/contact/')}?offre=Page%20sur%20mesure">Écrivez-nous</a></p></details>
 <details><summary>Quels articles acceptez-vous ?</summary><p>Des sujets sur des entreprises du Luxembourg, de Belgique et de France, en 600 mots minimum. L'article est signalé « Article sponsorisé » et contient 2 liens vers votre site, balisés « sponsored ». Nous refusons notamment : {b.activites_refusees()}.</p></details>
 </div></div></div></div>"""
-    return page(b, f"Offres et tarifs : fiche gratuite ou Premium – {b.SITE_NAME}",
-                f"Être dans l'annuaire est gratuit. La fiche Premium passe en tête de liste pour {prix} €, une seule fois, sans abonnement.", "/visibilite/", corps)
+    return page(b, f"Offres et tarifs : fiche gratuite, Premium ou page sur mesure – {b.SITE_NAME}",
+                f"Être dans l'annuaire est gratuit. La fiche Premium passe en tête de liste pour {prix} €, une seule fois. Page sur mesure : {prix_page} €.", "/visibilite/", corps)
 
 
 # ---------------------------------------------------------------- blog
