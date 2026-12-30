@@ -27,16 +27,17 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#21724e">
-<link rel="stylesheet" href="/style.css?v=4294656f">
+<link rel="stylesheet" href="/style.css?v=7488be31">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://annuaireproluxembourg.eu/"}, {"@type": "ListItem", "position": 2, "name": "Catégories", "item": "https://annuaireproluxembourg.eu/categorie/"}, {"@type": "ListItem", "position": 3, "name": "Commerces et magasins", "item": "https://annuaireproluxembourg.eu/categorie/commerces/"}]}</script>
 </head>
 <body class="liste">
-<header class="nav"><div class="w">
+<header class="nav i"><div class="w menu1">
   <a class="marque" href="/" aria-label="Annuaire Pro Luxembourg, accueil"><img src="/favicon-192.png" alt="" width="42" height="42"><span><small>Annuaire Pro</small>Luxembourg</span></a>
-  <nav id="menu-principal" aria-label="Menu principal"><a href="/">Rechercher</a><a href="/categorie/">Catégories</a><a href="/blog/">Blog</a><a href="/annuaire-inverse/">Qui m'a appelé ?</a><a href="/visibilite/">Tarifs</a></nav>
-  <a class="btn" href="/ajouter/">Inscrire<span class="long">&nbsp;mon entreprise</span></a>
+  <nav id="menu-principal" aria-label="Menu principal"><a href="/">Accueil</a><a href="/categorie/">Catégories</a><a href="/blog/">Blog</a><a href="/annuaire-inverse/">Qui m'a appelé ?</a><a href="/visibilite/">Tarifs</a><a class="m-ins" href="/ajouter/">Inscrire mon entreprise</a></nav>
+  <a class="btn" href="/ajouter/">Inscrire<span class="long">&nbsp;mon entreprise</span></a><button id="loupe" class="btn" type="button" aria-label="Chercher une entreprise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15.500 15.500 21 21"/></svg><span>Chercher</span></button>
   <button id="menu" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-principal"><i></i><i></i></button>
-</div></header>
+</div>
+<div class="w barre"><div class="cherche"><form role="search" action="/" method="get"><svg viewBox="0 0 24 24" fill="none" stroke="#21724e" stroke-width="3" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15.500 15.500 21 21"/></svg><input id="q" name="q" type="search" autocomplete="off" aria-label="Rechercher une entreprise, un métier ou une ville" placeholder="Métier, nom ou ville"><button>Chercher</button></form><div id="res" aria-live="polite" hidden></div></div><a href="/communes/">Par localité</a></div></header>
 <main class="wrap">
 <div class="mise-en-page"><div class="col-liste"><div class="tete"><div><p class="crumbs"><a href="/">Accueil</a> › <a href="/categorie/">Catégories</a> › Commerces et magasins</p><h1>Commerces et magasins au Luxembourg</h1></div><p class="compte">728 entreprises</p></div><p class="chips"><a class="chip" href="/categorie/commerces/alimentation/">Alimentation (353)</a><a class="chip" href="/categorie/commerces/mode/">Vêtements et mode (131)</a><a class="chip" href="/categorie/commerces/maison/">Maison et décoration (86)</a><a class="chip" href="/categorie/commerces/fleuriste/">Fleuristes (21)</a><a class="chip" href="/categorie/commerces/electronique/">Électronique et informatique (34)</a><a class="chip" href="/categorie/commerces/sport-loisirs/">Sport et loisirs (40)</a><a class="chip" href="/categorie/commerces/librairie-cadeaux/">Librairie, papeterie et cadeaux (43)</a><a class="chip" href="/categorie/commerces/animaux/">Animaleries (15)</a><a class="chip" href="/categorie/commerces/veterinaire/">Vétérinaires et soins animaliers (5)</a></p><h2>Trouver un professionnel : commerces et magasins</h2><p class="intro">Cette catégorie réunit 728 fiches dans 12 métiers et 136 localités. Les plus représentés : <a href="/categorie/commerces/alimentation/">alimentation</a> (351), <a href="/categorie/commerces/mode/">vêtements et mode</a> (131) et <a href="/categorie/commerces/maison/">maison et décoration</a> (86). Côté coordonnées, sur 728 fiches : 419 ont un site web, 398 un numéro de téléphone et 214 une adresse e-mail. Chaque fiche ouvre une page détaillée, avec l'adresse et les coordonnées affichées au clic.</p><ul class="list"><li class="card"><h3><a href="/entreprise/aldi-luxembourg/">ALDI Luxembourg</a></h3><p class="meta">Commerces et magasins · Alimentation · Luxembourg</p><p class="desc">ALDI est présent au Luxembourg depuis 1991. Cette page réunit 18 magasins, avec leur adresse et un lien vers la fiche de chacun.</p><p class="voir"><a class="btn-fiche" href="/entreprise/aldi-luxembourg/" aria-label="Voir la fiche de ALDI Luxembourg">Voir la fiche</a></p></li><li class="card"><h3><a href="/entreprise/amouse-bouche-soleuvre/">Amuse-Bouche</a></h3><p class="meta">Commerces et magasins · Alimentation · Soleuvre</p><p class="desc">Amuse-Bouche est une maison familiale de vins et d&#x27;épicerie fine, au 195-197, rue de Differdange, à Soleuvre. Le magasin annonce 4 000 références.
 
@@ -52,9 +53,11 @@ Le magasin à la ferme ouvre le samedi matin. Il peut fermer pendant les congés
   <div class="l"><a href="/categorie/">Catégories</a><a href="/communes/">Localités</a><a href="/blog/">Blog</a><a href="/visibilite/">Tarifs</a><a href="/contact/">Contact</a><a href="https://www.facebook.com/AnnuaireProLuxembourg/" rel="me noopener" target="_blank">Facebook</a><a href="/mentions-legales/">Mentions légales</a><a href="/confidentialite/">Confidentialité</a></div>
   <p>Annuaire gratuit des entreprises et des professionnels au Luxembourg, édité par <a href="https://agence-r-p-visibility.eu/" rel="nofollow noopener">Agence R-P Visibility</a>. Une grande partie des fiches vient d'OpenStreetMap et peut être incomplète. Une erreur ? <a href="/contact/">Écrivez-nous</a>, nous corrigeons.</p>
 </div></footer>
-<script src="/simple.js?v=4294656f" defer></script>
+<script>window.SITE_SEARCH = "/search.json";</script>
+<script src="/search.js?v=7488be31" defer></script>
+<script src="/simple.js?v=7488be31" defer></script>
 <script>window.SW_URL = "/sw.js";</script>
-<script src="/pwa.js?v=4294656f" defer></script>
-<script src="/box-facebook.js?v=4294656f" defer></script>
+<script src="/pwa.js?v=7488be31" defer></script>
+<script src="/box-facebook.js?v=7488be31" defer></script>
 </body>
 </html>

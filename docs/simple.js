@@ -5,6 +5,14 @@ const ouvre=o=>{nav.classList.toggle('o',o);mn.setAttribute('aria-expanded',o);m
 mn.addEventListener('click',()=>ouvre(!nav.classList.contains('o')));
 nav.querySelector('nav').addEventListener('click',()=>ouvre(false));
 addEventListener('keydown',e=>{if(e.key==='Escape')ouvre(false)});
+
+// Téléphone : la barre de recherche se replie quand on descend, le bouton « Chercher » la rouvre
+const loupe=$('loupe'),champ=$('q');
+if(loupe){
+ const plie=()=>{if(document.activeElement!==champ&&$('res').hidden)nav.classList.toggle('plie',scrollY>90)};
+ addEventListener('scroll',plie,{passive:true});plie();
+ loupe.addEventListener('click',()=>{ouvre(false);nav.classList.remove('plie');champ.focus()});
+}
 const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 // Téléphone de l'accueil : un métier s'écrit, la rue glisse jusqu'à la bonne vitrine

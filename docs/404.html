@@ -27,16 +27,17 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#21724e">
-<link rel="stylesheet" href="/style.css?v=4294656f">
+<link rel="stylesheet" href="/style.css?v=7488be31">
 
 </head>
 <body>
-<header class="nav"><div class="w">
+<header class="nav i"><div class="w menu1">
   <a class="marque" href="/" aria-label="Annuaire Pro Luxembourg, accueil"><img src="/favicon-192.png" alt="" width="42" height="42"><span><small>Annuaire Pro</small>Luxembourg</span></a>
-  <nav id="menu-principal" aria-label="Menu principal"><a href="/">Rechercher</a><a href="/categorie/">Catégories</a><a href="/blog/">Blog</a><a href="/annuaire-inverse/">Qui m'a appelé ?</a><a href="/visibilite/">Tarifs</a></nav>
-  <a class="btn" href="/ajouter/">Inscrire<span class="long">&nbsp;mon entreprise</span></a>
+  <nav id="menu-principal" aria-label="Menu principal"><a href="/">Accueil</a><a href="/categorie/">Catégories</a><a href="/blog/">Blog</a><a href="/annuaire-inverse/">Qui m'a appelé ?</a><a href="/visibilite/">Tarifs</a><a class="m-ins" href="/ajouter/">Inscrire mon entreprise</a></nav>
+  <a class="btn" href="/ajouter/">Inscrire<span class="long">&nbsp;mon entreprise</span></a><button id="loupe" class="btn" type="button" aria-label="Chercher une entreprise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15.500 15.500 21 21"/></svg><span>Chercher</span></button>
   <button id="menu" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-principal"><i></i><i></i></button>
-</div></header>
+</div>
+<div class="w barre"><div class="cherche"><form role="search" action="/" method="get"><svg viewBox="0 0 24 24" fill="none" stroke="#21724e" stroke-width="3" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15.500 15.500 21 21"/></svg><input id="q" name="q" type="search" autocomplete="off" aria-label="Rechercher une entreprise, un métier ou une ville" placeholder="Métier, nom ou ville"><button>Chercher</button></form><div id="res" aria-live="polite" hidden></div></div><a href="/communes/">Par localité</a></div></header>
 <main class="wrap">
 <section class="e404"><div class="e404-svg"><svg viewBox="0 0 520 220" role="img" aria-labelledby="e4-t e4-d"><title id="e4-t">Erreur 404</title><desc id="e4-d">Les chiffres 4, 0 et 4. Le 0 est une loupe orange qui cherche en vain, avec un point d'interrogation à l'intérieur.</desc><g font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="170" fill="#21724e"><text x="30" y="170">4</text><text x="370" y="170">4</text></g><circle cx="260" cy="104" r="62" fill="#eef6f1" stroke="#f2a65a" stroke-width="14"/><path d="M306 150 L350 196" stroke="#f2a65a" stroke-width="18" stroke-linecap="round"/><text x="260" y="128" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="76" fill="#12372a">?</text></svg></div><h1>Cette entreprise est introuvable (et cette page aussi)</h1><p class="lead">Elle est peut-être partie prendre un café, ou l'adresse a été mal recopiée. Pour un annuaire, c'est un peu gênant : nous allons nous faire discrets.</p><p class="e404-btns"><a class="btn" href="/">Retour à l'accueil</a> <a class="btn btn-sec" href="/ajouter/">Référencer mon entreprise</a> <a class="btn btn-sec" href="/blog/">Le blog</a> <a class="btn btn-sec" href="/contact/">Nous écrire</a></p><p class="e404-auto" id="e404-auto" hidden>Retour automatique à l'accueil dans <strong id="e404-n">15</strong> s. <button type="button" class="lien-btn" id="e404-stop">Rester ici</button></p><p class="small">Un ancien lien ou une fiche manquante ? <a href="/contact/">Dites-le-nous</a>, nous corrigerons.</p></section><script>(function(){var a=document.getElementById("e404-auto"),n=document.getElementById("e404-n"),s=document.getElementById("e404-stop");if(!a||!n||!s)return;var t=15;a.hidden=false;var h=setInterval(function(){t--;n.textContent=t;if(t<=0){clearInterval(h);location.replace("/");}},1000);s.addEventListener("click",function(){clearInterval(h);a.hidden=true;});})();</script>
 </main>
@@ -44,8 +45,10 @@
   <div class="l"><a href="/categorie/">Catégories</a><a href="/communes/">Localités</a><a href="/blog/">Blog</a><a href="/visibilite/">Tarifs</a><a href="/contact/">Contact</a><a href="https://www.facebook.com/AnnuaireProLuxembourg/" rel="me noopener" target="_blank">Facebook</a><a href="/mentions-legales/">Mentions légales</a><a href="/confidentialite/">Confidentialité</a></div>
   <p>Annuaire gratuit des entreprises et des professionnels au Luxembourg, édité par <a href="https://agence-r-p-visibility.eu/" rel="nofollow noopener">Agence R-P Visibility</a>. Une grande partie des fiches vient d'OpenStreetMap et peut être incomplète. Une erreur ? <a href="/contact/">Écrivez-nous</a>, nous corrigeons.</p>
 </div></footer>
-<script src="/simple.js?v=4294656f" defer></script>
+<script>window.SITE_SEARCH = "/search.json";</script>
+<script src="/search.js?v=7488be31" defer></script>
+<script src="/simple.js?v=7488be31" defer></script>
 <script>window.SW_URL = "/sw.js";</script>
-<script src="/pwa.js?v=4294656f" defer></script>
+<script src="/pwa.js?v=7488be31" defer></script>
 </body>
 </html>

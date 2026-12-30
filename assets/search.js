@@ -1,4 +1,4 @@
-// Recherche de l'accueil, dans le navigateur, sur search.json (aucun serveur nécessaire).
+// Recherche de l'accueil et de la barre des autres pages, dans le navigateur, sur search.json (aucun serveur nécessaire).
 (function () {
   var q = document.getElementById("q"), res = document.getElementById("res"), hero = document.querySelector(".hero");
   if (!q || !res) return;
@@ -10,7 +10,7 @@
     return attente;
   }
 
-  function fermer() { res.hidden = true; complet = false; res.classList.remove("complet"); hero.classList.remove("liste"); }
+  function fermer() { res.hidden = true; complet = false; res.classList.remove("complet"); if (hero) hero.classList.remove("liste"); }
 
   function element(balise, texte) { var x = document.createElement(balise); x.textContent = texte; return x; }
 
@@ -40,9 +40,10 @@
         res.appendChild(b);
       }
       res.classList.toggle("complet", tout);
-      hero.classList.toggle("liste", tout);
+      if (hero) hero.classList.toggle("liste", tout);
+      res.scrollTop = 0;
       res.hidden = false;
-      if (tout) q.form.scrollIntoView({ block: "start" });
+      if (tout && hero) q.form.scrollIntoView({ block: "start" });
     }, function () {
       res.replaceChildren(element("p", "La recherche ne répond pas. Vérifiez votre connexion, puis réessayez."));
       res.hidden = false;
@@ -55,7 +56,7 @@
   document.querySelectorAll(".essais button").forEach(function (b) {
     b.addEventListener("click", function () { q.value = b.textContent; afficher(true); });
   });
-  document.addEventListener("click", function (ev) { if (!complet && !ev.target.closest(".cherche,.essais")) fermer(); });
+  document.addEventListener("click", function (ev) { if (!(complet && hero) && !ev.target.closest(".cherche,.essais")) fermer(); });
   document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") fermer(); });
 
   var pre = new URLSearchParams(location.search).get("q"); // venu de la recherche de l'en-tête

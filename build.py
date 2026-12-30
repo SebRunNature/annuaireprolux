@@ -1168,7 +1168,7 @@ ANNONCES = charger_annonces()
 def _version_assets():
     import hashlib
     h = hashlib.md5()
-    for f in ("style.css", "recherche-commune.js", "search.js", "recherche-entete.js", "contact.js", "pwa.js", "box-facebook.js", "pub.js", "ouvert.js", "badge.js", "simple.css", "commun.css", "simple.js", "onest.woff2"):
+    for f in ("style.css", "recherche-commune.js", "search.js", "contact.js", "pwa.js", "box-facebook.js", "pub.js", "ouvert.js", "badge.js", "simple.css", "commun.css", "simple.js", "onest.woff2"):
         p = os.path.join(ROOT, "assets", f)
         if os.path.isfile(p):
             h.update(open(p, "rb").read())
@@ -1425,7 +1425,7 @@ def build():
     shutil.copy(os.path.join(ROOT, "assets", "logo-annuaire-pro-luxembourg.png"), os.path.join(OUT, "logo-annuaire-pro-luxembourg.png"))
     # Les deux recherches partagent la même règle de correspondance (assets/recherche-commune.js).
     commune = open(os.path.join(ROOT, "assets", "recherche-commune.js"), encoding="utf-8").read()
-    for f in ("search.js", "recherche-entete.js"):
+    for f in ("search.js",):
         with open(os.path.join(ROOT, "assets", f), encoding="utf-8") as src, open(os.path.join(OUT, f), "w", encoding="utf-8") as dst:
             dst.write(commune + src.read())
     shutil.copy(os.path.join(ROOT, "assets", "contact.js"), os.path.join(OUT, "contact.js"))

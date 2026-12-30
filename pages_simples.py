@@ -30,15 +30,20 @@ def telephone(champ, nom, ou, texte="", enseigne=""):
 def entete(b, chemin):
     """Menu de tout le site."""
     u = b.url
-    liens = [(u("/"), "Rechercher")] if chemin != "/" else []
-    liens += [(u("/categorie/"), "Catégories"), (u("/blog/"), "Blog"), (u("/annuaire-inverse/"), "Qui m'a appelé ?"), (u("/visibilite/"), "Tarifs")]
+    liens = [(u("/"), "Accueil"), (u("/categorie/"), "Catégories"), (u("/blog/"), "Blog"), (u("/annuaire-inverse/"), "Qui m'a appelé ?"), (u("/visibilite/"), "Tarifs")]
     menu = "".join(f'<a href="{h}"{" aria-current=page" if h == u(chemin) else ""}>{t}</a>' for h, t in liens)
-    return f"""<header class="nav"><div class="w">
+    menu += f'<a class="m-ins" href="{u("/ajouter/")}">Inscrire mon entreprise</a>'
+    loupe = barre = ""
+    if chemin != "/":  # deuxième barre : la recherche, sur toutes les pages sauf l'accueil (30 déc. 2026)
+        loupe = f'<button id="loupe" class="btn" type="button" aria-label="Chercher une entreprise">{LOUPE.replace("#21724e", "currentColor")}<span>Chercher</span></button>'
+        barre = f"""
+<div class="w barre"><div class="cherche"><form role="search" action="{u('/')}" method="get">{LOUPE}<input id="q" name="q" type="search" autocomplete="off" aria-label="Rechercher une entreprise, un métier ou une ville" placeholder="Métier, nom ou ville"><button>Chercher</button></form><div id="res" aria-live="polite" hidden></div></div><a href="{u('/communes/')}">Par localité</a></div>"""
+    return f"""<header class="nav{' i' if barre else ''}"><div class="w menu1">
   <a class="marque" href="{u('/')}" aria-label="Annuaire Pro Luxembourg, accueil"><img src="{u('/favicon-192.png')}" alt="" width="42" height="42"><span><small>Annuaire Pro</small>Luxembourg</span></a>
   <nav id="menu-principal" aria-label="Menu principal">{menu}</nav>
-  <a class="btn" href="{u('/ajouter/')}">Inscrire<span class="long">&nbsp;mon entreprise</span></a>
+  <a class="btn" href="{u('/ajouter/')}">Inscrire<span class="long">&nbsp;mon entreprise</span></a>{loupe}
   <button id="menu" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-principal"><i></i><i></i></button>
-</div></header>"""
+</div>{barre}</header>"""
 
 
 def pied(b):
@@ -52,6 +57,8 @@ def pied(b):
 
 def bas(b, scripts=""):
     u = b.url
+    if "/search.js" not in scripts:
+        scripts += f'<script>window.SITE_SEARCH = "{u("/search.json")}";</script>\n<script src="{u("/search.js")}?v={b.ASSET_V}" defer></script>\n'
     return f"""{scripts}<script src="{u('/simple.js')}?v={b.ASSET_V}" defer></script>
 <script>window.SW_URL = "{u('/sw.js')}";</script>
 <script src="{u('/pwa.js')}?v={b.ASSET_V}" defer></script>"""
@@ -229,13 +236,13 @@ def fiche(b, e, par_metier, rel, banniere="", galerie="", noindex=False, extra_h
     plan = carte[carte.index("<svg"):carte.index("</svg>") + 6] if carte else ""
     if b._distance(e["ville"], "Luxembourg") < 15:  # trop près : le nom de la capitale serait sous le repère
         plan = re.sub(r"<circle[^>]*r=\"4\"[^>]*/><text.*?</text>", "", plan)
-    sug = re.sub(r"<h2>.*?</h2>", f"<h2>{esc(e['metier_nom'])} à proximité</h2>", b.suggestions_fiche(e, par_metier)).replace("<em>Voir la fiche →</em>", "").replace(f"<span>{esc(e['metier_nom'])} · ", "<span>")
+    sug = re.sub(r"<h2>.*?</h2>", f"<h2>{esc(e['metier_nom'])} à proximité</h2>", b.suggestions_fiche(e, par_metier)).replace("Voir la fiche →", "Voir la fiche").replace(f"<span>{esc(e['metier_nom'])} · ", "<span>")
     loin = b.lien_page_enseigne(e).replace(" →</a>", "</a>").replace(' class="v2-enseigne"', "") + b.article_fiche(e)
     loin = f'<div class="plus-loin">{loin}</div>' if loin else ""
     utiles = b.LIENS_SANTE if b.liens_sante(e) else [x[:3] for x in b.LIENS_ALIMENTATION] if e.get("liens_utiles") else []
     if utiles:
         utiles = ('<section class="utiles"><h2>Liens utiles</h2><ul>' + "".join(
-            f'<li><a href="{h}" rel="nofollow noopener" target="_blank">{esc(n)}</a><span>{esc(t)}</span></li>' for n, h, t in utiles) + "</ul></section>")
+            f'<li><a href="{h}" rel="nofollow noopener" target="_blank"><b>{esc(n)}</b><span>{esc(t)}</span></a></li>' for n, h, t in utiles) + "</ul></section>")
     comp = f'<p class="corrige">Une information est incorrecte ? <a class="lien" href="{u("/contact/")}">Écrivez-nous</a> pour la corriger ou la supprimer.</p>'
     if not e["premium"] and e["groupe"] != "organismes-publics":
         comp = (f'<section class="avous"><div><h2>C\'est votre entreprise ?</h2><p>Complétez ou corrigez votre fiche, c\'est gratuit. Pour la supprimer, <a class="lien" href="{u("/contact/")}">écrivez-nous</a>.</p></div>'

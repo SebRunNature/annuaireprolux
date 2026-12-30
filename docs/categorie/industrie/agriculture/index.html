@@ -27,16 +27,17 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#21724e">
-<link rel="stylesheet" href="/style.css?v=4294656f">
+<link rel="stylesheet" href="/style.css?v=7488be31">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://annuaireproluxembourg.eu/"}, {"@type": "ListItem", "position": 2, "name": "Industrie", "item": "https://annuaireproluxembourg.eu/categorie/industrie/"}, {"@type": "ListItem", "position": 3, "name": "Agriculture et sylviculture", "item": "https://annuaireproluxembourg.eu/categorie/industrie/agriculture/"}]}</script>
 </head>
 <body class="liste">
-<header class="nav"><div class="w">
+<header class="nav i"><div class="w menu1">
   <a class="marque" href="/" aria-label="Annuaire Pro Luxembourg, accueil"><img src="/favicon-192.png" alt="" width="42" height="42"><span><small>Annuaire Pro</small>Luxembourg</span></a>
-  <nav id="menu-principal" aria-label="Menu principal"><a href="/">Rechercher</a><a href="/categorie/">Catégories</a><a href="/blog/">Blog</a><a href="/annuaire-inverse/">Qui m'a appelé ?</a><a href="/visibilite/">Tarifs</a></nav>
-  <a class="btn" href="/ajouter/">Inscrire<span class="long">&nbsp;mon entreprise</span></a>
+  <nav id="menu-principal" aria-label="Menu principal"><a href="/">Accueil</a><a href="/categorie/">Catégories</a><a href="/blog/">Blog</a><a href="/annuaire-inverse/">Qui m'a appelé ?</a><a href="/visibilite/">Tarifs</a><a class="m-ins" href="/ajouter/">Inscrire mon entreprise</a></nav>
+  <a class="btn" href="/ajouter/">Inscrire<span class="long">&nbsp;mon entreprise</span></a><button id="loupe" class="btn" type="button" aria-label="Chercher une entreprise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15.500 15.500 21 21"/></svg><span>Chercher</span></button>
   <button id="menu" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-principal"><i></i><i></i></button>
-</div></header>
+</div>
+<div class="w barre"><div class="cherche"><form role="search" action="/" method="get"><svg viewBox="0 0 24 24" fill="none" stroke="#21724e" stroke-width="3" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15.500 15.500 21 21"/></svg><input id="q" name="q" type="search" autocomplete="off" aria-label="Rechercher une entreprise, un métier ou une ville" placeholder="Métier, nom ou ville"><button>Chercher</button></form><div id="res" aria-live="polite" hidden></div></div><a href="/communes/">Par localité</a></div></header>
 <main class="wrap">
 <div class="mise-en-page"><div class="col-liste"><div class="tete"><div><p class="crumbs"><a href="/">Accueil</a> › <a href="/categorie/industrie/">Industrie</a> › Agriculture et sylviculture</p><h1>Agriculture et sylviculture au Luxembourg</h1></div><p class="compte">8 entreprises</p></div><p class="intro">Cette page réunit des professionnels de la terre et de la forêt au Luxembourg : fermes, maraîchage et exploitation forestière. La liste est encore courte et grandit au fil des ajouts.</p><p class="intro">Vous cherchez des légumes locaux ? TERRA propose un panier hebdomadaire sur abonnement, d&#x27;avril à novembre. À Lellingen, la ferme de Roland Scharll est conduite en agriculture biologique depuis 2010.</p><p class="intro">Vous possédez une forêt ? Au-delà de 40 m³ de bois, une coupe doit en principe être notifiée au préalable à l&#x27;Administration de la nature et des forêts. Guichet.lu présente la démarche, ainsi que les aides destinées aux propriétaires forestiers.</p><ul class="list"><li class="card"><h3><a href="/entreprise/dudel-magie-sprinkange/">Dudel-Magie</a></h3><p class="meta">Industrie · Agriculture et sylviculture · Sprinkange</p><p class="desc">Dudel-Magie S.àr.l. vend les poulets et les pâtes bio de la ferme Bio-Haff an Dudel, à Sprinkange. Marc Emering a repris cette ferme familiale en 1995 et l&#x27;a convertie au bio en 1999. L&#x27;exploitation laitière s&#x27;est arrêtée en 2007 pour laisser la place à l&#x27;élevage de poulets, devenu l&#x27;activité principale. Les pâtes, faites à la main avec des œufs bio et de la semoule d&#x27;épeautre bio, sont arrivées à l&#x27;automne 2013.
 
@@ -48,9 +49,11 @@ Le magasin à la ferme ouvre le samedi matin. Il peut fermer pendant les congés
   <div class="l"><a href="/categorie/">Catégories</a><a href="/communes/">Localités</a><a href="/blog/">Blog</a><a href="/visibilite/">Tarifs</a><a href="/contact/">Contact</a><a href="https://www.facebook.com/AnnuaireProLuxembourg/" rel="me noopener" target="_blank">Facebook</a><a href="/mentions-legales/">Mentions légales</a><a href="/confidentialite/">Confidentialité</a></div>
   <p>Annuaire gratuit des entreprises et des professionnels au Luxembourg, édité par <a href="https://agence-r-p-visibility.eu/" rel="nofollow noopener">Agence R-P Visibility</a>. Une grande partie des fiches vient d'OpenStreetMap et peut être incomplète. Une erreur ? <a href="/contact/">Écrivez-nous</a>, nous corrigeons.</p>
 </div></footer>
-<script src="/simple.js?v=4294656f" defer></script>
+<script>window.SITE_SEARCH = "/search.json";</script>
+<script src="/search.js?v=7488be31" defer></script>
+<script src="/simple.js?v=7488be31" defer></script>
 <script>window.SW_URL = "/sw.js";</script>
-<script src="/pwa.js?v=4294656f" defer></script>
-<script src="/box-facebook.js?v=4294656f" defer></script>
+<script src="/pwa.js?v=7488be31" defer></script>
+<script src="/box-facebook.js?v=7488be31" defer></script>
 </body>
 </html>
