@@ -57,10 +57,11 @@ def entete(b, chemin):
 def pied(b):
     """Pied de page de tout le site."""
     u, legal = b.url, b.CFG["legal"]
-    return f"""<footer><div class="w">
-  <div class="l"><a href="{u('/categorie/')}">Catégories</a><a href="{u('/communes/')}">Localités</a><a href="{u('/blog/')}">Blog</a><a href="{u('/visibilite/')}">Tarifs</a><a href="{u('/contact/')}">Contact</a><a href="https://www.facebook.com/AnnuaireProLuxembourg/" rel="me noopener" target="_blank">Facebook</a><a href="{u('/mentions-legales/')}">Mentions légales</a><a href="{u('/confidentialite/')}">Confidentialité</a></div>
+    return f"""<footer><div class="w pied">
+  <div class="l"><a href="{u('/categorie/')}">Catégories</a><a href="{u('/communes/')}">Localités</a><a href="{u('/blog/')}">Blog</a><a href="{u('/visibilite/')}">Tarifs</a><a href="{u('/contact/')}">Contact</a></div>
+  <div class="l d"><a href="{u('/mentions-legales/')}">Mentions légales</a><a href="{u('/confidentialite/')}">Confidentialité</a><a href="https://www.facebook.com/AnnuaireProLuxembourg/" rel="me noopener" target="_blank">Facebook</a></div>
   <p>Annuaire gratuit des entreprises et des professionnels au Luxembourg, édité par <a href="{b.esc(legal['editeur_url'])}" rel="nofollow noopener">{b.esc(legal['editeur'])}</a>. Une grande partie des fiches vient d'OpenStreetMap et peut être incomplète. Une erreur ? <a href="{u('/contact/')}">Écrivez-nous</a>, nous corrigeons.</p>
-  <a class="avis" href="https://fr.trustpilot.com/evaluate/annuaireproluxembourg.eu" target="_blank" rel="nofollow noopener">Donnez votre avis sur Trustpilot</a>
+  <a class="avis" href="https://fr.trustpilot.com/evaluate/annuaireproluxembourg.eu" target="_blank" rel="nofollow noopener">Donnez votre avis sur <img src="{u('/trustpilot.svg')}" alt="Trustpilot" width="98" height="24" loading="lazy"></a>
 </div></footer>"""
 
 

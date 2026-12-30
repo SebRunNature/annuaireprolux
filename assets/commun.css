@@ -37,4 +37,6 @@ footer p{margin-top:18px;max-width:62em;font-size:15px}
 @media(max-width:560px){#loupe svg{display:none}}
 @media(max-width:374px){.marque{gap:8px;font-size:17px}.marque img{width:36px;height:36px}#loupe{padding:0 9px!important;font-size:14px}}
 @media(max-width:560px){.nav .long{display:none}}
-footer .avis{display:inline-block;margin-top:22px;padding:11px 20px;border:1.5px solid rgba(255,255,255,.45);border-radius:12px;color:#fff;font-weight:600}footer .avis:hover{border-color:var(--abri);color:var(--abri)}
+footer .pied{display:grid;grid-template-columns:1fr auto}footer .pied p,footer .avis{grid-column:1/-1;justify-self:center;text-align:center}footer .pied p{max-width:46em;margin-top:30px;text-wrap:balance}
+footer .avis{display:inline-flex;align-items:center;gap:9px;margin-top:26px;padding:13px 24px;border-radius:14px;background:#fff;color:#191919;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.28);transition:transform .2s,box-shadow .2s}footer .avis:hover{color:#191919;transform:translateY(-2px);box-shadow:0 12px 30px rgba(0,0,0,.36)}footer .avis img{display:block;width:98px;height:24px;margin-top:-4px}
+@media(max-width:860px){footer .pied{grid-template-columns:1fr}footer .l{justify-content:center;gap:2px 15px}}
