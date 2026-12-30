@@ -1020,3 +1020,4 @@ footer p{margin-top:18px;max-width:62em;font-size:15px}
 @media(max-width:560px){#loupe svg{display:none}}
 @media(max-width:374px){.marque{gap:8px;font-size:17px}.marque img{width:36px;height:36px}#loupe{padding:0 9px!important;font-size:14px}}
 @media(max-width:560px){.nav .long{display:none}}
+footer .avis{display:inline-block;margin-top:22px;padding:11px 20px;border:1.5px solid rgba(255,255,255,.45);border-radius:12px;color:#fff;font-weight:600}footer .avis:hover{border-color:var(--abri);color:var(--abri)}
