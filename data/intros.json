@@ -68,5 +68,13 @@
     ],
     "guide": "immobilier-promoteur.md",
     "guide_lien": "Avant de signer : réservation, paiements par tranches, garantie d'achèvement et aides"
+  },
+  "batiment/serrurier": {
+    "titre": "Serruriers au Luxembourg",
+    "desc": "Serruriers au Luxembourg : adresse, téléphone et site web, à Luxembourg, Esch-sur-Alzette, Bereldange, Niederkorn et dans d'autres localités.",
+    "paragraphes": [
+      "Porte claquée, clé perdue ou serrure à changer : voici des serruriers et des entreprises de serrurerie établis au Luxembourg. Certains se déplacent en urgence, d'autres travaillent surtout en atelier (portes, grilles, portails). La description de chaque fiche le précise quand l'information est connue.",
+      "Ces fiches ont été préparées par l'annuaire à partir de coordonnées publiées par les entreprises, dans des annuaires professionnels ou sur OpenStreetMap. Avant une intervention, demandez le prix total par téléphone, déplacement compris. Une information est fausse ou manquante ? Signalez-la depuis la fiche."
+    ]
   }
 }

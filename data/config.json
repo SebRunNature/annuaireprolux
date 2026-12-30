@@ -67,6 +67,7 @@
     "mondercange",
     "ellange"
   ],
+  "metiers_noindex": ["batiment/serrurier"],
   "metiers_index": [
     "sante/psychotherapeute"
   ],

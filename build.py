@@ -165,6 +165,8 @@ VILLES_NOINDEX = {v for v in PAGES_VILLE if len(PAR_VILLE[v]) < 10 and not any(e
 PAGES_METIER = {k for k, l in PAR_METIER.items() if len(l) >= SEUIL}
 METIERS_NOINDEX = {k for k in PAGES_METIER if len(PAR_METIER[k]) < 10 and not any(e["indexable"] for e in PAR_METIER[k])
                    and "/".join(k) not in CFG.get("metiers_index", [])}
+# Métiers dont toutes les fiches sont en noindex par choix (serruriers, 30 déc. 2026) : la liste suit, tant qu'aucune fiche n'est indexée
+METIERS_NOINDEX |= {k for k in PAGES_METIER if "/".join(k) in CFG.get("metiers_noindex", []) and not any(e["indexable"] for e in PAR_METIER[k])}
 
 
 # ---------------------------------------------------------------- blog
